@@ -122,4 +122,12 @@ tags: [exhibit-os, spatial-optimization, shapely, networkx, or-tools, explainabi
 - NetworkX Dijkstra: https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html
 - OR-Tools CP-SAT / AddNoOverlap2D: https://developers.google.com/optimization/cp/cp_solver , https://or-tools.github.io/docs/pdoc/ortools/sat/python/cp_model.html
 - Shapely STRtree/geometry predicates: https://shapely.readthedocs.io/en/stable/strtree.html
-- 이 ADR은 **설계 산출물**이다. 패키지 설치·신규 엔진 구현·성능 측정은 수행하지 않았다.
+- 이 ADR은 v0.9의 **최적화 엔진 설계 산출물**이다. 다만 이후 v0.9 P0 기준선 계측/적대적 검증은 `docs/benchmarks/optimization-baseline-repeated-2026-11-19.md`에 실측 결과가 기록되었다. NetworkX·OR-Tools 설치·실험군 성능 비교는 여전히 미실시다.
+
+## UI/UX 작업 단계 · v0.9 이후 결정
+
+- **현재 P0:** Brief → Concept → Spatial Planning → Evaluate & Refine → Deliver의 IA/용어·입출력·상태·검증/오류 피드백을 고정한다. UI 전체 재디자인은 보류.
+- **v0.9 평가 엔진 E2E:** 배치 대안 A/B/C의 공통 입력 조건·metric 단위·근거 ID·hard pass/fail/not_evaluated·human review 상태를 비교할 UX를 우선 검증한다. 시각만 화려한 단일 총점/최적 문구 금지.
+- **핵심 기능 안정화 후:** 공통 디자인 토큰·컴포넌트·인터랙션·반응형·키보드 접근성을 정교화하고 실제 기획자 테스트에서 발견된 흐름 문제를 수정.
+- **실제 기획자 UT 이후:** 편집 디테일·애니메이션·장면 비주얼을 고도화. 전 기능 완성 이후 처음 UX를 시작하는 것은 재작업 위험이 높다.
+- 위 단계는 우선순위 결정이지 UI/UX 구현이나 실제 UT가 완료됐다는 뜻이 아니다.

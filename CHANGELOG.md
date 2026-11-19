@@ -1,5 +1,13 @@
 # Exhibit OS Spatial Studio — Release Notes
 
+## v0.9 P0 실험 · 2026-11-19 · 배치 기준선 반복 검증 및 필수 이격거리 보강 (솔버 미구현)
+
+- 기존 `benchmark_baseline_v09.py`와 판정 함수 재사용: 합성 72/120/216/420㎡ 4개 케이스, 각 3회, 후보 3개, 명시적 실험용 방문 순서. 총 12회 생성 측정; 세 번의 표본에서 p95 추정 금지. 별도 원본 결과 JSON 및 분석 문서 저장.
+- 현행 `engine.validate`의 서비스 이격 버퍼 침범이 `warning` 상태에서 유효한 후보로 허용되는 결함을 발견하여 hard `error`로 변경. 객체 간 서비스 이격/고정 장애물과의 이격 버퍼 충돌도 hard 오류로 추가.
+- `tests/test_optimization_p0_adversarial.py`: 독립 Bellman-Ford 기준값 비교, 단절 그래프, 막힌 출입구, 서비스 이격 하드오류 등 7개 적대적 테스트. 기존 전체 회귀 111개 통과, 비차단 Starlette 경고 1건.
+- **NetworkX 및 OR-Tools 미설치**, 실제 사용자·현장·권리/피난/접근성 검증 미실시. UI는 현재 화면의 작업 흐름·비교 항목/상태 계약 먼저 고정하고 실제 사용성 검증 후 시각 디자인 정교화.
+- 결과: `docs/benchmarks/optimization-baseline-repeated-2026-11-19.md`. 기준선 실행 당시 Git `c20cf16`; 서비스 이격 검증 보강은 별도 커밋으로 저장.
+
 ## v0.8.2 · 2026-11-19 · Human source and BX review
 
 - `review_workflow.py`: 레퍼런스별 출처·권리 상태에 대한 수동 검토와 네 축 BX 품질 평가(1~5점+축별 판단 근거+수정 조치) 기록. 동일 건 재평가 시 기존 기록을 보존하는 append-only 이력.

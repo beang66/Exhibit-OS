@@ -116,13 +116,16 @@ def validate(model: dict) -> dict:
             emit("ASSET_OUT_OF_ZONE", "error", aid, "Asset footprint leaves associated zone")
         clearance = obj.buffer(asset["service_clearance_m"], cap_style=3, join_style=2)
         if not zone_shapes[asset["zone_id"]].buffer(EPS).covers(clearance):
-            emit("SERVICE_CLEARANCE", "warning", aid, "Concept service-clearance buffer leaves zone; needs design review")
+            emit("SERVICE_CLEARANCE", "error", aid, "Required service-clearance buffer leaves assigned zone; cannot accept this footprint")
         if asset["position"][2]+asset["dimensions_m"][2] > model["site"]["height_m"]+EPS:
             emit("ASSET_HEIGHT", "error", aid, "Asset exceeds assumed site height")
     for idx, a in enumerate(model["assets"]):
         for b in model["assets"][idx+1:]:
             if asset_shape(a).intersection(asset_shape(b)).area > EPS:
                 emit("ASSET_COLLISION", "error", f"{a['id']}+{b['id']}", "Asset footprints intersect")
+            elif (asset_shape(a).buffer(a["service_clearance_m"], cap_style=3, join_style=2)
+                  .intersection(asset_shape(b).buffer(b["service_clearance_m"], cap_style=3, join_style=2)).area > EPS):
+                emit("ASSET_SERVICE_CLEARANCE", "error", f"{a['id']}+{b['id']}", "Required service-clearance footprints overlap")
 
     # Site obstacles overlay zone polygons; they are NOT additional assignable floor area.
     obstacle_shapes = []
@@ -136,8 +139,11 @@ def validate(model: dict) -> dict:
             emit("OBSTACLE_OUTSIDE", "error", obst["id"], "Obstacle leaves site")
         obstacle_shapes.append((obst["id"],shp))
         for asset in model["assets"]:
-            if shp.intersection(asset_shape(asset)).area > EPS:
+            shape=asset_shape(asset)
+            if shp.intersection(shape).area > EPS:
                 emit("OBSTACLE_ASSET_COLLISION", "error", f"{obst['id']}+{asset['id']}", "Fixed obstacle intersects display footprint")
+            elif shp.intersection(shape.buffer(asset["service_clearance_m"], cap_style=3, join_style=2)).area > EPS:
+                emit("OBSTACLE_SERVICE_CLEARANCE", "error", f"{obst['id']}+{asset['id']}", "Fixed obstacle intersects required service clearance")
 
     nodes = model["circulation"]["nodes"]
     node_ids = unique_ids(nodes, "path node", emit)
