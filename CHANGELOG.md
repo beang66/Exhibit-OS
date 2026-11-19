@@ -1,5 +1,14 @@
 # Exhibit OS Spatial Studio — Release Notes
 
+## v0.9 P0 · 2026-11-19 · 다목적 후보 비교 UX + 읽기 전용 API (솔버 미구현)
+
+- `candidate_comparison.py`: 기존 기하 검증 및 benchmark metric collector 재사용, 같은 프로그램 시퀀스로 3개 목적의 ε-파레토 비지배/지배 판단(관람 이동거리·반복 거리·존 목표 면적 편차). 순서 미입력 시 결측을 0이나 사용자 컨셉 순서로 추측하지 않음.
+- `GET /api/general/compare`: 원본 입력 SHA-256/Revision 추적, 후보별 지표 단위·실제 trace ID·제약 상태, 프로젝트 원본 불변·Revision 변경 시 stale 409.
+- `general_studio.html`: A/B/C 지표·미평가·비지배·제약 비교표와 근거 ID 상세 표시; 입력 변경 시 이전 대안 및 적용 링크 초기화.
+- `experience_review.py`: 사용한 경로의 간선 ID 및 반복 간선 ID 추가. ID 없는 기존 그래프 예제는 하위 호환.
+- 전용 6개 테스트 + 기존 회귀 포함 **117개 통과**, 비차단 Starlette 경고 1건. 실제 Windows HTTP 비교·브리프 컨셉 선택 후 공통 시퀀스 일치·프로젝트 파일 불변 확인.
+- UX 개발 범위는 정보구조/비교·상태 계약으로 제한하며 시각 디자인 전체 개편, NetworkX·OR-Tools 신규 의존성은 보류.
+
 ## v0.9 P0 실험 · 2026-11-19 · 배치 기준선 반복 검증 및 필수 이격거리 보강 (솔버 미구현)
 
 - 기존 `benchmark_baseline_v09.py`와 판정 함수 재사용: 합성 72/120/216/420㎡ 4개 케이스, 각 3회, 후보 3개, 명시적 실험용 방문 순서. 총 12회 생성 측정; 세 번의 표본에서 p95 추정 금지. 별도 원본 결과 JSON 및 분석 문서 저장.

@@ -22,6 +22,7 @@ from ai_engine import (basic_brief, normalize_brief, offline_concepts, ai_concep
 from html_export import report_html, presentation_html
 from general_layout import generate_layouts, apply_generated_layout, FeasibilityError
 from experience_review import evaluate_itinerary
+from candidate_comparison import compare_candidates
 from planning_evidence import planning_review
 from review_workflow import reference_review, expert_review, AXES
 import os
@@ -424,7 +425,7 @@ def general_generate(req:GeneralGenerate):
     except FeasibilityError as exc:raise HTTPException(422,exc.as_dict()) from exc
     with LOCK:
         if model['revision']!=base_revision:raise HTTPException(409,'Source project changed while generating layouts; retry')
-        _general_cache={'source_revision':base_revision,'result':result}
+        _general_cache={'source_revision':base_revision,'program':json.loads(json.dumps(req.program)),'result':result}
         cands=result['candidates']
         return {'source_revision':base_revision,'valid_count':len(cands),'requested_count':req.count,
           'candidates':[{'id':x['id'],'label':x['label'],'metrics':x['metrics'],
@@ -440,6 +441,18 @@ def general_generate(req:GeneralGenerate):
                'expert_reviews':x['model'].get('expert_reviews',[])} for x in cands],
           'concepts':cands[0]['model'].get('concept_options',[]) if cands else [],
           'rejected':result['rejected'],'limitations':result['limitations'],'approved':False}
+
+@app.get('/api/general/compare')
+def general_compare():
+    with LOCK:
+        if _general_cache is None:
+            raise HTTPException(404,'Generate plans before comparing')
+        if _general_cache['source_revision']!=model['revision']:
+            raise HTTPException(409,'Current project revision changed; regenerate plans')
+        return compare_candidates(_general_cache['program'],
+                                  _general_cache['result']['candidates'],
+                                  _general_cache['source_revision'])
+
 
 def _general_candidate(cid):
     if _general_cache is None:raise HTTPException(404,'Generate plans first')

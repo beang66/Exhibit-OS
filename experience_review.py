@@ -25,6 +25,7 @@ def evaluate_itinerary(model: dict, sequence: list[str] | None) -> dict:
     graph = model["circulation"]
     points = {item["id"]: tuple(item["point"]) for item in graph["nodes"]}
     adjacency = {key: [] for key in points}
+    edge_ids = {tuple(sorted((e['from'], e['to']))): e['id'] for e in graph['edges'] if e.get('id')}
     for edge in graph["edges"]:
         u, v = edge["from"], edge["to"]
         length = math.dist(points[u], points[v])
@@ -82,6 +83,8 @@ def evaluate_itinerary(model: dict, sequence: list[str] | None) -> dict:
         "straight_line_lower_bound_m": round(direct_lower_bound, 2),
         "detour_ratio": round(distance / direct_lower_bound, 3) if direct_lower_bound > 1e-9 else None,
         "repeated_segment_length_m": round(repeated_length, 2),
+        "route_edge_ids": sorted(edge_ids[key] for key in used_segments if key in edge_ids),
+        "repeated_edge_ids": sorted(edge_ids[key] for key, n in used_segments.items() if n > 1 and key in edge_ids),
         "unique_route_segment_length_m": round(unique_length, 2),
         "repeated_travel_pct": round(100 * repeated_length / distance, 1) if distance > 1e-9 else 0.0,
         "legs": leg_lengths,

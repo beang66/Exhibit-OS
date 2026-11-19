@@ -1,10 +1,19 @@
 # Exhibit OS · Spatial Studio v0.8.2 — 브랜드 근거·BX 전문가 검토
 
-> **v0.9 P0 기준선 반복 실험과 이격거리 검증 보강 완료, 최적화 솔버 미구현:** [설명 가능한 최적화 ADR-004](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [평가 계약 JSON](docs/contracts/optimization-evaluation-v1.json) · [벤치마크 프로토콜](docs/benchmarks/optimization-benchmark-v1.md). NetworkX·OR-Tools는 설치/실행하지 않았고 v0.8.2가 현재 서버 버전입니다. [72/120/216/420㎡ 3회 반복 결과·적대적 테스트](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md)를 별도 기록했습니다.
+> **v0.9 P0 기준선·배치 대안 비교 UX 구현 완료, 최적화 솔버 미구현:** [설명 가능한 최적화 ADR-004](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [평가 계약 JSON](docs/contracts/optimization-evaluation-v1.json) · [벤치마크 프로토콜](docs/benchmarks/optimization-benchmark-v1.md). NetworkX·OR-Tools는 설치/실행하지 않았고 v0.8.2가 현재 서버 버전입니다. [72/120/216/420㎡ 3회 반복 결과·적대적 테스트](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md)를 별도 기록했습니다.
 
 **기하 데이터가 원본인 AI 전시 기획안 생성 프로그램의 로컬 프로토타입**입니다. 이전 v0.4의 고정 300㎡/11존 시나리오에 의존하지 않고, 새로운 공간 외곽선과 출입구·장애물·존 목표 면적·전시품 크기를 입력하면 **존 다각형을 새로 생성하고, 객체를 배치하고, 동선을 탐색**합니다. 결과를 시각적으로 검토하고 승인 전 대안으로 저장합니다.
 
 > **CONCEPT ONLY · NOT FOR CONSTRUCTION.** 자동 통과한 기하 계산은 실측, 법규, 피난, 접근성, 하중, 소방, 실제 로봇 운용이나 시공 가능성을 뜻하지 않습니다. 실제 브랜드·기기·제작비·이미지 권리는 별도 확인이 필요합니다.
+
+## v0.9 P0 · 동일 시나리오 기반 배치 대안 비교
+
+- 범용 Studio `http://127.0.0.1:8765/general`에서 배치 대안 생성 후 **동일 입력 기준 A/B/C 비교표** 제공: 관람 거리·반복 거리·동선 네트워크 전체 길이·존 타깃 면적 편차·최소 순면적 여유·기하 검사 상태·파레토 비지배 여부.
+- 새 읽기 전용 API `GET /api/general/compare`는 생성에 사용한 원본 JSON 스냅샷의 SHA-256과 원본 Revision을 고정하고, 같은 `visitor_sequence`로만 이동 지표를 재계산합니다. 개별 컨셉의 다른 관람 순서를 공통 비교 수치에 섞지 않습니다.
+- 명시적 방문 순서가 없다면 이동/반복 거리와 파레토 판정은 **미평가**, `null`로 보존. 단일 품질 총점이나 '가장 좋은 전시' 평가는 수행하지 않습니다.
+- 비교 근거로 `route_edge_ids`/실제 반복 간선 ID, 존/객체 ID를 제공하며 기하 제약 통과/저작권·안전·법규·BX 사람 검토를 혼동하지 않습니다. 입력 변경 시 과거 후보/적용 버튼을 제거합니다.
+- 실제 Windows 전체 테스트 **117개 통과**, localhost 72㎡ 3안 비교/컨셉 변경 후 공통 순서 불변/120㎡ 순서 누락 시 미평가/저장 파일 해시 불변 확인. 브라우저 JavaScript 구문 통과. **실제 사용자의 브라우저 클릭 테스트는 아직 미실시**.
+- 구현/결정 기록: [ADR-005](docs/architecture/ADR-005-explainable-candidate-comparison.md). NetworkX·OR-Tools 미설치/미실행. 외부 CAD·프로젝트 원본 데이터는 수정하지 않음.
 
 ## v0.8.2 · 사람이 검토하는 출처 신뢰성·BX 컨셉 품질
 
