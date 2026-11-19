@@ -1,0 +1,16 @@
+{
+ "project_id":"PJT-IRREGULAR","case_id":"CASE-420","route_width_m":1.2,
+ "site":{"boundary":[[0,0],[30,0],[30,10],[20,10],[20,16],[0,16]],"height_m":5.2,"status":"drawing_imported_unverified","evidence":"Fictional nonrectangular 420m² study site, not surveyed","obstacles":[{"id":"COLUMN-1","polygon":[[11,7],[12,7],[12,8],[11,8]]},{"id":"COLUMN-2","polygon":[[21,3],[22,3],[22,4],[21,4]]}],
+ "entrances":[{"id":"ENTER","point":[0,5],"status":"drawing_imported_unverified"}],"exits":[{"id":"LEAVE","point":[30,5],"status":"drawing_imported_unverified"}]},
+ "zones":[
+ {"id":"INTRO","name":"도입","target_area_m2":25,"min_area_m2":14,"message":"브랜드의 목적 소개"},
+ {"id":"CONTEXT","name":"배경","target_area_m2":55,"min_area_m2":30,"message":"산업의 변화"},
+ {"id":"MEDIA","name":"몰입형 미디어","target_area_m2":75,"min_area_m2":43,"message":"메시지에 몰입"},
+ {"id":"HERO","name":"로보틱스 메인","target_area_m2":90,"min_area_m2":55,"message":"실체를 경험"},
+ {"id":"SCENARIO","name":"사용 사례","target_area_m2":65,"min_area_m2":40,"message":"사용 사례 실증"},
+ {"id":"FUTURE","name":"미래","target_area_m2":60,"min_area_m2":30,"message":"미래의 선택"},
+ {"id":"DISCUSSION","name":"협의","target_area_m2":50,"min_area_m2":25,"message":"후속 소통"}
+ ],
+ "assets":[{"id":"ROBOT-MOCK","name":"로보틱스 개념 전시품","zone_id":"HERO","dimensions_m":[2.5,1.8,2.4],"service_clearance_m":0.35},
+ {"id":"LED-WALL","name":"콘텐츠 패널","zone_id":"MEDIA","dimensions_m":[3,0.6,3.0],"service_clearance_m":0.25}]
+}

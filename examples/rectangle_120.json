@@ -1,0 +1,14 @@
+{
+ "project_id":"PJT-RECT","case_id":"CASE-RECT-120","route_width_m":0.9,
+ "site":{"boundary":[[0,0],[12,0],[12,10],[0,10]],"height_m":4.2,"status":"assumed_not_surveyed","evidence":"Fictional 120m² rectangle, illustration only","obstacles":[],
+ "entrances":[{"id":"D-ENTRY","point":[0,5],"status":"assumed"}],"exits":[{"id":"D-EXIT","point":[12,5],"status":"assumed"}]},
+ "zones":[
+ {"id":"Z01","name":"Intro","code":"ZN-ENT","target_area_m2":16,"min_area_m2":9,"message":"Why this exhibition"},
+ {"id":"Z02","name":"Experience","code":"ZN-DEM","target_area_m2":30,"min_area_m2":22,"message":"Experience the technology"},
+ {"id":"Z03","name":"Robot Demo","code":"ZN-DEM","target_area_m2":34,"min_area_m2":25,"message":"Live mockup showcase"},
+ {"id":"Z04","name":"Applications","code":"ZN-EXP","target_area_m2":26,"min_area_m2":18,"message":"Real world scenarios"},
+ {"id":"Z05","name":"Discussion","code":"ZN-CNS","target_area_m2":14,"min_area_m2":9,"message":"Follow up discussions"}
+ ],
+ "assets":[{"id":"PLC-ROBOT","name":"Concept robotics display","zone_id":"Z03","dimensions_m":[1.5,1.2,2.3],"service_clearance_m":0.25},
+ {"id":"PLC-SCREEN","name":"Display concept","zone_id":"Z02","dimensions_m":[1.2,0.6,1.8],"service_clearance_m":0.15}]
+}

@@ -1,0 +1,652 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/exhibit-os/spatial.schema.v0.5.json",
+  "title": "Exhibit OS geometry-first spatial model v0.5",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "case_id",
+    "revision",
+    "lifecycle",
+    "geometry_unit",
+    "coordinate_system",
+    "source_data",
+    "site",
+    "zones",
+    "scenes",
+    "assets",
+    "circulation",
+    "rules",
+    "deliverables",
+    "revisions",
+    "risk_register"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "0.3.0",
+        "0.4.0",
+        "0.5.0",
+        "0.6.0"
+      ]
+    },
+    "experience_review": {
+      "type": "object",
+      "description": "Unapproved itinerary proxy tied to this model revision; never a safety or aesthetic score",
+      "additionalProperties": true
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "lifecycle": {
+      "enum": [
+        "concept_unapproved",
+        "review",
+        "approved"
+      ]
+    },
+    "geometry_unit": {
+      "const": "m"
+    },
+    "coordinate_system": {
+      "const": "local_xy_m_z_up"
+    },
+    "source_data": {
+      "type": "object",
+      "required": [
+        "notion_db",
+        "record_count",
+        "verified_fields",
+        "source_date"
+      ],
+      "properties": {
+        "notion_db": {
+          "type": "string"
+        },
+        "record_count": {
+          "type": "integer"
+        },
+        "verified_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_date": {
+          "type": "string"
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "required": [
+        "id",
+        "boundary",
+        "nominal_area_m2",
+        "height_m",
+        "status",
+        "evidence",
+        "obstacles",
+        "entrances",
+        "exits"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "boundary": {
+          "$ref": "#/$defs/polygon"
+        },
+        "nominal_area_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "status": {
+          "enum": [
+            "assumed_not_surveyed",
+            "drawing_imported_unverified",
+            "surveyed_unapproved",
+            "surveyed_approved"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "obstacles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "polygon"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "polygon": {
+                "$ref": "#/$defs/polygon"
+              }
+            }
+          }
+        },
+        "entrances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point_marker"
+          }
+        },
+        "exits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point_marker"
+          }
+        }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "code",
+          "intended_area_m2",
+          "polygon",
+          "message",
+          "evidence_status",
+          "access_node_id",
+          "scene_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "intended_area_m2": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "polygon": {
+            "$ref": "#/$defs/polygon"
+          },
+          "message": {
+            "type": "string"
+          },
+          "evidence_status": {
+            "type": "string"
+          },
+          "access_node_id": {
+            "type": "string"
+          },
+          "scene_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "zone_id",
+          "order",
+          "purpose",
+          "asset_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "zone_id": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "zone_id",
+          "type",
+          "position",
+          "rotation_deg",
+          "dimensions_m",
+          "service_clearance_m",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "zone_id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "position": {
+            "$ref": "#/$defs/point3"
+          },
+          "rotation_deg": {
+            "type": "number"
+          },
+          "dimensions_m": {
+            "$ref": "#/$defs/size3"
+          },
+          "service_clearance_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "circulation": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges",
+        "entrance_node_id",
+        "exit_node_id"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "point"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "point": {
+                "$ref": "#/$defs/point2"
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "from",
+              "to",
+              "width_m",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "width_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "entrance_node_id": {
+          "type": "string"
+        },
+        "exit_node_id": {
+          "type": "string"
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "level",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "depends_on",
+          "source_revision",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "stale",
+              "review",
+              "approved"
+            ]
+          }
+        }
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "revision",
+          "kind",
+          "reason",
+          "approval"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "approval": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risk_register": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "message"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "type": "string",
+          "maxLength": 1400
+        },
+        "goal": {
+          "type": "string",
+          "maxLength": 1400
+        },
+        "audience": {
+          "type": "string",
+          "maxLength": 1400
+        },
+        "experience": {
+          "type": "string",
+          "maxLength": 1400
+        },
+        "tone": {
+          "type": "string",
+          "maxLength": 1400
+        },
+        "constraints": {
+          "type": "string",
+          "maxLength": 1400
+        },
+        "budget": {
+          "type": "string",
+          "maxLength": 1400
+        },
+        "schedule": {
+          "type": "string",
+          "maxLength": 1400
+        }
+      }
+    },
+    "concept_options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "hero_zone_id",
+          "sequence",
+          "spatial_thesis",
+          "source_revision",
+          "generator"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "hero_zone_id": {
+            "type": "string"
+          },
+          "sequence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "spatial_thesis": {
+            "type": "string"
+          },
+          "production_caveat": {
+            "type": "string"
+          },
+          "impact_hypothesis": {
+            "type": "string"
+          },
+          "source_revision": {
+            "type": "integer"
+          },
+          "generator": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "selected_concept_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "concept_review_required": {
+      "type": "boolean"
+    },
+    "ai_reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "source_revision",
+          "findings"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "source_revision": {
+            "type": "integer"
+          },
+          "findings": {
+            "type": "array"
+          },
+          "human_approval": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point2": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "point3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "size3": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "polygon": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point2"
+      },
+      "minItems": 3
+    },
+    "point_marker": {
+      "type": "object",
+      "required": [
+        "id",
+        "point",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "point": {
+          "$ref": "#/$defs/point2"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

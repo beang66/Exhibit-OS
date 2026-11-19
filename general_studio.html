@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exhibit OS — Generic Spatial Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1520;--panel:#111d29;--panel2:#192b39;--line:#334a5d;--ink:#e9f1f7;--secondary:#9eb6c5;--mint:#96d9c7;--gold:#ddb685;--red:#f8bba5}*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:13px/1.55 'Segoe UI','Malgun Gothic',sans-serif}button,input,textarea,select{font:inherit}button,a.btn{cursor:pointer;border:1px solid #426078;background:#283f51;padding:9px 13px;color:#eef8f7;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover,a.btn:hover{background:#35546a}button:disabled{cursor:wait;opacity:.55}.primary{background:var(--mint)!important;color:#142a31!important;border-color:var(--mint)!important;font-weight:800}.minor{font-size:11px;color:var(--secondary)}.mono{font-family:ui-monospace,Consolas,monospace}a{color:var(--mint)}h1,h2,h3{margin:0}h1{font-size:20px;letter-spacing:-.5px}h2{font-size:15px}h3{font-size:12px}.app{display:grid;grid-template-rows:auto 1fr;min-height:100vh}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#101d2b;border-bottom:1px solid var(--line);padding:18px 24px}.brand{display:flex;gap:13px;align-items:center}.ex{width:39px;height:39px;border-radius:10px;background:#d2efe8;color:#15363a;display:grid;place-items:center;font-size:18px;font-weight:900}.brand small{display:block;color:var(--secondary);font-size:11px}.bar{display:flex;gap:8px;align-items:center}.tag{border:1px solid #6f5742;background:#292219;color:#f8cb9c;font-size:11px;border-radius:40px;padding:5px 9px;white-space:nowrap}.main{display:grid;grid-template-columns:minmax(275px,340px) minmax(520px,1fr) minmax(240px,320px);min-height:calc(100vh - 77px)}.sidebar{background:var(--panel);padding:23px 19px;max-height:calc(100vh - 77px);overflow:auto}.sidebar.left{border-right:1px solid var(--line)}.sidebar.right{border-left:1px solid var(--line)}.workspace{padding:23px;min-width:0}.sectiontop{font-size:10px;letter-spacing:1.8px;color:var(--mint);font-weight:850;text-transform:uppercase;margin:0 0 7px}.subhead{color:var(--secondary);font-size:11px;margin:5px 0 18px;line-height:1.65}.formgroup{margin:14px 0}.formgroup label{display:block;font-weight:700;color:#bcd2df;font-size:11px;margin-bottom:7px}.input{background:#091521;color:#f3f8fa;border:1px solid #466076;border-radius:8px;padding:9px;width:100%;outline:none}.input:focus{border-color:var(--mint)}textarea.input{min-height:330px;resize:vertical;font:11px/1.6 ui-monospace,Consolas,monospace;tab-size:2}.group{display:flex;gap:8px}.group>*{min-width:0}.group button{white-space:nowrap}hr{border:none;border-top:1px solid var(--line);margin:19px 0}.note{border:1px solid #6c553d;background:#2a241c;color:#f7cca3;border-radius:9px;padding:12px;font-size:11px;line-height:1.7;margin:14px 0}.note.ok{border-color:#376f63;background:#152c2b;color:#9bdec7}.error{border:1px solid #a15c58;background:#322125;color:#ffc7bf;border-radius:10px;padding:12px;white-space:pre-line;line-height:1.6;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.metric{border:1px solid var(--line);background:#172634;border-radius:11px;padding:12px}.metric span{display:block;color:var(--secondary);font-size:10px}.metric b{display:block;font-size:21px;margin-top:4px}.preview{background:#0c1724;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-height:430px;display:grid;place-items:center}.preview img{width:100%;display:block;object-fit:contain}.preview .empty{text-align:center;color:var(--secondary);max-width:500px;padding:36px;line-height:1.9}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.candidate{border:1px solid var(--line);border-radius:12px;background:#172533;overflow:hidden}.candidate.selected{border-color:var(--mint)}.candidate img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0d1720;cursor:pointer}.candidate .inside{padding:12px}.candidate h3{font-size:13px}.candidate .inside p{color:var(--secondary);font-size:10px;margin:6px 0 12px}.candidate button{width:100%;font-size:11px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.actions button,.actions a{font-size:11px}.zrow{display:grid;grid-template-columns:51px 1fr 56px;gap:8px;padding:10px 0;border-bottom:1px solid #34495d;font-size:11px;align-items:baseline}.zrow span:last-child{text-align:right;color:var(--mint)}.loading{opacity:.6;pointer-events:none}.tiny{font-size:10px}.check{display:flex;gap:7px;margin:11px 0;align-items:flex-start;color:var(--secondary);font-size:11px}.bullet{width:7px;height:7px;flex:none;background:var(--mint);border-radius:50%;margin-top:6px}.hide{display:none!important}.footer{margin-top:35px;color:#7993a5;font-size:10px}details{margin-top:12px}summary{cursor:pointer;color:#b9d7e4}code{color:#cbdcc8}
+@media(max-width:1250px){.main{grid-template-columns:300px minmax(470px,1fr)}.sidebar.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);max-height:none}.workspace{padding:16px}}@media(max-width:780px){.main{display:block}.sidebar{max-height:none}.bar .tag{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.preview{min-height:260px}.top{padding:12px}}
+</style></head><body><div class="app">
+<header class="top"><div class="brand"><div class="ex">EX</div><div><h1>범용 공간 설계 엔진</h1><small>Exhibit OS Spatial Studio v0.7 · CAD Review + Visitor Journey</small></div></div><div class="bar"><span class="tag">CONCEPT ONLY / NOT FOR CONSTRUCTION</span><a class="btn" href="/">기존 Studio</a><a class="btn" href="/api/proposal.html" target="_blank" rel="noopener">현재 HTML 기획서</a></div></header>
+<div class="main">
+<aside class="sidebar left"><div class="sectiontop">01 / Site & Program</div><h2>도면·존·전시품 조건</h2><p class="subhead">예시를 선택하거나 JSON을 직접 편집하세요. 존 개수·면적·장비 크기를 자유롭게 지정할 수 있습니다.</p>
+<div class="formgroup"><label>시연 데이터</label><div class="group"><select id="example" class="input"><option value="rectangle_120">120㎡ 직사각형</option><option value="lshape_216">216㎡ L자형</option><option value="compact_72">72㎡ 소형</option></select><button id="loadExample">불러오기</button></div></div>
+<div class="formgroup"><label>DXF 공간 도면 입력 <span class="minor">(단위·레이어 검토)</span></label><input type="file" id="dxfFile" class="input" accept=".dxf"><div class="group" style="margin-top:8px"><select class="input" id="dxfUnits"><option value="auto">도면 $INSUNITS</option><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ft">feet</option><option value="in">inch</option></select><button id="inspectDXF">도면 추출</button></div><p class="minor">지원 레이어: SITE_BOUNDARY(닫힌 윤곽), OBSTACLE(장애물), ENTRANCE/EXIT(점). 벡터 DXF만 지원하며 추출 뒤 JSON 검수가 필요합니다.</p></div>
+<div id="cadReview" class="note hide"></div><div class="formgroup"><label>공간 프로그램 JSON</label><textarea class="input" id="program" spellcheck="false"></textarea><div class="group" style="margin-top:9px"><button id="formatJSON">JSON 정리</button><button id="downloadProgram">조건 저장</button></div></div>
+<div class="formgroup"><div class="group"><div style="flex:1"><label>배치 대안 수</label><select class="input" id="optionCount"><option value="3">3안</option><option value="4">4안</option><option value="2">2안</option><option value="1">1안</option></select></div><div style="flex:1"><label>동선 탐색 해상도</label><select id="resolution" class="input"><option value="0.5">0.5m (권장)</option><option value="0.35">0.35m (정밀)</option><option value="0.75">0.75m (빠름)</option></select></div></div></div>
+<button class="primary" id="generate" style="width:100%;padding:13px;font-size:13px">공간 배치 대안 생성</button><div class="note">입력의 <b>target_area_m2</b>는 목표 배분 비율, <b>min_area_m2</b>는 최소 이용 가능 면적입니다. <b>visitor_sequence</b>에 원하는 방문 존 순서(예: ["Z1","Z2","Z3"])를 쓰면 해당 순서로 걸어야 하는 이동 거리·되돌아가는 거리를 대안별로 계산합니다. 실제 경험 품질·실측 확인·법규 판단은 자동 승인하지 않습니다.</div></aside>
+<main class="workspace"><div class="sectiontop">02 / Plans & Evidence</div><h2>존·동선·전시품 자동 배치</h2><p class="subhead">같은 입력에서 생성한 대안별로 공간 분할, 설치 가능한 객체 위치, 실제 장애물을 피하는 제안 동선을 비교합니다.</p><div id="feedback"></div>
+<div class="metrics"><div class="metric"><span>현장 면적</span><b id="area">—</b></div><div class="metric"><span>존 수</span><b id="zones">—</b></div><div class="metric"><span>생성된 대안</span><b id="alternatives">—</b></div><div class="metric"><span>기하 오류</span><b id="errors">—</b></div></div>
+<div class="preview" id="preview"><div class="empty">왼쪽에서 공간 조건을 선택한 뒤 <b>배치 대안 생성</b>을 누르세요.<br>사각형뿐 아니라 L자형 도면, 기둥, 다른 면적과 존 개수도 시험할 수 있습니다.</div></div>
+<div class="actions" id="exportLinks"></div><div class="cards" id="candidates"></div><div class="note ok" id="resultNote">생성된 대안은 미승인 기획안입니다. 적용하기 전에는 기존 설계 모델이 변경되지 않습니다.</div></main>
+<aside class="sidebar right"><div class="sectiontop">03 / Checks & Decisions</div><h2>선택안의 근거</h2><p class="subhead">면적과 동선의 계산 결과, 제한된 검증 범위, 시공 전 미해결 항목을 구분합니다.</p><div id="experienceReview" class="note">visitor_sequence를 입력하면 관람 시퀀스의 이동 거리 비교를 보여줍니다. 짧은 동선이 곧 좋은 전시라는 뜻은 아닙니다.</div><div id="zoneList" class="minor">배치 결과가 여기에 표시됩니다.</div><hr><div class="sectiontop">REVIEW FLAGS</div><div class="check"><span class="bullet"></span><span>현장 실측·도면 단위·기둥·출입 위치는 사람이 확인</span></div><div class="check"><span class="bullet"></span><span>계산된 길은 제안 동선이며 피난·접근성 법적 승인 아님</span></div><div class="check"><span class="bullet"></span><span>장비 치수·가동 반경·하중·전원·권리는 공급사/전문가 확인</span></div><div class="check"><span class="bullet"></span><span>적합 후보를 만들 수 없으면 원인 표시 후 사용자 입력 수정</span></div><div class="footer">같은 데이터 모델에 기반한 HTML 제안서·SVG·JSON 출력을 사용합니다. PowerPoint 출력은 제공하지 않습니다.</div></aside>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+let plan=null;let selected=null;let loading=false;let pendingCad=null;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function message(text,bad=false){$('feedback').innerHTML=`<div class="${bad?'error':'note ok'}">${esc(text)}</div>`}
+async function call(url,opt){let r=await fetch(url,opt);let obj;try{obj=await r.json()}catch(e){obj={detail:'Server response could not be decoded'}};if(!r.ok){let d=obj.detail||obj;let text=typeof d==='object'?`${d.code||'REQUEST_FAILED'}: ${d.message||JSON.stringify(d)}`:d;throw Error(text)}return obj}
+async function loadSample(){try{let data=await call('/api/general/examples/'+$('example').value);$('program').value=JSON.stringify(data,null,2);plan=null;selected=null;pendingCad=null;$('cadReview').classList.add('hide');message('예시 입력을 불러왔습니다. 생성 버튼으로 실제 공간 연산을 수행하세요.')}catch(e){message(e.message,true)}}
+function parseInput(){try{return JSON.parse($('program').value)}catch(e){throw Error('공간 프로그램 JSON 구문 오류: '+e.message)}}
+function busy(on){loading=on;$('generate').disabled=on;$('generate').textContent=on?'공간 제약·동선을 계산하는 중…':'공간 배치 대안 생성'}
+async function generate(){if(loading)return;busy(true);$('candidates').innerHTML='';$('exportLinks').innerHTML='';$('zoneList').textContent='계산 중…';
+ try{const data=parseInput();const o=await call('/api/general/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({program:data,count:+$('optionCount').value,resolution:+$('resolution').value})});plan=o;selected=o.candidates[0]?.id;$('area').textContent= (o.candidates[0]?.metrics?.site_area_m2||'—')+'㎡';$('zones').textContent=o.candidates[0]?.zone_count||'—';$('alternatives').textContent=`${o.valid_count}/${o.requested_count}`;$('errors').textContent=o.candidates[0]?.errors??'—';if(o.valid_count<o.requested_count){message(`부분 생성: 요청 ${o.requested_count}안 중 ${o.valid_count}안만 기하 검증에 통과했습니다. 불가능한 대안은 폐기했습니다.`)}else{message(`${o.valid_count}개 대안 생성 완료. 현장·전문가 승인은 별개입니다.`)}render()}
+ catch(e){message(e.message,true);$('preview').innerHTML='<div class="empty">조건을 충족하는 배치를 생성하지 못했습니다. 왼쪽 JSON의 공간 경계, 요구 면적, 전시품 크기 또는 경로 폭을 조정하세요.</div>';$('zoneList').textContent='요건 완화 또는 도면 검토 필요'}finally{busy(false)}}
+function render(){if(!plan)return;const c=plan.candidates.find(x=>x.id===selected)||plan.candidates[0];selected=c.id;const image='/api/general/candidates/'+encodeURIComponent(c.id)+'/plan.svg?rev='+plan.source_revision;
+ $('preview').innerHTML=`<img alt="${esc(c.label)} 공간 설계 개념 배치도" src="${image}">`;
+ $('candidates').innerHTML=plan.candidates.map(x=>`<article class="candidate ${x.id===selected?'selected':''}"><img data-select="${esc(x.id)}" src="/api/general/candidates/${encodeURIComponent(x.id)}/plan.svg?rev=${plan.source_revision}" alt="${esc(x.label)}"><div class="inside"><h3>${esc(x.label)} · ${esc(x.id)}</h3><p>${x.experience?.status==="computed_proxy"?`관람 순서 이동 ${x.experience.itinerary_length_m}m · 되돌아간 구간 ${x.experience.repeated_segment_length_m}m · 거리순위 ${x.experience.journey_distance_rank}`:"관람 순서 미지정"} · 기하 오류 ${x.errors}건</p><button data-select="${esc(x.id)}">${x.id===selected?'현재 비교 중':'이 대안 살펴보기'}</button></div></article>`).join('');
+ document.querySelectorAll('[data-select]').forEach(el=>el.onclick=()=>{selected=el.dataset.select;render()});
+ $('area').textContent=c.metrics.site_area_m2+'㎡';$('zones').textContent=c.zone_count;$('errors').textContent=c.errors;
+ $('experienceReview').innerHTML=c.experience?.status==='computed_proxy'?
+ `<b>요청된 관람 순서</b>: ${esc(c.experience.sequence.join(' → '))}<br><b>예상 이동 거리</b>: ${c.experience.itinerary_length_m}m · 직선거리 하한 ${c.experience.straight_line_lower_bound_m}m · 되돌아가는 구간 ${c.experience.repeated_segment_length_m}m (${c.experience.repeated_travel_pct}%)<br><span class='minor'>존별 출입지점 기준 격자 경로 계산치입니다. 체류·감성·시야·피난·접근성 품질은 검증하지 않습니다.</span>`:
+ '방문 순서가 지정되지 않아 경험 기반 거리 비교는 수행하지 않았습니다. JSON에 visitor_sequence를 명시하세요.';
+ $('zoneList').innerHTML=`<div class="note ok">총면적 ${c.metrics.site_area_m2}㎡, 실제 가용면적 ${c.metrics.net_site_area_m2}㎡, 장애물 면적 ${c.metrics.obstacle_area_m2}㎡, 경로 총길이 ${c.metrics.route_length_m}m</div>`+
+ Object.entries(c.metrics).filter(([key,value])=>typeof value==='object'&&value.gross_area_m2!==undefined).map(([key,value])=>`<div class="zrow"><b>${esc(key)}</b><span>총 ${value.gross_area_m2}㎡ / 가용 ${value.net_area_m2}㎡<br><span class="tiny">최소 가용 ${value.minimum_net_m2}㎡</span></span><span>✓</span></div>`).join('');
+ const prefix='/api/general/candidates/'+encodeURIComponent(c.id);
+ $('exportLinks').innerHTML=`<a class="btn" target="_blank" rel="noopener" href="${prefix}/proposal.html">HTML 제안서 보기</a><a class="btn" target="_blank" rel="noopener" href="${prefix}/data.json">공간 모델 JSON</a><a class="btn" target="_blank" rel="noopener" href="${prefix}/plan.svg">SVG 배치도</a><button class="primary" id="applyChoice">선택안 새 Revision으로 반영</button>`;
+ $('applyChoice').onclick=applyChoice;
+}
+async function applyChoice(){if(!plan)return;if(!confirm(`${selected}을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.`))return;
+ try{const o=await call('/api/general/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({candidate_id:selected,source_revision:plan.source_revision})});message(`적용됨: Revision ${o.revision}, 기하 오류 ${o.report.errors}건. 전문가 승인 전입니다.`);$('exportLinks').innerHTML='<a class="btn primary" target="_blank" href="/api/proposal.html">반영된 HTML 제안서 열기</a><a class="btn" target="_blank" href="/api/presentation.html">HTML 발표자료 보기</a><a class="btn" href="/">편집 Studio 이동</a>';plan=null;}
+ catch(e){message(e.message,true)}}
+function cadSvg(c){
+ const b=c.boundary,xx=b.map(p=>p[0]),yy=b.map(p=>p[1]),xmin=Math.min(...xx),ymin=Math.min(...yy),xmax=Math.max(...xx),ymax=Math.max(...yy);
+ const path=pts=>pts.map(p=>`${Number(p[0])},${-Number(p[1])}`).join(' ');
+ const poly=(pts,fill,stroke)=>`<polygon points="${path(pts)}" fill="${fill}" stroke="${stroke}" stroke-width="0.08"/>`;
+ const walls=c.walls.map(w=>poly(w.polygon,'#c08d5c','#ffe5ae')).join('');
+ const base=c.base_obstacles.map(w=>poly(w.polygon,'#627687','#a9c6d7')).join('');
+ const doors=c.door_candidates.map(w=>poly(w.polygon,'#6fdfbb99','#9ef3d6')).join('');
+ return `<svg role="img" aria-label="CAD 경계, 벽, 장애물, 개구부 후보 검토 도면" style="width:100%;height:220px;background:#0d1826;border-radius:8px" viewBox="${xmin-.7} ${-ymax-.7} ${Math.max(1,xmax-xmin+1.4)} ${Math.max(1,ymax-ymin+1.4)}">${poly(c.boundary,'#1d3943','#b8ded9')}${base}${walls}${doors}</svg>`;
+}
+function cadReviewPanel(o){
+ const c=o.candidate;pendingCad=o;
+ const rows=c.door_candidates.map(q=>{
+ const valid=q.status==='ready_for_human_review';
+ return `<label class="check" style="display:flex;gap:9px"><input type="checkbox" data-door="${esc(q.id)}" ${valid?'':'disabled'}><span><b>${esc(q.id)}</b> · 벽 ${esc(q.wall_id||'확인 불가')} · 계산된 개구 폭 ${esc(q.estimated_clear_width_m??'알 수 없음')}m<br><span class="minor">${esc(q.status)}: ${esc(q.reason)}</span></span></label>`}).join('');
+ const layers=Object.entries(c.layer_counts).map(([k,v])=>`${esc(k)} ${v}개`).join(' · ');
+ $('cadReview').innerHTML=`<h3>CAD 기하 검토 · 프로젝트 반영 전</h3><p>면적 ${c.area_m2}㎡ / 벽 ${c.walls.length}개 / 기둥 ${c.columns.length}개 / 문 후보 ${c.door_candidates.length}개</p>
+ ${cadSvg(c)}<p class="minor">청록: 도면 외곽 / 갈색: 차단 벽 / 회색: 기둥·장애물 / 초록: 개구부 후보. 모든 문은 기본 닫힘으로 간주됩니다.</p>
+ <p class="minor">인식 레이어: ${layers}</p><p><b>실제 열려 있는 관통부로 확인한 후보만 선택</b>하세요. 잘못 인식된 개구부는 CAD의 DOOR_OPENING 폐합 폴리곤을 수정한 뒤 재검사해야 합니다.</p>
+ ${rows||'<p class="minor">문 후보 없음. 모든 벽을 장애물로 유지합니다.</p>'}
+ <button id="acceptCadReview" class="primary" style="width:100%">검토 결과를 공간 조건 JSON에 반영</button>
+ <p class="minor">이 확인은 기하학적 개구부 편집에 한정됩니다. 실측, 피난, 소방, 구조적 철거 승인으로 처리되지 않습니다.</p>`;
+ $('cadReview').classList.remove('hide');
+ $('acceptCadReview').onclick=applyCadReview;
+}
+async function applyCadReview(){
+ if(!pendingCad){message('먼저 DXF를 검토하세요.',true);return}
+ const accepted=[...$('cadReview').querySelectorAll('[data-door]:checked')].map(x=>x.dataset.door);
+ try{
+   const out=await call('/api/general/dxf/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:pendingCad.token,accepted_door_ids:accepted})});
+   let p=parseInput(),c=out.candidate;
+   p.site.boundary=c.boundary;p.site.obstacles=c.obstacles;p.site.entrances=c.entrances;p.site.exits=c.exits;
+   p.site.status='drawing_imported_unverified';p.site.source_format='dxf';p.site.cad_review=c.cad_review;
+   p.site.evidence=`CAD ${c.filename}, ${c.source_units}. Reviewed opening cuts: ${accepted.join(',')||'none'}; NOT surveyed/approved`;
+   $('program').value=JSON.stringify(p,null,2);pendingCad=null;$('cadReview').classList.add('hide');plan=null;selected=null;
+   message(`CAD 기하 검토 반영: 차단 장애물 ${c.obstacles.length}개, 채택된 개구부 ${accepted.length}개. 아직 프로젝트 원본에는 저장되지 않았습니다. JSON을 검토하고 배치안을 생성하세요.`);
+ }catch(e){message(e.message,true)}
+}
+async function inspectDXF(){
+ const file=$('dxfFile').files[0];if(!file){message('DXF 파일을 선택하세요.',true);return}
+ let form=new FormData();form.append('file',file);form.append('units',$('dxfUnits').value);
+ pendingCad=null;$('cadReview').classList.add('hide');
+ try{
+  const o=await call('/api/general/dxf/inspect',{method:'POST',body:form});
+  cadReviewPanel(o);
+  message(`DXF 분석 완료. 벽 ${o.candidate.walls.length}개·개구부 후보 ${o.candidate.door_candidates.length}개를 먼저 검토하세요. 검토 전에는 공간 프로그램 JSON을 변경하지 않습니다.`);
+ }catch(e){message(e.message,true)}
+}
+function downloadProgram(){const s=$('program').value;try{JSON.parse(s)}catch(e){message('유효한 JSON이 아닙니다.',true);return}let blob=new Blob([s],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='exhibit-os-site-program.json';a.click();URL.revokeObjectURL(url)}
+$('loadExample').onclick=loadSample;$('example').onchange=loadSample;$('generate').onclick=generate;$('formatJSON').onclick=()=>{try{$('program').value=JSON.stringify(parseInput(),null,2)}catch(e){message(e.message,true)}};$('inspectDXF').onclick=inspectDXF;$('downloadProgram').onclick=downloadProgram;
+loadSample();
+</script></body></html>

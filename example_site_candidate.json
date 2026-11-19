@@ -1,0 +1,80 @@
+{
+  "format": "exhibit-os-dxf-site-candidate/0.3",
+  "filename": "example_assumed_site.dxf",
+  "source_units": "DXF $INSUNITS=4",
+  "meters_per_dxf_unit": 0.001,
+  "cad_origin": [
+    130000.0,
+    330000.0
+  ],
+  "boundary": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      20.0,
+      0.0
+    ],
+    [
+      20.0,
+      15.0
+    ],
+    [
+      0.0,
+      15.0
+    ]
+  ],
+  "area_m2": 300.0,
+  "obstacles": [
+    {
+      "id": "OBS-DXF-001",
+      "polygon": [
+        [
+          4.6,
+          12.3
+        ],
+        [
+          5.1,
+          12.3
+        ],
+        [
+          5.1,
+          12.8
+        ],
+        [
+          4.6,
+          12.8
+        ]
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": "ENT-DXF-001",
+      "point": [
+        0.0,
+        7.5
+      ],
+      "status": "drawing_imported_unverified"
+    }
+  ],
+  "exits": [
+    {
+      "id": "EXIT-DXF-001",
+      "point": [
+        20.0,
+        7.5
+      ],
+      "status": "drawing_imported_unverified"
+    }
+  ],
+  "layer_counts": {
+    "SITE_BOUNDARY": 1,
+    "OBSTACLE": 1,
+    "ENTRANCE": 1,
+    "EXIT": 1
+  },
+  "verification_status": "drawing_imported_unverified",
+  "note": "CAD geometry imported; still requires scale, survey, access and professional safety verification"
+}

@@ -1,0 +1,17 @@
+# Exhibit OS local development artifacts (do not commit secrets or generated outputs)
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.log
+.env
+.env.*
+!.env.example
+workspace/
+output/
+.coverage
+htmlcov/
+dist/
+build/
+.DS_Store
+Thumbs.db

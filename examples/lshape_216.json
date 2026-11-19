@@ -1,0 +1,15 @@
+{
+ "project_id":"PJT-L","case_id":"CASE-L-216","route_width_m":0.8,
+ "site":{"boundary":[[0,0],[22,0],[22,6],[14,6],[14,12],[0,12]],"height_m":4.5,"status":"drawing_imported_unverified","source_format":"dxf","evidence":"Fictional L-shaped floorplan; not surveyed","obstacles":[{"id":"COL-01","polygon":[[3.0,3.0],[3.8,3.0],[3.8,3.8],[3.0,3.8]]},{"id":"COL-02","polygon":[[11.5,8],[12.3,8],[12.3,8.8],[11.5,8.8]]}],
+ "entrances":[{"id":"D-ENTRY","point":[0,3],"status":"drawing_imported_unverified"}],"exits":[{"id":"D-EXIT","point":[22,3],"status":"drawing_imported_unverified"}]},
+ "zones":[
+ {"id":"Z01","name":"Welcome","code":"ZN-ENT","target_area_m2":20,"min_area_m2":10,"message":"Opening"},
+ {"id":"Z02","name":"History","code":"ZN-EXP","target_area_m2":34,"min_area_m2":23,"message":"Context"},
+ {"id":"Z03","name":"Engineering","code":"ZN-EXP","target_area_m2":44,"min_area_m2":27,"message":"Understand the process"},
+ {"id":"Z04","name":"Robotics","code":"ZN-DEM","target_area_m2":56,"min_area_m2":39,"message":"See a concept robot"},
+ {"id":"Z05","name":"Future","code":"ZN-EXP","target_area_m2":37,"min_area_m2":25,"message":"Imagine possibilities"},
+ {"id":"Z06","name":"Meeting","code":"ZN-CNS","target_area_m2":25,"min_area_m2":14,"message":"Conversation"}
+ ],
+ "assets":[{"id":"PLC-ATLAS","name":"Concept mockup (not official Atlas specifications)","zone_id":"Z04","dimensions_m":[2.0,1.5,2.2],"service_clearance_m":0.25},
+ {"id":"PLC-KIOSK","name":"Kiosk example","zone_id":"Z03","dimensions_m":[1.0,0.8,1.7],"service_clearance_m":0.15}]
+}

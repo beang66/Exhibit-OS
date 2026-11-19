@@ -1,0 +1,54 @@
+{
+  "valid": true,
+  "errors": 0,
+  "warnings": 0,
+  "review_items": 6,
+  "metrics": {
+    "site_area_m2": 300.0,
+    "allocated_zone_area_m2": 300.0,
+    "zones": 11,
+    "assets": 3,
+    "path_nodes": 19,
+    "path_edges": 18,
+    "revision": 1
+  },
+  "scope": "Geometric concept validation ONLY. No code compliance or site approval.",
+  "issues": [
+    {
+      "code": "SITE_UNVERIFIED",
+      "severity": "review",
+      "entity": "SITE-001",
+      "message": "Site geometry and dimensions are concept assumptions; no measured data"
+    },
+    {
+      "code": "OPEN_RISK",
+      "severity": "review",
+      "entity": "RK-SITE",
+      "message": "No surveyed site plan, obstacles, ceiling height, entry/exit locations or technical drawings."
+    },
+    {
+      "code": "OPEN_RISK",
+      "severity": "review",
+      "entity": "RK-LAW",
+      "message": "No Korean fire/egress/accessibility/structural compliance assessment performed."
+    },
+    {
+      "code": "OPEN_RISK",
+      "severity": "review",
+      "entity": "RK-ATLAS",
+      "message": "Real Atlas availability, operation, intellectual-property and safety approval not confirmed."
+    },
+    {
+      "code": "OPEN_RISK",
+      "severity": "review",
+      "entity": "RK-RIGHTS",
+      "message": "Reference photos/videos, brand marks and asset usage rights not confirmed."
+    },
+    {
+      "code": "OPEN_RISK",
+      "severity": "review",
+      "entity": "RK-ROUTES",
+      "message": "Centerline graph continuity does not prove clear width, doors, or accessible routes."
+    }
+  ]
+}
