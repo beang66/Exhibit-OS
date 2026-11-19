@@ -1,0 +1,18 @@
+{
+  "title": "공식 공개 출처 기반 실제 BX 레퍼런스 검토 예시",
+  "research_checked_at": "2026-11-19",
+  "source_scope": "BMW 공식 사이트에 게시된 자체 설명만 비교; 방문객 성과·제품 사용권·제3자 검증 없음",
+  "source_urls": [
+    "https://www.bmw-welt.com/en/ausstellungen/ausstellungen-im-bmw-museum/haus-des-unternehmens.html",
+    "https://www.bmw-welt.com/en/specials/bmw-welt-app.html"
+  ],
+  "research_notes": [
+    "House of the Company: 1917/1923/1928의 회사 역사, e-mobility 및 sustainability 관련 주제, Visions 공간 인터랙티브 역사 탐색은 BMW 공식 설명에서 확인.",
+    "BMW Welt App: AI 기반 다국어 안내 Avatar Lara, 16개 이상 정차점의 디지털 투어 기능이 BMW 공식 소개에 기재.",
+    "유사 컨셉 적용 가능성은 설계 가설일 뿐 효용성이 검증된 사실이 아니다. 이미지·영상·로고 재사용 허가는 별도."
+  ],
+  "rights_permission": "unassessed",
+  "site_link_to_demo": "none; fictional 72 sqm not related to BMW",
+  "visitor_outcome_verified": false,
+  "human_approval": "not requested"
+}

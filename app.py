@@ -23,6 +23,7 @@ from html_export import report_html, presentation_html
 from general_layout import generate_layouts, apply_generated_layout, FeasibilityError
 from experience_review import evaluate_itinerary
 from planning_evidence import planning_review
+from review_workflow import reference_review, expert_review, AXES
 import os
 import re
 
@@ -36,7 +37,7 @@ _layout_cache:dict|None=None
 _concept_cache:dict|None=None
 _general_cache:dict|None=None
 _cad_cache:dict|None=None
-app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.8.1",docs_url="/api/docs",redoc_url=None)
+app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.8.2",docs_url="/api/docs",redoc_url=None)
 
 class MoveRequest(BaseModel):
     asset_id:str
@@ -198,7 +199,7 @@ def _layouts():
 
 @app.get('/api/capabilities')
 def capabilities():
-    return {'version':'0.8.1','ai_api_configured':bool(os.environ.get('OPENAI_API_KEY')),
+    return {'version':'0.8.2','ai_api_configured':bool(os.environ.get('OPENAI_API_KEY')),
       'ai_model':os.environ.get('EXHIBIT_OS_AI_MODEL','gpt-4.1-mini'),
       'external_ai_only_after_user_action':True,
       'private_data_notice':'Explicit AI calls send summarized project data and optional image to OpenAI API.'}
@@ -351,6 +352,22 @@ class GeneralConceptPick(BaseModel):
     source_revision:int
     concept_id:str
 
+class SourceReviewRequest(BaseModel):
+    source_revision:int
+    reference_id:str
+    verdict:str
+    rights_status:str
+    reviewer:str
+    rationale:str
+
+class ExpertReviewRequest(BaseModel):
+    source_revision:int
+    concept_id:str
+    reviewer:str
+    scores:dict
+    rationales:dict
+    next_action:str
+
 class GeneralApply(BaseModel):
     candidate_id:str
     source_revision:int
@@ -364,7 +381,8 @@ def general_studio():
 def general_examples():
     return {'examples':[{'id':p.stem,'title':{'rectangle_120':'120㎡ 직사각형','lshape_216':'216㎡ L자형 + 2개 장애물',
              'compact_72':'72㎡ 소형 전시공간',
-             'compact_72_brief':'72㎡ 브리프·컨셉 3안 검증'}.get(p.stem,p.stem)} for p in sorted((BASE/'examples').glob('*.json'))]}
+             'compact_72_brief':'72㎡ 브리프·컨셉 3안 검증',
+             'compact_72_public_references':'72㎡ 공식 공개 레퍼런스 검토 연습'}.get(p.stem,p.stem)} for p in sorted((BASE/'examples').glob('*.json'))]}
 
 @app.get('/api/general/examples/{key}')
 def general_example(key:str):
@@ -416,7 +434,10 @@ def general_generate(req:GeneralGenerate):
                'experience':x['experience'],
                'selected_concept_id':x['model'].get('selected_concept_id'),
                'concepts':x['model'].get('concept_options',[]),
-               'planning_review':x['model'].get('planning_review')} for x in cands],
+               'planning_review':x['model'].get('planning_review'),
+               'reference_evidence':x['model'].get('reference_evidence',[]),
+               'human_source_reviews':x['model'].get('human_source_reviews',[]),
+               'expert_reviews':x['model'].get('expert_reviews',[])} for x in cands],
           'concepts':cands[0]['model'].get('concept_options',[]) if cands else [],
           'rejected':result['rejected'],'limitations':result['limitations'],'approved':False}
 
@@ -449,6 +470,40 @@ def general_concept_select(candidate_id:str,req:GeneralConceptPick):
                 'planning_review':c['model']['planning_review'],
                 'approved':False,'project_modified':False,
                 'note':'Offline planning hypothesis selected for this preview; site geometry unchanged'}
+
+
+@app.post('/api/general/candidates/{candidate_id}/source-review')
+def general_source_review(candidate_id:str,req:SourceReviewRequest):
+    with LOCK:
+        if (_general_cache is None or _general_cache['source_revision']!=req.source_revision
+                or model['revision']!=req.source_revision):
+            raise HTTPException(409,'Candidate is stale; regenerate before recording a review')
+        c=_general_candidate(candidate_id)
+        try:
+            entry=reference_review(c['model'],req.reference_id,req.verdict,
+                                   req.rights_status,req.reviewer,req.rationale)
+        except ValueError as exc:
+            raise HTTPException(422,str(exc)) from exc
+        c['model']['planning_review']=planning_review(c['model'])
+        return {'source_review':entry,'planning_review':c['model']['planning_review'],
+                'approved':False,'project_modified':False}
+
+
+@app.post('/api/general/candidates/{candidate_id}/expert-review')
+def general_expert_review(candidate_id:str,req:ExpertReviewRequest):
+    with LOCK:
+        if (_general_cache is None or _general_cache['source_revision']!=req.source_revision
+                or model['revision']!=req.source_revision):
+            raise HTTPException(409,'Candidate is stale; regenerate before recording a review')
+        c=_general_candidate(candidate_id)
+        try:
+            entry=expert_review(c['model'],req.concept_id,req.reviewer,
+                                req.scores,req.rationales,req.next_action)
+        except ValueError as exc:
+            raise HTTPException(422,str(exc)) from exc
+        c['model']['planning_review']=planning_review(c['model'])
+        return {'expert_review':entry,'planning_review':c['model']['planning_review'],
+                'approved':False,'project_modified':False}
 
 
 @app.get('/api/cadcraft/status')

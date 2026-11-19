@@ -1,5 +1,14 @@
 # Exhibit OS Spatial Studio — Release Notes
 
+## v0.8.2 · 2026-11-19 · Human source and BX review
+
+- `review_workflow.py`: 레퍼런스별 출처·권리 상태에 대한 수동 검토와 네 축 BX 품질 평가(1~5점+축별 판단 근거+수정 조치) 기록. 동일 건 재평가 시 기존 기록을 보존하는 append-only 이력.
+- `planning_evidence.py`: 출처 대조 누락/출처 모순/권리 미확인/선택 컨셉의 BX 평가 누락을 구분하고 수동 확인을 독립 인증과 명확히 구분.
+- 후보 API `/source-review`, `/expert-review`: 현재 source Revision·유효한 자료/컨셉 ID·서술 근거 검증, 미승인 후보만 변경. 정식 프로젝트 원본은 이전 승인 동작 전까지 미변경.
+- 브라우저 /general의 수동 평가 패널과 HTML 기획서 검토 이력, HTML 발표자료 출처·사람 평가 건수 연결. JSON Schema v0.8.2의 새 선택적 검토 이력 필드 추가.
+- BMW 공식 1차 출처 두 건을 포함한 **별도 가상 공간 연구 예제** 추가. 확인된 것은 공식 사이트가 설명하는 기능뿐이며, 실제 관람 효과/현장 DXF/저작권 허가 및 전문가 평가 검증은 미실시.
+- Ponytail full 원칙: 기존 공간·데이터·HTML·테스트 재사용, 외부 수집/AI API·권한 시스템·점수 자동 평균 기능 등 불필요한 범위는 추가하지 않음.
+
 ## v0.8.1 · 2026-11-19 · Evidence-aware planning review
 
 - `planning_evidence.py`: 최대 30개 레퍼런스의 필수 ID·출처·관찰·관련 존·안전한 HTTPS 링크를 검사하고 **항상 user_supplied_unverified**로 저장. 잘못된/중복/모르는 존 레퍼런스 거부.

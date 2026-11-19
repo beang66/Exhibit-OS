@@ -22,7 +22,7 @@ def program():
 
 def test_supplied_references_are_attributions_not_verified_evidence():
     model = generate_layouts(program(), 1)["candidates"][0]["model"]
-    assert model["schema_version"] == "0.8.1"
+    assert model["schema_version"] == "0.8.2"
     assert model["brief"]["goal"]
     assert len(model["reference_evidence"]) == 2
     assert all(x["verification_status"] == "user_supplied_unverified" for x in model["reference_evidence"])

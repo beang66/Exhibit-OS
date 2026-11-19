@@ -4,10 +4,10 @@
 :root{color-scheme:dark;--bg:#0d1520;--panel:#111d29;--panel2:#192b39;--line:#334a5d;--ink:#e9f1f7;--secondary:#9eb6c5;--mint:#96d9c7;--gold:#ddb685;--red:#f8bba5}*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:13px/1.55 'Segoe UI','Malgun Gothic',sans-serif}button,input,textarea,select{font:inherit}button,a.btn{cursor:pointer;border:1px solid #426078;background:#283f51;padding:9px 13px;color:#eef8f7;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover,a.btn:hover{background:#35546a}button:disabled{cursor:wait;opacity:.55}.primary{background:var(--mint)!important;color:#142a31!important;border-color:var(--mint)!important;font-weight:800}.minor{font-size:11px;color:var(--secondary)}.mono{font-family:ui-monospace,Consolas,monospace}a{color:var(--mint)}h1,h2,h3{margin:0}h1{font-size:20px;letter-spacing:-.5px}h2{font-size:15px}h3{font-size:12px}.app{display:grid;grid-template-rows:auto 1fr;min-height:100vh}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#101d2b;border-bottom:1px solid var(--line);padding:18px 24px}.brand{display:flex;gap:13px;align-items:center}.ex{width:39px;height:39px;border-radius:10px;background:#d2efe8;color:#15363a;display:grid;place-items:center;font-size:18px;font-weight:900}.brand small{display:block;color:var(--secondary);font-size:11px}.bar{display:flex;gap:8px;align-items:center}.tag{border:1px solid #6f5742;background:#292219;color:#f8cb9c;font-size:11px;border-radius:40px;padding:5px 9px;white-space:nowrap}.main{display:grid;grid-template-columns:minmax(275px,340px) minmax(520px,1fr) minmax(240px,320px);min-height:calc(100vh - 77px)}.sidebar{background:var(--panel);padding:23px 19px;max-height:calc(100vh - 77px);overflow:auto}.sidebar.left{border-right:1px solid var(--line)}.sidebar.right{border-left:1px solid var(--line)}.workspace{padding:23px;min-width:0}.sectiontop{font-size:10px;letter-spacing:1.8px;color:var(--mint);font-weight:850;text-transform:uppercase;margin:0 0 7px}.subhead{color:var(--secondary);font-size:11px;margin:5px 0 18px;line-height:1.65}.formgroup{margin:14px 0}.formgroup label{display:block;font-weight:700;color:#bcd2df;font-size:11px;margin-bottom:7px}.input{background:#091521;color:#f3f8fa;border:1px solid #466076;border-radius:8px;padding:9px;width:100%;outline:none}.input:focus{border-color:var(--mint)}textarea.input{min-height:330px;resize:vertical;font:11px/1.6 ui-monospace,Consolas,monospace;tab-size:2}.group{display:flex;gap:8px}.group>*{min-width:0}.group button{white-space:nowrap}hr{border:none;border-top:1px solid var(--line);margin:19px 0}.note{border:1px solid #6c553d;background:#2a241c;color:#f7cca3;border-radius:9px;padding:12px;font-size:11px;line-height:1.7;margin:14px 0}.note.ok{border-color:#376f63;background:#152c2b;color:#9bdec7}.error{border:1px solid #a15c58;background:#322125;color:#ffc7bf;border-radius:10px;padding:12px;white-space:pre-line;line-height:1.6;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.metric{border:1px solid var(--line);background:#172634;border-radius:11px;padding:12px}.metric span{display:block;color:var(--secondary);font-size:10px}.metric b{display:block;font-size:21px;margin-top:4px}.preview{background:#0c1724;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-height:430px;display:grid;place-items:center}.preview img{width:100%;display:block;object-fit:contain}.preview .empty{text-align:center;color:var(--secondary);max-width:500px;padding:36px;line-height:1.9}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.candidate{border:1px solid var(--line);border-radius:12px;background:#172533;overflow:hidden}.candidate.selected{border-color:var(--mint)}.candidate img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0d1720;cursor:pointer}.candidate .inside{padding:12px}.candidate h3{font-size:13px}.candidate .inside p{color:var(--secondary);font-size:10px;margin:6px 0 12px}.candidate button{width:100%;font-size:11px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.actions button,.actions a{font-size:11px}.zrow{display:grid;grid-template-columns:51px 1fr 56px;gap:8px;padding:10px 0;border-bottom:1px solid #34495d;font-size:11px;align-items:baseline}.zrow span:last-child{text-align:right;color:var(--mint)}.loading{opacity:.6;pointer-events:none}.tiny{font-size:10px}.check{display:flex;gap:7px;margin:11px 0;align-items:flex-start;color:var(--secondary);font-size:11px}.bullet{width:7px;height:7px;flex:none;background:var(--mint);border-radius:50%;margin-top:6px}.hide{display:none!important}.footer{margin-top:35px;color:#7993a5;font-size:10px}details{margin-top:12px}summary{cursor:pointer;color:#b9d7e4}code{color:#cbdcc8}
 @media(max-width:1250px){.main{grid-template-columns:300px minmax(470px,1fr)}.sidebar.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);max-height:none}.workspace{padding:16px}}@media(max-width:780px){.main{display:block}.sidebar{max-height:none}.bar .tag{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.preview{min-height:260px}.top{padding:12px}}
 </style></head><body><div class="app">
-<header class="top"><div class="brand"><div class="ex">EX</div><div><h1>전시 기획·공간 설계 스튜디오</h1><small>Exhibit OS Spatial Studio v0.8.1 · Evidence + CAD Review</small></div></div><div class="bar"><span class="tag">CONCEPT ONLY / NOT FOR CONSTRUCTION</span><a class="btn" href="/">기존 Studio</a><a class="btn" href="/api/proposal.html" target="_blank" rel="noopener">현재 HTML 기획서</a></div></header>
+<header class="top"><div class="brand"><div class="ex">EX</div><div><h1>전시 기획·공간 설계 스튜디오</h1><small>Exhibit OS Spatial Studio v0.8.2 · Human BX Review</small></div></div><div class="bar"><span class="tag">CONCEPT ONLY / NOT FOR CONSTRUCTION</span><a class="btn" href="/">기존 Studio</a><a class="btn" href="/api/proposal.html" target="_blank" rel="noopener">현재 HTML 기획서</a></div></header>
 <div class="main">
 <aside class="sidebar left"><div class="sectiontop">01 / Site & Program</div><h2>도면·존·전시품 조건</h2><p class="subhead">예시를 선택하거나 JSON을 직접 편집하세요. 존 개수·면적·장비 크기를 자유롭게 지정할 수 있습니다.</p>
-<div class="formgroup"><label>시연 데이터</label><div class="group"><select id="example" class="input"><option value="rectangle_120">120㎡ 직사각형</option><option value="lshape_216">216㎡ L자형</option><option value="compact_72">72㎡ 소형</option><option value="compact_72_brief">72㎡ 브랜드 브리프·레퍼런스 예제</option></select><button id="loadExample">불러오기</button></div></div>
+<div class="formgroup"><label>시연 데이터</label><div class="group"><select id="example" class="input"><option value="rectangle_120">120㎡ 직사각형</option><option value="lshape_216">216㎡ L자형</option><option value="compact_72">72㎡ 소형</option><option value="compact_72_brief">72㎡ 브랜드 브리프·레퍼런스 예제</option><option value="compact_72_public_references">72㎡ 공개 공식 출처 검토 예제</option></select><button id="loadExample">불러오기</button></div></div>
 <div class="formgroup"><label>DXF 공간 도면 입력 <span class="minor">(단위·레이어 검토)</span></label><input type="file" id="dxfFile" class="input" accept=".dxf"><div class="group" style="margin-top:8px"><select class="input" id="dxfUnits"><option value="auto">도면 $INSUNITS</option><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ft">feet</option><option value="in">inch</option></select><button id="inspectDXF">도면 추출</button></div><p class="minor">지원 레이어: SITE_BOUNDARY(닫힌 윤곽), OBSTACLE(장애물), ENTRANCE/EXIT(점). 벡터 DXF만 지원하며 추출 뒤 JSON 검수가 필요합니다.</p></div>
 <div id="cadReview" class="note hide"></div><div class="formgroup"><label>공간 프로그램 JSON</label><textarea class="input" id="program" spellcheck="false"></textarea><div class="group" style="margin-top:9px"><button id="formatJSON">JSON 정리</button><button id="downloadProgram">조건 저장</button></div></div>
 <div class="formgroup"><div class="group"><div style="flex:1"><label>배치 대안 수</label><select class="input" id="optionCount"><option value="3">3안</option><option value="4">4안</option><option value="2">2안</option><option value="1">1안</option></select></div><div style="flex:1"><label>동선 탐색 해상도</label><select id="resolution" class="input"><option value="0.5">0.5m (권장)</option><option value="0.35">0.35m (정밀)</option><option value="0.75">0.75m (빠름)</option></select></div></div></div>
@@ -16,7 +16,30 @@
 <div class="metrics"><div class="metric"><span>현장 면적</span><b id="area">—</b></div><div class="metric"><span>존 수</span><b id="zones">—</b></div><div class="metric"><span>생성된 대안</span><b id="alternatives">—</b></div><div class="metric"><span>기하 오류</span><b id="errors">—</b></div></div>
 <div class="preview" id="preview"><div class="empty">왼쪽에서 공간 조건을 선택한 뒤 <b>배치 대안 생성</b>을 누르세요.<br>사각형뿐 아니라 L자형 도면, 기둥, 다른 면적과 존 개수도 시험할 수 있습니다.</div></div>
 <div class="actions" id="exportLinks"></div><div class="cards" id="candidates"></div><div class="note ok" id="resultNote">생성된 대안은 미승인 기획안입니다. 적용하기 전에는 기존 설계 모델이 변경되지 않습니다.</div></main>
-<aside class="sidebar right"><div class="sectiontop">03 / Checks & Decisions</div><h2>선택안의 근거</h2><p class="subhead">면적과 동선의 계산 결과, 제한된 검증 범위, 시공 전 미해결 항목을 구분합니다.</p><div id="conceptOptions" class="note">브리프에 goal과 audience를 입력하면 규칙 기반 컨셉 초안 3안이 표시됩니다.</div><div id="planningReview" class="note">컨셉을 선택하면 브랜드·스토리라인·레퍼런스 검토 항목을 확인할 수 있습니다.</div><div id="experienceReview" class="note">visitor_sequence를 입력하면 관람 시퀀스의 이동 거리 비교를 보여줍니다. 짧은 동선이 곧 좋은 전시라는 뜻은 아닙니다.</div><div id="zoneList" class="minor">배치 결과가 여기에 표시됩니다.</div><hr><div class="sectiontop">REVIEW FLAGS</div><div class="check"><span class="bullet"></span><span>현장 실측·도면 단위·기둥·출입 위치는 사람이 확인</span></div><div class="check"><span class="bullet"></span><span>계산된 길은 제안 동선이며 피난·접근성 법적 승인 아님</span></div><div class="check"><span class="bullet"></span><span>장비 치수·가동 반경·하중·전원·권리는 공급사/전문가 확인</span></div><div class="check"><span class="bullet"></span><span>적합 후보를 만들 수 없으면 원인 표시 후 사용자 입력 수정</span></div><div class="footer">같은 데이터 모델에 기반한 HTML 제안서·SVG·JSON 출력을 사용합니다. PowerPoint 출력은 제공하지 않습니다.</div></aside>
+<aside class="sidebar right"><div class="sectiontop">03 / Checks & Decisions</div><h2>선택안의 근거</h2><p class="subhead">면적과 동선의 계산 결과, 제한된 검증 범위, 시공 전 미해결 항목을 구분합니다.</p><div id="conceptOptions" class="note">브리프에 goal과 audience를 입력하면 규칙 기반 컨셉 초안 3안이 표시됩니다.</div><div id="planningReview" class="note">컨셉을 선택하면 브랜드·스토리라인·레퍼런스 검토 항목을 확인할 수 있습니다.</div><details class="note" id="sourceReviewPanel"><summary><b>레퍼런스 출처·권리 수동 검토 입력</b></summary>
+<p class="minor">실제 자료를 검토한 사람이 판단 근거를 기록합니다. 자동 검증/허가를 의미하지 않습니다.</p>
+<label for="refReviewId">레퍼런스</label><select id="refReviewId" class="input"></select>
+<label for="refReviewVerdict">출처 대조</label><select id="refReviewVerdict" class="input">
+<option value="insufficient_evidence">확인 근거 부족</option>
+<option value="consistent_with_source">출처 내용과 일치한다는 검토자 판단</option>
+<option value="conflicting">출처 내용과 모순됨</option>
+</select>
+<label for="refReviewRights">이용 권리</label><select id="refReviewRights" class="input">
+<option value="unknown">미확인</option>
+<option value="permission_required">허가 필요</option>
+<option value="reviewer_reports_permission">검토자가 허가 확인을 보고</option>
+<option value="restricted">제한됨</option>
+</select>
+<label for="refReviewer">검토자</label><input id="refReviewer" class="input" placeholder="검토자 성명/역할">
+<label for="refRationale">판단 근거(15자 이상)</label><textarea id="refRationale" class="input" rows="3" placeholder="어떤 자료와 대조했는지 기록"></textarea>
+<button id="recordReference" type="button">출처 검토 기록</button></details>
+<details class="note" id="expertReviewPanel"><summary><b>BX 기획자 평가 입력 (수동)</b></summary>
+<p class="minor">선택한 컨셉을 사람이 평가합니다. 1=부족, 3=혼재, 5=검토자 판단상 근거가 충분함. 객관적 품질 인증이 아닙니다.</p>
+<label for="bxReviewer">평가자</label><input id="bxReviewer" class="input" placeholder="평가자 성명/역할">
+<div id="bxAxisInputs"></div>
+<label for="bxNextAction">우선 수정 사항(15자 이상)</label><textarea id="bxNextAction" class="input" rows="3" placeholder="구체적으로 무엇을 수정하고 어떤 증거로 재검토할지"></textarea>
+<button id="recordBXReview" type="button">선택 컨셉 평가 기록</button>
+<div id="bxReviewHistory" class="minor"></div></details><div id="experienceReview" class="note">visitor_sequence를 입력하면 관람 시퀀스의 이동 거리 비교를 보여줍니다. 짧은 동선이 곧 좋은 전시라는 뜻은 아닙니다.</div><div id="zoneList" class="minor">배치 결과가 여기에 표시됩니다.</div><hr><div class="sectiontop">REVIEW FLAGS</div><div class="check"><span class="bullet"></span><span>현장 실측·도면 단위·기둥·출입 위치는 사람이 확인</span></div><div class="check"><span class="bullet"></span><span>계산된 길은 제안 동선이며 피난·접근성 법적 승인 아님</span></div><div class="check"><span class="bullet"></span><span>장비 치수·가동 반경·하중·전원·권리는 공급사/전문가 확인</span></div><div class="check"><span class="bullet"></span><span>적합 후보를 만들 수 없으면 원인 표시 후 사용자 입력 수정</span></div><div class="footer">같은 데이터 모델에 기반한 HTML 제안서·SVG·JSON 출력을 사용합니다. PowerPoint 출력은 제공하지 않습니다.</div></aside>
 </div></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -41,6 +64,11 @@ function render(){if(!plan)return;const c=plan.candidates.find(x=>x.id===selecte
  concepts.map(o=>`<div class="zrow" style="display:block"><b>${esc(o.title)}</b><p class="tiny">${esc(o.spatial_thesis)}</p><p class="tiny">관련 입력 근거: ${esc((o.reference_ids||[]).join(', ')||'미등록')} · 독립 검증 전</p><button data-concept="${esc(o.id)}">${o.id===c.selected_concept_id?'선택된 컨셉':'이 컨셉 선택'}</button></div>`).join(''):
  '브리프가 없거나 유효하지 않아 컨셉 초안 생성을 생략했습니다. JSON에 brief.goal과 brief.audience를 작성하세요.';
  $('conceptOptions').querySelectorAll('[data-concept]').forEach(el=>el.onclick=()=>selectConcept(el.dataset.concept));
+ $('refReviewId').innerHTML=(c.reference_evidence||[]).map(ref=>'<option value="'+esc(ref.id)+'">'+esc(ref.id)+' · '+esc(ref.title)+'</option>').join('');
+ $('bxReviewHistory').innerHTML=(c.expert_reviews||[]).length?
+ '<b>기록된 사람 평가:</b> '+(c.expert_reviews||[]).map(x=>
+ esc(x.concept_id)+' ('+esc(x.reviewer)+')').join(' / '):
+ '아직 사람 평가 기록이 없습니다.';
  const review=c.planning_review;
  $('planningReview').innerHTML=review?
  '<b>기획 근거 검토 · '+esc(review.status)+'</b><p class="minor">레퍼런스 '+review.reference_count+'건 · 자동 검증/브랜드 승인 아님</p>'+
@@ -127,6 +155,50 @@ async function inspectDXF(){
  }catch(e){message(e.message,true)}
 }
 function downloadProgram(){const s=$('program').value;try{JSON.parse(s)}catch(e){message('유효한 JSON이 아닙니다.',true);return}let blob=new Blob([s],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='exhibit-os-site-program.json';a.click();URL.revokeObjectURL(url)}
+const AXES={
+ message_clarity:"브랜드 메시지 명료성",
+ audience_fit:"관람객·타깃 적합성",
+ experience_sequence:"관람 경험 흐름",
+ spatial_feasibility:"공간·운영 실현성"
+};
+$('bxAxisInputs').innerHTML=Object.entries(AXES).map(([axis,label])=>
+ '<label for="score_'+axis+'">'+esc(label)+'</label>'+
+ '<select class="input" id="score_'+axis+'">'+[1,2,3,4,5].map(n=>
+ '<option value="'+n+'"'+(n===3?' selected':'')+'>'+n+' / 5</option>').join('')+'</select>'+
+ '<textarea class="input" rows="2" id="reason_'+axis+'" placeholder="이 항목을 판단한 구체적인 근거를 15자 이상 기록"></textarea>').join('');
+async function recordReference(){
+ if(!plan||!selected)return;
+ try{
+ const c=plan.candidates.find(x=>x.id===selected),ref=$('refReviewId').value;
+ if(!ref)throw Error('검토할 레퍼런스를 먼저 선택하세요.');
+ const result=await call('/api/general/candidates/'+encodeURIComponent(selected)+'/source-review',{
+ method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({source_revision:plan.source_revision,reference_id:ref,
+ verdict:$('refReviewVerdict').value,rights_status:$('refReviewRights').value,
+ reviewer:$('refReviewer').value,rationale:$('refRationale').value})});
+ c.human_source_reviews=(c.human_source_reviews||[]).concat(result.source_review);
+ c.planning_review=result.planning_review;
+ render();message('출처 검토를 현재 미승인 후보 Revision에 기록했습니다. 독립 검증이나 법적 사용 허가는 아닙니다.');
+ }catch(e){message(e.message,true)}
+}
+async function recordBXReview(){
+ if(!plan||!selected)return;
+ try{
+ const c=plan.candidates.find(x=>x.id===selected);
+ if(!c.selected_concept_id)throw Error('먼저 컨셉을 선택해야 평가할 수 있습니다.');
+ const scores={},rationales={};
+ Object.keys(AXES).forEach(k=>{scores[k]=Number($('score_'+k).value);rationales[k]=$('reason_'+k).value});
+ const result=await call('/api/general/candidates/'+encodeURIComponent(selected)+'/expert-review',{
+ method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({source_revision:plan.source_revision,concept_id:c.selected_concept_id,
+ reviewer:$('bxReviewer').value,scores,rationales,next_action:$('bxNextAction').value})});
+ c.expert_reviews=(c.expert_reviews||[]).concat(result.expert_review);
+ c.planning_review=result.planning_review;
+ render();message('BX 평가를 현재 미승인 후보에 기록했습니다. 사람의 주관적 평가이며 현장·브랜드 승인과 별개입니다.');
+ }catch(e){message(e.message,true)}
+}
+$('recordReference').onclick=recordReference;
+$('recordBXReview').onclick=recordBXReview;
 $('loadExample').onclick=loadSample;$('example').onchange=loadSample;$('generate').onclick=generate;$('formatJSON').onclick=()=>{try{$('program').value=JSON.stringify(parseInput(),null,2)}catch(e){message(e.message,true)}};$('inspectDXF').onclick=inspectDXF;$('downloadProgram').onclick=downloadProgram;
 loadSample();
 </script></body></html>

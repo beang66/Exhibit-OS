@@ -68,6 +68,30 @@ def report_html(model):
         '<table><thead><tr><th>수준</th><th>축</th><th>코드</th><th>관찰</th><th>다음 조치</th></tr></thead><tbody>'+
         (review_rows or '<tr><td colspan="5">기획 크리틱 미실행</td></tr>')+
         '</tbody></table></div>')
+    human_checks=model.get('human_source_reviews') or []
+    check_rows=''.join(
+        '<tr><td>'+_h(x['reference_id'])+'</td><td>'+_h(x['source_fidelity'])+
+        '</td><td>'+_h(x['rights_status'])+'</td><td>'+_h(x['reviewer'])+
+        '</td><td>'+_h(x['rationale'])+'</td></tr>'
+        for x in human_checks)
+    human_html=(
+        '<div class="panel" style="margin-top:16px"><h3>출처 대조 및 이용권 검토 이력</h3>'
+        '<p class="small">사용자 또는 검토자의 수동 진술입니다. 독립적인 출처 사실 검증이나 저작권 허가증을 대체하지 않습니다.</p>'
+        '<table><thead><tr><th>자료 ID</th><th>대조 결과</th><th>권리 보고</th><th>검토자</th><th>판단 근거</th></tr></thead><tbody>'+
+        (check_rows or '<tr><td colspan="5">수동 대조 기록 없음</td></tr>')+
+        '</tbody></table></div>')
+    assessed=model.get('expert_reviews') or []
+    expert_cards=''.join(
+        '<div class="panel" style="margin-top:12px"><h3>'+_h(x['concept_id'])+
+        ' · '+_h(x['reviewer'])+'</h3><p class="small">인간의 주관적 BX 평가. '
+        '1=부족, 3=혼재, 5=검토자 기준 충분한 근거(객관적 인증 아님).</p>'+
+        '<table><thead><tr><th>평가 축</th><th>1–5</th><th>판단 근거</th></tr></thead><tbody>'+
+        ''.join('<tr><td>'+_h(axis)+'</td><td>'+_h(score)+
+                '</td><td>'+_h(x['axis_rationales'][axis])+'</td></tr>'
+                for axis,score in x['axis_ratings'].items())+
+        '</tbody></table><p><b>수정 권고:</b> '+_h(x['recommended_revision'])+'</p></div>'
+        for x in assessed)
+    expert_html=expert_cards or '<p class="small">전문 기획자/검토자의 평가가 아직 기록되지 않았습니다.</p>'
     story=('<p><b>선택한 스토리라인:</b> '+_h(' → '.join(chosen['sequence']))+
            ' · <b>중심 존:</b> '+_h(chosen['hero_zone_id'])+'</p>'
            if chosen else '<p class="small">컨셉이 선택되지 않았습니다.</p>')
@@ -85,9 +109,9 @@ def report_html(model):
 <div class="hero"><div class="kicker">Concept proposal · {_h(model['case_id'])} · Revision {model['revision']}</div><h1>{title}</h1><p class="lede">{_h(chosen.get('spatial_thesis','구조화된 공간 조건과 경험 메시지에서 생성된 미승인 기획 초안') if chosen else '구조화된 공간 조건과 경험 메시지에서 생성된 미승인 기획 초안')}</p><span class="tag">NOT FOR CONSTRUCTION · HUMAN APPROVAL REQUIRED</span></div>
 <section class="doc" id="brief"><div class="subtitle">01 — Brief & Metrics</div><h2>프로젝트 목적과 검증 범위</h2><div class="grid2"><div class="panel"><h3>브랜드 / 의뢰인</h3><p>{_h(brief.get('brand','확정되지 않음'))}</p><h3>목표</h3><p>{_h(brief.get('goal','브리프 미입력'))}</p></div><div class="panel"><h3>관람객</h3><p>{_h(brief.get('audience','정의 필요'))}</p><h3>예산·일정</h3><p>{_h(brief.get('budget','미확정'))} / {_h(brief.get('schedule','미확정'))}</p></div></div><p class="warning">배치 자동 생성은 기하 개념을 검토하는 도구입니다. 도면 실측, 규정 적용, 피난·접근성, 구조·전기 및 로봇 안전의 적합 판정을 제공하지 않습니다.</p>{overview}</section>
 <section class="doc" id="plan"><div class="subtitle">02 — Spatial world model</div><h2>공간 구성과 관람 동선</h2><div class="plan">{plan}</div><p class="small">존의 외곽·장비·제안 동선은 같은 구조화된 Revision {model['revision']} 데이터에서 생성됩니다. 방향·인접·시야는 현장 적용 전 검증이 필요합니다.</p><div class="panel"><table><thead><tr><th>Zone</th><th>Experience & Key message</th><th>Area</th><th>Code</th></tr></thead><tbody>{zrows}</tbody></table></div>{journey_html}{cad_html}</section>
-<section class="doc" id="evidence"><div class="subtitle">03 — Evidence & Story</div><h2>레퍼런스·스토리라인 근거</h2>{story}{evidence_html}</section>
+<section class="doc" id="evidence"><div class="subtitle">03 — Evidence & Story</div><h2>레퍼런스·스토리라인 근거</h2>{story}{evidence_html}{human_html}</section>
 <section class="doc" id="assets"><div class="subtitle">04 — Exhibit footprint</div><h2>전시품 구성 및 크기 가정</h2><div class="panel"><table><thead><tr><th>Asset</th><th>Zone</th><th>Dimensions m</th><th>Evidence status</th></tr></thead><tbody>{arows or '<tr><td colspan="4">배치 전시품 없음</td></tr>'}</tbody></table></div></section>
-<section class="doc" id="review"><div class="subtitle">05 — Critique & Decision</div><h2>크리틱과 후속 검증</h2><p>문제의 심각도와 원본 ID를 함께 기록합니다. 오류 0건은 현재 계산 범위에서만 유효합니다.</p><div class="panel"><table><thead><tr><th>Level</th><th>Entity</th><th>Check</th><th>Finding</th></tr></thead><tbody>{issues}</tbody></table></div>{review_html}<p class="warning">대외 제출 전 기획자 승인 및 관련 분야 전문가 검토가 필요합니다. 자동 생성 결과를 승인된 시공도면으로 사용하지 마세요.</p></section>
+<section class="doc" id="review"><div class="subtitle">05 — Critique & Decision</div><h2>크리틱과 후속 검증</h2><p>문제의 심각도와 원본 ID를 함께 기록합니다. 오류 0건은 현재 계산 범위에서만 유효합니다.</p><div class="panel"><table><thead><tr><th>Level</th><th>Entity</th><th>Check</th><th>Finding</th></tr></thead><tbody>{issues}</tbody></table></div>{review_html}<h3 style="margin-top:25px">기획자 컨셉별 평가 이력</h3>{expert_html}<p class="warning">대외 제출 전 기획자 승인 및 관련 분야 전문가 검토가 필요합니다. 자동 생성 결과를 승인된 시공도면으로 사용하지 마세요.</p></section>
 </main><footer>EXHIBIT OS / {_h(model['project_id'])} · {_h(model['case_id'])} · Revision {model['revision']} · HTML master · generated from structured spatial model</footer></body></html>'''
 
 
@@ -101,13 +125,14 @@ def presentation_html(model):
     story=_h(' → '.join(chosen['sequence']) if chosen else '컨셉 선택 전')
     ref_summary=_h(f'사용자 제공 레퍼런스 {len(refs)}건 · 독립 검증 0건')
     review_summary=_h(' / '.join(x['code'] for x in checks[:4]) or '검토 미실행')
+    reviewer_summary=_h(f'출처 수동 대조 {len(model.get("human_source_reviews") or [])}건 · BX 사람 평가 {len(model.get("expert_reviews") or [])}건')
     slides=[
      f'<section class="slide"><div class="kicker">EXHIBIT OS · CONCEPT PROPOSAL</div><h1>{name}</h1><p>브리프 · 공간 제약 · 경험 설계 · 검증</p><small>{_h(model["case_id"])} · Revision {model["revision"]} · 미승인</small></section>',
      f'<section class="slide"><div class="kicker">01 / BRIEF</div><h2>어떤 경험을 제안하는가</h2><p class="bigp">{_h(brief.get("goal","브랜드 목표는 기획자 확정 필요"))}</p><p>브랜드: {_h(brief.get("brand","미확정"))}　·　관람객: {_h(brief.get("audience","미확정"))}</p></section>',
      f'<section class="slide"><div class="kicker">02 / SPACE</div><h2>공간 배치와 동선</h2><div class="slideplan">{svg}</div><small>{site["nominal_area_m2"]:.1f}㎡ · {len(zs)} zones · {len(assets)} exhibit objects</small></section>',
      f'<section class="slide"><div class="kicker">03 / ZONES</div><h2>경험 존 구성</h2><div class="tilegrid">{tiles}</div></section>',
-     f'<section class="slide"><div class="kicker">04 / STORY & EVIDENCE</div><h2>스토리 순서와 근거 상태</h2><p class="bigp">{story}</p><p>{ref_summary}</p><small>기획자 제공 자료는 추가 사실 검증·사용권 확인이 필요합니다.</small></section>',
-     f'<section class="slide"><div class="kicker">05 / CRITIQUE</div><h2>검증된 것과 아직 확인할 것</h2><div class="bigp">기하 오류 {r["errors"]}건 · 검토 {r.get("review_items",0)}건</div><p>기획 점검: {review_summary}</p><p>도면 실측·피난·접근성·전기·안전·저작권·실기기 확보는 별도 승인 항목</p><small>기하 검사 통과 ≠ 시공·법규 적합</small></section>',
+     f'<section class="slide"><div class="kicker">04 / STORY & EVIDENCE</div><h2>스토리 순서와 근거 상태</h2><p class="bigp">{story}</p><p>{ref_summary}</p><p>{reviewer_summary}</p><small>기획자 제공 자료는 추가 사실 검증·사용권 확인이 필요합니다.</small></section>',
+     f'<section class="slide"><div class="kicker">05 / CRITIQUE</div><h2>검증된 것과 아직 확인할 것</h2><div class="bigp">기하 오류 {r["errors"]}건 · 검토 {r.get("review_items",0)}건</div><p>기획 점검: {review_summary}</p><p>{reviewer_summary}</p><p>도면 실측·피난·접근성·전기·안전·저작권·실기기 확보는 별도 승인 항목</p><small>기하 검사 통과 ≠ 시공·법규 적합</small></section>',
      f'<section class="slide"><div class="kicker">06 / NEXT STEP</div><h2>전문가 검증과 승인 후 확정</h2><p class="bigp">관람 경험의 논리 · 공간의 실제 제약 · 제작·권리 조건을 함께 확인합니다.</p><small>NOT FOR CONSTRUCTION · Revision {model["revision"]}</small></section>'
     ]
     return '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exhibit OS · HTML Presentation</title><style>'''+CSS+'''

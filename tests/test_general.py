@@ -28,7 +28,7 @@ def test_diverse_site_programs(name,expected_area,expected_zones):
         assert len(m['zones'])==expected_zones
         assert m['site']['nominal_area_m2']==expected_area
         assert sum(Polygon(z['polygon']).area for z in m['zones'])==pytest.approx(expected_area,abs=.0001)
-        assert m['schema_version']=='0.8.1'
+        assert m['schema_version']=='0.8.2'
         assert all(d['label'].endswith(('.svg','.html')) for d in m['deliverables'])
         assert len(m['assets'])==len(spec['assets'])
         assert all(z['access_node_id'] in {n['id'] for n in m['circulation']['nodes']} for z in m['zones'])

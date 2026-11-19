@@ -1,8 +1,18 @@
-# Exhibit OS · Spatial Studio v0.8.1 — 브랜드 브리프·레퍼런스·스토리·공간 검토
+# Exhibit OS · Spatial Studio v0.8.2 — 브랜드 근거·BX 전문가 검토
 
 **기하 데이터가 원본인 AI 전시 기획안 생성 프로그램의 로컬 프로토타입**입니다. 이전 v0.4의 고정 300㎡/11존 시나리오에 의존하지 않고, 새로운 공간 외곽선과 출입구·장애물·존 목표 면적·전시품 크기를 입력하면 **존 다각형을 새로 생성하고, 객체를 배치하고, 동선을 탐색**합니다. 결과를 시각적으로 검토하고 승인 전 대안으로 저장합니다.
 
 > **CONCEPT ONLY · NOT FOR CONSTRUCTION.** 자동 통과한 기하 계산은 실측, 법규, 피난, 접근성, 하중, 소방, 실제 로봇 운용이나 시공 가능성을 뜻하지 않습니다. 실제 브랜드·기기·제작비·이미지 권리는 별도 확인이 필요합니다.
+
+## v0.8.2 · 사람이 검토하는 출처 신뢰성·BX 컨셉 품질
+
+- 범용 설계 화면 **`/general`** 오른쪽에 접이식 **레퍼런스 출처·권리 수동 검토** 및 **BX 기획자 평가** 입력 기능을 추가했습니다. 사용자가 입력한 기존 `reference_evidence`의 ID와 연결하며, 기획자 이름·판단 근거·검토 시각·후속 조치를 미승인 후보에 기록합니다.
+- 출처 상태 `insufficient_evidence` / `consistent_with_source` / `conflicting` 와 권리 상태 `unknown` / `permission_required` / `reviewer_reports_permission` / `restricted` 는 **사람의 진술**입니다. 권리 확인 보고만으로 허가 문서가 입증되거나 `user_supplied_unverified`가 자동 인증으로 바뀌지 않습니다.
+- BX 네 축: `message_clarity`(브랜드 메시지), `audience_fit`(관람객), `experience_sequence`(스토리), `spatial_feasibility`(공간·운영). 사람이 **각 1~5점과 해당 평가 근거 15자 이상**, 다음 수정 사항 15자 이상을 입력해야 저장합니다. 프로그램은 점수 평균·최적 컨셉 순위를 만들어내지 않습니다.
+- 동일 자료/컨셉을 재검토하면 **이전 기록은 지우지 않고 이력에 추가**합니다. 최신 판단으로 남은 위험을 점검하되 이전 논쟁과 평가도 JSON에 보존합니다. 프로젝트 승인/영속 변경은 기존 **선택안 새 Revision으로 반영** 절차가 따로 필요합니다.
+- HTML 기획서는 출처 대조/권리 상태·검토자·판단 근거·컨셉별 네 축 주관적 평가·수정 권고를 보고하며, HTML 발표자료에는 사람 검토 건수와 승인 전 경고를 표시합니다. **실제 전문가가 참여한 결과는 아닙니다.**
+- **실제 공개 자료 연습 예제**: `examples/compact_72_public_references.json`(가상의 72㎡ 공간+BMW 공식 웹사이트 2건) 및 `docs/reference_research_official_sources.json`(공식 자체 설명 확인 범위). [BMW Museum House of the Company](https://www.bmw-welt.com/en/ausstellungen/ausstellungen-im-bmw-museum/haus-des-unternehmens.html), [BMW Welt App](https://www.bmw-welt.com/en/specials/bmw-welt-app.html) 공식 발표 내용만 인용·요약하며 실제 성과·이미지 라이선스·브랜드 협업은 확인하지 않았습니다. **BMW의 현장 도면이 아니며 BMW가 Exhibit OS와 제휴한 것도 아닙니다.**
+- 표준라이브러리/Ponytail 방식으로 구현. 검증되지 않은 웹 페이지를 서버에서 자동 수집하지 않고, 외부 AI나 CAD 원본/브랜드 데이터를 변경하지 않습니다.
 
 ## v0.8.1 · 레퍼런스 근거 추적 · 스토리라인 정합성 · HTML 크리틱
 

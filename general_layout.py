@@ -364,7 +364,7 @@ def _model_from_parts(program,shapes,assets,circulation,anchors,variant:int):
            'source_revision':1,'status':'draft'},
         {'id':did,'label':'proposal.html','depends_on':[site['id']]+names+[s['id'] for s in ss]+[a['id'] for a in assets],
            'source_revision':1,'status':'draft'}]
-    return {'schema_version':'0.8.1','project_id':program.get('project_id','PJT-GENERAL'),
+    return {'schema_version':'0.8.2','project_id':program.get('project_id','PJT-GENERAL'),
       'case_id':program.get('case_id','CASE-GENERAL'),'revision':1,'lifecycle':'concept_unapproved',
       'geometry_unit':'m','coordinate_system':'local_xy_m_z_up',
       'source_data':{'notion_db':'','record_count':len(zs),'verified_fields':[],
@@ -470,6 +470,9 @@ def apply_generated_layout(current:dict,candidate:dict,reason:str='User selected
     next_model['revision']=current.get('revision',1)+1
     for option in next_model.get('concept_options',[]):
         option['source_revision']=next_model['revision']
+    for key in ('human_source_reviews','expert_reviews'):
+        for review in next_model.get(key,[]):
+            review['source_revision']=next_model['revision']
     if next_model.get('planning_review'):
         next_model['planning_review']=planning_review(next_model)
     for d in next_model['deliverables']:

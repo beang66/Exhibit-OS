@@ -90,6 +90,28 @@ def planning_review(model: dict) -> dict:
                     "Review sightlines, experience intensity, crowding and accessibility on site")
 
     if refs:
+        decisions={r["reference_id"]:r for r in model.get("human_source_reviews",[])}
+        unchecked=[r["id"] for r in refs if r["id"] not in decisions]
+        disputed=[key for key,review in decisions.items()
+                  if review["source_fidelity"] == "conflicting"]
+        unclear_rights=[key for key,review in decisions.items()
+                        if review["rights_status"] != "reviewer_reports_permission"]
+        if unchecked:
+            finding("SOURCE_REVIEW_PENDING","evidence","review",
+                    f"{len(unchecked)} user sources have no documented source review",
+                    "Compare the cited source with the stated observation; record the reviewer and rationale",unchecked)
+        if disputed:
+            finding("SOURCE_CONFLICT","evidence","blocker",
+                    f"{len(disputed)} source observations were disputed by their reviewers",
+                    "Resolve the contradiction before using those references as evidence",disputed)
+        if unclear_rights:
+            finding("REFERENCE_RIGHTS_UNCLEAR","evidence","review",
+                    f"{len(unclear_rights)} checked references lack reported permission",
+                    "Confirm permitted uses and obtain the necessary licenses",unclear_rights)
+        if decisions:
+            finding("HUMAN_SOURCE_REVIEW_ONLY","evidence","info",
+                    f"{len(decisions)} source reviews recorded by people; no independent verification",
+                    "Treat the review as an attributable human statement, not certification",list(decisions))
         finding("REFERENCES_UNVERIFIED", "evidence", "review",
                 f"{len(refs)} user-provided references; none independently verified",
                 "Confirm authorship, relevance, licensing and source accuracy before external claims",
@@ -99,6 +121,16 @@ def planning_review(model: dict) -> dict:
                 "No research sources or user observations were supplied",
                 "Provide documented references before claiming an evidence-based proposal")
 
+    if selected:
+        reviews={r["concept_id"]:r for r in model.get("expert_reviews",[])}
+        if selected["id"] not in reviews:
+            finding("BX_REVIEW_PENDING","experience","review",
+                    f"No BX reviewer assessment has been recorded for {selected['id']}",
+                    "Have a human assess message, audience, story and spatial feasibility")
+        else:
+            finding("HUMAN_BX_ASSESSMENT_ONLY","experience","info",
+                    f"Human BX assessment recorded for {selected['id']} by {reviews[selected['id']]['reviewer']}",
+                    "Review axis rationales; do not treat subjective ratings as certified performance")
     if not model.get("brief", {}).get("budget"):
         finding("BUDGET_NOT_ESTIMATED", "delivery", "review",
                 "Budget envelope has not been supplied",
