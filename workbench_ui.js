@@ -41,6 +41,10 @@ function setupWorkbench(){
  for(const sel of ['.metrics','#preview','#candidates']){
   const el=area.querySelector(sel);if(el)views.spatial.append(el);
  }
+ const spatialCompare=document.createElement('section');
+ spatialCompare.id='spatialComparison';spatialCompare.className='comparison workbench-panel';
+ spatialCompare.innerHTML='<h3>배치 대안 비교</h3><p class="minor">배치안을 생성하면 동일 입력의 공간 지표를 나란히 확인합니다.</p>';
+ views.spatial.insertBefore(spatialCompare,views.spatial.querySelector('#candidates'));
  const editor=document.createElement('div');
  editor.className='workbench-panel';editor.id='assetEditor';
  editor.innerHTML='<h3>공간 객체 직접 수정</h3><p class="workbench-description">배치도에서 전시품 핀을 선택하거나 목록에서 선택하세요. 변경은 미승인 후보에만 반영됩니다.</p>'+
@@ -76,7 +80,7 @@ function setupWorkbench(){
   const el=inspector.querySelector('#'+id);if(el)inspectors[target].append(el);
  }
  nav.after(...Object.values(inspectors));
- inspectors.properties.append(editor);
+ inspectors.properties.prepend(editor);
  inspectors.revision.innerHTML='<div class="note" id="revisionInspector">입력/후보/승인 Revision을 확인합니다.</div>';
  document.querySelectorAll('#workflowNav button[data-stage]').forEach(btn=>{
   btn.setAttribute('aria-controls','view-'+btn.dataset.stage);
@@ -145,8 +149,8 @@ function selectWorkbenchAsset(id){
  if(!obj)return;
  assetSelected=id;
  $('editAssetId').value=id;
- $('editAssetX').value=obj.position[0];
- $('editAssetY').value=obj.position[1];
+ $('editAssetX').value=Number(obj.position[0]).toFixed(2);
+ $('editAssetY').value=Number(obj.position[1]).toFixed(2);
  $('assetStatus').textContent='선택: '+id+' · '+obj.zone_id+' · 객체 이동은 기하 검증 후에만 반영됩니다.';
  document.querySelectorAll('.asset-pin').forEach(pin=>
   pin.setAttribute('aria-pressed',String(pin.dataset.asset===id)));

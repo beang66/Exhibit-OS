@@ -330,3 +330,56 @@ body:not([data-stage="spatial"]):not([data-stage="critique"]) .sidebar.right > .
 body:not([data-stage="spatial"]):not([data-stage="critique"]) .sidebar.right > .sectiontop:not(:first-child){display:none}
 .sidebar .zrow{font-size:12px}
 .sidebar .minor{font-size:12px;line-height:1.6}
+
+/* v0.9.3 Claude QA: contrast, readable comparison, action states and small screens. */
+#spatialComparison{margin:14px 0 20px}
+#spatialComparison h3{font-size:17px;color:#22373c}
+#spatialComparison .compare-scroll{border:1px solid #dce6e2;border-radius:10px;background:#fff}
+#spatialComparison .compare-table{font-size:13px}
+#spatialComparison .compare-table th,#spatialComparison .compare-table td{padding:11px 13px;color:#334950}
+#spatialComparison .compare-table th{font-weight:750}
+#spatialComparison .comparison-best{background:#e5f2eb;color:#175e48!important;font-weight:800;box-shadow:inset 0 -2px 0 #438b71}
+#spatialComparison .comparison-best::after{content:" · 유리";font-size:11px}
+#errors{color:#17684d!important}
+#errors.has-errors{color:#b43c31!important}
+button:disabled{opacity:1!important;background:#e6ebeb!important;color:#394c52!important;border-color:#c1cfcf!important}
+.shell-tools .quick-generate:disabled{opacity:1!important;background:#455f5b!important;color:#fff!important;border-color:#455f5b!important}
+.workspace .minor,.sidebar .minor,.workspace .workbench-description,.workspace .workbench-panel p{font-size:13px;color:#50636a}
+.workspace .sectiontop,.sidebar .sectiontop,.overview-data small{font-size:11px}
+.workspace .metric span,.candidate .inside p,.concept-tile small,.canvas-toolbar .toolbar-detail,.workbench-field label{font-size:13px;color:#4a6267}
+.workspace .metric b{font-size:24px}
+.overview-disclaimer{color:#e2e9e6;font-size:13px}
+.overview-data span{color:#e5eae7;font-size:13px}
+.overview-data small{color:#c5d6d4}
+.overview-actions small,.overview-bottom,.overview-section-head .minor{font-size:13px;color:#4e6267}
+.inspector-nav button{font-size:12px!important}
+.sidebar.right .check{font-size:13px;color:#53646a}
+.sidebar.right .check .bullet{background:#447e71}
+.asset-pin:focus-visible{outline:3px solid #e87b50;outline-offset:3px}
+@media(max-width:680px){
+ .shell-tools{position:fixed;bottom:10px;left:10px;right:10px;z-index:30;margin:0;padding:7px;background:#fff;border:1px solid #dce6e4;border-radius:12px;box-shadow:0 5px 22px #0002}
+ .shell-tools .quick-generate{flex:1;justify-content:center}
+ .workspace{padding-bottom:110px}
+ .workspace-nav{padding-right:8px}
+ #spatialComparison .compare-scroll{overflow-x:auto}
+}
+
+#view-spatial.compare-mode #preview,#view-spatial.compare-mode .metrics{display:none}
+#view-spatial.compare-mode #canvasZoomIn,#view-spatial.compare-mode #canvasZoomOut,#view-spatial.compare-mode #canvasFit{display:none}
+#view-spatial.compare-mode #spatialComparison{margin-top:8px}
+#toggleCompare[aria-pressed="true"]{background:#195e56!important;color:#fff!important;border-color:#195e56!important}
+#candidates .candidate img{background:#f0f4f1;object-fit:contain}
+
+/* Avoid white-on-white during background transition when Compare or Generate state changes. */
+#toggleCompare,.shell-tools .quick-generate{transition:none!important}
+@media(max-width:680px){
+ html,body{max-width:100%;overflow-x:hidden}
+ .app{grid-template-columns:minmax(0,1fr)!important;width:100%;min-width:0;overflow-x:clip}
+ .top,.workspace-nav,.main,.workspace,.workbench-view{min-width:0;max-width:100%;width:100%}
+ .workspace-nav{overflow-x:auto;overscroll-behavior-x:contain}
+ .main{display:block!important}
+ .workspace{overflow:visible;box-sizing:border-box}
+ .canvas-toolbar{min-width:0;flex-wrap:wrap;align-items:flex-start;gap:9px}
+ .canvas-toolbar .canvas-actions{min-width:0;flex-wrap:wrap;justify-content:flex-start}
+ .preview,.canvas-frame,.spatial-drawing,#spatialComparison{width:100%;max-width:100%;min-width:0}
+}
