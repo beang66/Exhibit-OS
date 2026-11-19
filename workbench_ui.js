@@ -58,7 +58,7 @@ function setupWorkbench(){
  const links=area.querySelector('#exportLinks');if(links)views.deliver.append(links);
  const nav=document.createElement('div');nav.className='inspector-nav';nav.setAttribute('role','tablist');
  nav.setAttribute('aria-label','선택 대상 상세 정보');inspector.insertBefore(nav,inspector.querySelector('#conceptOptions'));
- const captions={properties:'Properties',evidence:'Evidence',review:'BX Review',revision:'Revision'};
+ const captions={properties:'속성',evidence:'근거',review:'BX 평가',revision:'이력'};
  for(const [name,title] of Object.entries(captions)){
    const button=document.createElement('button');button.type='button';
    button.textContent=title;button.dataset.inspector=name;

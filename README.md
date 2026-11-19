@@ -1,10 +1,18 @@
-# Exhibit OS · Workbench v0.9.1 — 공간 배치·BX 기획·검증·UI/UX
+# Exhibit OS · Workbench v0.9.2 — 공간 배치·BX 기획·검증·UI/UX
 
-> **v0.9 P0 기준선·배치 대안 비교 UX 구현 완료, 최적화 솔버 미구현:** [설명 가능한 최적화 ADR-004](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [평가 계약 JSON](docs/contracts/optimization-evaluation-v1.json) · [벤치마크 프로토콜](docs/benchmarks/optimization-benchmark-v1.md). NetworkX·OR-Tools는 설치/실행하지 않았고 **v0.9.1이 현재 서버 버전**입니다. [72/120/216/420㎡ 3회 반복 결과·적대적 테스트](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md)를 별도 기록했습니다.
+> **v0.9 P0 기준선·배치 대안 비교 UX 구현 완료, 최적화 솔버 미구현:** [설명 가능한 최적화 ADR-004](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [평가 계약 JSON](docs/contracts/optimization-evaluation-v1.json) · [벤치마크 프로토콜](docs/benchmarks/optimization-benchmark-v1.md). NetworkX·OR-Tools는 설치/실행하지 않았고 **v0.9.2가 현재 서버 버전**입니다. [72/120/216/420㎡ 3회 반복 결과·적대적 테스트](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md)를 별도 기록했습니다.
 
 **기하 데이터가 원본인 AI 전시 기획안 생성 프로그램의 로컬 프로토타입**입니다. 이전 v0.4의 고정 300㎡/11존 시나리오에 의존하지 않고, 새로운 공간 외곽선과 출입구·장애물·존 목표 면적·전시품 크기를 입력하면 **존 다각형을 새로 생성하고, 객체를 배치하고, 동선을 탐색**합니다. 결과를 시각적으로 검토하고 승인 전 대안으로 저장합니다.
 
 > **CONCEPT ONLY · NOT FOR CONSTRUCTION.** 자동 통과한 기하 계산은 실측, 법규, 피난, 접근성, 하중, 소방, 실제 로봇 운용이나 시공 가능성을 뜻하지 않습니다. 실제 브랜드·기기·제작비·이미지 권리는 별도 확인이 필요합니다.
+
+## v0.9.2 · 캔버스 중심 UI/UX 리파인먼트
+
+- 기존 화면의 과밀한 JSON·작은 배치도·작은 글씨·동등한 시각 위계를 해결하기 위해 **밝은 중립 톤의 단일 디자인 토큰과 도면 중심 화면** 적용. 좌측 원본 데이터 패널은 기본 접힘, 우측 Inspector는 필요 시 숨김 가능.
+- 기존 보고서 SVG 이미지를 단순 확대하지 않고 **동일 JSON 모델의 존·동선·전시품·장애물·출입구를 SVG 벡터로 재구성한 작업용 캔버스** 사용. 마우스 휠/버튼 확대·축소·화면 맞춤·드래그 이동, 전시품 선택과 기존 Shapely 검증·Undo 연동을 유지.
+- 화면 상단의 항상 보이는 **배치안 생성** 버튼으로 데이터 패널을 펼치지 않고 배치 생성 가능. 생성 후 Spatial 탭으로 자동 이동. Inspector 탭 한글·가로 스크롤 제거.
+- 이전 FastAPI·HTML·기하 모델·CADCraft·승인 절차를 유지하며 새 UI 프레임워크/외부 폰트/의존성 추가 없음. 개발·시각 검증 기록: [v0.9.2 UI 리파인먼트 로그](docs/development/DEVLOG-2026-11-20-v092-ux-refinement.md).
+- **검증:** 전체 Python 회귀 123개 통과/비차단 경고 1건, 실제 Chrome headless에서 새 캔버스·줌·원본 데이터 펼치기·브리프·생성·컨셉 선택·객체 편집 및 Undo·산출물 정상, JS 예외 0건. 실제 전문 BX 사용자 평가/접근성 종합 검증은 별도.
 
 ## v0.9.1 · Notion 11 디자인 워크벤치와 검증 가능한 공간 수정
 

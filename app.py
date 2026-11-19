@@ -39,7 +39,7 @@ _layout_cache:dict|None=None
 _concept_cache:dict|None=None
 _general_cache:dict|None=None
 _cad_cache:dict|None=None
-app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.9.1",docs_url="/api/docs",redoc_url=None)
+app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.9.2",docs_url="/api/docs",redoc_url=None)
 
 class MoveRequest(BaseModel):
     asset_id:str
@@ -201,7 +201,7 @@ def _layouts():
 
 @app.get('/api/capabilities')
 def capabilities():
-    return {'version':'0.9.1','ai_api_configured':bool(os.environ.get('OPENAI_API_KEY')),
+    return {'version':'0.9.2','ai_api_configured':bool(os.environ.get('OPENAI_API_KEY')),
       'ai_model':os.environ.get('EXHIBIT_OS_AI_MODEL','gpt-4.1-mini'),
       'external_ai_only_after_user_action':True,
       'private_data_notice':'Explicit AI calls send summarized project data and optional image to OpenAI API.'}
@@ -393,6 +393,14 @@ def workbench_stylesheet():
 def workbench_javascript():
     return Response((BASE/'workbench_ui.js').read_text(encoding='utf-8'),
                     media_type='application/javascript',headers={'Cache-Control':'no-store'})
+
+@app.get('/general/refinement.css')
+def refinement_stylesheet():
+    return Response((BASE/'workbench_refinement.css').read_text(encoding='utf-8'),media_type='text/css',headers={'Cache-Control':'no-store'})
+
+@app.get('/general/refinement.js')
+def refinement_javascript():
+    return Response((BASE/'workbench_refinement.js').read_text(encoding='utf-8'),media_type='application/javascript',headers={'Cache-Control':'no-store'})
 
 @app.get('/general',response_class=HTMLResponse)
 def general_studio():
