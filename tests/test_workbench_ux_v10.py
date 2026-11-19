@@ -1,0 +1,105 @@
+"""P0 route shortcuts and Notion-11 Workbench: backend edit/reject/undo contract."""
+from copy import deepcopy
+import json
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+import app
+from engine import validate
+from general_layout import generate_layouts
+from experience_review import evaluate_itinerary
+
+ROOT=Path(__file__).resolve().parents[1]
+
+def example(key):
+    return json.loads((ROOT/"examples"/(key+".json")).read_text(encoding="utf-8"))
+
+
+def test_realistic_grid_shortcut_removes_measured_p0_detour_without_breaking_hard_rules():
+    p=example("irregular_420")
+    p["visitor_sequence"]=[z["id"] for z in p["zones"]]
+    generated=generate_layouts(p,3)
+    candidate=next(c for c in generated["candidates"] if c["id"]=="GEN-02")
+    assert validate(candidate["model"])["valid"]
+    measured=evaluate_itinerary(candidate["model"],p["visitor_sequence"])
+    assert measured["itinerary_length_m"]<=99.1
+    assert measured["itinerary_length_m"]>0
+    assert len(measured["route_edge_ids"])>=2
+    assert candidate["metrics"]["route_width_m"]>0
+
+
+def test_candidate_asset_move_validates_and_undo_preserves_original_project():
+    client=TestClient(app.app)
+    original=deepcopy(app.model)
+    old_cache=app._general_cache
+    try:
+        p=example("compact_72")
+        result=client.post("/api/general/generate",json={"program":p,"count":1})
+        assert result.status_code==200,result.text
+        data=result.json()
+        cid=data["candidates"][0]["id"]
+        url=f"/api/general/candidates/{cid}"
+        candidate=client.get(url+"/data.json").json()
+        before_asset=candidate["assets"][0]
+        x,y=before_asset["position"][:2]
+        def move(px,py):
+            return client.post(url+"/assets/move",json={
+              "source_revision":data["source_revision"],"asset_id":before_asset["id"],
+              "x_m":px,"y_m":py})
+        unchanged=move(x,y)
+        assert unchanged.status_code==422
+        invalid=move(9000,9000)
+        assert invalid.status_code==422
+        assert client.get(url+"/data.json").json()==candidate
+        valid=None
+        for dx,dy in ((.1,0),(-.1,0),(0,.1),(0,-.1),(.2,0),(-.2,0)):
+            r=move(x+dx,y+dy)
+            if r.status_code==200:
+                valid=r;break
+        assert valid is not None,"No feasible local edit in compact fixture"
+        moved=valid.json()
+        assert moved["approved"] is False and moved["project_modified"] is False
+        assert moved["stale_outputs"]
+        assert moved["candidate_revision"]==candidate["revision"]+1
+        changed=client.get(url+"/data.json").json()
+        assert changed["assets"][0]["position"] != candidate["assets"][0]["position"]
+        assert validate(changed)["valid"]
+        assert any(o["status"]=="stale" for o in changed["deliverables"])
+        undo=client.post(url+"/undo",json={"source_revision":data["source_revision"]})
+        assert undo.status_code==200,undo.text
+        assert client.get(url+"/data.json").json()==candidate
+        assert client.post(url+"/undo",json={"source_revision":data["source_revision"]}).status_code==409
+        assert app.model==original
+    finally:
+        app.model=original
+        app._general_cache=old_cache
+
+
+def test_workbench_assets_and_navigation_sources_are_served_as_files():
+    client=TestClient(app.app)
+    html=client.get("/general")
+    css=client.get("/general/workbench.css")
+    js=client.get("/general/workbench.js")
+    assert html.status_code==css.status_code==js.status_code==200
+    assert 'id="workflowNav"' in html.text
+    assert 'data-stage="brief"' in html.text and 'data-stage="deliver"' in html.text
+    assert "workbench_ui" not in html.text  # routes are stable, file paths stay server-local
+    assert "asset-pin" in css.text
+    assert "showWorkbench" in js.text
+    assert "refreshAssetOverlay" in js.text
+    assert "submitAssetEdit" in js.text
+
+
+def test_human_bx_review_does_not_follow_stale_candidate_revision():
+    from review_workflow import expert_review, AXES
+    from planning_evidence import planning_review
+    p=example("compact_72_brief")
+    model=generate_layouts(p,1)["candidates"][0]["model"]
+    scores={axis:3 for axis in AXES}
+    reasons={axis:"Synthesized QA evidence only and not a real expert review." for axis in AXES}
+    expert_review(model,"CON-FLOW","QA reviewer",scores,reasons,
+                  "Re-review the changed spatial zone configuration in person.")
+    model["selected_concept_id"]="CON-FLOW"
+    assert "HUMAN_BX_ASSESSMENT_ONLY" in {x["code"] for x in planning_review(model)["findings"]}
+    model["revision"]+=1
+    assert "BX_REVIEW_PENDING" in {x["code"] for x in planning_review(model)["findings"]}

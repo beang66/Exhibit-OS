@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy
 from collections import deque
 from functools import lru_cache
+import heapq
 import math
 import random
 from dataclasses import dataclass
@@ -234,7 +235,7 @@ def _place_assets(site,obstacles,zones_dict,asset_spec,seed:int,variant:int):
     return result
 
 
-def _routing(site,obstacles,zones,assets,siteinfo,width,resolution):
+def _routing(site,obstacles,zones,assets,siteinfo,width,resolution,visitor_sequence=None):
     """4-neighbour path search on true free-space geometry, including object clearances."""
     clearance=width/2+0.01
     free=site.buffer(-clearance)
@@ -314,6 +315,40 @@ def _routing(site,obstacles,zones,assets,siteinfo,width,resolution):
             if nxt is None:break
             active_nodes.add(p);active_edges.add(tuple(sorted((p,nxt))));p=nxt
         active_nodes.add(anchor)
+    # shortcut: shortest visitor legs are gridded corridors, not an approved egress plan.
+    # Keep the connected base tree; add only genuinely shorter safe free-space links.
+    if visitor_sequence:
+        def route_path(source, target, tree_only=False):
+            frontier=[(0.0, source)]
+            cost={source:0.0}
+            parent={source:None}
+            tree_adj={}
+            if tree_only:
+                for a,b in active_edges:
+                    tree_adj.setdefault(a,[]).append(b)
+                    tree_adj.setdefault(b,[]).append(a)
+            while frontier:
+                distance,key=heapq.heappop(frontier)
+                if distance>cost[key]+1e-8:continue
+                if key==target:
+                    result=[]
+                    while key is not None:result.append(key);key=parent[key]
+                    return distance,result[::-1]
+                for nxt in (tree_adj.get(key,[]) if tree_only else adjacency[key]):
+                    new=distance+math.dist(coords[key],coords[nxt])
+                    if new<cost.get(nxt,math.inf)-1e-8:
+                        cost[nxt]=new;parent[nxt]=key
+                        heapq.heappush(frontier,(new,nxt))
+            return math.inf,[]
+
+        stops=[start]+[anchors[z] for z in visitor_sequence]+[end]
+        for src,dst in zip(stops,stops[1:]):
+            current,_=route_path(src,dst,tree_only=True)
+            optimal,new_path=route_path(src,dst)
+            if optimal+.1<current:
+                active_nodes.update(new_path)
+                active_edges.update(tuple(sorted((a,b))) for a,b in zip(new_path,new_path[1:]))
+
     # Translate grid keys to stable nodes + meaningful access points.
     for zoneid,k in anchors.items():
         if sum(1 for x in anchors.values() if x==k)>1:
@@ -408,7 +443,7 @@ def generate_layout(program:dict,variant:int=0,resolution:float=.5):
     prepared_assets=[dict(a,site_height_m=program['site'].get('height_m',4.5)) for a in program.get('assets',[])]
     exhibits=_place_assets(site,obstacles,shapes,prepared_assets,seed=variant+21,variant=variant)
     circulation,anchors=_routing(site,obstacles,[{'id':z['id'],'polygon':_coords(shapes[z['id']])} for z in zs],
-               exhibits,program['site'],width,resolution)
+               exhibits,program['site'],width,resolution,program.get('visitor_sequence'))
     doc=_model_from_parts(program,shapes,exhibits,circulation,anchors,variant)
     if 'brief' in program:
         doc['brief']=normalize_brief(program['brief'],doc)

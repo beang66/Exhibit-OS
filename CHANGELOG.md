@@ -1,5 +1,15 @@
 # Exhibit OS Spatial Studio — Release Notes
 
+## v0.9.1 · 2026-11-19 · 경로 우회 개선 + Notion 11 UI/UX Workbench (솔버 미도입)
+
+- `general_layout.py`: 명시한 방문 시퀀스에서 기존 안전 통과 격자에 더 짧은 연결을 추가하여 기존 tree의 불필요한 우회 제거. 420㎡ GEN-02 10m 단축, 12개 합성 후보의 그리드 기준 최단거리와 반올림 오차 일치.
+- `workbench_ui.js`, `workbench_ui.css`, `general_studio.html`: Overview + Notion 11의 Brief/Concept/Spatial/Critique/Deliverables 및 4분할 Inspector, 키보드·반응형·경고/검토 상태, A/B/C 비교·기획서 HTML.
+- `app.py`: 미승인 후보만 수정 가능한 `/assets/move`·`/undo` API. 기존 change_asset() 및 Shapely validate() 재사용. API preview 변경이 프로젝트/CAD 원본을 변경하지 않음.
+- `planning_evidence.py`: 수동 BX 검토는 기록된 원본 revision에만 유효하며 수정한 후보에 이전 검토 승인 자동 승계 금지.
+- `tests/test_workbench_ux_v10.py`: 신설 4개; 전체 121개 통과, 비차단 경고 1건. Windows Chrome headless 실제 6탭·브리프·3안/3안 비교·전시품 선택·이동/Undo·출력 링크 E2E 통과, JS 예외 0.
+- 실제 사용자 UX 검증·허가 DXF/DWG·안전/피난·브랜드 사용권·OR-Tools/NetworkX 성능 PoC는 미완료. 의존성 추가하지 않음.
+- 변경/계측: `docs/architecture/ADR-006-notion11-workbench-ux.md`, `docs/benchmarks/route-shortcut-regression-v091.md`, `docs/development/DEVLOG-2026-11-19-v091.md`. 개발 작업 구간 20분 53.97초(원격 대기 포함 가능), 사전 연구/사후 로그 정리 제외.
+
 ## v0.9 P0 · 2026-11-19 · 다목적 후보 비교 UX + 읽기 전용 API (솔버 미구현)
 
 - `candidate_comparison.py`: 기존 기하 검증 및 benchmark metric collector 재사용, 같은 프로그램 시퀀스로 3개 목적의 ε-파레토 비지배/지배 판단(관람 이동거리·반복 거리·존 목표 면적 편차). 순서 미입력 시 결측을 0이나 사용자 컨셉 순서로 추측하지 않음.

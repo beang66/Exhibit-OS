@@ -1,10 +1,20 @@
-# Exhibit OS · Spatial Studio v0.8.2 — 브랜드 근거·BX 전문가 검토
+# Exhibit OS · Workbench v0.9.1 — 공간 배치·BX 기획·검증·UI/UX
 
-> **v0.9 P0 기준선·배치 대안 비교 UX 구현 완료, 최적화 솔버 미구현:** [설명 가능한 최적화 ADR-004](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [평가 계약 JSON](docs/contracts/optimization-evaluation-v1.json) · [벤치마크 프로토콜](docs/benchmarks/optimization-benchmark-v1.md). NetworkX·OR-Tools는 설치/실행하지 않았고 v0.8.2가 현재 서버 버전입니다. [72/120/216/420㎡ 3회 반복 결과·적대적 테스트](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md)를 별도 기록했습니다.
+> **v0.9 P0 기준선·배치 대안 비교 UX 구현 완료, 최적화 솔버 미구현:** [설명 가능한 최적화 ADR-004](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [평가 계약 JSON](docs/contracts/optimization-evaluation-v1.json) · [벤치마크 프로토콜](docs/benchmarks/optimization-benchmark-v1.md). NetworkX·OR-Tools는 설치/실행하지 않았고 **v0.9.1이 현재 서버 버전**입니다. [72/120/216/420㎡ 3회 반복 결과·적대적 테스트](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md)를 별도 기록했습니다.
 
 **기하 데이터가 원본인 AI 전시 기획안 생성 프로그램의 로컬 프로토타입**입니다. 이전 v0.4의 고정 300㎡/11존 시나리오에 의존하지 않고, 새로운 공간 외곽선과 출입구·장애물·존 목표 면적·전시품 크기를 입력하면 **존 다각형을 새로 생성하고, 객체를 배치하고, 동선을 탐색**합니다. 결과를 시각적으로 검토하고 승인 전 대안으로 저장합니다.
 
 > **CONCEPT ONLY · NOT FOR CONSTRUCTION.** 자동 통과한 기하 계산은 실측, 법규, 피난, 접근성, 하중, 소방, 실제 로봇 운용이나 시공 가능성을 뜻하지 않습니다. 실제 브랜드·기기·제작비·이미지 권리는 별도 확인이 필요합니다.
+
+## v0.9.1 · Notion 11 디자인 워크벤치와 검증 가능한 공간 수정
+
+- **Notion 11 UX/IA** 기반 Overview + Brief/Concept/Spatial/Critique/Deliverables 5개 작업 영역과 공통 Inspector(속성·근거·BX 리뷰·Revision), 키보드 탭 접근·반응형 초기 구현. 기존 JSON·FastAPI·HTML을 유지하고 새 UI 프레임워크는 추가하지 않았습니다.
+- **경로 최적화 P0:** 원본에 visitor_sequence가 있을 때만 전체 유효 격자의 가중 최단 거리로 불필요한 연결을 보강. 동일 가상 420㎡ GEN-02 기준 109.08m→99.08m(10.00m 단축); 다른 개선 사례는 [BENCH-003](docs/benchmarks/route-shortcut-regression-v091.md). **법정 피난·실측 경로 증명 아님.**
+- **공간 편집 수직 흐름:** SVG 전시품 핀 선택→오른쪽 X/Y(m) 편집→미승인 후보에만 Shapely hard 검증 반영, invalid 이동은 422 거절, Undo 복구. 프로젝트 원본과 CAD 원본에는 자동 저장하지 않습니다. 변경 뒤 예전 BX 검토 기록을 현재 Revision 승인으로 재사용하지 않습니다.
+- **검증:** Windows 전체 **121 tests passed**, 비차단 Starlette 경고 1건. Chrome headless 실제 브라우저에서 6탭, 72㎡ 3안·컨셉 3안·파레토 비교, SVG 전시품 선택·수정·Undo, HTML/SVG/JSON 링크와 JS 예외 0건을 확인했습니다. 실사용 BX 기획자 UX 테스트는 아직 미실시.
+- **정확한 범위:** NetworkX/OR-Tools, 자유 드래그·3D, 실제 시공 승인, 고객 실도면/권리 증명, AI 창의적 품질·전문가 평가는 미구현 또는 미검증.
+- **개발 시간 계측:** 2026-11-19 23:29:32.694 ~ 23:50:26.667 KST 작업 구간 20분 53.97초. 연구·사후 문서 시간 제외, 원격 도구 대기시간은 포함될 수 있어 정확한 키보드 활동시간이 아닙니다. 원본: `workspace/devlogs/2026-11-19-P0-ui-session.json`.
+- 자세한 개발·UX 구조: [ADR-006](docs/architecture/ADR-006-notion11-workbench-ux.md) · [DEVLOG](docs/development/DEVLOG-2026-11-19-v091.md).
 
 ## v0.9 P0 · 동일 시나리오 기반 배치 대안 비교
 

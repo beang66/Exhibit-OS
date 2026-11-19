@@ -90,7 +90,8 @@ def planning_review(model: dict) -> dict:
                     "Review sightlines, experience intensity, crowding and accessibility on site")
 
     if refs:
-        decisions={r["reference_id"]:r for r in model.get("human_source_reviews",[])}
+        decisions={r["reference_id"]:r for r in model.get("human_source_reviews",[])
+                   if r["source_revision"] == model["revision"]}
         unchecked=[r["id"] for r in refs if r["id"] not in decisions]
         disputed=[key for key,review in decisions.items()
                   if review["source_fidelity"] == "conflicting"]
@@ -122,7 +123,8 @@ def planning_review(model: dict) -> dict:
                 "Provide documented references before claiming an evidence-based proposal")
 
     if selected:
-        reviews={r["concept_id"]:r for r in model.get("expert_reviews",[])}
+        reviews={r["concept_id"]:r for r in model.get("expert_reviews",[])
+                 if r["source_revision"] == model["revision"]}
         if selected["id"] not in reviews:
             finding("BX_REVIEW_PENDING","experience","review",
                     f"No BX reviewer assessment has been recorded for {selected['id']}",

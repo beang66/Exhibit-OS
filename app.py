@@ -23,6 +23,7 @@ from html_export import report_html, presentation_html
 from general_layout import generate_layouts, apply_generated_layout, FeasibilityError
 from experience_review import evaluate_itinerary
 from candidate_comparison import compare_candidates
+from engine import change_asset
 from planning_evidence import planning_review
 from review_workflow import reference_review, expert_review, AXES
 import os
@@ -38,7 +39,7 @@ _layout_cache:dict|None=None
 _concept_cache:dict|None=None
 _general_cache:dict|None=None
 _cad_cache:dict|None=None
-app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.8.2",docs_url="/api/docs",redoc_url=None)
+app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.9.1",docs_url="/api/docs",redoc_url=None)
 
 class MoveRequest(BaseModel):
     asset_id:str
@@ -200,7 +201,7 @@ def _layouts():
 
 @app.get('/api/capabilities')
 def capabilities():
-    return {'version':'0.8.2','ai_api_configured':bool(os.environ.get('OPENAI_API_KEY')),
+    return {'version':'0.9.1','ai_api_configured':bool(os.environ.get('OPENAI_API_KEY')),
       'ai_model':os.environ.get('EXHIBIT_OS_AI_MODEL','gpt-4.1-mini'),
       'external_ai_only_after_user_action':True,
       'private_data_notice':'Explicit AI calls send summarized project data and optional image to OpenAI API.'}
@@ -369,10 +370,29 @@ class ExpertReviewRequest(BaseModel):
     rationales:dict
     next_action:str
 
+class CandidateAssetMove(BaseModel):
+    source_revision:int
+    asset_id:str
+    x_m:float=Field(ge=-10000,le=10000,allow_inf_nan=False)
+    y_m:float=Field(ge=-10000,le=10000,allow_inf_nan=False)
+
+class CandidateUndo(BaseModel):
+    source_revision:int
+
 class GeneralApply(BaseModel):
     candidate_id:str
     source_revision:int
     reason:str='User accepted a generic layout as unapproved concept'
+
+@app.get('/general/workbench.css')
+def workbench_stylesheet():
+    return Response((BASE/'workbench_ui.css').read_text(encoding='utf-8'),
+                    media_type='text/css',headers={'Cache-Control':'no-store'})
+
+@app.get('/general/workbench.js')
+def workbench_javascript():
+    return Response((BASE/'workbench_ui.js').read_text(encoding='utf-8'),
+                    media_type='application/javascript',headers={'Cache-Control':'no-store'})
 
 @app.get('/general',response_class=HTMLResponse)
 def general_studio():
@@ -516,6 +536,59 @@ def general_expert_review(candidate_id:str,req:ExpertReviewRequest):
             raise HTTPException(422,str(exc)) from exc
         c['model']['planning_review']=planning_review(c['model'])
         return {'expert_review':entry,'planning_review':c['model']['planning_review'],
+                'approved':False,'project_modified':False}
+
+
+@app.post('/api/general/candidates/{candidate_id}/assets/move')
+def general_move_asset(candidate_id:str,req:CandidateAssetMove):
+    with LOCK:
+        if (_general_cache is None or _general_cache['source_revision']!=req.source_revision
+                or model['revision']!=req.source_revision):
+            raise HTTPException(409,'Candidate is stale; regenerate before editing')
+        c=_general_candidate(candidate_id)
+        old=c['model']
+        asset=next((a for a in old['assets'] if a['id']==req.asset_id),None)
+        if asset is None:raise HTTPException(404,'Unknown exhibit asset')
+        previous_position=asset['position']
+        if abs(req.x_m-previous_position[0])+abs(req.y_m-previous_position[1])<1e-7:
+            raise HTTPException(422,'Asset has not moved')
+        try:
+            proposed,delta=change_asset(old,req.asset_id,
+                req.x_m-previous_position[0],req.y_m-previous_position[1],
+                'User edited an unapproved candidate footprint in Spatial Workbench')
+        except ValueError as exc:
+            raise HTTPException(422,str(exc)) from exc
+        report=validate(proposed)
+        if not report['valid']:
+            raise HTTPException(422,{'code':'GEOMETRY_CONSTRAINT',
+                                     'issues':[x for x in report['issues'] if x['severity']=='error']})
+        for option in proposed.get('concept_options',[]):
+            option['source_revision']=proposed['revision']
+        if proposed.get('planning_review'):
+            proposed['planning_review']=planning_review(proposed)
+        c.setdefault('undo_stack',[]).append(old)
+        if len(c['undo_stack'])>10:c['undo_stack'].pop(0)
+        c['model']=proposed
+        c['report']=report
+        return {'moved':True,'candidate_revision':proposed['revision'],
+                'stale_outputs':delta['stale_outputs'],
+                'asset':next(a for a in proposed['assets'] if a['id']==req.asset_id),
+                'validation':report,'approved':False,'project_modified':False}
+
+
+@app.post('/api/general/candidates/{candidate_id}/undo')
+def general_undo_asset(candidate_id:str,req:CandidateUndo):
+    with LOCK:
+        if (_general_cache is None or _general_cache['source_revision']!=req.source_revision
+                or model['revision']!=req.source_revision):
+            raise HTTPException(409,'Candidate is stale; regenerate before undo')
+        c=_general_candidate(candidate_id)
+        if not c.get('undo_stack'):raise HTTPException(409,'No candidate edit to undo')
+        restored=c['undo_stack'].pop()
+        report=validate(restored)
+        if not report['valid']:raise HTTPException(422,'Previous candidate is no longer valid')
+        c['model']=restored;c['report']=report
+        return {'undone':True,'candidate_revision':restored['revision'],
                 'approved':False,'project_modified':False}
 
 
