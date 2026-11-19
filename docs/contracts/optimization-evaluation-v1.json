@@ -274,7 +274,9 @@
     "P1": {
       "decision": "trial only; not auto-promoted",
       "minimum_cases_for_decision": 3,
-      "cases_with_more_distinct_valid_or_nondominated_options_than_baseline": 2,
+      "cases_with_measureable_tradeoff_or_quality_improvement": 2,
+      "quality_evidence_rule": "For >=2 of >=3 cases: identify either a newly nondominated candidate relative to the combined baseline+PoC set with a decision-relevant metric difference >= specified epsilon, or a candidate that epsilon-dominates a baseline candidate on all comparable objectives; report regressions and objective-level trace IDs. Count-only novelty is insufficient.",
+      "baseline_full_capacity_warning": "Baseline often already has 3 of 3 distinct candidates; number of distinct options alone cannot increase under the same requested_count cap.",
       "postvalidation_hard_geometry_errors_allowed": 0,
       "latency_budget_seconds_p95_proposed": {
         "72_120_216_m2": 30,
