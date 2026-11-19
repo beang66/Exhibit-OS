@@ -20,6 +20,7 @@ from shapely.prepared import prep
 
 from engine import asset_shape, render_svg, validate
 from experience_review import evaluate_itinerary
+from ai_engine import basic_brief, normalize_brief, offline_general_concepts
 
 MAX_ZONES=25
 MAX_AREA=10000
@@ -67,6 +68,13 @@ def _bounds_site(site):
 def _normalize_program(program: dict):
     if not isinstance(program,dict):raise FeasibilityError('INVALID_PROGRAM','Expected JSON object')
     if not isinstance(program.get('site'),dict):raise FeasibilityError('INVALID_SITE','Missing site JSON')
+    if 'brief' in program:
+        if not isinstance(program['brief'],dict):
+            raise FeasibilityError('BRIEF','Brief must be an object')
+        unknown=set(program['brief'])-set(basic_brief({'site':program['site']}))
+        if unknown:raise FeasibilityError('BRIEF','Unknown brief fields: '+', '.join(sorted(unknown)))
+        try: normalize_brief(program['brief'],{'site':program['site']})
+        except ValueError as exc: raise FeasibilityError('BRIEF',str(exc)) from exc
     site,obs=_bounds_site(program['site'])
     zones=program.get('zones') or []
     if not 2<=len(zones)<=MAX_ZONES:
@@ -397,6 +405,10 @@ def generate_layout(program:dict,variant:int=0,resolution:float=.5):
     circulation,anchors=_routing(site,obstacles,[{'id':z['id'],'polygon':_coords(shapes[z['id']])} for z in zs],
                exhibits,program['site'],width,resolution)
     doc=_model_from_parts(program,shapes,exhibits,circulation,anchors,variant)
+    if 'brief' in program:
+        doc['brief']=normalize_brief(program['brief'],doc)
+        doc['concept_options']=offline_general_concepts(doc,program.get('visitor_sequence'))
+        doc['selected_concept_id']=None
     report=validate(doc)
     if report['errors']:
         raise FeasibilityError('MODEL_INVALID','Generated concept failed hard geometry validation',
@@ -448,6 +460,8 @@ def apply_generated_layout(current:dict,candidate:dict,reason:str='User selected
     """Accept unapproved generated solution; never imply certified status."""
     next_model=copy.deepcopy(candidate['model'])
     next_model['revision']=current.get('revision',1)+1
+    for option in next_model.get('concept_options',[]):
+        option['source_revision']=next_model['revision']
     for d in next_model['deliverables']:
         d['status']='stale'
         d['source_revision']=current.get('revision',1)

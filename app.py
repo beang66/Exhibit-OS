@@ -6,19 +6,22 @@ from threading import Lock
 from io import BytesIO
 from typing import Literal
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
 from engine import change_asset, impacted_outputs, load, render_svg, validate
 from dxf_io import DXFImportError, apply_site_candidate, parse_dxf_bytes
 from cad_semantics import inspect_cad_semantics, finalize_cad_semantics
+from cadcraft_bridge import installed as cadcraft_installed, make_preview, inspect_preview, open_preview
 import hashlib
+import subprocess
 from proposal import critique, proposal_markdown
 from layout_engine import generate_candidates, accept_candidate
 from ai_engine import (basic_brief, normalize_brief, offline_concepts, ai_concepts, ai_critique)
 from html_export import report_html, presentation_html
 from general_layout import generate_layouts, apply_generated_layout, FeasibilityError
+from experience_review import evaluate_itinerary
 import os
 import re
 
@@ -32,7 +35,7 @@ _layout_cache:dict|None=None
 _concept_cache:dict|None=None
 _general_cache:dict|None=None
 _cad_cache:dict|None=None
-app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.7.0",docs_url="/api/docs",redoc_url=None)
+app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.8.0",docs_url="/api/docs",redoc_url=None)
 
 class MoveRequest(BaseModel):
     asset_id:str
@@ -194,7 +197,7 @@ def _layouts():
 
 @app.get('/api/capabilities')
 def capabilities():
-    return {'version':'0.7.0','ai_api_configured':bool(os.environ.get('OPENAI_API_KEY')),
+    return {'version':'0.8.0','ai_api_configured':bool(os.environ.get('OPENAI_API_KEY')),
       'ai_model':os.environ.get('EXHIBIT_OS_AI_MODEL','gpt-4.1-mini'),
       'external_ai_only_after_user_action':True,
       'private_data_notice':'Explicit AI calls send summarized project data and optional image to OpenAI API.'}
@@ -343,6 +346,10 @@ class CadDoorReview(BaseModel):
     token:str=Field(min_length=64,max_length=64)
     accepted_door_ids:list[str]=Field(default_factory=list,max_length=100)
 
+class GeneralConceptPick(BaseModel):
+    source_revision:int
+    concept_id:str
+
 class GeneralApply(BaseModel):
     candidate_id:str
     source_revision:int
@@ -355,7 +362,8 @@ def general_studio():
 @app.get('/api/general/examples')
 def general_examples():
     return {'examples':[{'id':p.stem,'title':{'rectangle_120':'120㎡ 직사각형','lshape_216':'216㎡ L자형 + 2개 장애물',
-             'compact_72':'72㎡ 소형 전시공간'}.get(p.stem,p.stem)} for p in sorted((BASE/'examples').glob('*.json'))]}
+             'compact_72':'72㎡ 소형 전시공간',
+             'compact_72_brief':'72㎡ 브리프·컨셉 3안 검증'}.get(p.stem,p.stem)} for p in sorted((BASE/'examples').glob('*.json'))]}
 
 @app.get('/api/general/examples/{key}')
 def general_example(key:str):
@@ -404,7 +412,9 @@ def general_generate(req:GeneralGenerate):
                'errors':x['report']['errors'],'warnings':x['report']['warnings'],
                'review_items':x['report'].get('review_items',0),
                'zone_count':len(x['model']['zones']),'asset_count':len(x['model']['assets']),
-               'experience':x['experience']} for x in cands],
+               'experience':x['experience'],
+               'selected_concept_id':x['model'].get('selected_concept_id')} for x in cands],
+          'concepts':cands[0]['model'].get('concept_options',[]) if cands else [],
           'rejected':result['rejected'],'limitations':result['limitations'],'approved':False}
 
 def _general_candidate(cid):
@@ -412,6 +422,58 @@ def _general_candidate(cid):
     c=next((v for v in _general_cache['result']['candidates'] if v['id']==cid),None)
     if c is None:raise HTTPException(404,'Unknown candidate')
     return c
+
+@app.post('/api/general/candidates/{candidate_id}/concepts/select')
+def general_concept_select(candidate_id:str,req:GeneralConceptPick):
+    with LOCK:
+        if _general_cache is None or _general_cache['source_revision']!=req.source_revision:
+            raise HTTPException(409,'Candidate plans are stale; regenerate before choosing a concept')
+        c=_general_candidate(candidate_id)
+        option=next((o for o in c['model'].get('concept_options',[])
+                     if o['id']==req.concept_id),None)
+        if option is None:
+            raise HTTPException(404,'Unknown concept option for this program')
+        c['model']['selected_concept_id']=option['id']
+        journey=evaluate_itinerary(c['model'],option['sequence'])
+        c['model']['experience_review']=journey
+        c['experience']=journey
+        return {'selected_concept_id':option['id'],'experience':journey,
+                'approved':False,'project_modified':False,
+                'note':'Offline planning hypothesis selected for this preview; site geometry unchanged'}
+
+
+@app.get('/api/cadcraft/status')
+def cadcraft_status():
+    return {'installed':cadcraft_installed(),'mode':'verified_copy_only',
+            'source_files_modified':False,
+            'notice':'Generated concept previews only; CADCraft DWG/DXF write-back is not enabled'}
+
+
+@app.post('/api/general/candidates/{candidate_id}/cadcraft/open')
+def general_open_in_cadcraft(candidate_id:str,request:Request):
+    if request.headers.get('X-Exhibit-OS-Action')!='open-cadcraft':
+        raise HTTPException(403,'Explicit CADCraft open action required')
+    if len(candidate_id)!=6 or not candidate_id.startswith('GEN-') or not candidate_id[4:].isdigit():
+        raise HTTPException(400,'Invalid generated candidate identifier')
+    with LOCK:
+        c=_general_candidate(candidate_id)
+        snapshot=json.loads(json.dumps(c['model']))
+    if not cadcraft_installed():
+        raise HTTPException(503,'CADCraft desktop/CLI is not installed on this computer')
+    digest=hashlib.sha256(json.dumps(snapshot,sort_keys=True).encode()).hexdigest()[:12]
+    path=STORE/'cadcraft_exports'/f'{candidate_id}-{digest}.dxf'
+    try:
+        if not path.exists():
+            make_preview(snapshot,path)
+        evidence=inspect_preview(path)
+        pid=open_preview(path)
+    except (OSError,ValueError,subprocess.SubprocessError) as exc:
+        raise HTTPException(502,f'CADCraft preview could not be verified or opened: {type(exc).__name__}') from exc
+    return {'requested':True,'approved':False,'pid':pid,
+            'preview_file':'workspace/'+path.relative_to(STORE).as_posix(),
+            'cadcraft_read':evidence,
+            'notice':'Opened a separate, unapproved concept DXF copy. Project and source CAD are unchanged.'}
+
 
 @app.get('/api/general/candidates/{candidate_id}/plan.svg')
 def general_candidate_svg(candidate_id:str):
@@ -423,6 +485,12 @@ def general_candidate_svg(candidate_id:str):
 def general_candidate_html(candidate_id:str):
     with LOCK:c=_general_candidate(candidate_id)
     return HTMLResponse(report_html(c['model']),headers={'Cache-Control':'no-store'})
+
+@app.get('/api/general/candidates/{candidate_id}/presentation.html')
+def general_candidate_presentation(candidate_id:str):
+    with LOCK:c=_general_candidate(candidate_id)
+    return HTMLResponse(presentation_html(c['model']),headers={'Cache-Control':'no-store'})
+
 
 @app.get('/api/general/candidates/{candidate_id}/data.json')
 def general_candidate_json(candidate_id:str):

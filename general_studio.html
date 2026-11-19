@@ -16,7 +16,7 @@
 <div class="metrics"><div class="metric"><span>현장 면적</span><b id="area">—</b></div><div class="metric"><span>존 수</span><b id="zones">—</b></div><div class="metric"><span>생성된 대안</span><b id="alternatives">—</b></div><div class="metric"><span>기하 오류</span><b id="errors">—</b></div></div>
 <div class="preview" id="preview"><div class="empty">왼쪽에서 공간 조건을 선택한 뒤 <b>배치 대안 생성</b>을 누르세요.<br>사각형뿐 아니라 L자형 도면, 기둥, 다른 면적과 존 개수도 시험할 수 있습니다.</div></div>
 <div class="actions" id="exportLinks"></div><div class="cards" id="candidates"></div><div class="note ok" id="resultNote">생성된 대안은 미승인 기획안입니다. 적용하기 전에는 기존 설계 모델이 변경되지 않습니다.</div></main>
-<aside class="sidebar right"><div class="sectiontop">03 / Checks & Decisions</div><h2>선택안의 근거</h2><p class="subhead">면적과 동선의 계산 결과, 제한된 검증 범위, 시공 전 미해결 항목을 구분합니다.</p><div id="experienceReview" class="note">visitor_sequence를 입력하면 관람 시퀀스의 이동 거리 비교를 보여줍니다. 짧은 동선이 곧 좋은 전시라는 뜻은 아닙니다.</div><div id="zoneList" class="minor">배치 결과가 여기에 표시됩니다.</div><hr><div class="sectiontop">REVIEW FLAGS</div><div class="check"><span class="bullet"></span><span>현장 실측·도면 단위·기둥·출입 위치는 사람이 확인</span></div><div class="check"><span class="bullet"></span><span>계산된 길은 제안 동선이며 피난·접근성 법적 승인 아님</span></div><div class="check"><span class="bullet"></span><span>장비 치수·가동 반경·하중·전원·권리는 공급사/전문가 확인</span></div><div class="check"><span class="bullet"></span><span>적합 후보를 만들 수 없으면 원인 표시 후 사용자 입력 수정</span></div><div class="footer">같은 데이터 모델에 기반한 HTML 제안서·SVG·JSON 출력을 사용합니다. PowerPoint 출력은 제공하지 않습니다.</div></aside>
+<aside class="sidebar right"><div class="sectiontop">03 / Checks & Decisions</div><h2>선택안의 근거</h2><p class="subhead">면적과 동선의 계산 결과, 제한된 검증 범위, 시공 전 미해결 항목을 구분합니다.</p><div id="conceptOptions" class="note">브리프에 goal과 audience를 입력하면 규칙 기반 컨셉 초안 3안이 표시됩니다.</div><div id="experienceReview" class="note">visitor_sequence를 입력하면 관람 시퀀스의 이동 거리 비교를 보여줍니다. 짧은 동선이 곧 좋은 전시라는 뜻은 아닙니다.</div><div id="zoneList" class="minor">배치 결과가 여기에 표시됩니다.</div><hr><div class="sectiontop">REVIEW FLAGS</div><div class="check"><span class="bullet"></span><span>현장 실측·도면 단위·기둥·출입 위치는 사람이 확인</span></div><div class="check"><span class="bullet"></span><span>계산된 길은 제안 동선이며 피난·접근성 법적 승인 아님</span></div><div class="check"><span class="bullet"></span><span>장비 치수·가동 반경·하중·전원·권리는 공급사/전문가 확인</span></div><div class="check"><span class="bullet"></span><span>적합 후보를 만들 수 없으면 원인 표시 후 사용자 입력 수정</span></div><div class="footer">같은 데이터 모델에 기반한 HTML 제안서·SVG·JSON 출력을 사용합니다. PowerPoint 출력은 제공하지 않습니다.</div></aside>
 </div></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -32,17 +32,43 @@ async function generate(){if(loading)return;busy(true);$('candidates').innerHTML
  catch(e){message(e.message,true);$('preview').innerHTML='<div class="empty">조건을 충족하는 배치를 생성하지 못했습니다. 왼쪽 JSON의 공간 경계, 요구 면적, 전시품 크기 또는 경로 폭을 조정하세요.</div>';$('zoneList').textContent='요건 완화 또는 도면 검토 필요'}finally{busy(false)}}
 function render(){if(!plan)return;const c=plan.candidates.find(x=>x.id===selected)||plan.candidates[0];selected=c.id;const image='/api/general/candidates/'+encodeURIComponent(c.id)+'/plan.svg?rev='+plan.source_revision;
  $('preview').innerHTML=`<img alt="${esc(c.label)} 공간 설계 개념 배치도" src="${image}">`;
- $('candidates').innerHTML=plan.candidates.map(x=>`<article class="candidate ${x.id===selected?'selected':''}"><img data-select="${esc(x.id)}" src="/api/general/candidates/${encodeURIComponent(x.id)}/plan.svg?rev=${plan.source_revision}" alt="${esc(x.label)}"><div class="inside"><h3>${esc(x.label)} · ${esc(x.id)}</h3><p>${x.experience?.status==="computed_proxy"?`관람 순서 이동 ${x.experience.itinerary_length_m}m · 되돌아간 구간 ${x.experience.repeated_segment_length_m}m · 거리순위 ${x.experience.journey_distance_rank}`:"관람 순서 미지정"} · 기하 오류 ${x.errors}건</p><button data-select="${esc(x.id)}">${x.id===selected?'현재 비교 중':'이 대안 살펴보기'}</button></div></article>`).join('');
+ $('candidates').innerHTML=plan.candidates.map(x=>`<article class="candidate ${x.id===selected?'selected':''}"><img data-select="${esc(x.id)}" src="/api/general/candidates/${encodeURIComponent(x.id)}/plan.svg?rev=${plan.source_revision}" alt="${esc(x.label)}"><div class="inside"><h3>${esc(x.label)} · ${esc(x.id)}</h3><p>${x.experience?.status==="computed_proxy"?`관람 순서 이동 ${x.experience.itinerary_length_m}m · 되돌아간 구간 ${x.experience.repeated_segment_length_m}m · 거리순위 ${x.experience.journey_distance_rank??'—'}`:"관람 순서 미지정"} · 기하 오류 ${x.errors}건</p><button data-select="${esc(x.id)}">${x.id===selected?'현재 비교 중':'이 대안 살펴보기'}</button></div></article>`).join('');
  document.querySelectorAll('[data-select]').forEach(el=>el.onclick=()=>{selected=el.dataset.select;render()});
  $('area').textContent=c.metrics.site_area_m2+'㎡';$('zones').textContent=c.zone_count;$('errors').textContent=c.errors;
+ const concepts=plan.concepts||[];
+ $('conceptOptions').innerHTML=concepts.length?
+ '<b>컨셉 초안 3안 · AI 생성 아님</b><p class="minor">같은 공간 배치에 대하여 경험 스토리 순서를 비교합니다. 선택은 미승인 후보에만 반영됩니다.</p>'+
+ concepts.map(o=>`<div class="zrow" style="display:block"><b>${esc(o.title)}</b><p class="tiny">${esc(o.spatial_thesis)}</p><button data-concept="${esc(o.id)}">${o.id===c.selected_concept_id?'선택된 컨셉':'이 컨셉 선택'}</button></div>`).join(''):
+ '브리프가 없거나 유효하지 않아 컨셉 초안 생성을 생략했습니다. JSON에 brief.goal과 brief.audience를 작성하세요.';
+ $('conceptOptions').querySelectorAll('[data-concept]').forEach(el=>el.onclick=()=>selectConcept(el.dataset.concept));
  $('experienceReview').innerHTML=c.experience?.status==='computed_proxy'?
  `<b>요청된 관람 순서</b>: ${esc(c.experience.sequence.join(' → '))}<br><b>예상 이동 거리</b>: ${c.experience.itinerary_length_m}m · 직선거리 하한 ${c.experience.straight_line_lower_bound_m}m · 되돌아가는 구간 ${c.experience.repeated_segment_length_m}m (${c.experience.repeated_travel_pct}%)<br><span class='minor'>존별 출입지점 기준 격자 경로 계산치입니다. 체류·감성·시야·피난·접근성 품질은 검증하지 않습니다.</span>`:
  '방문 순서가 지정되지 않아 경험 기반 거리 비교는 수행하지 않았습니다. JSON에 visitor_sequence를 명시하세요.';
  $('zoneList').innerHTML=`<div class="note ok">총면적 ${c.metrics.site_area_m2}㎡, 실제 가용면적 ${c.metrics.net_site_area_m2}㎡, 장애물 면적 ${c.metrics.obstacle_area_m2}㎡, 경로 총길이 ${c.metrics.route_length_m}m</div>`+
  Object.entries(c.metrics).filter(([key,value])=>typeof value==='object'&&value.gross_area_m2!==undefined).map(([key,value])=>`<div class="zrow"><b>${esc(key)}</b><span>총 ${value.gross_area_m2}㎡ / 가용 ${value.net_area_m2}㎡<br><span class="tiny">최소 가용 ${value.minimum_net_m2}㎡</span></span><span>✓</span></div>`).join('');
  const prefix='/api/general/candidates/'+encodeURIComponent(c.id);
- $('exportLinks').innerHTML=`<a class="btn" target="_blank" rel="noopener" href="${prefix}/proposal.html">HTML 제안서 보기</a><a class="btn" target="_blank" rel="noopener" href="${prefix}/data.json">공간 모델 JSON</a><a class="btn" target="_blank" rel="noopener" href="${prefix}/plan.svg">SVG 배치도</a><button class="primary" id="applyChoice">선택안 새 Revision으로 반영</button>`;
+ $('exportLinks').innerHTML=`<a class="btn" target="_blank" rel="noopener" href="${prefix}/proposal.html">HTML 제안서 보기</a><a class="btn" target="_blank" rel="noopener" href="${prefix}/presentation.html">HTML 발표자료</a><a class="btn" target="_blank" rel="noopener" href="${prefix}/data.json">공간 모델 JSON</a><a class="btn" target="_blank" rel="noopener" href="${prefix}/plan.svg">SVG 배치도</a><button id="cadcraftOpen">CADCraft에서 검토용 DXF 열기</button><button class="primary" id="applyChoice">선택안 새 Revision으로 반영</button>`;
  $('applyChoice').onclick=applyChoice;
+ $('cadcraftOpen').onclick=openInCadcraft;
+}
+async function selectConcept(conceptId){
+ if(!plan||!selected)return;
+ try{
+  const url='/api/general/candidates/'+encodeURIComponent(selected)+'/concepts/select';
+  const o=await call(url,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({concept_id:conceptId,source_revision:plan.source_revision})});
+  const c=plan.candidates.find(x=>x.id===selected);
+  c.selected_concept_id=o.selected_concept_id;c.experience=o.experience;
+  render();message('선택한 규칙 기반 컨셉을 미승인 후보에 반영했습니다. 프로젝트 원본은 변경되지 않았습니다.');
+ }catch(e){message(e.message,true)}
+}
+async function openInCadcraft(){
+ if(!plan||!selected)return;
+ try{
+  const url='/api/general/candidates/'+encodeURIComponent(selected)+'/cadcraft/open';
+  const result=await call(url,{method:'POST',headers:{'X-Exhibit-OS-Action':'open-cadcraft'}});
+  message('CADCraft에 미승인 검토용 DXF 열기 요청을 보냈습니다. 원본 파일과 현 프로젝트는 수정하지 않았습니다. 파일: '+result.preview_file);
+ }catch(e){message('CADCraft 연결 실패: '+e.message,true)}
 }
 async function applyChoice(){if(!plan)return;if(!confirm(`${selected}을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.`))return;
  try{const o=await call('/api/general/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({candidate_id:selected,source_revision:plan.source_revision})});message(`적용됨: Revision ${o.revision}, 기하 오류 ${o.report.errors}건. 전문가 승인 전입니다.`);$('exportLinks').innerHTML='<a class="btn primary" target="_blank" href="/api/proposal.html">반영된 HTML 제안서 열기</a><a class="btn" target="_blank" href="/api/presentation.html">HTML 발표자료 보기</a><a class="btn" href="/">편집 Studio 이동</a>';plan=null;}

@@ -178,3 +178,33 @@ def ai_critique(model:dict,image_bytes:bytes|None=None,image_type:str|None=None)
     return {'type':'ai_opinion_not_certification','source_revision':model['revision'],
       'provider_model':os.environ.get('EXHIBIT_OS_AI_MODEL','gpt-4.1-mini'),
       'visual_input':bool(image_bytes),'findings':output,'human_approval':'pending'}
+
+
+def offline_general_concepts(model: dict, requested_sequence: list[str] | None = None) -> list[dict]:
+    """Three explicitly non-AI planning hypotheses from this site's real zone IDs."""
+    brief = model.get("brief") or {}
+    if not brief.get("goal") or not brief.get("audience"):
+        return []
+    zones = model["zones"]
+    ids = [z["id"] for z in zones]
+    base = [z for z in (requested_sequence or []) if z in ids]
+    base += [z for z in ids if z not in base]
+    hero = max(zones, key=lambda z: z["intended_area_m2"])["id"]
+    emphasis = [base[0], hero] + [z for z in base if z not in (base[0], hero)]
+    finale = [base[0]] + list(reversed(base[1:]))
+    alternatives = [
+        ("CON-FLOW", "메시지 흐름 중심", base, base[len(base)//2],
+         "입력한 관람 흐름에 따라 설명과 경험을 순서대로 제시하는 초안"),
+        ("CON-HERO", "대표 체험 중심", list(dict.fromkeys(emphasis)), hero,
+         f"{hero}의 핵심 장면을 초반에 배치하는 전시 경험 가설"),
+        ("CON-RECALL", "기억에 남는 결말 중심", finale, finale[-1],
+         "입장 후 경험을 연결하고 마지막 존에서 핵심 메시지를 재확인하는 초안"),
+    ]
+    return [
+        {"id": key, "title": title, "tagline": "규칙 기반 기획 가설 · 기획자 검토 필요",
+         "hero_zone_id": peak, "sequence": order, "spatial_thesis": idea,
+         "production_caveat": "현장·브랜드 권리·시야·체류·피난 기준은 별도 검증",
+         "impact_hypothesis": "관람객의 이해 및 행동 변화를 실제 테스트로 검증해야 함",
+         "source_revision": model["revision"], "generator": "offline_general_templates_not_ai"}
+        for key, title, order, peak, idea in alternatives
+    ]

@@ -1,5 +1,15 @@
 # Exhibit OS Spatial Studio — Release Notes
 
+## v0.8.0 · 2026-11-19 · Ponytail / CADCraft / 범용 오프라인 기획 연결
+
+- 공식 `DietrichGebert/ponytail` 스킬을 프로젝트 `.agents/skills/ponytail/SKILL.md`에 설치하고 `AGENTS.md` 개발 원칙에 연결. 기존 코드 재사용, 최소 수정, 오류·데이터 보호, 변경 경로별 테스트 기준 명시.
+- 설치된 CADCraft 0.20.1(`cadcraft.exe`/`cadcraft-cli.exe`)을 확인하고 CLI `info`·`roundtrip`을 합성 DXF에 실제 실행. DXF→DXF 197건 누락, 17건 변경(주로 헤더/핸들); DXF→DWG 104건 누락, 10건 추가, 65건 변경. 주요 SITE/WALL/COLUMN/DOOR_OPENING 기하 추출 결과는 일치했지만 자동 원본 덮어쓰기 금지.
+- `cadcraft_bridge.py`: 기존 공간 모델에서 m 단위/7개 레이어의 개념 DXF를 검증·생성하고 CADCraft CLI로 필수 레이어·엔티티를 재검증. 원본 CAD 및 현재 기획 원본은 수정하지 않음.
+- `/api/cadcraft/status`, 명시적 버튼 헤더가 필요한 `POST /api/general/candidates/{id}/cadcraft/open` 및 UI 버튼. 미승인 후보를 로컬 검토용 별도 DXF로 생성한 후 CADCraft GUI에서 열기 요청.
+- 기존 CASE-001용 고정 오프라인 템플릿과 별도로 `offline_general_concepts`를 추가. 입력 브리프·실제 존 ID를 기반으로 3개 **규칙 기반 기획 가설(비 AI)** 생성, UI에서 선택하면 해당 미승인 후보의 경험 시퀀스·HTML 기획서·HTML 발표자료에 반영. 사용자 프로젝트 저장은 승인한 Revision에서만.
+- 합성 검증용 `examples/compact_72_brief.json` 추가. 알 수 없는 brief 필드는 오류 반환. 신규 CADCraft·범용 컨셉 테스트 작성.
+- 이 단계에서 실제 DWG/DXF 왕복 **재편집·자동 재수입/MCP 에이전트 권한 부여는 구현하지 않음**. CADCraft GUI를 통한 육안 확인과 복사본 기반 인터페이스까지만.
+
 ## v0.7.0 · 2026-11-19 · CAD semantic geometry review (Windows 로컬 설치본)
 
 - `cad_semantics.py` 신규: DXF의 닫힌 `WALL`/`COLUMN`/`DOOR_OPENING` 2D 폴리곤 인식. 모든 벽은 처음에 차단 상태.

@@ -1,8 +1,20 @@
-# Exhibit OS · Spatial Studio v0.7 — CAD 벽·개구부 검토 + 공간 배치 + 관람 시퀀스
+# Exhibit OS · Spatial Studio v0.8 — CADCraft 연동 + 범용 브랜드 브리프·컨셉 초안
 
 **기하 데이터가 원본인 AI 전시 기획안 생성 프로그램의 로컬 프로토타입**입니다. 이전 v0.4의 고정 300㎡/11존 시나리오에 의존하지 않고, 새로운 공간 외곽선과 출입구·장애물·존 목표 면적·전시품 크기를 입력하면 **존 다각형을 새로 생성하고, 객체를 배치하고, 동선을 탐색**합니다. 결과를 시각적으로 검토하고 승인 전 대안으로 저장합니다.
 
 > **CONCEPT ONLY · NOT FOR CONSTRUCTION.** 자동 통과한 기하 계산은 실측, 법규, 피난, 접근성, 하중, 소방, 실제 로봇 운용이나 시공 가능성을 뜻하지 않습니다. 실제 브랜드·기기·제작비·이미지 권리는 별도 확인이 필요합니다.
+
+## v0.8 · Ponytail 기반 개발 / CADCraft 연결 / 범용 브랜드 브리프
+
+- **현재 실행:** 사용자 Windows PC `C:\myproject\Exhibit-OS-Spatial-Studio`; `start_windows.bat` 후 `http://127.0.0.1:8765/general`.
+- **Ponytail:** 정식 GitHub 저장소 `DietrichGebert/ponytail`의 `SKILL.md`를 `.agents/skills/ponytail/SKILL.md`에 프로젝트 스코프로 설치. `AGENTS.md`가 읽기→기존 코드 재사용→최소 수정→테스트 원칙을 상시 참조합니다.
+- **CADCraft 연결:** 실제 설치 `C:\Program Files\ArtCraft\CADCraft\cadcraft.exe` 및 `cadcraft-cli.exe`(v0.20.1) 확인. 범용 설계 화면에서 대안을 생성 후 **CADCraft에서 검토용 DXF 열기** 버튼을 클릭하면 원본 프로젝트와 별개인 `workspace/cadcraft_exports/GEN-XX-<hash>.dxf`를 만듭니다. 먼저 CADCraft CLI `info`에서 도면·핵심 레이어를 검증한 뒤 GUI에 전달합니다.
+- DXF 미리보기에는 SITE_BOUNDARY, OBSTACLE, EXHIBIT_ZONE, EXHIBIT_ASSET, EXHIBIT_ROUTE, ENTRANCE, EXIT 레이어가 기록되며 단위는 m입니다. **CADCraft의 편집·저장 결과를 Exhibit OS에 자동 재반영하지 않습니다.** 가져오기 전에는 기존 v0.7 도면 검토 및 승인 절차를 사용하세요.
+- **중요 무결성 실험:** v0.20.1의 합성 DXF 왕복에서 DXF→DXF 197건 누락·17건 변경, DXF→DWG 104건 누락·10건 추가·65건 변경이 보고되었습니다(주로 DXF 헤더·핸들 등). 핵심 SITE/WALL/COLUMN/DOOR_OPENING의 합성 기하는 별도 비교에서 일치했지만, **실제 도면의 무손실 변환을 보장하지 않습니다.** 따라서 DWG/DXF 자동 덮어쓰기 비활성화.
+- **범용 기획 흐름:** `examples/compact_72_brief.json`(합성 72㎡/가상 브랜드·관람객·전시 목표)을 왼쪽에서 선택하여 대안을 생성하면 임의의 존 ID에서 *규칙 기반* 컨셉 3안을 만들고, 기획자가 한 컨셉을 선택해 관람 순서 대리 지표와 HTML 기획서·HTML 발표자료를 확인할 수 있습니다. 이것은 **생성형 AI·전문가 기획/감성 평가가 아닙니다**.
+- 브리프는 `brief.goal` 및 `brief.audience`가 필수이며 지원하지 않는 필드는 조용히 버리지 않고 오류로 돌려줍니다. 컨셉 선택은 미승인 후보에만 반영되며, 프로젝트 영속 저장은 기존의 **선택안 새 Revision으로 반영** 절차를 거쳐야 합니다.
+- **미검증:** 실제 고객 DWG 왕복, CADCraft GUI에서 편집한 도면의 재수입·의미 보존, 실제 관람객 경험/시야·현장·법규·시공성, 외부 AI 컨셉·크리틱 품질.
+- 자동 테스트: `.venv\Scripts\python.exe -m pytest -q`. 설치·배포·코드 버전 관리는 원본이 있는 로컬 Git에서 수행.
 
 ## v0.7 · CAD 벽과 개구부를 검토한 뒤 배치에 반영
 
