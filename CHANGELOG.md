@@ -1,5 +1,14 @@
 # Exhibit OS Spatial Studio — Release Notes
 
+## v0.8.1 · 2026-11-19 · Evidence-aware planning review
+
+- `planning_evidence.py`: 최대 30개 레퍼런스의 필수 ID·출처·관찰·관련 존·안전한 HTTPS 링크를 검사하고 **항상 user_supplied_unverified**로 저장. 잘못된/중복/모르는 존 레퍼런스 거부.
+- 공간 JSON 스키마 v0.8.1: `reference_evidence`, `planning_review` 선택 필드 추가(이전 스키마 버전 허용).
+- 컨셉 선택 API에서 실제 `scenes.order`와 기획 시퀀스를 동기화한 뒤 경로·반복 통행 및 근거 관련 크리틱 갱신. 입력 자료와 계획은 같은 후보 Revision에 묶이고 명시적 프로젝트 반영 전까지 원본 미변경.
+- 범용 Studio 우측 기획 리뷰 패널, 컨셉별 관련 레퍼런스 ID 표시. HTML 기획서·발표자료에 출처 미검증 경고와 스토리·근거·크리틱 반영.
+- 합성 레퍼런스 포함 72㎡ 테스트 예제 및 회귀 테스트 추가. 타인 자료·실측 도면·외부 LLM 검증 미실시.
+- **Ponytail 적용:** 기존 레퍼런스/공간 모델/HTML 생성기를 재사용하며 별도 조사 DB, 새로운 UI 프레임워크, 외부 API 호출을 추가하지 않음.
+
 ## v0.8.0 · 2026-11-19 · Ponytail / CADCraft / 범용 오프라인 기획 연결
 
 - 공식 `DietrichGebert/ponytail` 스킬을 프로젝트 `.agents/skills/ponytail/SKILL.md`에 설치하고 `AGENTS.md` 개발 원칙에 연결. 기존 코드 재사용, 최소 수정, 오류·데이터 보호, 변경 경로별 테스트 기준 명시.

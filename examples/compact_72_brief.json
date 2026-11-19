@@ -117,5 +117,23 @@
     "constraints": "모든 현장 조건은 합성 데이터; 브랜드·장비·저작권 확인 필요",
     "budget": "미정",
     "schedule": "미정"
-  }
+  },
+  "references": [
+    {
+      "id": "REF-INTRO",
+      "title": "Synthetic introduction precedent",
+      "source": "FICTIONAL prototype observation (not external research)",
+      "observation": "Example hypothesis: an introductory zone helps visitors orient to the exhibit",
+      "zone_id": "Z1",
+      "source_url": ""
+    },
+    {
+      "id": "REF-TECH",
+      "title": "Synthetic technology display precedent",
+      "source": "FICTIONAL concept note (not an approved technical case)",
+      "observation": "Example hypothesis: a concise demonstration can support comprehension",
+      "zone_id": "Z2",
+      "source_url": ""
+    }
+  ]
 }

@@ -21,6 +21,7 @@ from shapely.prepared import prep
 from engine import asset_shape, render_svg, validate
 from experience_review import evaluate_itinerary
 from ai_engine import basic_brief, normalize_brief, offline_general_concepts
+from planning_evidence import normalize_references, planning_review
 
 MAX_ZONES=25
 MAX_AREA=10000
@@ -75,6 +76,8 @@ def _normalize_program(program: dict):
         if unknown:raise FeasibilityError('BRIEF','Unknown brief fields: '+', '.join(sorted(unknown)))
         try: normalize_brief(program['brief'],{'site':program['site']})
         except ValueError as exc: raise FeasibilityError('BRIEF',str(exc)) from exc
+    if 'references' in program and 'brief' not in program:
+        raise FeasibilityError('REFERENCES','A source list requires a project brief')
     site,obs=_bounds_site(program['site'])
     zones=program.get('zones') or []
     if not 2<=len(zones)<=MAX_ZONES:
@@ -91,6 +94,8 @@ def _normalize_program(program: dict):
         minima.append(m);targets.append(a)
     # Explicit must-touch constraints: absence or invalid references must not be ignored.
     known=set(ids)
+    try: normalize_references(program.get('references'),known)
+    except ValueError as exc:raise FeasibilityError('REFERENCES',str(exc)) from exc
     seq=program.get('visitor_sequence')
     if seq is not None:
         if (not isinstance(seq,list) or len(seq)<2 or len(seq)>len(ids)
@@ -359,7 +364,7 @@ def _model_from_parts(program,shapes,assets,circulation,anchors,variant:int):
            'source_revision':1,'status':'draft'},
         {'id':did,'label':'proposal.html','depends_on':[site['id']]+names+[s['id'] for s in ss]+[a['id'] for a in assets],
            'source_revision':1,'status':'draft'}]
-    return {'schema_version':'0.6.0','project_id':program.get('project_id','PJT-GENERAL'),
+    return {'schema_version':'0.8.1','project_id':program.get('project_id','PJT-GENERAL'),
       'case_id':program.get('case_id','CASE-GENERAL'),'revision':1,'lifecycle':'concept_unapproved',
       'geometry_unit':'m','coordinate_system':'local_xy_m_z_up',
       'source_data':{'notion_db':'','record_count':len(zs),'verified_fields':[],
@@ -407,6 +412,7 @@ def generate_layout(program:dict,variant:int=0,resolution:float=.5):
     doc=_model_from_parts(program,shapes,exhibits,circulation,anchors,variant)
     if 'brief' in program:
         doc['brief']=normalize_brief(program['brief'],doc)
+        doc['reference_evidence']=normalize_references(program.get('references'),{z['id'] for z in doc['zones']})
         doc['concept_options']=offline_general_concepts(doc,program.get('visitor_sequence'))
         doc['selected_concept_id']=None
     report=validate(doc)
@@ -439,6 +445,8 @@ def generate_layouts(program:dict,count:int=3,resolution:float=.5):
             signatures.add(signature)
             r['experience']=evaluate_itinerary(r['model'],program.get('visitor_sequence'))
             r['model']['experience_review']=copy.deepcopy(r['experience'])
+            if 'brief' in r['model']:
+                r['model']['planning_review']=planning_review(r['model'])
             results.append(r)
         except FeasibilityError as exc:
             rejected.append(exc.as_dict()|{'variant':variant})
@@ -462,6 +470,8 @@ def apply_generated_layout(current:dict,candidate:dict,reason:str='User selected
     next_model['revision']=current.get('revision',1)+1
     for option in next_model.get('concept_options',[]):
         option['source_revision']=next_model['revision']
+    if next_model.get('planning_review'):
+        next_model['planning_review']=planning_review(next_model)
     for d in next_model['deliverables']:
         d['status']='stale'
         d['source_revision']=current.get('revision',1)

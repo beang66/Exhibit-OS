@@ -205,6 +205,9 @@ def offline_general_concepts(model: dict, requested_sequence: list[str] | None =
          "hero_zone_id": peak, "sequence": order, "spatial_thesis": idea,
          "production_caveat": "현장·브랜드 권리·시야·체류·피난 기준은 별도 검증",
          "impact_hypothesis": "관람객의 이해 및 행동 변화를 실제 테스트로 검증해야 함",
-         "source_revision": model["revision"], "generator": "offline_general_templates_not_ai"}
+         "source_revision": model["revision"], "generator": "offline_general_templates_not_ai",
+         "reference_ids": [r["id"] for r in model.get("reference_evidence", [])
+                           if r["zone_id"] in ("", peak)],
+         "brief_goal": brief["goal"], "audience": brief["audience"]}
         for key, title, order, peak, idea in alternatives
     ]

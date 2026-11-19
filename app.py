@@ -22,6 +22,7 @@ from ai_engine import (basic_brief, normalize_brief, offline_concepts, ai_concep
 from html_export import report_html, presentation_html
 from general_layout import generate_layouts, apply_generated_layout, FeasibilityError
 from experience_review import evaluate_itinerary
+from planning_evidence import planning_review
 import os
 import re
 
@@ -35,7 +36,7 @@ _layout_cache:dict|None=None
 _concept_cache:dict|None=None
 _general_cache:dict|None=None
 _cad_cache:dict|None=None
-app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.8.0",docs_url="/api/docs",redoc_url=None)
+app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.8.1",docs_url="/api/docs",redoc_url=None)
 
 class MoveRequest(BaseModel):
     asset_id:str
@@ -197,7 +198,7 @@ def _layouts():
 
 @app.get('/api/capabilities')
 def capabilities():
-    return {'version':'0.8.0','ai_api_configured':bool(os.environ.get('OPENAI_API_KEY')),
+    return {'version':'0.8.1','ai_api_configured':bool(os.environ.get('OPENAI_API_KEY')),
       'ai_model':os.environ.get('EXHIBIT_OS_AI_MODEL','gpt-4.1-mini'),
       'external_ai_only_after_user_action':True,
       'private_data_notice':'Explicit AI calls send summarized project data and optional image to OpenAI API.'}
@@ -413,7 +414,9 @@ def general_generate(req:GeneralGenerate):
                'review_items':x['report'].get('review_items',0),
                'zone_count':len(x['model']['zones']),'asset_count':len(x['model']['assets']),
                'experience':x['experience'],
-               'selected_concept_id':x['model'].get('selected_concept_id')} for x in cands],
+               'selected_concept_id':x['model'].get('selected_concept_id'),
+               'concepts':x['model'].get('concept_options',[]),
+               'planning_review':x['model'].get('planning_review')} for x in cands],
           'concepts':cands[0]['model'].get('concept_options',[]) if cands else [],
           'rejected':result['rejected'],'limitations':result['limitations'],'approved':False}
 
@@ -426,7 +429,8 @@ def _general_candidate(cid):
 @app.post('/api/general/candidates/{candidate_id}/concepts/select')
 def general_concept_select(candidate_id:str,req:GeneralConceptPick):
     with LOCK:
-        if _general_cache is None or _general_cache['source_revision']!=req.source_revision:
+        if (_general_cache is None or _general_cache['source_revision']!=req.source_revision
+                or model['revision']!=req.source_revision):
             raise HTTPException(409,'Candidate plans are stale; regenerate before choosing a concept')
         c=_general_candidate(candidate_id)
         option=next((o for o in c['model'].get('concept_options',[])
@@ -434,10 +438,15 @@ def general_concept_select(candidate_id:str,req:GeneralConceptPick):
         if option is None:
             raise HTTPException(404,'Unknown concept option for this program')
         c['model']['selected_concept_id']=option['id']
+        sequence_index={zone_id:i+1 for i,zone_id in enumerate(option['sequence'])}
+        for scene in c['model']['scenes']:
+            scene['order']=sequence_index[scene['zone_id']]
         journey=evaluate_itinerary(c['model'],option['sequence'])
         c['model']['experience_review']=journey
         c['experience']=journey
+        c['model']['planning_review']=planning_review(c['model'])
         return {'selected_concept_id':option['id'],'experience':journey,
+                'planning_review':c['model']['planning_review'],
                 'approved':False,'project_modified':False,
                 'note':'Offline planning hypothesis selected for this preview; site geometry unchanged'}
 
