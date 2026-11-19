@@ -19,10 +19,14 @@ function createPanel(kind,parent,id){
 function setupWorkbench(){
  const area=document.querySelector('main.workspace'),inspector=document.querySelector('.sidebar.right');
  for(const key of Object.keys(stageLabels))views[key]=createPanel('workbench',area,'view-'+key);
- views.dashboard.innerHTML='<div class="workbench-panel" id="overviewSummary">프로젝트 입력을 불러오는 중입니다.</div>'+
- '<div class="workbench-panel"><h3>설계 워크플로</h3>'+
- ['Brief · 제약과 근거','Concept · 전략·스토리 가설','Spatial · 배치와 2D 모델','Critique · 검증·결정 근거','Deliverables · HTML 기획 산출'].map(s=>
- '<div class="workflow-step">'+esc(s)+'</div>').join('')+'</div>';
+ views.dashboard.innerHTML='<div class="overview-lead" id="overviewSummary">프로젝트 입력을 불러오는 중입니다.</div>'+
+ '<div class="overview-section-head"><div><span class="eyebrow-line">WORKSPACE</span><h3>어디에서 이어서 작업할까요?</h3></div><span class="minor">단계를 자유롭게 오갈 수 있습니다</span></div>'+
+ '<div class="overview-actions">'+
+ '<button type="button" data-overview-go="brief"><span class="step-no">01 / DEFINE</span><strong>브리프 정리</strong><small>목적·관람객·근거·제약 조건 편집</small><span class="step-arrow">↗</span></button>'+
+ '<button type="button" data-overview-go="concept"><span class="step-no">02 / EXPLORE</span><strong>컨셉 비교</strong><small>서사와 경험 방향 3안 검토</small><span class="step-arrow">↗</span></button>'+
+ '<button type="button" data-overview-go="spatial"><span class="step-no">03 / DESIGN</span><strong>공간 배치</strong><small>2D 캔버스·대안·객체 수정</small><span class="step-arrow">↗</span></button>'+
+ '</div><div class="overview-bottom"><p><b>04 Critique</b>는 오류와 근거 검토, <b>05 Deliverables</b>는 동일 Revision의 HTML 산출물 확인입니다.</p><p>현장·권리·안전 전문 검토 및 사용자 승인은 별도 과정입니다.</p></div>';
+ views.dashboard.addEventListener('click',event=>{const target=event.target.closest('[data-overview-go]');if(target)showWorkbench(target.dataset.overviewGo)});
  views.brief.innerHTML='<div class="workbench-panel"><h3>브랜드 브리프</h3>'+
  '<p class="workbench-description">이 입력은 왼쪽 JSON과 연결됩니다. 아직 브리프가 없는 공간 예제에도 추가할 수 있습니다.</p>'+
  '<div class="workbench-field"><label for="briefBrand">브랜드</label><input class="input" id="briefBrand" maxlength="100"></div>'+
@@ -90,7 +94,7 @@ function setupWorkbench(){
  $('editAssetId').onchange=()=>selectWorkbenchAsset($('editAssetId').value);
  $('moveAsset').onclick=submitAssetEdit;
  $('undoAsset').onclick=undoCandidateEdit;
- showWorkbench('brief');showInspector('evidence');refreshWorkbench();
+ showWorkbench('dashboard');showInspector('revision');refreshWorkbench();
 }
 function showWorkbench(name){
  if(!views[name])return;
@@ -101,6 +105,7 @@ function showWorkbench(name){
   btn.tabIndex=btn.dataset.stage===name?0:-1;
  });
  const [title,description]=stageLabels[name];
+ document.body.dataset.stage=name;
  const area=document.querySelector('main.workspace');
  area.querySelector('.sectiontop').textContent='EXHIBIT OS / '+title.toUpperCase();
  area.querySelector('h2').textContent=title;
@@ -112,6 +117,10 @@ function showInspector(name){
  if(!inspectors[name])return;
  inspectorStage=name;
  for(const [key,el] of Object.entries(inspectors))el.hidden=key!==name;
+ const headers={properties:['OBJECT / GEOMETRY','선택 객체'],evidence:['EVIDENCE / SOURCES','근거 검토'],review:['HUMAN / BX REVIEW','기획자 평가'],revision:['SOURCE / REVISION','버전 및 승인 상태']};
+ const aside=document.querySelector('.sidebar.right');
+ aside.querySelector('.sectiontop').textContent=headers[name][0];
+ aside.querySelector('h2').textContent=headers[name][1];
  document.querySelectorAll('.inspector-nav button').forEach(btn=>{
   btn.setAttribute('aria-selected',String(btn.dataset.inspector===name));
   btn.tabIndex=btn.dataset.inspector===name?0:-1;
@@ -202,10 +211,14 @@ async function refreshWorkbench(){
   $('briefRefs').innerHTML='<h3>근거와 공간 조건</h3><p>출처 '+esc((program.references||[]).length)+'건 · 존 '+esc((program.zones||[]).length)+
     '개 · 전시품 '+esc((program.assets||[]).length)+'개</p>'+
     '<p class="minor">참고자료는 사용자 제공 정보입니다. 사실 및 이용권은 별도로 확인해야 합니다. 세부 좌표·출처는 왼쪽 JSON에서 수정하세요.</p>';
-  $('overviewSummary').innerHTML='<h3>'+esc(program.project_id||'Exhibit Project')+'</h3>'+
-   '<p>입력 존 '+esc((program.zones||[]).length)+'개 · 후보 '+esc(plan?.valid_count||0)+'개</p>'+
-   '<p>프로젝트 원본 Revision '+esc(plan?.source_revision??'확인 전')+
-   ' · 후보 승인 전</p><p class="minor">현장·권리·법규 및 실제 BX 사용성 검증은 완료되지 않았습니다.</p>';
+  $('overviewSummary').innerHTML='<span class="eyebrow-line">ACTIVE / EXHIBITION PROJECT</span>'+
+   '<div class="overview-lead-main"><div><h3>'+esc(program.project_id||'Exhibit Project')+'</h3>'+
+   '<p>브리프에서 공간·근거·기획 산출물까지, 하나의 Revision으로 연결합니다.</p></div>'+
+   '<span class="draft-badge">● 미승인 기획안</span></div>'+
+   '<div class="overview-data"><div><small>PROGRAM ZONES</small><strong>'+esc((program.zones||[]).length)+'</strong><span>입력된 존</span></div>'+
+   '<div><small>ALTERNATIVES</small><strong>'+esc(plan?.valid_count||0)+'</strong><span>생성된 후보</span></div>'+
+   '<div><small>SOURCE REVISION</small><strong>'+esc(plan?.source_revision??'—')+'</strong><span>현재 입력 기준</span></div></div>'+
+   '<p class="overview-disclaimer">샘플 또는 사용자 입력 기반의 개념 설계입니다. 실제 현장·권리·법규 확인 여부를 자동으로 보증하지 않습니다.</p>';
   $('deliverSummary').textContent=plan?'선택 후보 '+selected+' · 원본 프로젝트 Revision '+
     plan.source_revision+' · HTML/SVG/JSON 산출. 후보는 미승인 상태입니다.':'대안을 생성하면 여기에서 산출물을 확인할 수 있습니다.';
   $('revisionInspector').innerHTML='프로젝트 원본 Revision: <b>'+esc(plan?.source_revision??'—')+
