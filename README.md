@@ -1,5 +1,7 @@
 # Exhibit OS · Spatial Studio v0.8.2 — 브랜드 근거·BX 전문가 검토
 
+> **v0.9는 설계만 완료, 미구현:** [설명 가능한 최적화 ADR-004](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [평가 계약 JSON](docs/contracts/optimization-evaluation-v1.json) · [벤치마크 프로토콜](docs/benchmarks/optimization-benchmark-v1.md). NetworkX·OR-Tools는 설치/실행하지 않았고 v0.8.2가 현재 실행 버전입니다.
+
 **기하 데이터가 원본인 AI 전시 기획안 생성 프로그램의 로컬 프로토타입**입니다. 이전 v0.4의 고정 300㎡/11존 시나리오에 의존하지 않고, 새로운 공간 외곽선과 출입구·장애물·존 목표 면적·전시품 크기를 입력하면 **존 다각형을 새로 생성하고, 객체를 배치하고, 동선을 탐색**합니다. 결과를 시각적으로 검토하고 승인 전 대안으로 저장합니다.
 
 > **CONCEPT ONLY · NOT FOR CONSTRUCTION.** 자동 통과한 기하 계산은 실측, 법규, 피난, 접근성, 하중, 소방, 실제 로봇 운용이나 시공 가능성을 뜻하지 않습니다. 실제 브랜드·기기·제작비·이미지 권리는 별도 확인이 필요합니다.

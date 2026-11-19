@@ -1,0 +1,294 @@
+{
+  "contract_id": "exhibit-os.optimization-evaluation.v1",
+  "document_role": "machine_readable_design_contract_not_executable_implementation",
+  "status": "proposed_not_implemented",
+  "date": "2026-11-19",
+  "source_benchmark_page": "https://app.notion.com/p/41d95143816a8191a332f6872de21af1",
+  "spatial_model_schema": "0.8.2",
+  "original_project_policy": "immutable_input_and_explicit_human_revision_commit",
+  "unit_policy": {
+    "length": "m",
+    "area": "m2",
+    "geometry_crs": "local_xy_m_z_up",
+    "cp_sat_integer_scale": "candidate centimetre grid only; exact Shapely postvalidation"
+  },
+  "required_input_fields": [
+    "case_id",
+    "project_id",
+    "revision",
+    "source_sha256",
+    "site",
+    "zones",
+    "assets",
+    "constraints",
+    "scenario_id"
+  ],
+  "conditional_input_fields": {
+    "visitor_sequence": "required for itinerary metrics; otherwise not_evaluated",
+    "brand_goal": "context and BX human judgment only; never automated aesthetic score",
+    "source_evidence": "retain user_supplied_unverified status until a real review"
+  },
+  "method_registry": [
+    {
+      "id": "baseline_v082",
+      "dependency": "Shapely plus existing geometry and route engine",
+      "stage": "P0",
+      "state": "implemented"
+    },
+    {
+      "id": "networkx_shadow",
+      "dependency": "NetworkX",
+      "stage": "P0",
+      "state": "proposed_if_reproducible_gap_or_maintenance_gain"
+    },
+    {
+      "id": "ortools_discrete_poc",
+      "dependency": "Google OR-Tools CP-SAT",
+      "stage": "P1",
+      "state": "proposed_not_installed"
+    }
+  ],
+  "hard_constraints": [
+    {
+      "id": "HC-SCHEMA",
+      "authority": "schema+existing validator",
+      "rule": "valid IDs/schema/units and noninvalid site polygons"
+    },
+    {
+      "id": "HC-BOUNDARY",
+      "authority": "Shapely",
+      "rule": "all zones/assets and forbidden geometry remain within allowed site"
+    },
+    {
+      "id": "HC-AREA",
+      "authority": "Shapely",
+      "rule": "each zone minimum net usable area is met; no double allocation"
+    },
+    {
+      "id": "HC-COLLISION",
+      "authority": "Shapely",
+      "rule": "assets do not overlap forbidden obstacles or each other"
+    },
+    {
+      "id": "HC-ROUTE",
+      "authority": "Shapely+weighted graph",
+      "rule": "entrance, exit and required zone anchors are connected with the explicitly requested concept corridor clearance"
+    },
+    {
+      "id": "HC-ADJACENCY",
+      "authority": "Shapely",
+      "rule": "only explicit must-touch zone relations are enforced"
+    },
+    {
+      "id": "HC-REVISION",
+      "authority": "versioned model",
+      "rule": "source revision, hash, site and program are the same for every comparative candidate"
+    }
+  ],
+  "not_a_hard_constraint": [
+    "legal egress width and occupancy",
+    "fire regulations/accessibility/structural/electrical/robotics safety",
+    "brand rights/visual identity approval",
+    "visitor emotion/satisfaction/retention",
+    "actual visitor speed, crowd density, dwell time"
+  ],
+  "metric_definitions": [
+    {
+      "id": "hard_geometry_error_count",
+      "unit": "count",
+      "direction": "minimize",
+      "formula": "count of validator findings with severity error",
+      "requires": "validated candidate",
+      "kind": "hard"
+    },
+    {
+      "id": "net_zone_min_margin_m2",
+      "unit": "m2",
+      "direction": "maximize",
+      "formula": "min over zones of (gross zone area - obstacle covered area - required net minimum)",
+      "requires": "zone minimums and verified geometric input",
+      "kind": "hard"
+    },
+    {
+      "id": "route_network_length_m",
+      "unit": "m",
+      "direction": "minimize",
+      "formula": "sum length of every unique circulation graph edge once",
+      "requires": "circulation graph",
+      "kind": "soft",
+      "critical_note": "NOT actual sequential visitor travel"
+    },
+    {
+      "id": "itinerary_length_m",
+      "unit": "m",
+      "direction": "minimize",
+      "formula": "sum weighted shortest path distances of entrance -> explicitly ordered zone anchors -> exit",
+      "requires": "visitor_sequence",
+      "kind": "soft",
+      "critical_note": "cannot infer sequence from zone array"
+    },
+    {
+      "id": "repeated_segment_length_m",
+      "unit": "m",
+      "direction": "minimize",
+      "formula": "sum segment length multiplied by max(0,traversal_count-1) across selected itinerary",
+      "requires": "visitor_sequence and explicit graph route",
+      "kind": "soft"
+    },
+    {
+      "id": "detour_ratio",
+      "unit": "ratio",
+      "direction": "minimize",
+      "formula": "itinerary_length / sum straight-line distances between ordered stops (when denominator > 0)",
+      "requires": "visitor_sequence",
+      "kind": "soft"
+    },
+    {
+      "id": "required_adjacency_satisfied_count",
+      "unit": "count",
+      "direction": "maximize",
+      "formula": "number of declared must-touch conditions meeting min_shared_boundary_m",
+      "requires": "declared adjacency constraints",
+      "kind": "hard"
+    },
+    {
+      "id": "zone_target_abs_deviation_m2",
+      "unit": "m2",
+      "direction": "minimize",
+      "formula": "sum over zones of abs(actual gross zone area - normalized gross target share)",
+      "requires": "target_area_m2",
+      "kind": "soft"
+    },
+    {
+      "id": "zone_access_reachable_count",
+      "unit": "count",
+      "direction": "maximize",
+      "formula": "number of declared zone access anchors reachable from entrance",
+      "requires": "graph",
+      "kind": "hard"
+    },
+    {
+      "id": "human_bx_axis_ratings",
+      "unit": "ordinal 1-5",
+      "direction": "not_automatically_optimized",
+      "formula": "4 separately reasoned human judgments; not averaged into solver objective",
+      "requires": "real reviewer",
+      "kind": "human"
+    }
+  ],
+  "provenance_required": [
+    "algorithm_id",
+    "algorithm_version",
+    "solver_version",
+    "input_source_revision",
+    "input_source_sha256",
+    "seed",
+    "worker_count",
+    "time_limit_s",
+    "elapsed_wall_s",
+    "scenario_id",
+    "evidence_status",
+    "validation_report"
+  ],
+  "solver_status_values": [
+    "NOT_RUN",
+    "OPTIMAL",
+    "FEASIBLE",
+    "INFEASIBLE",
+    "UNKNOWN",
+    "MODEL_INVALID",
+    "POSTVALIDATION_REJECTED"
+  ],
+  "metric_status_values": [
+    "computed",
+    "not_evaluated",
+    "invalid"
+  ],
+  "hard_rule_status_values": [
+    "pass",
+    "fail",
+    "not_evaluated"
+  ],
+  "license_and_approval_status_values": [
+    "user_supplied_unverified",
+    "human_attestation_not_independent_verification",
+    "unapproved_concept",
+    "human_selected_unapproved"
+  ],
+  "candidate_required_output": [
+    "candidate_id",
+    "source_revision",
+    "source_sha256",
+    "scenario_id",
+    "solver_status",
+    "metrics",
+    "hard_constraint_results",
+    "trace_ids",
+    "unverified_risks",
+    "model_reference",
+    "human_approval_status"
+  ],
+  "trace_ids_requirement": "Every metric/problem references contributing zone_id/asset_id/route_edge_id/rule_id or input field path",
+  "pareto_policy": {
+    "filter": "only hard-constraint-pass candidates with comparable computed metrics",
+    "dimensions": [
+      "itinerary_length_m",
+      "repeated_segment_length_m",
+      "zone_target_abs_deviation_m2"
+    ],
+    "selection": "epsilon nondomination; no single scalar overall score",
+    "epsilon": {
+      "itinerary_length_m": 0.1,
+      "repeated_segment_length_m": 0.1,
+      "zone_target_abs_deviation_m2": 0.1
+    },
+    "missing_metric": "not comparable on that dimension; never replace with zero",
+    "variety_rule": "distinct zone mapping/site shape difference >=1% of site area OR some asset center displacement >=0.5m; define equivalent site and IDs first",
+    "interpretation": "tradeoff view, not a quality certification"
+  },
+  "baseline_and_cases": {
+    "mandatory_examples": [
+      "examples/compact_72.json",
+      "examples/rectangle_120.json",
+      "examples/lshape_216.json",
+      "examples/irregular_420.json"
+    ],
+    "minimum_independent_cases": 3,
+    "requested_candidate_count": 3,
+    "attempts_per_case": 3,
+    "same_program_and_hard_constraints": true,
+    "additional_real_cad": "one permissioned actual DXF/DWG required before field-readiness claim"
+  },
+  "acceptance_gates": {
+    "P0": {
+      "decision": "retain baseline unless reproducible correctness gap or material maintenance gain",
+      "connectivity_parity_abs_tolerance_m": 0.000001,
+      "required_adversarial_fixtures": [
+        "disconnected graph",
+        "blocked portal",
+        "zone unreachable",
+        "obstacle clearance failure"
+      ],
+      "required_result": "reproducible failing test + diagnosis + before/after evidence"
+    },
+    "P1": {
+      "decision": "trial only; not auto-promoted",
+      "minimum_cases_for_decision": 3,
+      "cases_with_more_distinct_valid_or_nondominated_options_than_baseline": 2,
+      "postvalidation_hard_geometry_errors_allowed": 0,
+      "latency_budget_seconds_p95_proposed": {
+        "72_120_216_m2": 30,
+        "420_m2": 60
+      },
+      "fairness": "same PC, same scenario/conditions, 3 runs each, same comparable resource budget; report solver latency separately from generation, scoring and rendering",
+      "no_guarantee_of_three_solutions": true,
+      "decision_rule": "reject if no measurable benefit, excessive maintenance, unfair comparisons, or unresolved silent validation failures"
+    },
+    "human_eval": {
+      "reviewers_minimum": 2,
+      "blinded_three_concept_comparison": true,
+      "metric_separation": "human qualitative judgment is never solver quality proxy",
+      "status": "required for product effectiveness, not fulfilled by synthetic tests"
+    }
+  }
+}
