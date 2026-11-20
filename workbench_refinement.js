@@ -11,6 +11,9 @@
     '<button id="toggleInput" type="button" aria-expanded="false" aria-controls="inputPane" title="공간 원본 데이터 및 설정 표시"><span class="tool-glyph">☷</span> 데이터</button>'+
     '<button id="toggleInspector" type="button" aria-expanded="true" aria-controls="inspectorPane" title="검증 및 객체 속성 표시"><span class="tool-glyph">◫</span> 속성</button>';
   nav.append(controls);
+  // A single, compact workbench header: workflow tabs and actions share one row.
+  const header=document.querySelector('.top');
+  header.insertBefore(nav,header.querySelector('.workspace-state'));
   document.querySelector('.sidebar.left').id='inputPane';
   document.querySelector('.sidebar.right').id='inspectorPane';
   root.classList.add('input-collapsed');
@@ -41,6 +44,21 @@
     button.textContent=active?'도면으로 돌아가기':'3안 비교';button.setAttribute('aria-pressed',String(active));
   };
   preview.after(metrics);
+  // An architectural drawing title block, outside the regenerated SVG/preview content.
+  const sheet=document.createElement('div');
+  sheet.className='drawing-title-block';
+  sheet.setAttribute('aria-label','공간 배치도 도면 정보');
+  sheet.innerHTML='<div class="sheet-identity"><span class="sheet-kicker">EXHIBIT OS / SPATIAL SHEET</span><strong>공간 배치 검토도</strong><span class="sheet-note">도면 축척은 화면 맞춤 · 실측 및 시공 승인 아님</span></div>'+
+    '<div class="sheet-cell"><span>INPUT REVISION</span><b id="sheetRevision">—</b></div>'+
+    '<div class="sheet-cell"><span>ALTERNATIVE</span><b id="sheetVariant">—</b></div>'+
+    '<div class="sheet-cell sheet-status"><span>REVIEW STATUS</span><b>미승인 / DRAFT</b></div>';
+  metrics.before(sheet);
+  function updateSheet(){
+    document.querySelector('#sheetRevision').textContent=plan?.source_revision ? String(plan.source_revision) : '—';
+    document.querySelector('#sheetVariant').textContent=selected ? String(selected) : '—';
+  }
+  new MutationObserver(updateSheet).observe(preview,{childList:true,subtree:false});
+  updateSheet();
   const stat=spatial.querySelector('#candidates');
   if(stat){const heading=document.createElement('div');heading.className='canvas-toolbar';heading.innerHTML='<div class="toolbar-title">배치 대안</div><span class="toolbar-detail">선택한 대안의 도면과 지표를 비교합니다</span>';stat.before(heading)}
   let currentSvg=null, currentVB={x:0,y:0,w:1000,h:640}, fitBox={x:0,y:0,w:1000,h:640}, drag=null;
