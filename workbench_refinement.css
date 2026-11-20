@@ -384,3 +384,35 @@ body:not([data-stage="spatial"]):not([data-stage="critique"]) .sidebar.right>.se
 
 /* The external drawing title block replaces viewport-clipped decorative SVG headers. */
 .spatial-drawing>text:nth-of-type(-n+2){display:none}
+
+/* v0.9.4 P1 re-QA: mobile workflow discoverability, legible controls, safe scrolling. */
+.workflow-progress{display:none}
+@media(max-width:680px){
+ .top{position:relative}
+ .top .workspace-nav{padding-right:66px!important;scroll-padding-inline:12px 64px}
+ .top .workflow-progress{
+  display:flex;align-items:center;justify-content:center;
+  position:absolute;bottom:5px;right:8px;z-index:4;min-height:36px;
+  padding:0 8px;background:var(--color-header);border-left:1px solid var(--color-header-line);
+  color:var(--color-on-action);font-size:11px;font-weight:700;pointer-events:none;
+ }
+ .top .shell-tools{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+ .top .shell-tools #toggleInput,.top .shell-tools #toggleInspector{
+  font-size:11px!important;padding:7px 6px!important;min-width:67px;gap:4px;line-height:1.2;
+ }
+ .top .shell-tools .tool-glyph{font-size:15px}
+ .main{padding-bottom:calc(105px + env(safe-area-inset-bottom,0px))}
+ .main .sidebar.left,.main .sidebar.right{
+  padding-bottom:calc(105px + env(safe-area-inset-bottom,0px));
+ }
+ html{scroll-padding-bottom:calc(105px + env(safe-area-inset-bottom,0px))}
+ .main :is(button,input,textarea,select,summary,a){
+  scroll-margin-bottom:calc(105px + env(safe-area-inset-bottom,0px));
+ }
+}
+
+@media(max-width:680px){
+ /* Always expose the actual site area, even when a long project ID is ellipsized. */
+ .top .project-ctx small{display:block!important;font-size:10px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .top .project-ctx b{font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

@@ -115,6 +115,16 @@ function showWorkbench(name){
  });
  const [title,description]=stageLabels[name];
  document.body.dataset.stage=name;
+ const navigation=document.querySelector('#workflowNav');
+ const currentTab=navigation?.querySelector('button[data-stage="'+name+'"]');
+ if(navigation&&currentTab){
+  const buttons=[...navigation.querySelectorAll('button[data-stage]')];
+  const position=buttons.indexOf(currentTab)+1;
+  navigation.setAttribute('aria-label','전시 기획 작업 영역 · '+position+'/'+buttons.length+' · '+currentTab.textContent.trim());
+  // Keep the current workflow stage in view without scrolling the document vertically.
+  const navBox=navigation.getBoundingClientRect(),tabBox=currentTab.getBoundingClientRect();
+  navigation.scrollLeft+=tabBox.left+tabBox.width/2-navBox.left-navBox.width/2;
+ }
  const area=document.querySelector('main.workspace');
  area.querySelector('.sectiontop').textContent='EXHIBIT OS / '+title.toUpperCase();
  area.querySelector('h2').textContent=title;
@@ -284,6 +294,7 @@ async function refreshWorkbench(){
  try{
   let program;
   try{program=parseInput()}catch{program={}}
+  window.syncProjectContext?.();
   $('briefBrand').value=program.brief?.brand||'';
   $('briefGoal').value=program.brief?.goal||'';
   $('briefAudience').value=program.brief?.audience||'';
@@ -462,3 +473,14 @@ function setupComparisonMarks(){
  }
 }
 setupWorkbench();
+// ARIA tab pattern: selected tab is tabbable; arrow keys move to adjacent stages.
+document.querySelector('#workflowNav')?.addEventListener('keydown',event=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+ const tabs=[...document.querySelectorAll('#workflowNav button[data-stage]')];
+ const active=tabs.indexOf(document.activeElement);
+ if(active===-1)return;
+ event.preventDefault();
+ const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:
+  (active+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+ tabs[next].click();tabs[next].focus({preventScroll:true});
+});

@@ -296,7 +296,34 @@ loadSample();
  new MutationObserver(paint).observe(quick,{childList:true,attributes:true,attributeFilter:['disabled']});
  new MutationObserver(paint).observe(document.body,{attributes:true,attributeFilter:['data-stage']});
  const example=document.querySelector('#example'),name=document.querySelector('#projectName');
- const project=()=>{if(example&&name)name.textContent=example.selectedOptions[0].textContent+' · 예시 미검증'};
+ // The loaded program is the source of truth. The example dropdown may change before a request finishes.
+ const project=()=>{
+  if(!name)return;
+  const input=document.querySelector('#program');
+  let program;
+  try{program=JSON.parse(input?.value||'null')}catch{
+   name.textContent='입력 오류 · 확인 필요';name.title='공간 프로그램 JSON을 확인하세요';return;
+  }
+  const boundary=program?.site?.boundary;
+  if(!Array.isArray(boundary)||boundary.length<3){
+   name.textContent='프로젝트 불러오는 중';name.title='공간 프로그램 불러오는 중';return;
+  }
+  const signedArea=boundary.reduce((sum,point,index)=>{
+   const next=boundary[(index+1)%boundary.length];
+   return sum+Number(point[0])*Number(next[1])-Number(next[0])*Number(point[1]);
+  },0);
+  const area=Math.abs(signedArea)/2;
+  const areaLabel=Number.isFinite(area)?Number(area.toFixed(2)).toLocaleString('ko-KR')+'㎡':'면적 확인 필요';
+  const projectId=String(program.project_id||'프로젝트 ID 미지정');
+  const meta=document.querySelector('#projectContext small');
+  if(meta)meta.textContent=areaLabel+' · 현장 미검증';
+  name.textContent=projectId;
+  name.title=projectId+' · '+areaLabel+' · 개념 설계 · 현장 미검증';
+  name.dataset.projectId=projectId;
+  name.dataset.siteArea=Number.isFinite(area)?String(Number(area.toFixed(2))):'';
+ };
+ window.syncProjectContext=project;
+ document.querySelector('#program')?.addEventListener('input',project);
  /* side panels: input + inspector visible with the canvas on wide screens, collapsed at 1050px and below */
  const main=document.querySelector('.main');
  if(main){
@@ -313,7 +340,18 @@ loadSample();
    document.querySelector('#toggleInspector')?.setAttribute('aria-expanded',String(!event.matches));
   });
  }
+ const workflowNav=document.querySelector('#workflowNav');
+ const workflowProgress=document.createElement('span');
+ workflowProgress.id='workflowProgress';workflowProgress.className='workflow-progress';
+ workflowProgress.setAttribute('role','status');workflowProgress.setAttribute('aria-live','polite');
+ header.append(workflowProgress);
+ const syncProgress=()=>{
+  const tabs=[...workflowNav.querySelectorAll('button[data-stage]')];
+  const active=tabs.findIndex(tab=>tab.dataset.stage===document.body.dataset.stage);
+  workflowProgress.textContent='단계 '+Math.max(1,active+1)+'/'+tabs.length;
+ };
+ new MutationObserver(syncProgress).observe(document.body,{attributes:true,attributeFilter:['data-stage']});
  if(example)example.addEventListener('change',project);
- project();paint();
+ syncProgress();project();paint();
 })();
 </script></body></html>
