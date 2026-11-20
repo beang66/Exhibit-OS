@@ -73,7 +73,7 @@ function renderComparison(){
  const entries=comparison.candidates,para={
   nondominated:'비지배 · 측정상 트레이드오프',dominated:'다른 후보에 지배됨',
   not_evaluated:'미평가 · 순위 판단 불가',fail:'제약 위반 · 후보 제외'};
- const cell=(v)=>v.status==='computed'?esc(v.value):'미평가';
+ const cell=(v)=>v.status==='computed'?(Number.isFinite(Number(v.value))?Number(v.value).toFixed(2):esc(v.value)):'미평가';
  const rows=chosen.map(key=>'<tr><th scope="row">'+names[key]+'</th>'+
   entries.map(x=>'<td>'+cell(x.metrics[key])+'</td>').join('')+'</tr>').join('');
  const flags='<tr><th scope="row">기하 필수 조건</th>'+
@@ -107,9 +107,9 @@ function renderComparison(){
   const card=[...document.querySelectorAll('#candidates .candidate')].find(el=>el.querySelector('[data-select]')?.dataset.select===item.candidate_id);
   if(!card)continue;
   const dist=item.metrics.itinerary_length_m,area=item.metrics.zone_target_abs_deviation_m2;
-  const value=m=>m?.status==='computed'?Number(m.value).toFixed(2):'미평가';
+  const value=(m,unit)=>m?.status==='computed'?Number(m.value).toFixed(2)+unit:'미평가';
   const summary=card.querySelector('.inside p');
-  if(summary)summary.textContent='관람 이동 '+value(dist)+'m · 면적 편차 '+value(area)+'㎡ · 기하 오류 '+item.validation.errors+'건';
+  if(summary)summary.textContent='관람 이동 '+value(dist,'m')+' · 면적 편차 '+value(area,'㎡')+' · 기하 오류 '+item.validation.errors+'건';
  }
 }
 function render(){if(!plan)return;const c=plan.candidates.find(x=>x.id===selected)||plan.candidates[0];selected=c.id;const image='/api/general/candidates/'+encodeURIComponent(c.id)+'/plan.svg?rev='+plan.source_revision;

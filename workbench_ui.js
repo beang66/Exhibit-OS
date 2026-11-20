@@ -49,8 +49,9 @@ function setupWorkbench(){
  editor.className='workbench-panel';editor.id='assetEditor';
  editor.innerHTML='<h3>공간 객체 직접 수정</h3><p class="workbench-description">배치도에서 전시품 핀을 선택하거나 목록에서 선택하세요. 변경은 미승인 후보에만 반영됩니다.</p>'+
  '<label for="editAssetId">전시품</label><select class="input" id="editAssetId"></select>'+
- '<div class="group"><div class="workbench-field"><label for="editAssetX">X (m)</label><input class="input" id="editAssetX" type="number" step="0.1"></div>'+
- '<div class="workbench-field"><label for="editAssetY">Y (m)</label><input class="input" id="editAssetY" type="number" step="0.1"></div></div>'+
+ '<div class="group"><div class="workbench-field"><label for="editAssetX">X (m)</label><input class="input" id="editAssetX" type="number" step="0.01" aria-describedby="assetError"></div>'+
+ '<div class="workbench-field"><label for="editAssetY">Y (m)</label><input class="input" id="editAssetY" type="number" step="0.01" aria-describedby="assetError"></div></div>'+
+ '<p id="assetError" class="asset-error" role="alert" hidden></p>'+
  '<div class="group"><button id="moveAsset" type="button" class="primary">수정안 기하 검증·반영</button>'+
  '<button id="undoAsset" type="button">이전 수정 되돌리기</button></div>'+
  '<p id="assetStatus" class="minor" role="status">선택된 배치안이 없습니다.</p>';
@@ -98,6 +99,8 @@ function setupWorkbench(){
  $('editAssetId').onchange=()=>selectWorkbenchAsset($('editAssetId').value);
  $('moveAsset').onclick=submitAssetEdit;
  $('undoAsset').onclick=undoCandidateEdit;
+ for(const id of ['editAssetX','editAssetY'])$(id).addEventListener('input',clearAssetError);
+ document.querySelector('.top').insertBefore($('workspaceState'),document.querySelector('.top .bar'));
  showWorkbench('dashboard');showInspector('revision');refreshWorkbench();
 }
 function showWorkbench(name){
@@ -148,6 +151,7 @@ function selectWorkbenchAsset(id){
  const obj=assetModel.assets.find(a=>a.id===id);
  if(!obj)return;
  assetSelected=id;
+ clearAssetError();
  $('editAssetId').value=id;
  $('editAssetX').value=Number(obj.position[0]).toFixed(2);
  $('editAssetY').value=Number(obj.position[1]).toFixed(2);
@@ -179,12 +183,43 @@ function refreshAssetOverlay(model){
  if(!model.assets.length){$('assetStatus').textContent='이 배치안에 전시품이 없습니다.';return}
  selectWorkbenchAsset(model.assets.some(a=>a.id===assetSelected)?assetSelected:model.assets[0].id);
 }
+function clearAssetError(){
+ $('assetError').hidden=true;
+ for(const id of ['editAssetX','editAssetY'])$(id).removeAttribute('aria-invalid');
+}
+function rejectAssetEdit(text){
+ selectWorkbenchAsset(assetSelected);
+ $('assetError').textContent=text;$('assetError').hidden=false;
+ for(const id of ['editAssetX','editAssetY'])$(id).setAttribute('aria-invalid','true');
+ $('assetStatus').textContent='이전 좌표가 유지되었습니다. 수정안은 저장되지 않았습니다.';
+}
+function localizedMoveFailure(error,asset){
+ const raw=String(error.message||'');
+ const match=raw.match(/GEOMETRY_CONSTRAINT:\s*(\{[\s\S]*\})/);
+ let issues=[];
+ if(match){try{issues=JSON.parse(match[1]).issues||[]}catch{}}
+ const codes=new Set(issues.map(item=>item.code));
+ if(codes.has('ASSET_OUT_OF_ZONE')||codes.has('SERVICE_CLEARANCE'))
+  return '전시품 '+asset.id+'의 새 위치가 '+asset.zone_id+' 구역을 벗어납니다(전시품 크기·서비스 여유공간 포함).';
+ if(codes.has('PATH_ASSET_COLLISION'))return '이 위치는 제안 관람 동선과 겹칩니다.';
+ if(codes.has('ASSET_COLLISION')||codes.has('ASSET_SERVICE_CLEARANCE'))return '이 위치는 다른 전시품 또는 서비스 여유공간과 겹칩니다.';
+ if(codes.has('OBSTACLE_ASSET_COLLISION')||codes.has('OBSTACLE_SERVICE_CLEARANCE'))return '이 위치는 고정 장애물과 겹칩니다.';
+ if(raw.includes('Asset has not moved'))return '현재 위치와 동일합니다. 변경할 좌표를 입력하세요.';
+ if(raw.includes('stale'))return '후보 버전이 바뀌었습니다. 배치안을 다시 생성한 뒤 수정하세요.';
+ return '이 좌표는 배치 조건에 맞지 않거나 검증에 실패했습니다. 좌표와 공간 조건을 확인하세요.';
+}
 async function submitAssetEdit(){
- if(!plan||!selected||!assetSelected)return;
- const x=Number($('editAssetX').value),y=Number($('editAssetY').value);
- if(!$('editAssetX').value||!$('editAssetY').value||!Number.isFinite(x)||!Number.isFinite(y)){
-  message('유효한 X/Y 미터 좌표를 입력하세요.',true);return;
+ if(!plan||!selected||!assetSelected||!assetModel)return;
+ const asset=assetModel.assets.find(a=>a.id===assetSelected);
+ if(!asset)return;
+ const xField=$('editAssetX'),yField=$('editAssetY');
+ // Unedited rounded coordinates must not silently reduce the model's precision.
+ const x=xField.value===Number(asset.position[0]).toFixed(2)?asset.position[0]:Number(xField.value);
+ const y=yField.value===Number(asset.position[1]).toFixed(2)?asset.position[1]:Number(yField.value);
+ if(!xField.value||!yField.value||!Number.isFinite(x)||!Number.isFinite(y)){
+  rejectAssetEdit('유효한 X/Y 미터 좌표를 입력하세요.');return;
  }
+ clearAssetError();
  try{
   const changed=await call('/api/general/candidates/'+encodeURIComponent(selected)+'/assets/move',{
    method:'POST',headers:{'Content-Type':'application/json'},
@@ -193,7 +228,7 @@ async function submitAssetEdit(){
     ' · 영향받는 HTML/SVG 출력: '+changed.stale_outputs.join(', ');
   comparison=await call('/api/general/compare');
   render();message('기하 제약 검증에 통과한 후보 수정입니다. 실제 프로젝트와 원본 CAD는 변경되지 않았습니다.');
- }catch(err){message('객체 이동 미적용: '+err.message,true)}
+ }catch(err){rejectAssetEdit(localizedMoveFailure(err,asset))}
 }
 async function undoCandidateEdit(){
  if(!plan||!selected)return;

@@ -5,13 +5,12 @@
   const NS='http://www.w3.org/2000/svg';
   const root=document.querySelector('.main');
   const nav=document.querySelector('#workflowNav');
-  const navState=document.querySelector('#workspaceState');
   const controls=document.createElement('div');
   controls.className='shell-tools';
   controls.innerHTML='<button id="quickGenerate" type="button" class="quick-generate" title="현재 브리프로 공간 배치안 생성"><span class="tool-glyph">＋</span> 배치안 생성</button>'+
     '<button id="toggleInput" type="button" aria-expanded="false" aria-controls="inputPane" title="공간 원본 데이터 및 설정 표시"><span class="tool-glyph">☷</span> 데이터</button>'+
     '<button id="toggleInspector" type="button" aria-expanded="true" aria-controls="inspectorPane" title="검증 및 객체 속성 표시"><span class="tool-glyph">◫</span> 속성</button>';
-  nav.insertBefore(controls,navState);
+  nav.append(controls);
   document.querySelector('.sidebar.left').id='inputPane';
   document.querySelector('.sidebar.right').id='inspectorPane';
   root.classList.add('input-collapsed');
@@ -44,7 +43,7 @@
   preview.after(metrics);
   const stat=spatial.querySelector('#candidates');
   if(stat){const heading=document.createElement('div');heading.className='canvas-toolbar';heading.innerHTML='<div class="toolbar-title">배치 대안</div><span class="toolbar-detail">선택한 대안의 도면과 지표를 비교합니다</span>';stat.before(heading)}
-  let currentSvg=null, currentVB={x:0,y:0,w:1000,h:640}, drag=null;
+  let currentSvg=null, currentVB={x:0,y:0,w:1000,h:640}, fitBox={x:0,y:0,w:1000,h:640}, drag=null;
   const palette=[
     ['#d9e8e4','#306d65'],['#e4e5ef','#6979a1'],['#eee5d8','#9e7954'],
     ['#dce9ef','#527c8d'],['#e6e7d8','#78855d'],['#eadfe8','#8c708d']
@@ -59,7 +58,7 @@
     }
     return inside;
   };
-  const zoneLabelPoint=(zone,assets)=>{
+  const zoneLabelPoint=(zone,assets,routeSegments)=>{
     const points=zone.polygon,xs=points.map(p=>toNum(p[0])),ys=points.map(p=>toNum(p[1]));
     const left=Math.min(...xs),right=Math.max(...xs),bottom=Math.min(...ys),top=Math.max(...ys);
     const edgeDistance=p=>Math.min(...points.map((a,i)=>{
@@ -67,15 +66,20 @@
       const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));
       return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);
     }));
-    let best={p:points[0],clearance:0,score:-Infinity};
-    // Approximate pole of inaccessibility; keep labels away from edges and exhibit footprints.
+    const routeDistance=p=>routeSegments.length?Math.min(...routeSegments.map(([a,b])=>{
+      const dx=b[0]-a[0],dy=b[1]-a[1];
+      const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));
+      return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);
+    })):Infinity;
+    let best={p:points[0],clearance:0,routeClearance:0,score:-Infinity};
+    // Approximate pole of inaccessibility while reserving room for route lines and text.
     for(let ix=0;ix<=24;ix++)for(let iy=0;iy<=24;iy++){
       const p=[left+(right-left)*(ix+.5)/25,bottom+(top-bottom)*(iy+.5)/25];
       if(!insidePolygon(p,points))continue;
-      const clearance=edgeDistance(p);
+      const clearance=edgeDistance(p),routeClearance=routeDistance(p);
       const nearAsset=assets.some(a=>a.zone_id===zone.id&&Math.hypot(a.position[0]-p[0],a.position[1]-p[1])<Math.max(.5,(a.dimensions_m[0]+a.dimensions_m[1])/2+.3));
-      const score=clearance-(nearAsset?Math.max(right-left,top-bottom):0);
-      if(score>best.score)best={p,clearance,score};
+      const score=Math.min(clearance,Math.max(0,routeClearance-.75))-(nearAsset?Math.max(right-left,top-bottom):0);
+      if(score>best.score)best={p,clearance,routeClearance,score};
     }
     return best;
   };
@@ -96,7 +100,7 @@
   }
   document.querySelector('#canvasZoomIn').onclick=()=>zoom(1.3);
   document.querySelector('#canvasZoomOut').onclick=()=>zoom(1/1.3);
-  document.querySelector('#canvasFit').onclick=()=>setVB({x:0,y:0,w:1000,h:640});
+  document.querySelector('#canvasFit').onclick=()=>setVB(fitBox);
 
   function render(model){
     const bounds=model.site.boundary;
@@ -166,15 +170,16 @@
     // Draw labels above routes and all polygon fills. Hide extra lines in narrow triangular zones.
     for(let i=0;i<model.zones.length;i++){
       const zone=model.zones[i],theme=palette[i%palette.length];
-      const {p:[px,py],clearance}=zoneLabelPoint(zone,model.assets);
-      const room=clearance*scale;
-      const label=svgEl('g',{'aria-label':zone.id+' '+(zone.name||'')});
+      const segments=model.circulation.edges.map(edge=>[positions.get(edge.from),positions.get(edge.to)]).filter(pair=>pair[0]&&pair[1]);
+      const {p:[px,py],clearance,routeClearance}=zoneLabelPoint(zone,model.assets,segments);
+      const room=clearance*scale,routeRoom=routeClearance*scale;
+      const label=svgEl('g',{class:'zone-label','aria-label':zone.id+' '+(zone.name||'')});
       label.append(svgEl('title',{},zone.id+' · '+(zone.name||'공간 존')+' · '+fmt(zone.intended_area_m2)+' m²'));
-      label.append(svgEl('text',{x:fmt(X(px)),y:fmt(Y(py)+5),'text-anchor':'middle',fill:theme[1],'font-size':15,'font-weight':800},zone.id));
-      if(room>34 && (zone.name||'').length*3.1<room){
-        label.append(svgEl('text',{x:fmt(X(px)),y:fmt(Y(py)+22),'text-anchor':'middle',fill:'#445b5e','font-size':11},zone.name));
+      label.append(svgEl('text',{class:'zone-label-id',x:fmt(X(px)),y:fmt(Y(py)+5),'text-anchor':'middle',fill:theme[1],'font-size':15,'font-weight':800},zone.id));
+      if(room>34 && routeRoom>34 && (zone.name||'').length*3.1<room){
+        label.append(svgEl('text',{class:'zone-label-detail',x:fmt(X(px)),y:fmt(Y(py)+22),'text-anchor':'middle',fill:'#445b5e','font-size':11},zone.name));
       }
-      if(room>47)label.append(svgEl('text',{x:fmt(X(px)),y:fmt(Y(py)+37),'text-anchor':'middle',fill:'#52686b','font-size':11},fmt(zone.intended_area_m2)+' m²'));
+      if(room>47&&routeRoom>52)label.append(svgEl('text',{class:'zone-label-detail',x:fmt(X(px)),y:fmt(Y(py)+37),'text-anchor':'middle',fill:'#52686b','font-size':11},fmt(zone.intended_area_m2)+' m²'));
       svg.append(label);
     }
     // Scale and north marker.
@@ -194,7 +199,10 @@
     if(model.assets.length){
       selectWorkbenchAsset(model.assets.some(a=>a.id===assetSelected)?assetSelected:model.assets[0].id);
     }else document.querySelector('#assetStatus').textContent='선택 가능한 전시품이 없습니다.';
-    setVB({x:0,y:0,w:WORLD_W,h:WORLD_H});
+    fitBox=window.matchMedia('(max-width:680px)').matches?
+      {x:X(x0)-48,y:Y(y1)-48,w:scale*(x1-x0)+96,h:scale*(y1-y0)+96}:
+      {x:0,y:0,w:WORLD_W,h:WORLD_H};
+    setVB(fitBox);
     svg.addEventListener('wheel',ev=>{if(!ev.ctrlKey&&!ev.metaKey)return;ev.preventDefault();zoom(ev.deltaY<0?1.12:1/1.12)},{passive:false});
     svg.addEventListener('pointerdown',ev=>{
       if(ev.target.closest('.asset-pin'))return;

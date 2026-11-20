@@ -9,7 +9,7 @@ const socket=new WebSocket(page.webSocketDebuggerUrl);
 const pending=new Map();let serial=0,errors=[];
 socket.addEventListener('message',event=>{
  const msg=JSON.parse(event.data);
- if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails?.text||'JS exception');
+ if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails?.exception?.description||JSON.stringify(msg.params.exceptionDetails));
  if(msg.id&&pending.has(msg.id)){
   const {resolve,reject}=pending.get(msg.id);pending.delete(msg.id);
   msg.error?reject(Error(msg.error.message)):resolve(msg.result);
@@ -22,7 +22,7 @@ const cmd=(method,params={})=>new Promise((resolve,reject)=>{
 });
 const evaljs=async(expression)=>{
  const r=await cmd('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
- if(r.exceptionDetails)throw Error(r.exceptionDetails.text);
+ if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);
  return r.result?.value;
 };
 async function wait(assertion,label,timeout=18000){
@@ -48,16 +48,20 @@ try{
  await wait("document.querySelector('#program').value.includes('brief')",'brief sample loaded');
  const brief=await evaljs("document.querySelector('#briefGoal').value.length>0&&document.querySelector('#briefAudience').value.length>0");
  assert(brief,'Notion Brief fields not populated');
- assert(await evaljs("document.querySelector('.main').classList.contains('input-collapsed')"),'Raw data should be hidden by default');
+ await wait("document.querySelector('.main').classList.contains('input-collapsed')",'raw data panel collapsed by default');
  await evaljs("document.querySelector('#quickGenerate').click();true");
  await wait("typeof plan!=='undefined'&&plan&&plan.valid_count>=1 && comparison && comparison.candidates.length>=1",'plans and comparison');
  const count=await evaljs("plan.valid_count"),compare=await evaljs("document.querySelector('#comparisonPanel').textContent.includes('파레토 비교')");
  assert(compare,'comparison table missing');
+ const summaryContrast=await evaljs("(()=>{const el=document.querySelector('#comparisonPanel details summary'),a=getComputedStyle(el).color,b=getComputedStyle(document.querySelector('#comparisonPanel')).backgroundColor;const lum=s=>{const rgb=s.match(/[\\d.]+/g).slice(0,3).map(v=>Number(v)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)})()");
+ assert(summaryContrast>=4.5,'Metrics evidence summary contrast must meet 4.5:1: '+summaryContrast);
  assert(await evaljs("document.querySelectorAll('#spatialComparison .compare-table thead th').length===4"),'Spatial must compare 3 alternatives side by side');
+ assert(await evaljs("[...document.querySelectorAll('#spatialComparison tbody td')].every(td=>!/\\d+\\.\\d{3,}/.test(td.textContent))"),'Comparison table must show at most 2 decimal places');
  await wait("[...document.querySelectorAll('#candidates img[data-select]')].length===3 && [...document.querySelectorAll('#candidates img[data-select]')].every(x=>x.src.startsWith('data:image/svg+xml'))",'light vector thumbnails');
- await evaljs("showWorkbench('spatial');document.querySelector('#toggleCompare').click();true");
+ await evaljs("showWorkbench('spatial');true");
+ assert(await evaljs("getComputedStyle(document.querySelector('#spatialComparison')).display==='none'"),'Canvas mode must not duplicate comparison table');
+ await evaljs("document.querySelector('#toggleCompare').click();true");
  assert(await evaljs("document.querySelector('#view-spatial').classList.contains('compare-mode') && document.querySelector('#toggleCompare').getAttribute('aria-pressed')==='true'"),'Compare mode toggle missing');
- console.log('COMPARE_STYLE',await evaljs("(()=>{const b=document.querySelector('#toggleCompare'),s=getComputedStyle(b);return {text:b.textContent,color:s.color,bg:s.backgroundColor,display:s.display,disabled:b.disabled,rules:[...document.styleSheets].flatMap(q=>{try{return [...q.cssRules]}catch{return []}}).filter(r=>r.selectorText?.includes('toggleCompare')).map(r=>r.cssText)}})()"));
  await new Promise(r=>setTimeout(r,150));
  fs.writeFileSync('workspace/workbench-compare-review.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
  await evaljs("document.querySelector('#toggleCompare').click();true");
@@ -84,6 +88,12 @@ try{
  let chosen=await evaljs("document.querySelector('#editAssetId').value");
  assert(!!chosen,'asset inspector selection missing');
  assert(await evaljs("/^[-]?\\d+\\.\\d{2}$/.test(document.querySelector('#editAssetX').value) && /^[-]?\\d+\\.\\d{2}$/.test(document.querySelector('#editAssetY').value)"),'Inspector coordinate display must be rounded to 2 decimals');
+ await evaljs("document.querySelector('#editAssetX').value='50';document.querySelector('#moveAsset').click();true");
+ await wait("document.querySelector('#assetError').hidden===false",'invalid move explanation');
+ assert(await evaljs("document.querySelector('#assetError').textContent.includes('구역을 벗어납니다') && document.querySelector('#editAssetX').getAttribute('aria-invalid')==='true'"),'Invalid move must be localized and accessible');
+ assert(await evaljs("document.querySelector('#editAssetX').value!== '50' && assetModel.revision===1"),'Rejected edit must restore coordinate and preserve revision');
+ assert(!await evaljs("document.querySelector('#feedback').textContent.includes('GEOMETRY_CONSTRAINT')"),'Raw English JSON must not appear in feedback');
+ fs.writeFileSync('workspace/workbench-rejected-move-review.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
  assert(await evaljs("(()=>{const e=new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:130});document.querySelector('.spatial-drawing').dispatchEvent(e);return !e.defaultPrevented})()"),'Canvas must not trap ordinary wheel scrolling');
  await evaljs("document.querySelector('#editAssetX').value=(Number(document.querySelector('#editAssetX').value)+0.1).toFixed(3);document.querySelector('#moveAsset').click();true");
  await wait("assetModel && assetModel.revision>1",'asset move applied or rejected',12000);
@@ -97,6 +107,18 @@ try{
  await evaljs("showWorkbench('deliver');true");
  const links=await evaljs("document.querySelectorAll('#exportLinks a[href]').length");
  assert(links>=3,'deliverable links missing');
+ await evaljs("document.querySelector('#example').value='compact_72';document.querySelector('#loadExample').click();true");
+ await wait("plan===null && !JSON.parse(document.querySelector('#program').value).brief",'sample without narrative loaded');
+ await evaljs("document.querySelector('#quickGenerate').click();true");
+ await wait("plan && plan.valid_count>=1 && comparison",'no-visit-order comparison');
+ assert(await evaljs("[...document.querySelectorAll('#candidates .inside p')].every(p=>!p.textContent.includes('미평가m'))"),'Unmeasured distance must not append m');
+ await cmd('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
+ await evaljs("showWorkbench('spatial');true");
+ assert(await evaljs("(()=>{const w=document.querySelector('.workspace').getBoundingClientRect(),i=document.querySelector('.sidebar.right').getBoundingClientRect();return Math.abs(i.top-w.top)<8&&i.width>=250})()"),'1280px Inspector must remain beside canvas');
+ fs.writeFileSync('workspace/workbench-1280-inspector.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
+ await cmd('Emulation.setDeviceMetricsOverride',{width:960,height:768,deviceScaleFactor:1,mobile:false});
+ assert(await evaljs("(()=>{const s=document.querySelector('#workspaceState'),r=s.getBoundingClientRect();return getComputedStyle(s).display!=='none'&&r.right<=innerWidth&&r.left>=0})()"),'960px Revision state must be visible in header');
+ fs.writeFileSync('workspace/workbench-960-status.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
  await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await cmd('Page.reload',{ignoreCache:true});
  await wait("document.querySelector('#view-dashboard') && document.querySelector('#view-dashboard').hidden===false",'mobile dashboard');
@@ -107,7 +129,8 @@ try{
  await evaljs("showWorkbench('spatial');true");
  const mobileCTA=await evaljs("(()=>{const r=document.querySelector('#quickGenerate').getBoundingClientRect();return r.width>=90&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight})()");
  assert(mobileCTA,'Mobile generate action must remain reachable');
- console.log('MOBILE_LAYOUT',await evaljs("(()=>{const d=document.documentElement,p=document.querySelector('#preview').getBoundingClientRect(),w=document.querySelector('.workspace').getBoundingClientRect();return {window:innerWidth,screen:screen.width,viewport:document.querySelector('meta[name=viewport]')?.content,cssMobile:matchMedia('(max-width:680px)').matches,scroll:d.scrollWidth,preview:{x:p.x,width:p.width},workspace:{x:w.x,width:w.width},overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>400&&getComputedStyle(e).display!=='none').slice(0,14).map(e=>[e.tagName,e.id,e.className?.baseVal||e.className,Math.round(e.getBoundingClientRect().right)])}})()"));
+ assert(await evaljs("document.documentElement.scrollWidth===innerWidth"),'Mobile page must not overflow horizontally');
+ assert(await evaljs("(()=>{const vb=document.querySelector('.spatial-drawing')?.viewBox?.baseVal;return vb&&vb.width<1000})()"),'Mobile viewport must fit site, not 1000-unit empty canvas');
  await new Promise(r=>setTimeout(r,150));
  fs.writeFileSync('workspace/workbench-mobile-review.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
