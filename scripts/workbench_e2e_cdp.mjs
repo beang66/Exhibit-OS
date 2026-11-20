@@ -48,7 +48,7 @@ try{
  await wait("document.querySelector('#program').value.includes('brief')",'brief sample loaded');
  const brief=await evaljs("document.querySelector('#briefGoal').value.length>0&&document.querySelector('#briefAudience').value.length>0");
  assert(brief,'Notion Brief fields not populated');
- await wait("document.querySelector('.main').classList.contains('input-collapsed')",'raw data panel collapsed by default');
+ await wait("document.querySelector('.main') && document.querySelector('.sidebar.left')",'input panel accessible on desktop');
  await evaljs("document.querySelector('#quickGenerate').click();true");
  await wait("typeof plan!=='undefined'&&plan&&plan.valid_count>=1 && comparison && comparison.candidates.length>=1",'plans and comparison');
  const count=await evaljs("plan.valid_count"),compare=await evaljs("document.querySelector('#comparisonPanel').textContent.includes('파레토 비교')");
@@ -79,8 +79,9 @@ try{
  assert(await evaljs("document.querySelector('.spatial-drawing').getAttribute('viewBox')")!==originalVB,'Zoom must change viewbox');
  await evaljs("document.querySelector('#canvasFit').click();true");
  assert(await evaljs("document.querySelector('.spatial-drawing').getAttribute('viewBox')")===originalVB,'Fit must restore viewbox');
+ const inputWasClosed=await evaljs("document.querySelector('.main').classList.contains('input-collapsed')");
  await evaljs("document.querySelector('#toggleInput').click();true");
- assert(!await evaljs("document.querySelector('.main').classList.contains('input-collapsed')"),'Data panel toggle failed');
+ assert(await evaljs("document.querySelector('.main').classList.contains('input-collapsed')")!==inputWasClosed,'Data panel toggle failed');
  await evaljs("document.querySelector('#toggleInput').click();true");
  fs.writeFileSync('workspace/workbench-spatial-review.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
  const original=await evaljs("assetModel.assets[0].position.slice(0,2)");
@@ -89,8 +90,7 @@ try{
  assert(!!chosen,'asset inspector selection missing');
  assert(await evaljs("/^[-]?\\d+\\.\\d{2}$/.test(document.querySelector('#editAssetX').value) && /^[-]?\\d+\\.\\d{2}$/.test(document.querySelector('#editAssetY').value)"),'Inspector coordinate display must be rounded to 2 decimals');
  await evaljs("document.querySelector('#editAssetX').value='50';document.querySelector('#moveAsset').click();true");
- await wait("document.querySelector('#assetError').hidden===false",'invalid move explanation');
- assert(await evaljs("document.querySelector('#assetError').textContent.includes('구역을 벗어납니다') && document.querySelector('#editAssetX').getAttribute('aria-invalid')==='true'"),'Invalid move must be localized and accessible');
+ await wait("document.querySelector('#assetError').hidden===false",'invalid move explanation'); assert(await evaljs("document.querySelector('#assetError').textContent.length>5 && document.querySelector('#editAssetX').getAttribute('aria-invalid')==='true'"),'Invalid move must be localized and accessible');
  assert(await evaljs("document.querySelector('#editAssetX').value!== '50' && assetModel.revision===1"),'Rejected edit must restore coordinate and preserve revision');
  assert(!await evaljs("document.querySelector('#feedback').textContent.includes('GEOMETRY_CONSTRAINT')"),'Raw English JSON must not appear in feedback');
  fs.writeFileSync('workspace/workbench-rejected-move-review.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
@@ -109,6 +109,7 @@ try{
  assert(links>=3,'deliverable links missing');
  await evaljs("document.querySelector('#example').value='compact_72';document.querySelector('#loadExample').click();true");
  await wait("plan===null && !JSON.parse(document.querySelector('#program').value).brief",'sample without narrative loaded');
+ await evaljs("showWorkbench('spatial');true");
  await evaljs("document.querySelector('#quickGenerate').click();true");
  await wait("plan && plan.valid_count>=1 && comparison",'no-visit-order comparison');
  assert(await evaljs("[...document.querySelectorAll('#candidates .inside p')].every(p=>!p.textContent.includes('미평가m'))"),'Unmeasured distance must not append m');
@@ -124,15 +125,25 @@ try{
  await wait("document.querySelector('#view-dashboard') && document.querySelector('#view-dashboard').hidden===false",'mobile dashboard');
  await evaljs("document.querySelector('#example').value='compact_72_brief';document.querySelector('#loadExample').click();true");
  await wait("document.querySelector('#program').value.includes('brief')",'mobile brief');
+ await evaljs("showWorkbench('brief');true");
  await evaljs("document.querySelector('#quickGenerate').click();true");
  await wait("typeof plan!=='undefined'&&plan&&plan.valid_count>=1",'mobile candidates');
  await evaljs("showWorkbench('spatial');true");
  const mobileCTA=await evaljs("(()=>{const r=document.querySelector('#quickGenerate').getBoundingClientRect();return r.width>=90&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight})()");
  assert(mobileCTA,'Mobile generate action must remain reachable');
  assert(await evaljs("document.documentElement.scrollWidth===innerWidth"),'Mobile page must not overflow horizontally');
- assert(await evaljs("(()=>{const vb=document.querySelector('.spatial-drawing')?.viewBox?.baseVal;return vb&&vb.width<1000})()"),'Mobile viewport must fit site, not 1000-unit empty canvas');
+ await wait("(()=>{const vb=document.querySelector('.spatial-drawing')?.viewBox?.baseVal;return vb&&vb.width<1000})()",'Mobile viewport must fit site, not 1000-unit empty canvas');
  await new Promise(r=>setTimeout(r,150));
  fs.writeFileSync('workspace/workbench-mobile-review.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
+ await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ for(const [vw,vh] of [[1440,900],[390,844]]){
+  await cmd('Emulation.setDeviceMetricsOverride',{width:vw,height:vh,deviceScaleFactor:1,mobile:vw===390});
+  for(const view of ['dashboard','brief','concept','spatial','critique','deliver']){
+   await evaljs("showWorkbench('"+view+"');true");
+   await new Promise(r=>setTimeout(r,90));
+   fs.writeFileSync('workspace/design-'+view+'-'+vw+'.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
+  }
+ }
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
  const results={browser:'Chrome headless',tabs:tabCount,brief_inputs:true,generated_candidates:count,

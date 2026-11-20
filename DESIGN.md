@@ -1,0 +1,36 @@
+# Exhibit OS — Professional Exhibition Planning Workbench
+
+## Product boundary
+Exhibit OS is an evidence-backed exhibition / brand-experience *concept planning* tool, not CAD authoring, construction engineering, ERP or event CMS.
+The authoritative artifact is revision-bound site/zones/assets/paths/constraints JSON validated server-side. Human judgement and approval remain separate from machine checks.
+
+## Design intent
+Make the interface resemble a credible exhibition designer's architectural working sheet and review table: confident, disciplined, accessible, visually coherent, and distinct from generic SaaS cards.
+Use one unified responsive system for Project, Brief, Concept, Spatial, Critique, Deliverables; keep fast independent movement between workspaces.
+Preferred design language: neutral paper, deep ink, precise hairline grids, architectural drawing conventions, restrained one-color interaction emphasis; meaningful zone palette with legend rather than arbitrary rainbow pastel. Avoid gradients, emoji decoration, fake statistics, generic oversized dashboard cards, duplicated eyebrow and numbered section labels.
+
+## Prior Claude QA findings to address (existing local work may already partially fix)
+1. Design tokens have conflicting legacy / new declarations. Consolidate semantic tokens for text, surface, border, action, focus, success, warning, danger; avoid inconsistent overrides.
+2. Spatial is the hero: prioritize canvas and actual zone drawing, comparison A/B/C, compact factual metrics, visible property editing and undo.
+3. Move primary CTA out of cramped tab hierarchy; clear editable states, AI-generated vs rule template, validation vs permission.
+4. Render a drawing title block with project ID, revision, area, an explicit UNAPPROVED / CONCEPT ONLY annotation, and a real scale interpretation (never invent accuracy).
+5. Clipped labels, low contrast, unreadable microtype, horizontal overflow on 390px and 960px, object movement failure and stale revision handling must be considered.
+6. Human review, source/rights and export should remain evidence linked and source revision correct.
+
+## Design tokens and systems
+Use a small 12/14/16/20/28px type scale, readable Korean, three purposeful weights and tabular numbers. 4/8/12px corner families, semantic status colors, 8px spacing base, keyboard focus and WCAG contrast. Typography reflects visual hierarchy, not many arbitrary one-off font sizes.
+Navigation controls are not content cards. No inert fake CTAs. For disabled/loading/error, preserve accessible names and readable feedback. Distinguish 0 errors (success/neutral) from warnings.
+
+## Screens and tasks
+Project: current *single* project, status and three entry actions; no faux multi-project functionality.
+Brief: editable brand/goal/audience plus clear source/site assumptions and primary action.
+Concept: 3 variants with comparable message, narrative, why and evidence, honest offline-rule-template badge.
+Spatial: primary 2D vector viewport, zoom/pan, selectable real objects, side inspector X/Y, keyboard access, A/B/C compare with same input revision, legible metric and transparent not-evaluated status.
+Critique: separate machine checks, human BX rating, evidence and approval with clear issues.
+Deliverables: revision-bound HTML / SVG / JSON outputs, design preview and stale warning; don't claim approval.
+At 1440x900 and 1280x800 use efficient three-zone workbench when possible, at 960 side collapses, at 390 mobile navigates/reads and allows safe key actions without horizontal overflow.
+
+## Integrity and QA
+Keep current FastAPI/Shapely/CADCraft/DXF and existing CSS/JS behavior unless replacing explicitly. Preserve original CAD, revision semantics, hard constraints, asset move and undo. Do NOT transmit user CAD, private examples, credentials, or source code to external APIs other than authorized code-agent execution. Do not push commits or deploy. Dedicated Taskelier worktree only.
+Implement in scoped tasks, record screenshot evidence on desktop 1440x900 and mobile 390x844. Claude performs independent visual QA and Codex reviews; tests and screenshot are not equivalent to BX human validation.
+Review Notion Exhibit OS UX spec page https://app.notion.com/p/41d95143816a81fabc87f2bc34217f45 only as provided reference if accessible. Existing local QA and design notes are authoritative to the extent supported by actual code.
