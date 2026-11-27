@@ -1,10 +1,16 @@
 # Exhibit OS · Workbench v0.9.2 — 공간 배치·BX 기획·검증·UI/UX
 
-> **v0.9 P0 기준선·배치 대안 비교 UX 구현 완료, 최적화 솔버 미구현:** [설명 가능한 최적화 ADR-004](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [평가 계약 JSON](docs/contracts/optimization-evaluation-v1.json) · [벤치마크 프로토콜](docs/benchmarks/optimization-benchmark-v1.md). NetworkX·OR-Tools는 설치/실행하지 않았고 **v0.9.2가 현재 서버 버전**입니다. [72/120/216/420㎡ 3회 반복 결과·적대적 테스트](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md)를 별도 기록했습니다.
+> **v0.9 P0 기준선·배치 대안 비교 UX 구현 완료, 최적화 솔버 미구현:** [설명 가능한 최적화 ADR-004](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [평가 계약 JSON](docs/contracts/optimization-evaluation-v1.json) · [벤치마크 프로토콜](docs/benchmarks/optimization-benchmark-v1.md). NetworkX·OR-Tools는 설치/실행하지 않았고 **v0.9.2가 이 기준선의 서버 버전**입니다. [72/120/216/420㎡ 3회 반복 결과·적대적 테스트](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md)를 별도 기록했습니다.
 
 **기하 데이터가 원본인 AI 전시 기획안 생성 프로그램의 로컬 프로토타입**입니다. 이전 v0.4의 고정 300㎡/11존 시나리오에 의존하지 않고, 새로운 공간 외곽선과 출입구·장애물·존 목표 면적·전시품 크기를 입력하면 **존 다각형을 새로 생성하고, 객체를 배치하고, 동선을 탐색**합니다. 결과를 시각적으로 검토하고 승인 전 대안으로 저장합니다.
 
 > **CONCEPT ONLY · NOT FOR CONSTRUCTION.** 자동 통과한 기하 계산은 실측, 법규, 피난, 접근성, 하중, 소방, 실제 로봇 운용이나 시공 가능성을 뜻하지 않습니다. 실제 브랜드·기기·제작비·이미지 권리는 별도 확인이 필요합니다.
+
+## 첫 실무 프로젝트 · 2026-11-27
+
+**목표는 실제 전시·BX 프로젝트 1건 완수**입니다. 후보 **AI in Motion**은 제안 단계입니다. Spatial 비교·검증, DXF 검토용 사본, Blender, 기존 기획·제안 산출물을 우선 재현해 재사용합니다. [실무 인수 기준과 개발 범위](docs/exhibit-workbench-priorities-20261120.md#첫-실무-프로젝트-2026-11-27)를 참고하세요.
+
+**확인된 상태** · 로컬 PJT-011 커밋 8ca81ec은 합성 GEN-01 R1에서 동일 후보 Revision의 P01/E01/S01 SVG, 편집 가능한 .blend와 선택 PNG 4종을 생성합니다. 기존 인수 기록은 영향 테스트 83건, 도면 세트 16건, Chrome 오류 0건입니다. 실제 허가 도면·RFP와 BX 기획자 평가를 포함한 종단 검증은 남아 있습니다. [Notion 개발·검증 기록](https://app.notion.com/p/41d95143816a81bebc77c8e65ae18718)
 
 ## v0.9.2 · 캔버스 중심 UI/UX 리파인먼트
 

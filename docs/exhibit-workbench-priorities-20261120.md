@@ -3,6 +3,13 @@
 ## Binding product intent
 Exhibit OS is **an evidence-backed exhibition planning/brand experience decision workspace**, not a clone of CAD/Figma, a construction authority, or an automatic publication CMS. Brand message → visitor journey → spatial objects → evidence/constraints → revision-bound decision is the competitive advantage. Keep the visual working artifact central, not a generic SaaS card dashboard.
 
+## 첫 실무 프로젝트 (2026-11-27)
+
+- **완료 기준** · 기존 Spatial·Blender·DXF·기획 자산을 먼저 재현하고 실제 전시·BX 프로젝트 1건을 완수한다. AI in Motion은 미확정 후보다. 사용 허가된 브리프/RFP·브랜드 자료·실측 도면을 확보한 뒤 원본 해시, 단위·레이어·개구부, 승인 Revision과 도면·3D·기획/제안 산출물 일치, BX 기획자 2인의 독립 평가를 확인한다. 현장·안전·권리는 담당자가 검토한다.
+- **개발 범위** · 첫 프로젝트 완수를 막는 필수 결함만 수정한다. 추가 개발 6~10시간과 프로젝트 제작 4~6시간은 실무 검증 전 가설이다. 실제 작업 시간과 지출을 기록하고 추가 API 비용은 3만원 이내로 제한한다.
+- **선택적 재사용·도입** · [Blender](https://github.com/blender/blender/blob/main/COPYING)(GPL 계열), [Shapely](https://github.com/shapely/shapely)(BSD-3-Clause, GEOS 별도), [ezdxf](https://github.com/mozman/ezdxf)(MIT)는 기존 경로를 우선 검증한다. [Poly Haven](https://polyhaven.com/license)(CC0 자산), [Plancraft](https://github.com/pedroodb/plancraft)(MIT, 설계 문법 참고), [PptxGenJS](https://github.com/gitbrent/PptxGenJS)(MIT, 편집 가능한 제안서가 필요할 때)는 필요가 확인되면 검토한다. 사용 버전의 의존성·자산·재배포 조건을 도입 전에 확인한다.
+- **장기 방향** · 전시 설계 지식과 설계 문법(grammar), 브랜드→스토리→공간→콘텐츠→제작 연결, Revision 변경 영향 추적, 실무 산출물·QA, 기존 도구와의 호환을 발전시킨다. IFC/BIM 전체 통합·관람객 시뮬레이션·그래픽 편집기·자동 견적·미디어 제어는 후순위다. 아래 4단계는 첫 프로젝트 차단 해결에 필요한 부분부터 적용한다.
+
 ## User-approved development priorities (implement in order)
 
 ### Priority 1 — Connected Workspace / IA (P0)
