@@ -70,6 +70,11 @@ def _bounds_site(site):
 def _normalize_program(program: dict):
     if not isinstance(program,dict):raise FeasibilityError('INVALID_PROGRAM','Expected JSON object')
     if not isinstance(program.get('site'),dict):raise FeasibilityError('INVALID_SITE','Missing site JSON')
+    if program.get('geometry_unit','m')!='m':
+        raise FeasibilityError('GEOMETRY_UNIT','Program JSON uses metres. Resolve the source unit before generating layouts.')
+    height=program['site'].get('height_m')
+    if height is not None and (type(height) not in (float,int) or not 0<height<math.inf):
+        raise FeasibilityError('SITE_HEIGHT','site.height_m must be a positive finite metre value or omitted if unknown')
     if 'brief' in program:
         if not isinstance(program['brief'],dict):
             raise FeasibilityError('BRIEF','Brief must be an object')
@@ -123,8 +128,12 @@ def _normalize_program(program: dict):
         if asset.get('zone_id') not in ids:
             raise FeasibilityError('ASSET_ZONE',f'{asset.get("id")}: unknown zone')
         dims=asset.get('dimensions_m',[])
-        if len(dims)!=3 or any(not 0<float(x)<100 for x in dims):
-            raise FeasibilityError('ASSET_DIMENSIONS','Asset dimensions must be three positive meter values')
+        try:
+            valid_dims=isinstance(dims,(list,tuple)) and len(dims)==3 and all(type(x) is not bool and 0<float(x)<100 for x in dims)
+        except (TypeError,ValueError,OverflowError):
+            valid_dims=False
+        if not valid_dims:
+            raise FeasibilityError('ASSET_DIMENSIONS','Provide exhibit width, depth and height in metres; missing values are not estimated')
         if float(asset.get('service_clearance_m',0))<0:raise FeasibilityError('ASSET_CLEARANCE','Negative clearance')
     return site,obs,zones,targets,minima,net,width
 
@@ -195,14 +204,14 @@ def _coords(poly):
     return [[round(x,8),round(y,8)] for x,y in list(poly.exterior.coords)[:-1]]
 
 
-def _place_assets(site,obstacles,zones_dict,asset_spec,seed:int,variant:int):
+def _place_assets(site,obstacles,zones_dict,asset_spec,seed:int,variant:int,site_height):
     used=[];result=[]
     rng=random.Random(seed)
     sorted_assets=sorted(asset_spec,key=lambda a:float(a['dimensions_m'][0])*float(a['dimensions_m'][1]),reverse=True)
     for a in sorted_assets:
         region=zones_dict[a['zone_id']]
         w,d,h=[float(x) for x in a['dimensions_m']]
-        if float(a.get('z_m',0))+h>float(a.get('site_height_m',1e6)):
+        if site_height is not None and float(a.get('z_m',0))+h>site_height:
             raise FeasibilityError('HEIGHT_INSUFFICIENT',f'{a["id"]}: exhibit exceeds height')
         clearance=float(a.get('service_clearance_m',0))
         minx,miny,maxx,maxy=region.bounds
@@ -374,7 +383,7 @@ def _model_from_parts(program,shapes,assets,circulation,anchors,variant:int):
     site.setdefault('id','SITE-001')
     site.setdefault('obstacles',[])
     site['nominal_area_m2']=round(p.area,8)
-    site.setdefault('height_m',4.5)
+    if site.get('height_m') is None:site.pop('height_m',None)
     site['status']='drawing_imported_unverified' if site.get('source_format')=='dxf' else site.get('status','assumed_not_surveyed')
     if site['status']=='surveyed_approved':site['status']='surveyed_unapproved'
     site.setdefault('evidence','Supplied site geometry; not independently verified')
@@ -440,8 +449,8 @@ def generate_layout(program:dict,variant:int=0,resolution:float=.5):
                  'minimum_net_m2':m,'target_share_area_m2':round(gross_targets[zs.index(z)],3)}
         if usable+1e-4<m:
             raise FeasibilityError('ZONE_NET_AREA',f'{z["id"]}: usable {usable:.2f}㎡ below minimum {m:.2f}㎡')
-    prepared_assets=[dict(a,site_height_m=program['site'].get('height_m',4.5)) for a in program.get('assets',[])]
-    exhibits=_place_assets(site,obstacles,shapes,prepared_assets,seed=variant+21,variant=variant)
+    exhibits=_place_assets(site,obstacles,shapes,program.get('assets',[]),seed=variant+21,variant=variant,
+                          site_height=program['site'].get('height_m'))
     circulation,anchors=_routing(site,obstacles,[{'id':z['id'],'polygon':_coords(shapes[z['id']])} for z in zs],
                exhibits,program['site'],width,resolution,program.get('visitor_sequence'))
     doc=_model_from_parts(program,shapes,exhibits,circulation,anchors,variant)

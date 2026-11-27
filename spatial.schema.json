@@ -154,7 +154,6 @@
         "id",
         "boundary",
         "nominal_area_m2",
-        "height_m",
         "status",
         "evidence",
         "obstacles",
@@ -174,7 +173,8 @@
         },
         "height_m": {
           "type": "number",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "Optional input height in metres. Absence means unknown; vertical clearance is not evaluated."
         },
         "status": {
           "enum": [

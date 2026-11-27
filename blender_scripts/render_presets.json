@@ -1,0 +1,109 @@
+{
+  "schema": "exhibit-os-render-presets/1",
+  "note": "Presentation data only (colours, light rig, cameras, render quality). Nothing here changes a source object's id, position, size or Revision, and no preset invents a height: objects whose height is not in the Spatial JSON stay flat. Synthetic/example output, not a survey, permit, construction or legal approval.",
+
+  "materials": {
+    "obstacle_flat":   {"color": [0.05, 0.055, 0.07, 1.0], "roughness": 0.9,  "metallic": 0.0},
+    "exhibit_concept": {"color": [0.86, 0.30, 0.20, 1.0], "roughness": 0.45, "metallic": 0.0},
+    "exhibit_generic": {"color": [0.55, 0.55, 0.60, 1.0], "roughness": 0.6,  "metallic": 0.0},
+    "zone_entry":      {"color": [0.62, 0.78, 0.96, 1.0], "roughness": 0.95, "metallic": 0.0},
+    "zone_experience": {"color": [0.64, 0.88, 0.68, 1.0], "roughness": 0.95, "metallic": 0.0},
+    "zone_demo":       {"color": [0.98, 0.82, 0.52, 1.0], "roughness": 0.95, "metallic": 0.0},
+    "zone_expand":     {"color": [0.86, 0.72, 0.95, 1.0], "roughness": 0.95, "metallic": 0.0},
+    "zone_close":      {"color": [0.96, 0.70, 0.70, 1.0], "roughness": 0.95, "metallic": 0.0},
+    "zone_support":    {"color": [0.80, 0.80, 0.80, 1.0], "roughness": 0.95, "metallic": 0.0},
+    "zone_generic":    {"color": [0.74, 0.76, 0.80, 1.0], "roughness": 0.95, "metallic": 0.0},
+    "marker_entrance": {"color": [0.08, 0.62, 0.20, 1.0], "roughness": 0.7,  "metallic": 0.0},
+    "marker_exit":     {"color": [0.10, 0.30, 0.88, 1.0], "roughness": 0.7,  "metallic": 0.0},
+    "ground":          {"color": [0.90, 0.91, 0.92, 1.0], "roughness": 1.0,  "metallic": 0.0},
+    "site_edge":       {"color": [0.12, 0.13, 0.16, 1.0], "roughness": 1.0,  "metallic": 0.0},
+    "label_text":      {"color": [0.02, 0.02, 0.03, 1.0], "roughness": 1.0,  "metallic": 0.0, "emissive": true},
+    "label_plate":     {"color": [0.94, 0.94, 0.94, 1.0], "roughness": 1.0,  "metallic": 0.0, "emissive": true},
+    "label_outline":   {"color": [0.02, 0.02, 0.03, 1.0], "roughness": 1.0,  "metallic": 0.0, "emissive": true},
+    "label_leader":    {"color": [0.02, 0.02, 0.03, 1.0], "roughness": 1.0,  "metallic": 0.0, "emissive": true},
+    "caption_band":    {"color": [0.03, 0.035, 0.05, 1.0], "roughness": 1.0, "metallic": 0.0, "emissive": true},
+    "caption_text":    {"color": [0.94, 0.94, 0.94, 1.0], "roughness": 1.0,  "metallic": 0.0, "emissive": true}
+  },
+
+  "material_rules": [
+    {"match": {"src_kind": "obstacle"},                                    "material": "obstacle_flat"},
+    {"match": {"src_kind": "asset", "src_type": "concept_exhibit"},        "material": "exhibit_concept"},
+    {"match": {"src_kind": "asset"},                                       "material": "exhibit_generic"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-ENT"},                  "material": "zone_entry"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-ANT"},                  "material": "zone_entry"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-APP"},                  "material": "zone_entry"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-INT"},                  "material": "zone_experience"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-VIS"},                  "material": "zone_experience"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-DEM"},                  "material": "zone_demo"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-EXP"},                  "material": "zone_expand"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-LNG"},                  "material": "zone_expand"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-CNS"},                  "material": "zone_close"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-THR"},                  "material": "zone_close"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-BOH"},                  "material": "zone_support"},
+    {"match": {"src_kind": "zone", "src_code": "ZN-COR"},                  "material": "zone_support"},
+    {"match": {"src_kind": "zone"},                                        "material": "zone_generic"}
+  ],
+
+  "markers": {
+    "entrance": {"material": "marker_entrance", "radius_m": 0.35, "lift_m": 0.02},
+    "exit":     {"material": "marker_exit",     "radius_m": 0.35, "lift_m": 0.02}
+  },
+
+  "ground": {"material": "ground", "margin_m": 2.5, "z_m": -0.02},
+  "site_edge": {"material": "site_edge", "width_m": 0.14, "lift_m": 0.012},
+  "world": {"color": [0.93, 0.94, 0.96], "strength": 0.45},
+
+  "lights": [
+    {"name": "KEY",  "type": "SUN",  "energy": 1.5, "color": [1.00, 0.97, 0.92], "azimuth_deg": -50, "elevation_deg": 55, "angle_deg": 8},
+    {"name": "FILL", "type": "AREA", "energy": 220, "color": [0.88, 0.93, 1.00], "azimuth_deg": 70,  "elevation_deg": 35, "distance_factor": 1.4, "size_factor": 0.6},
+    {"name": "RIM",  "type": "AREA", "energy": 110, "color": [1.00, 1.00, 1.00], "azimuth_deg": 180, "elevation_deg": 40, "distance_factor": 1.4, "size_factor": 0.4}
+  ],
+
+  "cameras": {
+    "iso":      {"label": "아이소 / ISO",    "type": "ORTHO", "azimuth_deg": -45, "elevation_deg": 35.264, "margin": 1.08},
+    "top":      {"label": "탑 / TOP",        "type": "ORTHO", "azimuth_deg": 0,   "elevation_deg": 90,     "margin": 1.06},
+    "front":    {"label": "정면 / FRONT",    "type": "ORTHO", "azimuth_deg": 0,   "elevation_deg": 12,     "margin": 1.10},
+    "entrance": {"label": "입구 / ENTRANCE", "type": "PERSP", "anchor": "first_entrance", "eye_height_m": 1.6, "inset_m": 0.6,
+                 "fov_deg": 78, "look_at": "site_center", "look_height_frac": 0.8}
+  },
+
+  "labels": {
+    "size_frac": 0.018, "min_text_px": 27, "lift_m": 0.05, "skip_kinds": ["derived_reference"],
+    "pad_frac": 0.4, "outline_frac": 0.12, "gap_frac": 0.25, "edge_pad_frac": 0.3,
+    "leader_min_shift_frac": 0.6, "leader_width_frac": 0.07, "hide_beyond_frac": 3.0
+  },
+  "caption": {
+    "size_frac": 0.019, "min_text_px": 27,
+    "band_frac": 0.17,
+    "pad_x_frac": 0.012,
+    "fonts": ["C:/Windows/Fonts/malgun.ttf", "C:/Windows/Fonts/malgunbd.ttf", "C:/Windows/Fonts/NanumGothic.ttf"],
+    "lines_ko": [
+      "{candidate} · {sheet} · R{revision} · {view_label}",
+      "합성/예제 입력 · 미승인 개념 · 시공·법규·안전 승인 아님",
+      "높이 미확정 객체=평면(z=0) · 층고 {height_text} · Spatial JSON {sha12}"
+    ],
+    "lines_ascii": [
+      "{candidate} | {sheet} | R{revision} | {view_id}",
+      "synthetic/example input | unapproved concept | not construction/legal/safety approval",
+      "unconfirmed height = flat (z=0) | site height {height_text} | Spatial JSON {sha12}"
+    ]
+  },
+
+  "presets": {
+    "draft": {
+      "label": "초안 (Workbench · 1280×720)",
+      "engine": "BLENDER_WORKBENCH",
+      "resolution": [1280, 720],
+      "aa_samples": 8,
+      "note": "Workbench draws without ray tracing: no GPU/CPU-heavy lighting, deterministic. Lights in the rig are stored in the .blend but Workbench uses its own studio light."
+    },
+    "standard": {
+      "label": "표준 (EEVEE · 1920×1080 · 16샘플)",
+      "engine": "BLENDER_EEVEE",
+      "resolution": [1920, 1080],
+      "samples": 16,
+      "note": "Uses the stored light rig; needs a usable GPU/GL context and free VRAM."
+    }
+  },
+  "default_preset": "draft"
+}

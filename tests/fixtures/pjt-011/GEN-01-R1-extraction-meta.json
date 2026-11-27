@@ -1,0 +1,35 @@
+{
+  "candidate_id": "GEN-01",
+  "source_revision": 1,
+  "data_json_sha256": "1ded397dcfe7f2fef757ea2f946b3216aec636d92d9b30aa3c5a66673c7e51ac",
+  "data_json_bytes": 19077,
+  "headers": {
+    "x-drawing-version": "7ffddad3f0e7f66d6de795cda3167a9f313d480b5155776fc040d0d917a4bf26",
+    "x-drawing-unit-status": "confirmed"
+  },
+  "sheet_attrs": {
+    "{http://www.w3.org/XML/1998/namespace}lang": "ko",
+    "width": "680",
+    "height": "1628",
+    "viewBox": "0 0 680 1628",
+    "data-sheet-id": "DS-GEN-01-895f8bd8fe48",
+    "data-source-revision": "1",
+    "data-candidate-id": "GEN-01",
+    "data-candidate-revision": "1",
+    "data-unit": "m",
+    "data-unit-source": "DXF $INSUNITS=4",
+    "data-program-sha256": "8d05636371b0c5f0433dea58072e667c777614c9ad9db1288b447983f1ce3033",
+    "data-source-model-sha256": "15e236277ab72c0201820fbdc2ec346ebf9f210b5599beb94a14911eca3c9b81"
+  },
+  "sheet_svg_sha256": "6c6d5d95bfd4006b0d9e7fac3be50533f40800dafbb7bc1d974f276c88bb2eb5",
+  "project_model_unchanged": true,
+  "cad_unchanged": true,
+  "cad_fingerprint": [
+    20387,
+    "80c6ba4f20bba2df98325a466bbdf73520c6abae359ff999555a90536a56fefe"
+  ],
+  "source_project": {
+    "project_id": "PJT-011",
+    "revision": 1
+  }
+}

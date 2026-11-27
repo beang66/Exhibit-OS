@@ -175,6 +175,38 @@ macOS/Linux: `python -m pip install -r requirements.txt` 후 `python app.py` 또
 - **HTML 대안 검토:** `python general_cli.py ...` 출력 `index.html` — 각 후보의 SVG/HTML/JSON을 오프라인 브라우저에서 열람.
 - 공간 분석 원본은 JSON이고 배치도는 SVG입니다. **PPT/PPTX 자동 생성을 제거**했습니다. 과거 v0.4 파일은 역사적 기록으로만 유지됩니다.
 
+### 후보 기본설계 시트 (PJT-011)
+
+1. `/general`에서 **72㎡ 브랜드 브리프·레퍼런스 예제**(합성)로 배치안을 생성하고 후보를 선택합니다.
+2. **05 Deliverables → 기본설계 시트**에서 절단선 A와 A′의 로컬 X/Y(m)를 입력합니다. 합성 예제는 `A=(0, 4)`, `A′=(9, 4)`로 지정하면 9.00 m의 실내 절단 길이와 `COL-A`의 0.60 m 절단 폭을 확인할 수 있습니다.
+3. **기본설계 HTML 열기** 또는 **기본설계 SVG 열기**를 선택합니다. 같은 후보·원본 리비전·시트 ID를 공유하는 `P01`(평면), `E01`(−Y에서 본 입면), `S01`(A→A′ 단면)으로 구성됩니다. SVG/HTML 모두 외부 리소스 없이 파일로 열 수 있습니다.
+
+입면은 투영 폭만 계산하고 가림을 해석하지 않습니다. 단면은 지정한 구간의 실제 폴리곤 교차만 표시하며, 배경·벽체 상세·시공용 축척은 제공하지 않습니다. 장애물은 입면·단면에서 높이가 없는 평면 자료로 취급합니다. `site.height_m`을 모르면 생략하거나 프로그램에 `null`을 입력할 수 있습니다. 수직 여유는 미평가이며 기본 층고를 넣지 않습니다. 전시품은 W/D/H를 명시해야 합니다.
+
+기본설계 시트는 프로그램에 `"geometry_unit": "m"`이 명시되어 있거나, 현재 DXF 검토에서 미터로 변환한 공간 기하와 입력이 일치할 때만 열립니다. 시트 헤더에 입력 단위 근거 또는 DXF 원본 단위 근거(`$INSUNITS`/수동 지정)가 표시됩니다. 단위 근거가 없으면 기존 산출물은 유지되지만 시트는 열리지 않습니다. 근거를 확인한 후 명시하거나 DXF를 다시 검토하고 배치안을 생성하세요. 단위 근거는 현장 치수 검증이나 승인과 별개입니다.
+
+후보 또는 원본 모델이 바뀌면 이전 시트 링크는 `409`로 거절됩니다. 정확히 같은 상태로 Undo 하면 동일 스냅샷을 다시 열 수 있습니다. 이미 저장된 파일은 그때의 **미승인 스냅샷**으로 남습니다. 기존 평면·HTML 기획서/발표자료·CADCraft 복사본·명시적 Revision 반영은 별개입니다.
+
+#### 도면 3종 + BLEND 한 번에 생성 (PJT-011)
+
+기본설계 시트 패널의 **도면 3종 + BLEND 생성**(또는 `POST /api/general/candidates/{id}/drawing-set`, 본문 `version`·`ax·ay·bx·by`)은 같은 후보 Revision에서 평면도 `P01`·입면도 `E01`·단면도 `S01` SVG와 편집 가능한 `.blend`를 만듭니다. 응답·파일명·SVG/BLEND 메타에 Revision, `sheet_id`, SHA-256이 들어가며, 네 파일 모두 같은 Spatial JSON(`data.json`과 동일 바이트)의 SHA-256에서 파생됐다고 표기합니다(`same_spatial_json`). 파일은 `GET /api/general/drawing-sets/{set_id}/files/{plan|elevation|section|blend|spatial_json}`로 내려받습니다.
+
+- BLEND는 단위 m·좌표 그대로·객체 1개=원본 엔티티 1개이며, 높이를 모르는 장애물은 높이를 채우지 않은 평면으로 둡니다. 기본 BLEND에는 재질·조명·카메라·렌더가 없습니다(선택 옵션은 아래 E4 절). 생성 직후 새 Blender 프로세스로 다시 열어 ID·좌표·치수·단위·Revision·SHA-256을 대조하고(`blend_check`), 불일치하면 세트를 만들지 않습니다.
+- Blender는 `EXHIBIT_OS_BLENDER` 환경변수(기본값: 고정 경로 `blender-5.2.5-windows-x64/blender.exe`)로 지정합니다. 없으면 `503 BLENDER_UNAVAILABLE`(경로·조치 안내), 변환 거부는 `422`, 실행 실패·시간 초과(`EXHIBIT_OS_BLENDER_TIMEOUT_S`, 기본 120초)는 `502`입니다. `GET /api/general/blender/status`로 사전 확인할 수 있습니다.
+- Blender가 없을 때는 UI의 **도면 3종만 생성 (BLEND 제외)**(또는 요청 본문 `include_blend=false`)로 Revision 파일명·SHA-256이 붙은 평면·입면·단면 SVG와 원본 Spatial JSON만 받을 수 있습니다. BLEND 버튼만 `aria-disabled`+사유로 막히고, BLEND가 없는 세트에서 `…/files/blend`는 `404 DRAWING_SET_FILE_ABSENT`입니다. `.blend` 파일명의 해시는 실행마다 달라질 수 있으며 Revision 차이가 아닙니다(SVG·Spatial JSON 해시는 같은 입력이면 불변).
+- 테스트: `python -m pytest -q tests/test_drawing_set.py` (Blender가 없으면 Blender 필요 테스트는 건너뜁니다). 세트는 서버 메모리에 최근 8개만 보관하며 재시작하면 사라집니다.
+
+#### 재질·조명·카메라·렌더 (PJT-011 E4, 선택 옵션)
+
+패널의 **재질·조명·카메라 렌더 포함**(또는 본문 `include_render=true`, `render_preset=draft|standard`; 프리셋 목록은 `GET /api/general/render/presets`)을 켜면 기존 4종+JSON 위에 렌더 PNG 4장(`render_iso`·`render_top`·`render_front`·`render_entrance`)과 재질·조명·카메라가 들어간 `blend_styled`가 추가됩니다. 끄면(기본값) 응답·파일은 이전과 같습니다. `include_blend=false`와 함께 요청하면 `422 RENDER_NEEDS_BLEND`, 모르는 프리셋은 `422 RENDER_PRESET_UNKNOWN`, 렌더 실패는 `502 BLEND_RENDER_FAILED`입니다.
+
+- 모든 값은 데이터입니다: `blender_scripts/render_presets.json`(객체 카테고리별 재질 규칙, 조명 3종, 카메라 4종, 해상도·엔진 프리셋). 재질은 `src_kind/src_type/src_code`로 고르고, 매칭이 없으면 스타일을 입히지 않습니다. 높이를 모르는 객체는 평면(z=0) 그대로이며 프리셋에 높이·치수를 넣을 수 없습니다.
+- `draft`=Workbench 1280×720(결정적, 광선추적 없음), `standard`=EEVEE 1920×1080·16샘플(GPU 컨텍스트 필요, 첫 실행 셰이더 컴파일로 20초 안팎). 같은 입력·프리셋이면 PNG 바이트와 SHA-256이 같습니다(렌더 메타데이터 스탬프 제거).
+- 렌더는 검증이 끝난 `.blend`의 읽기 전용 사본에서 `render_job.py`가 만듭니다. 원본 객체의 ID·위치·회전·치수·정점·`src_*` 속성은 전후 스냅샷으로 비교하고(다르면 종료 코드 4), 추가물은 모두 `RIG_` 접두사(바닥·입구/출구 마커·ID 라벨·조명·카메라·캡션)입니다. 스타일 `.blend`도 기존 `verify_blend.py`(`--ignore-prefix RIG_`)로 다시 열어 ID·좌표·치수·Revision·SHA-256을 대조합니다. 입구 시점은 JSON에 입구가 있을 때만 만들고 없으면 건너뜁니다(`views_skipped`).
+- 작업 파일 위치: `EXHIBIT_OS_RENDER_TMP`(예: D 스크래치 Render 폴더)가 있으면 그 아래 임시 폴더, 없으면 시스템 임시 폴더. 최종 파일은 다운로드 응답으로만 나가며 영구 저장하지 않습니다. 시간 제한 `EXHIBIT_OS_RENDER_TIMEOUT_S`(기본 300초).
+- CLI 재현: `blender --background --factory-startup --python-exit-code 1 SOURCE.blend --python blender_scripts/render_job.py -- --presets blender_scripts/render_presets.json --preset draft --out-dir DIR --stem NAME --report REPORT.json [--save-styled STYLED.blend] [--views iso,top]`.
+- 렌더는 개념 시각화입니다. 합성/예제 입력이면 그대로이며 제안서·시공·법규·안전 승인이 아닙니다. 테스트: `python -m pytest -q tests/test_render_automation.py`, 브라우저 E2E: `scripts/render_e2e_cdp.mjs`(머리말 참고).
+
 ## 6. 개발·자동 테스트
 
 ```bash

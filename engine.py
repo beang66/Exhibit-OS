@@ -106,6 +106,9 @@ def validate(model: dict) -> dict:
             if sid not in scene_ids:
                 emit("ZONE_SCENE_REF", "error", z["id"], f"Zone references missing scene {sid}")
 
+    site_height = model["site"].get("height_m")
+    if site_height is None:
+        emit("SITE_HEIGHT_UNKNOWN", "review", model["site"]["id"], "Site height not supplied; overhead clearance was not evaluated")
     for asset in model["assets"]:
         aid = asset["id"]
         if asset["zone_id"] not in zone_shapes:
@@ -117,7 +120,7 @@ def validate(model: dict) -> dict:
         clearance = obj.buffer(asset["service_clearance_m"], cap_style=3, join_style=2)
         if not zone_shapes[asset["zone_id"]].buffer(EPS).covers(clearance):
             emit("SERVICE_CLEARANCE", "error", aid, "Required service-clearance buffer leaves assigned zone; cannot accept this footprint")
-        if asset["position"][2]+asset["dimensions_m"][2] > model["site"]["height_m"]+EPS:
+        if site_height is not None and asset["position"][2]+asset["dimensions_m"][2] > site_height+EPS:
             emit("ASSET_HEIGHT", "error", aid, "Asset exceeds assumed site height")
     for idx, a in enumerate(model["assets"]):
         for b in model["assets"][idx+1:]:

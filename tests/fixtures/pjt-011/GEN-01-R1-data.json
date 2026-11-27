@@ -1,0 +1,974 @@
+{
+  "schema_version": "0.8.2",
+  "project_id": "PJT-RECT",
+  "case_id": "CASE-RECT-120",
+  "revision": 1,
+  "lifecycle": "concept_unapproved",
+  "geometry_unit": "m",
+  "coordinate_system": "local_xy_m_z_up",
+  "source_data": {
+    "notion_db": "",
+    "record_count": 5,
+    "verified_fields": [],
+    "source_date": "unverified_input"
+  },
+  "site": {
+    "boundary": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        12.0,
+        0.0
+      ],
+      [
+        12.0,
+        10.0
+      ],
+      [
+        0.0,
+        10.0
+      ]
+    ],
+    "height_m": 4.2,
+    "status": "drawing_imported_unverified",
+    "evidence": "합성 DXF synthetic_wall_door_v07.dxf, 개구부 OPEN-001 검토; 실측·승인 아님",
+    "obstacles": [
+      {
+        "id": "COL-001",
+        "polygon": [
+          [
+            2.0,
+            2.0
+          ],
+          [
+            2.5,
+            2.0
+          ],
+          [
+            2.5,
+            2.5
+          ],
+          [
+            2.0,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "WALL-001-P01",
+        "polygon": [
+          [
+            0.0,
+            4.8
+          ],
+          [
+            0.0,
+            5.2
+          ],
+          [
+            5.2,
+            5.2
+          ],
+          [
+            5.2,
+            4.8
+          ]
+        ]
+      },
+      {
+        "id": "WALL-001-P02",
+        "polygon": [
+          [
+            12.0,
+            5.2
+          ],
+          [
+            12.0,
+            4.8
+          ],
+          [
+            6.8,
+            4.8
+          ],
+          [
+            6.8,
+            5.2
+          ]
+        ]
+      }
+    ],
+    "entrances": [
+      {
+        "id": "ENT-DXF-001",
+        "point": [
+          0.0,
+          2.0
+        ],
+        "status": "drawing_imported_unverified"
+      }
+    ],
+    "exits": [
+      {
+        "id": "EXIT-DXF-001",
+        "point": [
+          12.0,
+          8.0
+        ],
+        "status": "drawing_imported_unverified"
+      }
+    ],
+    "cad_review": {
+      "version": "0.7",
+      "state": "manually_reviewed_geometry_not_surveyed",
+      "accepted_door_ids": [
+        "OPEN-001"
+      ],
+      "rejected_door_ids": [],
+      "wall_footprints": 1,
+      "resulting_wall_fragments": 2,
+      "unsupported_semantics": [
+        "BLOCK/INSERT door symbols, swing arcs, wall LINE centerlines, BIM elements",
+        "physical door swing, fire rating, structural wall, accessibility and legal egress"
+      ],
+      "note": "Reviewer accepted only CAD footprint cuts, not legal clearance, fire rating, physical door or construction approval."
+    },
+    "source_format": "dxf",
+    "source_kind": "synthetic_fixture",
+    "id": "SITE-001",
+    "nominal_area_m2": 120.0
+  },
+  "zones": [
+    {
+      "id": "Z01",
+      "name": "Intro",
+      "code": "ZN-ENT",
+      "intended_area_m2": 16.0,
+      "polygon": [
+        [
+          0.0,
+          3.47826087
+        ],
+        [
+          4.6,
+          3.47826087
+        ],
+        [
+          4.6,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "message": "Why this exhibition",
+      "evidence_status": "concept_computed_not_approved",
+      "access_node_id": "A-Z01",
+      "scene_ids": [
+        "SC-Z01"
+      ]
+    },
+    {
+      "id": "Z02",
+      "name": "Experience",
+      "code": "ZN-DEM",
+      "intended_area_m2": 30.0,
+      "polygon": [
+        [
+          0.0,
+          10.0
+        ],
+        [
+          4.6,
+          10.0
+        ],
+        [
+          4.6,
+          3.47826087
+        ],
+        [
+          0.0,
+          3.47826087
+        ]
+      ],
+      "message": "Experience the technology",
+      "evidence_status": "concept_computed_not_approved",
+      "access_node_id": "A-Z02",
+      "scene_ids": [
+        "SC-Z02"
+      ]
+    },
+    {
+      "id": "Z03",
+      "name": "Robot Demo",
+      "code": "ZN-DEM",
+      "intended_area_m2": 34.0,
+      "polygon": [
+        [
+          12.0,
+          0.0
+        ],
+        [
+          4.6,
+          0.0
+        ],
+        [
+          4.6,
+          4.59459459
+        ],
+        [
+          12.0,
+          4.59459459
+        ]
+      ],
+      "message": "Live mockup showcase",
+      "evidence_status": "concept_computed_not_approved",
+      "access_node_id": "A-Z03",
+      "scene_ids": [
+        "SC-Z03"
+      ]
+    },
+    {
+      "id": "Z04",
+      "name": "Applications",
+      "code": "ZN-EXP",
+      "intended_area_m2": 26.0,
+      "polygon": [
+        [
+          4.6,
+          4.59459459
+        ],
+        [
+          4.6,
+          10.0
+        ],
+        [
+          9.41,
+          10.0
+        ],
+        [
+          9.41,
+          4.59459459
+        ]
+      ],
+      "message": "Real world scenarios",
+      "evidence_status": "concept_computed_not_approved",
+      "access_node_id": "A-Z04",
+      "scene_ids": [
+        "SC-Z04"
+      ]
+    },
+    {
+      "id": "Z05",
+      "name": "Discussion",
+      "code": "ZN-CNS",
+      "intended_area_m2": 14.0,
+      "polygon": [
+        [
+          9.41,
+          4.59459459
+        ],
+        [
+          9.41,
+          10.0
+        ],
+        [
+          12.0,
+          10.0
+        ],
+        [
+          12.0,
+          4.59459459
+        ]
+      ],
+      "message": "Follow up discussions",
+      "evidence_status": "concept_computed_not_approved",
+      "access_node_id": "A-Z05",
+      "scene_ids": [
+        "SC-Z05"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "SC-Z01",
+      "zone_id": "Z01",
+      "order": 1,
+      "purpose": "Why this exhibition",
+      "asset_ids": []
+    },
+    {
+      "id": "SC-Z02",
+      "zone_id": "Z02",
+      "order": 2,
+      "purpose": "Experience the technology",
+      "asset_ids": [
+        "PLC-SCREEN"
+      ]
+    },
+    {
+      "id": "SC-Z03",
+      "zone_id": "Z03",
+      "order": 3,
+      "purpose": "Live mockup showcase",
+      "asset_ids": [
+        "PLC-ROBOT"
+      ]
+    },
+    {
+      "id": "SC-Z04",
+      "zone_id": "Z04",
+      "order": 4,
+      "purpose": "Real world scenarios",
+      "asset_ids": []
+    },
+    {
+      "id": "SC-Z05",
+      "zone_id": "Z05",
+      "order": 5,
+      "purpose": "Follow up discussions",
+      "asset_ids": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "PLC-ROBOT",
+      "name": "Concept robotics display",
+      "zone_id": "Z03",
+      "type": "concept_exhibit",
+      "position": [
+        8.3,
+        2.2972973,
+        0.0
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.5,
+        1.2,
+        2.3
+      ],
+      "service_clearance_m": 0.25,
+      "status": "concept_unapproved",
+      "evidence": "Auto-placed hypothetical footprint; verify supplier specifications, load and safety"
+    },
+    {
+      "id": "PLC-SCREEN",
+      "name": "Display concept",
+      "zone_id": "Z02",
+      "type": "concept_exhibit",
+      "position": [
+        2.3,
+        6.73913043,
+        0.0
+      ],
+      "rotation_deg": 0,
+      "dimensions_m": [
+        1.2,
+        0.6,
+        1.8
+      ],
+      "service_clearance_m": 0.15,
+      "status": "concept_unapproved",
+      "evidence": "Auto-placed hypothetical footprint; verify supplier specifications, load and safety"
+    }
+  ],
+  "circulation": {
+    "nodes": [
+      {
+        "id": "ENT",
+        "point": [
+          0.0,
+          2.0
+        ]
+      },
+      {
+        "id": "EXIT",
+        "point": [
+          12.0,
+          8.0
+        ]
+      },
+      {
+        "id": "G001-003",
+        "point": [
+          0.75,
+          1.75
+        ]
+      },
+      {
+        "id": "A-Z01",
+        "point": [
+          1.25,
+          1.75
+        ]
+      },
+      {
+        "id": "G002-004",
+        "point": [
+          1.25,
+          2.25
+        ]
+      },
+      {
+        "id": "G002-005",
+        "point": [
+          1.25,
+          2.75
+        ]
+      },
+      {
+        "id": "G002-006",
+        "point": [
+          1.25,
+          3.25
+        ]
+      },
+      {
+        "id": "G003-006",
+        "point": [
+          1.75,
+          3.25
+        ]
+      },
+      {
+        "id": "G004-006",
+        "point": [
+          2.25,
+          3.25
+        ]
+      },
+      {
+        "id": "A-Z02",
+        "point": [
+          2.25,
+          3.75
+        ]
+      },
+      {
+        "id": "G005-006",
+        "point": [
+          2.75,
+          3.25
+        ]
+      },
+      {
+        "id": "G006-006",
+        "point": [
+          3.25,
+          3.25
+        ]
+      },
+      {
+        "id": "G007-006",
+        "point": [
+          3.75,
+          3.25
+        ]
+      },
+      {
+        "id": "G008-006",
+        "point": [
+          4.25,
+          3.25
+        ]
+      },
+      {
+        "id": "G009-006",
+        "point": [
+          4.75,
+          3.25
+        ]
+      },
+      {
+        "id": "G010-006",
+        "point": [
+          5.25,
+          3.25
+        ]
+      },
+      {
+        "id": "G011-006",
+        "point": [
+          5.75,
+          3.25
+        ]
+      },
+      {
+        "id": "A-Z03",
+        "point": [
+          6.25,
+          3.25
+        ]
+      },
+      {
+        "id": "G012-007",
+        "point": [
+          6.25,
+          3.75
+        ]
+      },
+      {
+        "id": "G012-008",
+        "point": [
+          6.25,
+          4.25
+        ]
+      },
+      {
+        "id": "G012-009",
+        "point": [
+          6.25,
+          4.75
+        ]
+      },
+      {
+        "id": "G012-010",
+        "point": [
+          6.25,
+          5.25
+        ]
+      },
+      {
+        "id": "G012-011",
+        "point": [
+          6.25,
+          5.75
+        ]
+      },
+      {
+        "id": "G013-011",
+        "point": [
+          6.75,
+          5.75
+        ]
+      },
+      {
+        "id": "A-Z04",
+        "point": [
+          7.25,
+          5.75
+        ]
+      },
+      {
+        "id": "G015-011",
+        "point": [
+          7.75,
+          5.75
+        ]
+      },
+      {
+        "id": "G016-011",
+        "point": [
+          8.25,
+          5.75
+        ]
+      },
+      {
+        "id": "G017-011",
+        "point": [
+          8.75,
+          5.75
+        ]
+      },
+      {
+        "id": "G018-011",
+        "point": [
+          9.25,
+          5.75
+        ]
+      },
+      {
+        "id": "G019-011",
+        "point": [
+          9.75,
+          5.75
+        ]
+      },
+      {
+        "id": "G020-011",
+        "point": [
+          10.25,
+          5.75
+        ]
+      },
+      {
+        "id": "G021-011",
+        "point": [
+          10.75,
+          5.75
+        ]
+      },
+      {
+        "id": "G022-011",
+        "point": [
+          11.25,
+          5.75
+        ]
+      },
+      {
+        "id": "G022-012",
+        "point": [
+          11.25,
+          6.25
+        ]
+      },
+      {
+        "id": "G022-013",
+        "point": [
+          11.25,
+          6.75
+        ]
+      },
+      {
+        "id": "A-Z05",
+        "point": [
+          11.25,
+          7.25
+        ]
+      },
+      {
+        "id": "G022-015",
+        "point": [
+          11.25,
+          7.75
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "PATH-0001",
+        "from": "ENT",
+        "to": "G001-003",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0002",
+        "from": "EXIT",
+        "to": "G022-015",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0003",
+        "from": "G001-003",
+        "to": "A-Z01",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0004",
+        "from": "A-Z01",
+        "to": "G002-004",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0005",
+        "from": "G002-004",
+        "to": "G002-005",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0006",
+        "from": "G002-005",
+        "to": "G002-006",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0007",
+        "from": "G002-006",
+        "to": "G003-006",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0008",
+        "from": "G003-006",
+        "to": "G004-006",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0009",
+        "from": "G004-006",
+        "to": "A-Z02",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0010",
+        "from": "G004-006",
+        "to": "G005-006",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0011",
+        "from": "G005-006",
+        "to": "G006-006",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0012",
+        "from": "G006-006",
+        "to": "G007-006",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0013",
+        "from": "G007-006",
+        "to": "G008-006",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0014",
+        "from": "G008-006",
+        "to": "G009-006",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0015",
+        "from": "G009-006",
+        "to": "G010-006",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0016",
+        "from": "G010-006",
+        "to": "G011-006",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0017",
+        "from": "G011-006",
+        "to": "A-Z03",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0018",
+        "from": "A-Z03",
+        "to": "G012-007",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0019",
+        "from": "G012-007",
+        "to": "G012-008",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0020",
+        "from": "G012-008",
+        "to": "G012-009",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0021",
+        "from": "G012-009",
+        "to": "G012-010",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0022",
+        "from": "G012-010",
+        "to": "G012-011",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0023",
+        "from": "G012-011",
+        "to": "G013-011",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0024",
+        "from": "G013-011",
+        "to": "A-Z04",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0025",
+        "from": "A-Z04",
+        "to": "G015-011",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0026",
+        "from": "G015-011",
+        "to": "G016-011",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0027",
+        "from": "G016-011",
+        "to": "G017-011",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0028",
+        "from": "G017-011",
+        "to": "G018-011",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0029",
+        "from": "G018-011",
+        "to": "G019-011",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0030",
+        "from": "G019-011",
+        "to": "G020-011",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0031",
+        "from": "G020-011",
+        "to": "G021-011",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0032",
+        "from": "G021-011",
+        "to": "G022-011",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0033",
+        "from": "G022-011",
+        "to": "G022-012",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0034",
+        "from": "G022-012",
+        "to": "G022-013",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0035",
+        "from": "G022-013",
+        "to": "A-Z05",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      },
+      {
+        "id": "PATH-0036",
+        "from": "A-Z05",
+        "to": "G022-015",
+        "width_m": 0.9,
+        "status": "concept_route_not_code_checked"
+      }
+    ],
+    "entrance_node_id": "ENT",
+    "exit_node_id": "EXIT"
+  },
+  "rules": [
+    {
+      "id": "GEN-AREA",
+      "kind": "area_conservation",
+      "level": "error",
+      "source": "planar partition"
+    },
+    {
+      "id": "GEN-PATH",
+      "kind": "route_obstruction",
+      "level": "error",
+      "source": "geometry path search"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "OUT-PLAN",
+      "label": "concept_plan.svg",
+      "depends_on": [
+        "SITE-001",
+        "Z01",
+        "Z02",
+        "Z03",
+        "Z04",
+        "Z05",
+        "PLC-ROBOT",
+        "PLC-SCREEN"
+      ],
+      "source_revision": 1,
+      "status": "draft"
+    },
+    {
+      "id": "OUT-PROPOSAL",
+      "label": "proposal.html",
+      "depends_on": [
+        "SITE-001",
+        "Z01",
+        "Z02",
+        "Z03",
+        "Z04",
+        "Z05",
+        "SC-Z01",
+        "SC-Z02",
+        "SC-Z03",
+        "SC-Z04",
+        "SC-Z05",
+        "PLC-ROBOT",
+        "PLC-SCREEN"
+      ],
+      "source_revision": 1,
+      "status": "draft"
+    }
+  ],
+  "revisions": [
+    {
+      "revision": 1,
+      "kind": "algorithm_generated_concept",
+      "reason": "Generic layout algorithm variant 0; human approval required",
+      "approval": "unapproved"
+    }
+  ],
+  "risk_register": [
+    {
+      "id": "RK-SITE",
+      "severity": "review",
+      "message": "CAD/drawing dimensions, obstacles, accesses and emergency routes require on-site professional verification"
+    },
+    {
+      "id": "RK-CODES",
+      "severity": "review",
+      "message": "Concept route widths are not evidence of legal egress or accessibility compliance"
+    }
+  ],
+  "experience_review": {
+    "status": "not_configured",
+    "sequence": [],
+    "note": "No visitor_sequence was supplied; journey-based ranking is unavailable."
+  }
+}
