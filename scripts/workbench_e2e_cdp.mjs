@@ -165,7 +165,65 @@ async function spatialSnapshots(){
   console.log('SPATIAL_SNAPSHOTS '+JSON.stringify({a,b,oldExport:409,blocked:true,recovered:true,sameInputCandidateChangeOnFocus:true}));
  }finally{await cmd('Target.closeTarget',{targetId})}
 }
-async function conceptSnapshots(){
+async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
+ const ready='!loading&&!candidateBusy&&assetModel';
+ const candidateSummary="({heading:document.querySelector('#coverTitle').textContent,goal:document.querySelector('#coverGoal').textContent,outline:document.querySelector('#coverPlan svg').outerHTML,zones:document.querySelector('#coverZoneSum').textContent,program:document.querySelector('#program').value})";
+ const status="({stage:document.body.dataset.stage,next:document.querySelector('#quickGenerate').textContent,progress:document.querySelector('#workflowProgress').textContent,concept:document.querySelector('#coverFlow [data-overview-go=concept]').innerText,conceptProgress:document.querySelector('#tab-concept').dataset.progress,coverNext:document.querySelector('#coverNextAction').textContent,warning:document.querySelector('#view-'+document.body.dataset.stage+' .stale-warning:not([hidden])')?.textContent||''})";
+ const current=`(()=>{const s=${status};return s.next==='BX 평가 기록'&&s.coverNext===s.next&&s.concept.includes('메시지 흐름 중심')&&s.conceptProgress==='done'&&!s.warning})()`;
+ const blocked=`!plan&&(()=>{const s=${status};return s.next==='배치안 생성'&&s.coverNext===s.next&&s.progress==='현재 단계 3 공간'&&s.conceptProgress==='todo'&&!s.concept.includes('메시지 흐름 중심')&&s.warning.includes('다시 생성')})()`;
+ const observe=async(stage,name)=>{
+  const pass=await wait(blocked,name,2500).catch(()=>false),actual=await evaljs(status);
+  if(!pass)console.log('PROJECT_SNAPSHOT_MISMATCH '+JSON.stringify({name,actual}));
+  assert(pass&&actual.stage===stage,'Stale project/Brief must show the warning and agree with the shared next action: '+JSON.stringify({name,actual}));
+  await capture(name+'-1440');
+ };
+ const regenerate=async()=>{await go('spatial');await selectFlow('#spatialGenerate');await click('#conceptDetail [data-close-detail]')};
+ await regenerate();await go('dashboard');await noToast();
+ assert(await evaljs(current),'Current project must show CON-FLOW and BX as the next step');
+ const input=await evaljs(candidateSummary);
+ await capture('project-current-cover-1440');
+ await click('#coverNextAction');
+ await wait(`(${status}).stage==='critique'&&!document.querySelector('#critiquePeople').hidden`,'Current cover next action opens BX review');
+
+ // Switch workspaces without a browser focus event: B is updated in the background.
+ await go('brief');const entry=await replaceWithHero();await go('dashboard');
+ await observe('dashboard','project-cross-tab-stale-entry');
+ assert(JSON.stringify(await evaljs(candidateSummary))===JSON.stringify(input),'Candidate invalidation must preserve the Brief, program and assumed outline');
+ await selectFlow('#coverNextAction');await click('#conceptDetail [data-close-detail]');await go('dashboard');
+ assert(await evaljs(current),'Project regeneration must restore the current cover');
+
+ // A is already displaying the project when B changes the candidate.
+ await cmd('Target.activateTarget',{targetId});await replaceWithHero();await cmd('Target.activateTarget',{targetId:page.id});
+ await observe('dashboard','project-cross-tab-stale-return');
+ await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ assert(await evaljs("document.documentElement.scrollWidth===document.documentElement.clientWidth&&document.querySelector('#projectStale').getBoundingClientRect().bottom<innerHeight"),'Mobile cover must show the warning without overflow');
+ await capture('project-cross-tab-stale-return-390');
+ await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+
+ await regenerate();await go('brief');
+ const draft='검증용 미저장 브리프';
+ await evaljs(`{const field=document.querySelector('#briefGoal');field.value=${JSON.stringify(draft)};field.focus()}true`);
+ await cmd('Target.activateTarget',{targetId});await replaceWithHero();await cmd('Target.activateTarget',{targetId:page.id});
+ await observe('brief','brief-cross-tab-stale-return');
+ assert(await evaljs(`document.activeElement.id==='briefGoal'&&document.querySelector('#briefGoal').value===${JSON.stringify(draft)}&&!document.querySelector('#saveBrief').disabled`),'Stale Brief must preserve unsaved edits, field focus and the save action');
+
+ // Clicking either copy of the next action must not open a stale BX review before the passive check.
+ for(const [stage,button] of [['brief','#quickGenerate'],['dashboard','#coverNextAction']]){
+  await regenerate();await go(stage);await replaceWithHero();
+  assert(await evaljs(current),'A must still have the older next action before the keypress');
+  await evaljs(`document.querySelector('${button}').focus();true`);await key('Enter',13);
+  await wait(`(${blocked})&&!document.querySelector('${button}').disabled`,'stale next action check',4000);
+  assert(await evaljs(`document.body.dataset.stage==='${stage}'&&document.activeElement.matches('${button}')`),'Stale next action must stay in the current workspace and keep focus on regeneration');
+ }
+ await regenerate();await go('deliver');
+ await cmd('Target.activateTarget',{targetId});await replaceWithHero();await cmd('Target.activateTarget',{targetId:page.id});
+ // Headless Chrome may resume by visibilitychange alone; exercise the focus listener as well.
+ await evaljs("window.dispatchEvent(new FocusEvent('focus'));true");
+ await wait("!document.querySelector('#deliverStale').hidden&&!document.querySelector('#exportLinks a')",'Returning to Deliverables clears stale exports');
+ assert(!await evaljs(ready),'No stale candidate should remain in the viewport');
+ console.log('PROJECT_SNAPSHOTS '+JSON.stringify({entry,projectEntry:true,projectReturn:true,briefReturn:true,deliverableReturn:true,sharedAndCoverActionsBlocked:true,inputPreserved:true,unsavedBriefAndFocusPreserved:true,recovered:true,mobileWarning:true}));
+}
+async function conceptSnapshots(mode){
  const state="({input:plan.source_sha256,sourceRevision:plan.source_revision,revision:assetModel.revision,snapshot:outputSnapshot,concept:assetModel.selected_concept_id})";
  const original=await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))");
  const flow='#conceptGallery [data-workbench-concept=CON-FLOW]',hero='#conceptGallery [data-workbench-concept=CON-HERO]';
@@ -210,6 +268,11 @@ async function conceptSnapshots(){
    assert(a.input===b.input&&a.sourceRevision===b.sourceRevision&&a.revision===b.revision&&a.concept==='CON-FLOW'&&b.concept==='CON-HERO'&&a.snapshot!==b.snapshot,'Same input and numeric revisions must have different concept snapshots: '+JSON.stringify({a,b}));
    return {a,b};
   };
+  if(mode==='project'){
+   await projectSnapshots({targetId,selectFlow,replaceWithHero});
+   assert(original===await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))"),'Cross-tab regression must not persist changes to the original project');
+   return;
+  }
   const changed=await replaceWithHero();
   // No focus/visibility transition: opening the selected card itself must validate.
   await key('Enter',13);
@@ -232,6 +295,8 @@ async function conceptSnapshots(){
   await go('deliver');assert(await evaljs("!document.querySelector('#deliverStale').hidden&&!document.querySelector('#exportLinks a')"),'Concept invalidation must also block current exports');
   assert(original===await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))"),'Concept regression must not persist changes to the original project');
   console.log('CONCEPT_SNAPSHOTS '+JSON.stringify({changed,openBlocked:true,entryBlocked:true,returnBlocked:true,recovered:true,focusRestored:true,originalUnchanged:true}));
+  if(!mode)await projectSnapshots({targetId,selectFlow,replaceWithHero});
+  assert(original===await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))"),'Cross-tab regression must not persist changes to the original project');
  }finally{await cmd('Target.closeTarget',{targetId})}
 }
 try{
@@ -240,8 +305,8 @@ try{
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await cmd('Page.navigate',{url:studio});
  await wait("document.querySelector('#view-dashboard') && document.querySelector('#view-dashboard').hidden===false",'workbench loaded');
- if(process.env.EXO_QA_CONCEPT_ONLY){
-  await conceptSnapshots();assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
+ if(process.env.EXO_QA_CONCEPT_ONLY||process.env.EXO_QA_PROJECT_ONLY){
+  await conceptSnapshots(process.env.EXO_QA_PROJECT_ONLY?'project':'concept');assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
  }else if(process.env.EXO_QA_SPATIAL_ONLY){
   await spatialSnapshots();assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
  }else{
@@ -316,7 +381,8 @@ try{
  await evaljs("delete document.body.dataset.editPermission;updateActions();true");
  assert(await evaljs("/^[-]?\\d+\\.\\d{2}$/.test(document.querySelector('#editAssetX').value) && /^[-]?\\d+\\.\\d{2}$/.test(document.querySelector('#editAssetY').value)"),'Inspector coordinate display must be rounded to 2 decimals');
  await evaljs("document.querySelector('#editAssetX').value='50';document.querySelector('#moveAsset').click();true");
- await wait("document.querySelector('#assetError').hidden===false",'invalid move explanation'); assert(await evaljs("document.querySelector('#assetError').textContent.length>5 && document.querySelector('#editAssetX').getAttribute('aria-invalid')==='true'"),'Invalid move must be localized and accessible');
+ await wait("document.querySelector('#assetError').hidden===false",'invalid move explanation');
+ assert(await evaljs("document.querySelector('#assetError').textContent.length>5 && document.querySelector('#editAssetX').getAttribute('aria-invalid')==='true'"),'Invalid move must be localized and accessible');
  assert(await evaljs("document.querySelector('#editAssetX').value!== '50' && assetModel.revision===1"),'Rejected edit must restore coordinate and preserve revision');
  assert(!await evaljs("document.querySelector('#feedback').textContent.includes('GEOMETRY_CONSTRAINT')"),'Raw English JSON must not appear in feedback');
  await capture('spatial-rejected-1440');

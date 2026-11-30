@@ -43,9 +43,15 @@ EXO-UX-02 `t_c57e13b5` · 설계 인수 `b35bafe` · 제품 `/general`. 아래�
 - **구현:** 컨셉 화면 진입 및 브라우저 탭 복귀와 선택된 카드의 상세 열기에서 기존 후보 SHA-256 검사를 쓴다. 불일치하면 이전 선택·상세·평가 진입/기록을 현재 근거로 보여 주지 않고, [Revision 불일치 경고와 배치안 다시 생성](after/concept-cross-tab-stale-1440.png)을 표시한다. 사라진 카드·상세에 있던 포커스는 경고로 이동한다. 입력 브리프와 사용자 제공 레퍼런스 읽기는 유지한다.
 - **같은 경로 재검수:** `/general` 두 탭에서 각각 같은 `compact_72_brief`로 생성. A `메시지 흐름 중심(CON-FLOW)`을 선택하고 상세 닫기 → B `대표 체험 중심(CON-HERO)` 선택 → A의 컨셉으로 다시 들어가거나 이미 열려 있는 A 탭으로 돌아온다. 별도로 탭 전환 이벤트 없이 A의 기존 카드에서 Enter만 눌러도 같은 경고가 나온다. 재생성하고 다시 선택하면 [정상 상세와 닫기 포커스](after/concept-current-detail-1440.png)가 복구되고, 닫기 또는 Esc는 [현재 선택 카드로 포커스](after/concept-detail-return-focus-1440.png)를 돌려준다. 원본 프로젝트를 변경하지 않았고 공간 반영·산출물 차단도 유지한다.
 
+## Designer 4차 검수 지적 반영 · F-07/27/28/30/61
+
+- **수정 전:** 같은 `compact_72_brief`를 쓴 두 탭에서 입력 SHA-256과 입력/후보 Revision `1`이 같아도, B에서 `CON-HERO`를 선택하면 후보 SHA-256이 달라진다. A의 프로젝트에는 이전 `메시지 흐름 중심 · 진행됨`, 공통 헤더와 표지에는 `BX 평가 기록`이 경고 없이 남았다.
+- **수정 후:** 작업대 진입 및 브라우저 복귀의 스냅샷 검사에 예외 화면을 두지 않는다. 불일치하면 후보·이전 검토/산출물 상태를 제거하고, 표지와 공통 헤더 모두 다음 행동을 `배치안 생성`으로 되돌린다. 프로젝트·브리프·검토에도 지속되는 Revision 불일치 안내를 표시한다. 표지와 헤더의 다음 행동은 눌렀을 때도 검사하므로 이전 후보의 BX 평가 화면을 열지 않는다. 입력 브리프·프로그램·가정 외곽 및 아직 저장하지 않은 브리프와 포커스는 유지한다.
+- **같은 경로 재검수:** `/general` 탭 A에서 `compact_72_brief`로 생성 → `GEN-01`의 `CON-FLOW` → 상세 닫기 → 브리프. 탭 B에서 같은 예시로 생성 → `GEN-01`의 `CON-HERO`. A로 돌아가 [프로젝트 진입](after/project-cross-tab-stale-entry-1440.png), 또는 A가 프로젝트를 이미 열어 둔 채 같은 교체를 하고 [브라우저 탭에 복귀](after/project-cross-tab-stale-return-1440.png). [390px 프로젝트 복귀](after/project-cross-tab-stale-return-390.png)와 [미저장 브리프 보존](after/brief-cross-tab-stale-return-1440.png)도 확인했다. 정상 일치 시 [프로젝트의 진행 상태와 BX 다음 행동](after/project-current-cover-1440.png)이 표시되고, stale 경고의 안내대로 재생성·선택하면 정상 상태로 돌아온다. 산출물에서 탭에 복귀할 때도 같은 검사로 이전 링크를 제거한다.
+
 ## 실화면 재검수에 넘길 증거
 
 - [대안 비교](after/spatial-compare-1440.png) · [거부된 좌표](after/spatial-rejected-1440.png) · [선택형 속성 1280](after/spatial-selected-1280.png) · [선택형 속성 390](after/spatial-selected-390.png) · [960 공간](after/spatial-960.png) · [L자형 216㎡](after/spatial-lshape-390.png) · [stale 산출물](after/deliverables-stale-390.png).
 - 브라우저로 찾아낸 390px 결함: 화면 진입 애니메이션의 `transform`이 `position: fixed` 속성 시트 기준을 뷰포트에서 본문으로 바꿔 저장 버튼이 화면 밖에 있었다. 진입을 불투명도만 변경하도록 수정하고 실제 좌표 클릭·저장 버튼 위치를 재검증한 뒤 캡처했다.
-- 재제출 `after/`는 기본 6화면 × 3폭(18장), 상태와 보강 폭(17장)으로 총 35장이다. 기본 화면은 토스트가 모두 닫힌 뒤에, 저장 성공은 알림이 표시된 순간에 따로 캡처했다.
+- 재제출 `after/`는 기본 6화면 × 3폭(18장), 상태와 보강 폭(22장)으로 총 40장이다. 기본 화면은 토스트가 모두 닫힌 뒤에, 저장 성공은 알림이 표시된 순간에 따로 캡처했다.
 - Designer가 위 캡처와 `/general`을 8개 게이트로 **독립 렌더·육안 재검수**해야 한다. Development는 Chrome 렌더의 DOM·상호작용과 Aside의 접근성 트리를 확인했다. 워커는 PNG 픽셀을 육안으로 대조하지 않았다. 실무 BX UT, 실기기, 종합 접근성 감사, CADCraft GUI, 실제 고객 CAD는 별도다.

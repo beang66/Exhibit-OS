@@ -229,11 +229,10 @@ async function readSpatialSnapshot(p,expected,details=false){
 async function failCandidate(err,snapshot){
  if(plan!==snapshot)return;
  if(err.status===409&&!/No candidate edit to undo/.test(err.message)){
-  const warningId={spatial:'spatialStale',concept:'conceptStale'}[workbenchStage];
-  const restoreFocus=warningId&&views[workbenchStage].contains(document.activeElement);
+  const view=views[workbenchStage],warning=view?.querySelector('.stale-warning');
+  const restoreFocus=warning&&view.contains(document.activeElement);
   invalidatePlans('후보 또는 프로젝트 원본이 바뀌었습니다.');refreshWorkbench();
-  if(restoreFocus)$(warningId).focus({preventScroll:true});
-  if(!warningId&&workbenchStage!=='deliver')message('현재 후보를 사용할 수 없습니다. 공간에서 배치안을 다시 생성하세요.',true);
+  if(restoreFocus&&document.activeElement===document.body)warning.focus({preventScroll:true});
   await syncSourceRevision();updateActions();renderDeliverables();
  }else message(err.message,true);
 }
