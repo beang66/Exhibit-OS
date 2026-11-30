@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브리프 · Exhibit OS 시안</title>
+<link rel="stylesheet" href="../../../../workbench_refinement.css"><link rel="stylesheet" href="mockup.css"></head>
+<body data-stage="brief"><div class="x-app">
+<nav class="x-nav" aria-label="프로젝트 탐색">
+<div class="x-brand"><span class="x-mark" aria-hidden="true">EX</span><b>Exhibit OS</b></div>
+<div class="x-proj"><b>가상 전시 브랜드 (미승인)</b><span>PJT-BRIEF-DEMO</span></div>
+<div class="x-sec">프로젝트 단계</div><ul class="x-list"><li><a class="x-link" href="project.html" title="프로젝트"><svg class="x-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="t">프로젝트</span><span class="s"></span></a></li><li><a class="x-link" href="brief.html" aria-current="page" title="브리프"><span class="x-step done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="t">브리프</span><span class="s">입력됨</span></a></li><li><a class="x-link" href="concept.html" aria-label="컨셉, 현재 단계" title="컨셉"><span class="x-step now">2</span><span class="t">컨셉</span><span class="s">미선택</span></a></li><li><a class="x-link" href="spatial.html" title="공간"><span class="x-step done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="t">공간</span><span class="s">3안</span></a></li><li><a class="x-link" href="critique.html" title="검토"><span class="x-step">4</span><span class="t">검토</span><span class="s">미평가</span></a></li><li><a class="x-link" href="deliverables.html" title="산출물"><span class="x-step">5</span><span class="t">산출물</span><span class="s">미승인</span></a></li></ul>
+<div class="x-sec">자료</div><ul class="x-list"><li><a class="x-link" href="concept.html#refs" title="레퍼런스"><svg class="x-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-5-4-5 4z"/></svg><span class="t">레퍼런스</span><span class="s">2건</span></a></li><li><a class="x-link" href="spatial.html?state=settings" title="현장 조건·도면"><svg class="x-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z M12 8v4 M10 10h4"/></svg><span class="t">현장 조건·도면</span><span class="s">가정</span></a></li><li><a class="x-link" href="project.html?state=example" title="시연 데이터"><svg class="x-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0z M4 12c0 2 16 2 16 0"/></svg><span class="t">시연 데이터</span><span class="s"></span></a></li></ul>
+<div data-s="example" class="x-panel" style="margin:0 var(--space-1);padding:var(--space-1-5);box-shadow:var(--shadow-pop);position:absolute;left:calc(var(--nav-w) + 8px);bottom:112px;width:320px;z-index:20;display:grid;gap:var(--space-1)" role="dialog" aria-label="시연 데이터 불러오기">
+ <b style="font-size:var(--text-sm)">시연 데이터 불러오기</b>
+ <label class="x-sm x-muted" for="ex">예시 선택</label>
+ <select id="ex" class="input"><option>120㎡ 직사각형</option><option>216㎡ L자형</option><option>72㎡ 소형</option><option selected>72㎡ 브랜드 브리프·레퍼런스 예제</option><option>72㎡ 공개 공식 출처 검토 예제</option></select>
+ <p class="x-sm x-muted" style="margin:0;line-height:1.55">불러오면 현재 입력과 생성된 배치안이 교체됩니다. 원본 CAD는 바뀌지 않습니다.</p>
+ <div style="display:flex;gap:8px;justify-content:flex-end"><button class="x-btn">취소</button><button class="primary x-btn">불러오기</button></div>
+</div>
+<div class="x-navfoot"><a href="/">기존 Studio</a><span>v0.9.4 · 미승인 작업 공간</span></div>
+</nav>
+<div class="x-main">
+<header class="x-top">
+ <div class="x-crumb"><span class="p">가상 전시 브랜드 (미승인)</span><span class="sep" aria-hidden="true">›</span><b>브리프</b><small>가상 전시 브랜드 (미승인)</small></div>
+ <span class="x-chip warn hide-m"><span class="d"></span>미승인 · 개념용 · Rev 1</span>
+ <span class="x-grow"></span>
+ <div class="x-next"><small>현재 단계 <b>2 컨셉</b></small><a class="primary x-btn" href="concept.html" style="text-decoration:none" data-primary-cta>컨셉 고르기 <svg class="x-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></a></div>
+</header>
+<main class="x-page b-desk"><div class="b-grid">
+<article class="b-doc" aria-labelledby="bt">
+ <div style="display:flex;gap:8px;align-items:center;margin-bottom:var(--space-1)"><span class="x-chip warn">초안 · 미승인</span><span class="x-muted x-sm x-mono">PJT-BRIEF-DEMO</span></div>
+ <h1 id="bt">브리프</h1>
+ <p class="sub">브랜드가 전달할 경험과 관람객을 한 문서로 정리합니다. 원본 JSON은 공간 &gt; 고급 설정에서 편집합니다.</p>
+ <div class="b-field" id="f-brand"><label for="briefBrand">브랜드</label><input class="input" id="briefBrand" maxlength="100" value="가상 전시 브랜드 (미승인)"></div>
+ <div class="b-field big" id="f-goal"><label for="briefGoal">브랜드 경험 목표</label>
+  <textarea class="input" id="briefGoal" rows="3" data-s="default saved" data-shake="never">72㎡ 체험공간에서 기술의 작동 원리를 쉽게 이해시키는 가상 기획</textarea>
+  <textarea class="input" id="briefGoalErr" rows="3" aria-label="브랜드 경험 목표" aria-invalid="true" aria-describedby="goalErr" data-s="error" data-shake="error"></textarea>
+  <p class="x-err" id="goalErr" role="alert" data-s="error"><svg class="x-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z M12 10v4 M12 17h0"/></svg> 경험 목표를 입력하세요. 목표가 비어 있으면 컨셉 초안을 만들 수 없습니다.</p></div>
+ <div class="b-field" id="f-aud"><label for="briefAudience">관람객 · 타깃</label><textarea class="input" id="briefAudience" rows="2">기술을 처음 접하는 일반 관람객</textarea></div>
+ <div class="b-foot"><button id="saveBrief" type="button" class="primary x-btn lg">브리프 변경사항 반영</button><span class="x-muted x-sm" style="line-height:1.55">반영하면 생성된 후보는 무효화됩니다. 자동 승인·외부 업로드는 하지 않습니다.</span></div>
+</article>
+<aside class="b-rail" aria-label="근거 자료">
+ <section class="x-panel"><h2 class="x-sh">문서 구성</h2><ul class="b-toc"><li><a href="#f-brand">브랜드</a></li><li><a href="#f-goal" aria-current="true">경험 목표</a></li><li><a href="#f-aud">관람객·타깃</a></li></ul></section>
+ <section class="x-panel" id="briefRefs"><h2 class="x-sh">레퍼런스<span class="n">2건</span><span class="r"><a class="x-link-a" href="spatial.html?state=settings">JSON에서 편집</a></span></h2><div class="b-ref"><b>REF-INTRO · Z1</b>Synthetic introduction precedent<br><span class="x-chip warn">사용자 제공 · 미검증</span></div><div class="b-ref"><b>REF-TECH · Z2</b>Synthetic technology display precedent<br><span class="x-chip warn">사용자 제공 · 미검증</span></div></section>
+ <section class="x-panel"><h2 class="x-sh">현장 조건<span class="r"><span class="x-chip warn">가정</span></span></h2>
+  <dl class="b-kv"><dt>외곽</dt><dd>9 × 8 m · 72㎡</dd><dt>높이</dt><dd>3.4 m</dd><dt>입구·출구</dt><dd>E1 · X1 (가정)</dd><dt>장애물</dt><dd>COL-A 기둥</dd><dt>근거</dt><dd>Fictional small showroom 72㎡</dd></dl></section>
+</aside></div></main>
+</div></div>
+<div class="x-toast" role="status" aria-live="polite" data-s="saved"><svg class="x-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>브리프를 반영했습니다.</b> 이전 후보 3안은 무효화되었습니다.</span><button type="button" class="x-btn ghost" aria-label="알림 닫기" data-close-toast style="color:var(--color-header-text)">닫기</button></div>
+<nav class="x-tabbar" aria-label="프로젝트 단계"><a href="project.html"><svg class="x-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>프로젝트</span></a><a href="brief.html" aria-current="page"><svg class="x-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h7"/></svg><span>브리프</span></a><a href="concept.html"><svg class="x-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4z M13 4h7v5h-7z M13 11h7v9h-7z M4 15h7v5H4z"/></svg><span>컨셉</span></a><a href="spatial.html"><svg class="x-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z M3 12h9 M12 3v18 M12 15h9"/></svg><span>공간</span></a><a href="critique.html"><svg class="x-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6l1 1 2-2 M4 12l1 1 2-2 M4 18l1 1 2-2"/></svg><span>검토</span></a><a href="deliverables.html"><svg class="x-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 20h16"/></svg><span>산출물</span></a></nav>
+<script src="mock.js"></script></body></html>
