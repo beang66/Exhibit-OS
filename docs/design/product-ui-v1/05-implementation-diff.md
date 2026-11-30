@@ -53,12 +53,20 @@ EXO-UX-02 `t_c57e13b5` · 설계 인수 `b35bafe` · 제품 `/general`. 아래�
 
 | 결함 | 변경과 재검수 경로 |
 |---|---|
-| 브리프의 이전 생성 버튼이 검토 이력을 지움 | `/general` → 시연 데이터 `compact_72_brief` → 브리프 수정·반영 → [본문 ‘현재 입력으로 배치안 생성’](after/brief-saved-recovery-1440.png) → `GEN-01`의 `CON-FLOW` → 출처 검토와 BX 평가 각 1건 → 산출물 JSON 200 → [브리프 재진입](after/brief-current-candidate-1440.png). 현재 단계는 `5 산출물`이고 저장 확인만 남으며, 이전 생성 버튼은 보이지도 작동하지도 않는다. 기존 JSON이 200으로 같은 입력 해시·후보 Revision·스냅샷과 컨셉·평가·출처를 반환한다. 실제 stale 상태에는 본문 생성이 다시 가능하다. 다른 입력을 로드하면 이전 입력의 저장 확인을 버리며, 공간의 명시적 재생성은 변경하지 않았다. |
+| 브리프의 이전 생성 버튼이 검토 이력을 지움 | `/general` → 시연 데이터 `compact_72_brief` → 브리프 수정·반영 → [본문 ‘반영한 입력으로 배치안 생성’](after/brief-saved-recovery-1440.png) → `GEN-01`의 `CON-FLOW` → 출처 검토와 BX 평가 각 1건 → 산출물 JSON 200 → [브리프 재진입](after/brief-current-candidate-1440.png). 현재 단계는 `5 산출물`이고 저장 확인만 남으며, 이전 생성 버튼은 보이지도 작동하지도 않는다. 기존 JSON이 200으로 같은 입력 해시·후보 Revision·스냅샷과 컨셉·평가·출처를 반환한다. 미반영 변경이 없는 stale 상태에는 본문 생성이 다시 가능하다. 다른 입력을 로드하면 이전 입력의 저장 확인을 버린다. |
 | Revision 불일치와 이전 후보 성공 토스트가 동시에 표시 | 같은 72㎡ 입력으로 탭 A에서 `CON-FLOW` 선택 → 토스트가 사라지기 전에 B에서 `CON-HERO` 선택 → A의 [390px 프로젝트](after/project-cross-tab-stale-return-390.png), [1440px 프로젝트](after/project-cross-tab-stale-return-1440.png) 또는 [1440px 브리프](after/brief-cross-tab-stale-return-1440.png)로 복귀. 불일치를 표시할 때 이전 후보의 컨셉·좌표·Undo·출처·BX 성공 알림은 즉시 제거한다. 브리프 미저장 값·포커스와 독립적인 입력 저장 알림, 현재 후보의 정상 알림과 모션 감소는 유지한다. |
+
+## Designer 6차 검수 지적 반영 · F-07/08/31/32/61
+
+| 상태 | 변경과 재검수 경로 |
+|---|---|
+| 브리프 미반영 변경 + 이전 후보 무효 | 탭 A에 `compact_72_brief` → 생성 → `CON-FLOW` → 브리프 목표 입력(반영하지 않음). 탭 B에서 같은 예시로 생성하고 `CON-HERO`를 고른 뒤 A로 복귀한다. [이전 후보 경고·미반영 목표·상단 행동](after/brief-cross-tab-stale-return-1440.png)이 함께 보인다. 본문의 생성 버튼은 숨겨지고, 폼은 먼저 `브리프 변경사항 반영`을 누르라고 안내한다. 미반영 값과 입력 포커스는 유지한다. |
+| 상단·공간의 생성 경로 | `브리프 반영으로 이동`은 자동 저장하거나 계산하지 않고 [명시적 반영 버튼에 포커스](after/brief-draft-apply-focus-1440.png)를 둔다([390px 터치](after/brief-draft-apply-focus-390.png)). 이전 입력으로 실행되지 않도록 실제 생성 직전에도 검사하고, 공간 고급 설정에서 누르면 모달을 닫고 같은 곳으로 이동한다. |
+| 반영 후 생성 / 수정 없이 복구 | 반영하면 `반영한 입력으로 배치안 생성`이 다시 보인다. 실행 뒤 새 입력 SHA-256이 기존과 다르고 공간 비교와 일치한다. [컨셉 브리프 요약](after/concept-applied-brief-recovery-1440.png)은 새 경험 목표와 일치한다. 미반영 변경이 없는 stale 브리프는 기존대로 바로 생성할 수 있고, 최신 후보의 컨셉·BX/출처 기록·JSON 200은 유지한다. |
 
 ## 실화면 재검수에 넘길 증거
 
 - [대안 비교](after/spatial-compare-1440.png) · [거부된 좌표](after/spatial-rejected-1440.png) · [선택형 속성 1280](after/spatial-selected-1280.png) · [선택형 속성 390](after/spatial-selected-390.png) · [960 공간](after/spatial-960.png) · [L자형 216㎡](after/spatial-lshape-390.png) · [stale 산출물](after/deliverables-stale-390.png).
 - 브라우저로 찾아낸 390px 결함: 화면 진입 애니메이션의 `transform`이 `position: fixed` 속성 시트 기준을 뷰포트에서 본문으로 바꿔 저장 버튼이 화면 밖에 있었다. 진입을 불투명도만 변경하도록 수정하고 실제 좌표 클릭·저장 버튼 위치를 재검증한 뒤 캡처했다.
-- 재제출 `after/`는 기본 6화면 × 3폭(18장), 상태와 보강 폭(24장)으로 총 42장이다. 기본 화면은 토스트가 모두 닫힌 뒤에, 저장 성공은 알림이 표시된 순간에 따로 캡처했다.
+- 재제출 `after/`는 기본 6화면 × 3폭(18장), 상태와 보강 폭(27장)으로 총 45장이다. 기본 화면은 토스트가 모두 닫힌 뒤에, 저장 성공은 알림이 표시된 순간에 따로 캡처했다.
 - Designer가 위 캡처와 `/general`을 8개 게이트로 **독립 렌더·육안 재검수**해야 한다. Development는 Chrome 렌더의 DOM·상호작용과 Aside의 접근성 트리를 확인했다. 워커는 PNG 픽셀을 육안으로 대조하지 않았다. 실무 BX UT, 실기기, 종합 접근성 감사, CADCraft GUI, 실제 고객 CAD는 별도다.

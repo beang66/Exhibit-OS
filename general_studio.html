@@ -113,14 +113,15 @@ function parseInput(){
  catch{throw Error('공간 프로그램 JSON 오류: 올바른 JSON 객체를 입력하세요.')}
 }
 function busy(on){
- loading=on;$('generate').textContent=on?'공간 제약·동선을 계산하는 중…':'공간 배치 대안 생성';updateActions();
+ loading=on;updateActions();
  if(on){$('preview').setAttribute('aria-busy','true');$('preview').innerHTML=coverSkeleton([],'공간 제약·동선을 계산하는 중…',true)}
  else $('preview').removeAttribute('aria-busy');
 }
 async function generate(){
  if(loading||sampleLoading||candidateBusy||cadPending)return;
- showWorkbench('spatial');
  let data;try{data=parseInput()}catch(e){openSettings('json');message(e.message,true);window.exhibitRejectInput($('program'));$('program').focus();return}
+ if(hasBriefDraft(data.brief)){focusBriefSave();return}
+ showWorkbench('spatial');
  if($('inputPane').open)$('inputPane').close();
  invalidatePlans();const version=inputVersion;busy(true);message('');refreshWorkbench();
  let next;

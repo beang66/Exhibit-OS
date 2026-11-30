@@ -170,7 +170,8 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  const candidateSummary="({heading:document.querySelector('#coverTitle').textContent,goal:document.querySelector('#coverGoal').textContent,outline:document.querySelector('#coverPlan svg').outerHTML,zones:document.querySelector('#coverZoneSum').textContent,program:document.querySelector('#program').value})";
  const status="({stage:document.body.dataset.stage,next:document.querySelector('#quickGenerate').textContent,progress:document.querySelector('#workflowProgress').textContent,concept:document.querySelector('#coverFlow [data-overview-go=concept]').innerText,conceptProgress:document.querySelector('#tab-concept').dataset.progress,coverNext:document.querySelector('#coverNextAction').textContent,warning:document.querySelector('#view-'+document.body.dataset.stage+' .stale-warning:not([hidden])')?.textContent||''})";
  const current=`(()=>{const s=${status};return s.next==='BX 평가 기록'&&s.coverNext===s.next&&s.concept.includes('메시지 흐름 중심')&&s.conceptProgress==='done'&&!s.warning})()`;
- const blocked=`!plan&&(()=>{const s=${status};return s.next==='배치안 생성'&&s.coverNext===s.next&&s.progress==='현재 단계 3 공간'&&s.conceptProgress==='todo'&&!s.concept.includes('메시지 흐름 중심')&&s.warning.includes('다시 생성')})()`;
+ const blockedWith=label=>`!plan&&(()=>{const s=${status};return s.next===${JSON.stringify(label)}&&s.coverNext===s.next&&s.progress==='현재 단계 3 공간'&&s.conceptProgress==='todo'&&!s.concept.includes('메시지 흐름 중심')&&s.warning.includes('사용할 수 없습니다')})()`;
+ const blocked=blockedWith('배치안 생성');
  const observe=async(stage,name)=>{
   const pass=await wait(blocked,name,2500).catch(()=>false),actual=await evaljs(status);
   if(!pass)console.log('PROJECT_SNAPSHOT_MISMATCH '+JSON.stringify({name,actual}));
@@ -180,8 +181,8 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  const regenerate=async()=>{await go('spatial');await selectFlow('#spatialGenerate');await click('#conceptDetail [data-close-detail]')};
  const candidateToast="[...document.querySelectorAll('.toast-text')].some(el=>el.textContent.includes('미승인 후보에 반영했습니다'))";
  const checkToastCleared=async(stage)=>{
-  const warning=await wait(blocked,'stale '+stage,4000);
-  return warning&&!await evaljs(candidateToast);
+  await wait('!plan&&!!('+status+').warning','stale '+stage,4000);
+  return !await evaljs(candidateToast);
  };
  await regenerate();await go('dashboard');await noToast();
  assert(await evaljs(current),'Current project must show CON-FLOW and BX as the next step');
@@ -209,15 +210,52 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  await observe('dashboard','project-cross-tab-stale-return');
 
  await regenerate();await go('brief');
- const draft='검증용 미저장 브리프';
- await evaljs(`{const field=document.querySelector('#briefGoal');field.value=${JSON.stringify(draft)};field.focus()}true`);
- await cmd('Target.activateTarget',{targetId});await replaceWithHero();
+ const draft='검증용 미반영 브리프 · 관람객이 마지막 존에서 브랜드 약속을 설명합니다.';
+ await evaljs("{const field=document.querySelector('#briefGoal');field.focus();field.select()}true");
+ await cmd('Input.insertText',{text:draft});
+ await cmd('Target.activateTarget',{targetId});const draftEntry=await replaceWithHero();
  assert(await evaljs(candidateToast),'The previous concept success must still be visible before returning to Brief');
  await cmd('Target.activateTarget',{targetId:page.id});
  const briefToastCleared=await checkToastCleared('Brief');
- await observe('brief','brief-cross-tab-stale-return');
- assert(await evaljs(`document.activeElement.id==='briefGoal'&&document.querySelector('#briefGoal').value===${JSON.stringify(draft)}&&!document.querySelector('#saveBrief').disabled`),'Stale Brief must preserve unsaved edits, field focus and the save action');
+ const pending=`document.querySelector('#briefGoal').value===${JSON.stringify(draft)}&&!document.querySelector('#saveBrief').disabled&&document.querySelector('#program').value===${JSON.stringify(input.program)}`;
+ assert(await evaljs(`document.activeElement.id==='briefGoal'&&${pending}`),'Stale Brief must preserve unsaved edits, field focus and the last applied input');
  assert(mobileToastCleared&&briefToastCleared,'Stale candidate success must be removed before showing Revision mismatch: '+JSON.stringify({mobileToastCleared,briefToastCleared}));
+ const bodyRecovery="!!document.querySelector('#briefGenerate').getClientRects().length&&!document.querySelector('#briefGenerate').disabled";
+ const draftBlocked=blockedWith('브리프 반영으로 이동');
+ if(await evaljs(bodyRecovery)){
+  await click('#briefGenerate');await wait(ready,'old action generates from previous Brief');await go('concept');
+  const actual=await evaljs("({hash:plan.source_sha256,summary:document.querySelector('#conceptBrief b').textContent,edited:document.querySelector('#briefGoal').value})");
+  console.log('BRIEF_DRAFT_MISMATCH '+JSON.stringify({previous:draftEntry.a.input,...actual}));
+  throw Error('Brief recovery generated before applying the pending edit');
+ }
+ assert(await evaljs(`(${draftBlocked})&&document.querySelector('#briefDraftNotice:not([hidden])').textContent.includes('변경사항 반영')`),'Body and shared next action must both explain that the Brief needs applying first');
+ await capture('brief-cross-tab-stale-return-1440');
+ await click('#quickGenerate');
+ assert(await evaljs(`document.activeElement.id==='saveBrief'&&(${draftBlocked})&&(${pending})`),'Shared action may focus Apply, but must neither save nor generate');
+ await capture('brief-draft-apply-focus-1440');
+ await go('spatial');await click('#spatialSettings');
+ assert(await evaljs("document.querySelector('#inputPane').open&&['spatialGenerate','generate'].every(id=>document.getElementById(id).textContent==='브리프 반영으로 이동')"),'Spatial generation entry points must also identify that the Brief needs applying');
+ await click('#generate');
+ await wait(`!document.querySelector('#inputPane').open&&document.body.dataset.stage==='brief'&&document.activeElement.id==='saveBrief'&&(${pending})`,'settings generation directs focus to Brief Apply without touching input');
+ await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await go('spatial');
+ await tap('#quickGenerate');
+ assert(await evaljs(`document.body.dataset.stage==='brief'&&document.activeElement.id==='saveBrief'&&(${pending})&&document.documentElement.scrollWidth===document.documentElement.clientWidth`),'Mobile next action must preserve the draft and reach Apply with no overflow');
+ await capture('brief-draft-apply-focus-390');
+ await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await key('Enter',13);
+ assert(await evaljs(`${bodyRecovery}&&document.querySelector('#quickGenerate').textContent==='배치안 생성'&&JSON.parse(document.querySelector('#program').value).brief.goal===${JSON.stringify(draft)}`),'Explicitly applying the Brief must restore both generation paths');
+ await click('#briefGenerate');await wait(ready,'generate from the newly applied Brief');await go('concept');
+ const applied=await evaljs("({hash:plan.source_sha256,comparisonHash:comparison.source_sha256,summary:document.querySelector('#conceptBrief b').textContent,cards:document.querySelectorAll('#conceptGallery .concept-tile').length,stale:!document.querySelector('#conceptStale').hidden})");
+ assert(applied.hash!==draftEntry.a.input&&applied.hash===applied.comparisonHash&&applied.summary===draft&&applied.cards===3&&!applied.stale,'New candidates and Concept summary must reflect the applied Brief: '+JSON.stringify(applied));
+ await noToast();await capture('concept-applied-brief-recovery-1440');
+ console.log('BRIEF_DRAFT_RECOVERY '+JSON.stringify({oldHash:draftEntry.a.input,newHash:applied.hash,comparisonHash:applied.comparisonHash,briefAndFocusPreserved:true,noImplicitGenerateOrSave:true,settingsAndMobileRouteToApply:true,appliedConceptGoal:applied.summary}));
+ await sample('compact_72_brief');
+ await regenerate();await go('brief');await replaceWithHero();
+ await cmd('Target.activateTarget',{targetId});await cmd('Target.activateTarget',{targetId:page.id});
+ await wait(`(${blocked})&&(${bodyRecovery})`,'Unedited stale Brief still offers direct regeneration');
+ await selectFlow('#briefGenerate');
+ assert(await evaljs(`plan.source_sha256===${JSON.stringify(draftEntry.a.input)}`),'Unedited Brief must regenerate from the last applied input');
 
  // Clicking either copy of the next action must not open a stale BX review before the passive check.
  for(const [stage,button] of [['brief','#quickGenerate'],['dashboard','#coverNextAction']]){
