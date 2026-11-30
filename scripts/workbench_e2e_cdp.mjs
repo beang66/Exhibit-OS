@@ -133,7 +133,7 @@ async function spatialSnapshots(){
   assert(await evaljs(`fetch(${JSON.stringify(oldExport)}).then(r=>r.status)`)===409,'Tab A previous export must return 409');
   // Do not require a focus event: the formerly visible comparison action must also fail closed.
   await evaljs(`{const button=document.querySelector('${compareB}');button?.focus();button?.click()} true`);
-  await wait(`(${stale})||(!candidateBusy&&selected==='GEN-02'&&assetModel)`,'tab A resolves candidate selection');
+  await wait(`!candidateBusy&&((${stale})||(selected==='GEN-02'&&assetModel))`,'tab A resolves candidate selection and releases the action lock');
   if(!await evaljs(stale)){
    await click('#toggleCompare');
    console.log('SPATIAL_SNAPSHOT_MISMATCH '+JSON.stringify(await evaljs(`({geometry:${geometry},labels:[...document.querySelectorAll('.zone-label-id')].map(n=>n.textContent),applyDisabled:document.querySelector('#applyChoice').disabled})`)));
@@ -178,6 +178,11 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
   await capture(name+'-1440');
  };
  const regenerate=async()=>{await go('spatial');await selectFlow('#spatialGenerate');await click('#conceptDetail [data-close-detail]')};
+ const candidateToast="[...document.querySelectorAll('.toast-text')].some(el=>el.textContent.includes('미승인 후보에 반영했습니다'))";
+ const checkToastCleared=async(stage)=>{
+  const warning=await wait(blocked,'stale '+stage,4000);
+  return warning&&!await evaljs(candidateToast);
+ };
  await regenerate();await go('dashboard');await noToast();
  assert(await evaljs(current),'Current project must show CON-FLOW and BX as the next step');
  const input=await evaljs(candidateSummary);
@@ -193,19 +198,26 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  assert(await evaljs(current),'Project regeneration must restore the current cover');
 
  // A is already displaying the project when B changes the candidate.
- await cmd('Target.activateTarget',{targetId});await replaceWithHero();await cmd('Target.activateTarget',{targetId:page.id});
- await observe('dashboard','project-cross-tab-stale-return');
  await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await cmd('Target.activateTarget',{targetId});await replaceWithHero();
+ assert(await evaljs(candidateToast),'The previous concept success must still be visible before returning to mobile Project');
+ await cmd('Target.activateTarget',{targetId:page.id});
+ const mobileToastCleared=await checkToastCleared('mobile Project');
  assert(await evaljs("document.documentElement.scrollWidth===document.documentElement.clientWidth&&document.querySelector('#projectStale').getBoundingClientRect().bottom<innerHeight"),'Mobile cover must show the warning without overflow');
  await capture('project-cross-tab-stale-return-390');
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await observe('dashboard','project-cross-tab-stale-return');
 
  await regenerate();await go('brief');
  const draft='검증용 미저장 브리프';
  await evaljs(`{const field=document.querySelector('#briefGoal');field.value=${JSON.stringify(draft)};field.focus()}true`);
- await cmd('Target.activateTarget',{targetId});await replaceWithHero();await cmd('Target.activateTarget',{targetId:page.id});
+ await cmd('Target.activateTarget',{targetId});await replaceWithHero();
+ assert(await evaljs(candidateToast),'The previous concept success must still be visible before returning to Brief');
+ await cmd('Target.activateTarget',{targetId:page.id});
+ const briefToastCleared=await checkToastCleared('Brief');
  await observe('brief','brief-cross-tab-stale-return');
  assert(await evaljs(`document.activeElement.id==='briefGoal'&&document.querySelector('#briefGoal').value===${JSON.stringify(draft)}&&!document.querySelector('#saveBrief').disabled`),'Stale Brief must preserve unsaved edits, field focus and the save action');
+ assert(mobileToastCleared&&briefToastCleared,'Stale candidate success must be removed before showing Revision mismatch: '+JSON.stringify({mobileToastCleared,briefToastCleared}));
 
  // Clicking either copy of the next action must not open a stale BX review before the passive check.
  for(const [stage,button] of [['brief','#quickGenerate'],['dashboard','#coverNextAction']]){
@@ -221,7 +233,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  await evaljs("window.dispatchEvent(new FocusEvent('focus'));true");
  await wait("!document.querySelector('#deliverStale').hidden&&!document.querySelector('#exportLinks a')",'Returning to Deliverables clears stale exports');
  assert(!await evaljs(ready),'No stale candidate should remain in the viewport');
- console.log('PROJECT_SNAPSHOTS '+JSON.stringify({entry,projectEntry:true,projectReturn:true,briefReturn:true,deliverableReturn:true,sharedAndCoverActionsBlocked:true,inputPreserved:true,unsavedBriefAndFocusPreserved:true,recovered:true,mobileWarning:true}));
+ console.log('PROJECT_SNAPSHOTS '+JSON.stringify({entry,projectEntry:true,projectReturn:true,briefReturn:true,deliverableReturn:true,sharedAndCoverActionsBlocked:true,inputPreserved:true,unsavedBriefAndFocusPreserved:true,recovered:true,mobileWarning:true,mobileToastCleared,briefToastCleared}));
 }
 async function conceptSnapshots(mode){
  const state="({input:plan.source_sha256,sourceRevision:plan.source_revision,revision:assetModel.revision,snapshot:outputSnapshot,concept:assetModel.selected_concept_id})";
@@ -261,7 +273,13 @@ async function conceptSnapshots(mode){
   await bWait("!sampleLoading&&!document.querySelector('#exampleDialog').open",'tab B same example');
   const replaceWithHero=async()=>{
    const a=await evaljs(state);
-   await bClick('#workflowNav [data-stage=spatial]');await bClick('#spatialGenerate');await bWait(ready,'tab B generation');
+   await bClick('#workflowNav [data-stage=spatial]');
+   await bWait("document.body.dataset.stage==='spatial'&&!document.querySelector('#spatialGenerate').disabled",'tab B ready to generate');
+   const version=await bEval("(()=>{const version=inputVersion;document.querySelector('#spatialGenerate').click();return inputVersion===version+1?inputVersion:null})()");
+   assert(version!==null,'Tab B generation must actually start');
+   try{await bWait(`${ready}&&inputVersion===${version}`,'tab B generation')}catch(e){
+    throw Error(`${e.message}; ${JSON.stringify(await bEval("({loading,inputVersion,feedback:document.querySelector('#feedback').textContent,stale:stalePlan?.detail})"))}`);
+   }
    await bClick('#workflowNav [data-stage=concept]');await bClick(hero);
    await bWait(`${ready}&&assetModel.selected_concept_id==='CON-HERO'`,'tab B chooses CON-HERO');
    const b=await bEval(state);
@@ -325,7 +343,11 @@ try{
  assert(await evaljs("document.activeElement.id==='briefGoal'&&document.activeElement.getAttribute('aria-invalid')==='true'&&!document.querySelector('#briefFormError').hidden"),'Brief rejection must focus first invalid field');
  await evaljs(`const t=document.querySelector('#briefGoal');t.value=${JSON.stringify(goal+' · 합성 QA')};t.dispatchEvent(new Event('input',{bubbles:true}));true`);
  await click('#saveBrief');assert(await evaljs(`JSON.parse(document.querySelector('#program').value).brief.goal.endsWith('합성 QA')&&document.querySelector('.toast').textContent.includes('브리프')&&!document.querySelector('#briefSaved').hidden`),'Brief edit and toast must reflect saved input');
- await click('#quickGenerate');
+ const briefGenerate='#briefSaved [data-generate]';
+ const briefRecoveryVisible=`!!document.querySelector('${briefGenerate}')?.getClientRects().length&&!document.querySelector('${briefGenerate}').disabled`;
+ assert(await evaljs(briefRecoveryVisible),'Brief save must offer first generation');
+ await capture('brief-saved-recovery-1440');
+ await click(briefGenerate);
  await wait("loading&&document.querySelector('#preview[aria-busy=true] .skeleton-block')&&document.querySelector('#applyChoice').disabled",'pending generation skeleton');
  await wait("!loading&&plan?.valid_count===3&&comparison?.candidates.length===3&&assetModel",'plans and comparison');
  const count=await evaljs("plan.valid_count"),compare=await evaljs("document.querySelector('#comparisonPanel').textContent.includes('파레토 비교')");
@@ -411,6 +433,18 @@ try{
  assert(output.statuses.every(x=>x===200)&&output.revision===output.source&&output.revision===output.bx&&output.proposal&&output.presentation&&output.svg&&output.preview&&output.bound,'Outputs do not match the reviewed candidate Revision '+JSON.stringify(output));
  const oldHref=await evaljs("document.querySelector('#exportLinks a').href");
  const oldPreview=await evaljs("document.querySelector('#deliverPreview iframe').src");
+ const reviewedJson=await evaljs("document.querySelector('#exportLinks a[href*=\"data.json\"]').href");
+ const readReview=`(async()=>{const r=await fetch(${JSON.stringify(reviewedJson)});const m=await r.json();return {status:r.status,source:r.headers.get('X-Exhibit-Source-Revision'),input:plan?.source_sha256,snapshot:r.headers.get('X-Exhibit-Snapshot'),revision:m.revision,concept:m.selected_concept_id,bx:m.expert_reviews?.length,references:m.human_source_reviews?.length,stage:document.body.dataset.stage,next:document.querySelector('#quickGenerate').textContent};})()`;
+ await noToast();await go('brief');
+ const beforeRecovery=await evaljs(readReview),unexpectedRecovery=await evaljs(briefRecoveryVisible);
+ assert(beforeRecovery.status===200&&beforeRecovery.revision===1&&beforeRecovery.concept==='CON-FLOW'&&beforeRecovery.bx===1&&beforeRecovery.references===1&&beforeRecovery.next==='산출물 확인','Brief revisit must start with the reviewed candidate: '+JSON.stringify(beforeRecovery));
+ await capture('brief-current-candidate-1440');
+ // A retained/synthetic activation must not bypass the generation preflight either.
+ await evaljs(`!!document.querySelector('${briefGenerate}')?.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}))`);
+ await wait('!loading&&!candidateBusy','Brief recovery preflight settles');
+ const afterRecovery=await evaljs(readReview);
+ assert(!unexpectedRecovery&&JSON.stringify(beforeRecovery)===JSON.stringify(afterRecovery),'Current candidate must not offer regeneration or lose its reviewed JSON: '+JSON.stringify({unexpectedRecovery,beforeRecovery,afterRecovery}));
+ await go('deliver');
  await cmd('Emulation.setDeviceMetricsOverride',{width:1024,height:768,deviceScaleFactor:1,mobile:false});
  await noToast();
  const proposal=await htmlPreview('proposal.html');
@@ -495,8 +529,15 @@ try{
  assert(await evaljs("!document.querySelector('#deliverStale').hidden&&document.querySelector('#exportLinks a')===null&&document.querySelector('#applyChoice').disabled"),'Stale inputs must block export and apply');
  await noToast();
  await capture('deliverables-stale-390');
+ await go('brief');
+ assert(await evaljs(briefRecoveryVisible),'Stale Brief must offer regeneration again');
+ await click(briefGenerate);
+ await wait("!loading&&assetModel&&!stalePlan&&document.querySelector('#briefStale').hidden",'regeneration after Brief invalidates candidate');
+ assert(!await evaljs(briefRecoveryVisible),'Successful recovery must remove the Brief generation action again');
  await sample('compact_72');
  await wait("plan===null && !JSON.parse(document.querySelector('#program').value).brief",'sample without narrative loaded');
+ await go('brief');
+ assert(await evaljs(`!(${briefRecoveryVisible})&&document.querySelector('#briefSaved').hidden`),'Loading a different input must not carry over an old Brief save confirmation or recovery action');
  await evaljs("showWorkbench('spatial');true");
  await click('#spatialGenerate');
  await wait("!loading&&plan&&plan.valid_count>=1&&comparison&&assetModel",'no-visit-order comparison');
@@ -559,6 +600,7 @@ try{
  console.log('DESIGNER_REVIEW_REGRESSIONS '+JSON.stringify({...review,failures}));
  assert(!failures.length,'Designer review regressions: '+failures.join(', '));
  const results={browser:'Chrome headless',tabs:tabCount,brief_inputs:true,generated_candidates:count,
+  brief_recovery:{first:true,current_preserved:afterRecovery,stale:true,different_input_reset:true},
   concept_cards:concepts,spatial_compare:true,vector_thumbnails:true,asset_pin:true,asset_move_revision:moved,
   asset_undo:true,mobile_next_action_visible:mobileCTA,deliverable_links:links,output,lshape,dxf,sheet,mobile_edit_above_dock:true,late_result_discarded:true,reduced_motion:true,expired_dxf_rejected:true,original_unchanged:true,uncaught_js_errors:errors.length};
  console.log('BROWSER_WORKBENCH_E2E '+JSON.stringify(results));

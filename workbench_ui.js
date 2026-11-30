@@ -1,6 +1,7 @@
 /* Exhibit OS — one model, six task-specific workspaces. */
 let workbenchStage='',assetModel=null,assetSelected=null,assetInvalid=false,outputSnapshot='';
 let assetTrigger=null,conceptOpen=false,findingIndex=null,deliverFormat='proposal.html';
+let briefSavedInput=null;
 const undoCandidates=new Map(),views={};
 const stageLabels={dashboard:'프로젝트',brief:'브리프',concept:'컨셉',spatial:'공간',critique:'검토',deliver:'산출물'};
 const candidateLetter=i=>String.fromCharCode(65+i);
@@ -30,7 +31,7 @@ function setupWorkbench(){
   <div class="workbench-field"><label for="briefBrand">브랜드</label><input class="input" id="briefBrand" maxlength="100" placeholder="브랜드 또는 프로젝트 이름"></div>
   <div class="workbench-field"><label for="briefGoal">브랜드 경험 목표</label><textarea class="input" rows="3" id="briefGoal" required aria-describedby="briefFormError"></textarea></div>
   <div class="workbench-field"><label for="briefAudience">관람객·타깃</label><textarea class="input" rows="3" id="briefAudience" required aria-describedby="briefFormError"></textarea></div>
-  <p class="error" id="briefFormError" role="alert" hidden></p><p id="briefSaved" class="note" hidden></p>
+  <p class="error" id="briefFormError" role="alert" hidden></p><p id="briefSaved" class="note" hidden><span id="briefSavedText">브리프를 입력에 반영했습니다. </span><button type="button" id="briefGenerate" data-generate>현재 입력으로 배치안 생성</button></p>
   <footer class="group"><button id="saveBrief" type="submit" class="primary">브리프 변경사항 반영</button></footer>
   <p class="minor">입력에 반영하면 이전 후보는 무효화됩니다. 현장 승인 또는 외부 업로드는 하지 않습니다.</p>
   </form><aside class="brief-rail" aria-label="브리프 근거"><section class="workbench-panel brief-toc"><h2>문서 구성</h2><a href="#briefBrand">브랜드</a><a href="#briefGoal">경험 목표</a><a href="#briefAudience">관람객·타깃</a></section><div id="briefRefs"></div></aside></div>`;
@@ -106,7 +107,7 @@ function workbenchClick(event){
  if('example'in d){const popup=$('exampleDialog');popup.returnFocus=b;popup.showModal();$('example').focus();return}
  if('settings'in d){openSettings(d.settings,b);return}
  if('closeDetail'in d){closeSelection(d.closeDetail);return}
- if('generate'in d){generate();return}
+ if('generate'in d){if(b.id!=='briefGenerate'||canGenerateFromBrief())generate();return}
  if(d.pane){showSubpane(b);return}
  if(d.select){pickCandidate(d.select,b);return}
  if(d.assetRow){selectWorkbenchAsset(d.assetRow,b);return}
@@ -137,11 +138,13 @@ function saveWorkbenchBrief(){
    brand:$('briefBrand').value.trim(),
    goal:$('briefGoal').value.trim(),
    audience:$('briefAudience').value.trim()};
-  $('program').value=JSON.stringify(program,null,2);
+  briefSavedInput=$('program').value=JSON.stringify(program,null,2);
   invalidatePlans();refreshWorkbench(true);
-  $('briefSaved').hidden=false;$('briefSaved').innerHTML='브리프를 입력에 반영했습니다. '+(stalePlan?'이전 후보는 사용할 수 없습니다. ':'')+'<button type="button" data-generate>현재 입력으로 배치안 생성</button>';
   exhibitToast('브리프를 입력에 반영했습니다.');
  }catch(err){message(err.message,true)}
+}
+function canGenerateFromBrief(program=programForDisplay()){
+ return !plan&&!!(program?.brief?.goal&&program.brief.audience&&(stalePlan||briefSavedInput===$('program').value));
 }
 function selectWorkbenchAsset(id,trigger){
  if(!assetModel)return;
@@ -245,7 +248,7 @@ async function submitAssetEdit(){
   render();
   if(plan!==snapshot)return;
   $('assetStatus').textContent='기하 검사 통과 · 후보 Revision '+changed.candidate_revision+' · 새 출력은 현재 모델에서 다시 생성합니다.';
-  exhibitToast('검증을 통과한 좌표를 미승인 후보에 반영했습니다.');
+  exhibitToast('검증을 통과한 좌표를 미승인 후보에 반영했습니다.','candidate');
  },(c,p)=>post(candidatePath(c.id)+'/assets/move',{source_revision:p.source_revision,asset_id:asset.id,x_m:x,y_m:y}),
  (err,p)=>err.status===422?rejectAssetEdit(localizedMoveFailure(err,asset)):failCandidate(err,p));
  if(assetInvalid&&workbenchStage==='spatial')$('editAssetX').focus();
@@ -254,7 +257,7 @@ async function undoCandidateEdit(){
  if(!undoCandidates.get(selected)||['denied'].includes(currentInspectorState()))return;
  await candidateAction(async(out,c,snapshot)=>{
   undoCandidates.set(c.id,Math.max(0,undoCandidates.get(c.id)-1));render();
-  if(plan===snapshot){$('assetStatus').textContent='후보 Revision '+out.candidate_revision+'로 복원했습니다.';exhibitToast('이전 후보 상태로 되돌렸습니다.')}
+  if(plan===snapshot){$('assetStatus').textContent='후보 Revision '+out.candidate_revision+'로 복원했습니다.';exhibitToast('이전 후보 상태로 되돌렸습니다.','candidate')}
  },(c,p)=>post(candidatePath(c.id)+'/undo',{source_revision:p.source_revision}));
 }
 
@@ -317,6 +320,9 @@ function updateActions(){
  $('recordBXReview').disabled=waiting||!ready||!cand?.selected_concept_id;
  $('inspectDXF').disabled=waiting;if($('acceptCadReview'))$('acceptCadReview').disabled=waiting||!pendingCad;
  for(const b of document.querySelectorAll('button[data-select],button[data-workbench-concept],button[data-generate]'))b.disabled=waiting||('workbenchConcept'in b.dataset&&!ready);
+ const briefSaved=briefSavedInput===$('program').value,briefRecovery=canGenerateFromBrief(program);
+ $('briefSaved').hidden=!briefSaved&&!briefRecovery;$('briefSavedText').hidden=!briefSaved;
+ $('briefGenerate').hidden=!briefRecovery;$('briefGenerate').disabled=waiting||!briefRecovery;
  for(const id of ['canvasZoomOut','canvasZoomIn','canvasFit'])$(id).disabled=!assetModel;
  $('assetLayer').hidden=!assetModel?.assets.length;
  for(const id of ['projectStale','briefStale','conceptStale','spatialStale','critiqueStale','deliverStale'])$(id).hidden=loading||!stalePlan;
@@ -344,7 +350,10 @@ function refreshWorkbench(syncBrief=false){
   paintAssetSelection();
  }
  refreshProject(program,hasInput);
- if(syncBrief)for(const key of ['brand','goal','audience'])$('brief'+key[0].toUpperCase()+key.slice(1)).value=program.brief?.[key]||'';
+ if(syncBrief){
+  if(briefSavedInput!==$('program').value)briefSavedInput=null;
+  for(const key of ['brand','goal','audience'])$('brief'+key[0].toUpperCase()+key.slice(1)).value=program.brief?.[key]||'';
+ }
  const notice=stalePlan?`${stalePlan.detail} 이전 후보 ${stalePlan.candidate}를 사용할 수 없습니다. 현재 입력으로 배치안을 다시 생성하세요.`:'';
  for(const id of ['projectStale','briefStale','critiqueStale'])$(id).textContent=notice;
  if(stalePlan)$('spatialStale').textContent=stalePlan.detail+' 이전 후보 '+stalePlan.candidate+'는 다시 생성해야 합니다.';

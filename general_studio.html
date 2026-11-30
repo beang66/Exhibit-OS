@@ -99,6 +99,7 @@ async function loadSample(initial=false){
 function invalidatePlans(reason){
  inputVersion++;
  if(plan)stalePlan={revision:plan.source_revision,candidate:selected,detail:reason||'입력 조건이 바뀌었습니다.'};
+ exhibitClearToasts('candidate');
  plan=null;selected=null;comparison=null;spatialModels=null;resetCandidate();
  $('candidates').replaceChildren();$('spatialComparison').replaceChildren();
  $('comparisonPanel').innerHTML='<h3>동일 입력 대안 비교</h3><p>배치안을 생성하면 거리·면적·검증 상태를 비교할 수 있습니다.</p>';
@@ -230,7 +231,7 @@ async function failCandidate(err,snapshot){
  if(plan!==snapshot)return;
  if(err.status===409&&!/No candidate edit to undo/.test(err.message)){
   const view=views[workbenchStage],warning=view?.querySelector('.stale-warning');
-  const restoreFocus=warning&&view.contains(document.activeElement);
+  const restoreFocus=warning&&(view.contains(document.activeElement)||document.activeElement.closest('.toast[data-scope=candidate]'));
   invalidatePlans('후보 또는 프로젝트 원본이 바뀌었습니다.');refreshWorkbench();
   if(restoreFocus&&document.activeElement===document.body)warning.focus({preventScroll:true});
   await syncSourceRevision();updateActions();renderDeliverables();
@@ -263,7 +264,7 @@ async function selectConcept(conceptId){
  await candidateAction(async(o,c)=>{
   c.selected_concept_id=o.selected_concept_id;c.experience=o.experience;c.planning_review=o.planning_review;
   await render();if(workbenchStage==='concept')openConceptDetail();
-  exhibitToast('선택한 컨셉을 미승인 후보에 반영했습니다.');
+  exhibitToast('선택한 컨셉을 미승인 후보에 반영했습니다.','candidate');
  },(c,p)=>post(candidatePath(c.id)+'/concepts/select',{concept_id:conceptId,source_revision:p.source_revision}));
 }
 async function openInCadcraft(){
@@ -355,7 +356,7 @@ async function recordReference(){
  reviewer:$('refReviewer').value,rationale:$('refRationale').value};
  await candidateAction(async(result,c)=>{
   c.human_source_reviews=(c.human_source_reviews||[]).concat(result.source_review);c.planning_review=result.planning_review;
-  await render();exhibitToast('출처 검토를 미승인 후보에 기록했습니다.');
+  await render();exhibitToast('출처 검토를 미승인 후보에 기록했습니다.','candidate');
  },(c,p)=>post(candidatePath(c.id)+'/source-review',{...data,source_revision:p.source_revision}));
 }
 async function recordBXReview(){
@@ -366,7 +367,7 @@ async function recordBXReview(){
  const data={reviewer:$('bxReviewer').value,scores,rationales,next_action:$('bxNextAction').value};
  await candidateAction(async(result,c)=>{
   c.expert_reviews=(c.expert_reviews||[]).concat(result.expert_review);c.planning_review=result.planning_review;
-  await render();exhibitToast('BX 평가를 미승인 후보에 기록했습니다.');
+  await render();exhibitToast('BX 평가를 미승인 후보에 기록했습니다.','candidate');
  },(c,p)=>post(candidatePath(c.id)+'/expert-review',{...data,source_revision:p.source_revision,concept_id:c.selected_concept_id}));
 }
 $('program').addEventListener('input',()=>{invalidatePlans();refreshWorkbench(true)});

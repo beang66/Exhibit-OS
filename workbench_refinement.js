@@ -212,8 +212,9 @@
   const region=document.createElement('div');
   region.className='toast-region';region.setAttribute('role','status');region.setAttribute('aria-live','polite');
   document.body.appendChild(region);
-  function toast(text){
+  function toast(text,scope='input'){
     const item=document.createElement('div');item.className='toast';
+    item.dataset.scope=scope;
     item.innerHTML='<span class="toast-mark" aria-hidden="true"></span><span class="toast-text"></span><button type="button" class="toast-close" aria-label="알림 닫기">닫기</button>';
     item.querySelector('.toast-text').textContent=text;
     let timer;
@@ -228,6 +229,9 @@
     item.addEventListener('mouseleave',resume);item.addEventListener('focusout',()=>setTimeout(resume,0));
   }
   window.exhibitToast=toast;
+  window.exhibitClearToasts=scope=>{
+    for(const item of [...region.children])if(item.dataset.scope===scope)item.remove();
+  };
 
   // Shake any control that becomes aria-invalid; restart the animation on each new rejection.
   function shake(el){
