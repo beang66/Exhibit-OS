@@ -11,6 +11,9 @@
     '<button id="toggleInput" type="button" aria-expanded="false" aria-controls="inputPane" title="공간 원본 데이터 및 설정 표시"><span class="tool-glyph">☷</span> 데이터</button>'+
     '<button id="toggleInspector" type="button" aria-expanded="true" aria-controls="inspectorPane" title="검증 및 객체 속성 표시"><span class="tool-glyph">◫</span> 속성</button>';
   nav.append(controls);
+  // A single, compact workbench header: workflow tabs and actions share one row.
+  const header=document.querySelector('.top');
+  header.insertBefore(nav,header.querySelector('.workspace-state'));
   document.querySelector('.sidebar.left').id='inputPane';
   document.querySelector('.sidebar.right').id='inspectorPane';
   root.classList.add('input-collapsed');
@@ -41,6 +44,21 @@
     button.textContent=active?'도면으로 돌아가기':'3안 비교';button.setAttribute('aria-pressed',String(active));
   };
   preview.after(metrics);
+  // An architectural drawing title block, outside the regenerated SVG/preview content.
+  const sheet=document.createElement('div');
+  sheet.className='drawing-title-block';
+  sheet.setAttribute('aria-label','공간 배치도 도면 정보');
+  sheet.innerHTML='<div class="sheet-identity"><span class="sheet-kicker">EXHIBIT OS / SPATIAL SHEET</span><strong>공간 배치 검토도</strong><span class="sheet-note">도면 축척은 화면 맞춤 · 실측 및 시공 승인 아님</span></div>'+
+    '<div class="sheet-cell"><span>INPUT REVISION</span><b id="sheetRevision">—</b></div>'+
+    '<div class="sheet-cell"><span>ALTERNATIVE</span><b id="sheetVariant">—</b></div>'+
+    '<div class="sheet-cell sheet-status"><span>REVIEW STATUS</span><b>미승인 / DRAFT</b></div>';
+  metrics.before(sheet);
+  function updateSheet(){
+    document.querySelector('#sheetRevision').textContent=plan?.source_revision ? String(plan.source_revision) : '—';
+    document.querySelector('#sheetVariant').textContent=selected ? String(selected) : '—';
+  }
+  new MutationObserver(updateSheet).observe(preview,{childList:true,subtree:false});
+  updateSheet();
   const stat=spatial.querySelector('#candidates');
   if(stat){const heading=document.createElement('div');heading.className='canvas-toolbar';heading.innerHTML='<div class="toolbar-title">배치 대안</div><span class="toolbar-detail">선택한 대안의 도면과 지표를 비교합니다</span>';stat.before(heading)}
   let currentSvg=null, currentVB={x:0,y:0,w:1000,h:640}, fitBox={x:0,y:0,w:1000,h:640}, drag=null;
@@ -267,5 +285,69 @@
         if(image)image.src=candidateThumbnail(model);
       }).catch(()=>{}); // Keep existing preview if a read-only thumbnail request fails.
     }
+  };
+})();
+
+/* ---- Feedback layer: skeleton while loading, toast after a save, shake on rejected input.
+   Motion is never the only signal: each state also carries text and aria state, and
+   prefers-reduced-motion disables the animations (see refinement.css). ---- */
+(function(){
+  const $=id=>document.getElementById(id);
+  const skeleton=(lines,label)=>'<div class="skeleton" aria-busy="true"><span class="sr-only">'+label+'</span>'+
+    lines.map(w=>'<span class="skeleton-bar" aria-hidden="true" style="width:'+w+'%"></span>').join('')+'</div>';
+  window.exhibitSkeleton=skeleton;
+
+  // Toast: one polite live region, auto-dismiss after 4 s, at most 3 visible.
+  const region=document.createElement('div');
+  region.className='toast-region';region.setAttribute('role','status');region.setAttribute('aria-live','polite');
+  document.body.appendChild(region);
+  function toast(text){
+    const item=document.createElement('div');item.className='toast';
+    item.innerHTML='<span class="toast-mark" aria-hidden="true"></span><span class="toast-text"></span><button type="button" class="toast-close" aria-label="알림 닫기">닫기</button>';
+    item.querySelector('.toast-text').textContent=text;
+    const close=()=>{item.classList.add('is-leaving');setTimeout(()=>item.remove(),180)};
+    item.querySelector('.toast-close').addEventListener('click',close);
+    region.appendChild(item);
+    while(region.children.length>3)region.firstElementChild.remove();
+    let timer=setTimeout(close,4000);
+    item.addEventListener('mouseenter',()=>clearTimeout(timer));
+    item.addEventListener('mouseleave',()=>{timer=setTimeout(close,2000)});
+  }
+  window.exhibitToast=toast;
+
+  // Shake any control that becomes aria-invalid; restart the animation on each new rejection.
+  function shake(el){
+    if(!el)return;el.classList.remove('is-shaking');void el.offsetWidth;el.classList.add('is-shaking');
+  }
+  document.addEventListener('animationend',e=>{if(e.animationName==='input-shake')e.target.classList.remove('is-shaking')});
+  new MutationObserver(list=>{for(const m of list)if(m.target.getAttribute('aria-invalid')==='true')shake(m.target)})
+    .observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-invalid']});
+  window.exhibitRejectInput=el=>{if(!el)return;if(el.getAttribute('aria-invalid')==='true')shake(el);else el.setAttribute('aria-invalid','true')};
+  document.addEventListener('input',e=>{if(e.target.getAttribute?.('aria-invalid')==='true'&&e.target.id!=='editAssetX'&&e.target.id!=='editAssetY')e.target.removeAttribute('aria-invalid')});
+
+  // Saves report through message(); successful save wording becomes a toast, rejected input shakes its field.
+  const baseMessage=window.message;
+  if(typeof baseMessage==='function')window.message=function(text,bad){
+    baseMessage(text,bad);
+    if(!bad&&/(반영|기록|저장)했습니다/.test(text))toast(String(text).split('. ')[0].replace(/\.$/,'')+'.');
+    if(bad&&/JSON 구문 오류/.test(text))window.exhibitRejectInput($('program'));
+  };
+  const baseSaveBrief=window.saveWorkbenchBrief;
+  if(typeof baseSaveBrief==='function')window.saveWorkbenchBrief=function(){
+    let first=null;
+    for(const id of ['briefGoal','briefAudience']){const el=$(id);if(el&&!el.value.trim()){window.exhibitRejectInput(el);first=first||el}}
+    if(first)first.focus(); // focus the first rejected field (Web Interface Guidelines)
+    const result=baseSaveBrief.apply(this,arguments);
+    for(const id of ['briefGoal','briefAudience']){const el=$(id);if(el&&el.value.trim())el.removeAttribute('aria-invalid')}
+    return result;
+  };
+  if($('saveBrief'))$('saveBrief').onclick=window.saveWorkbenchBrief;
+
+  // Skeleton in the plan preview while a generation request is in flight.
+  const baseBusy=window.busy;
+  if(typeof baseBusy==='function')window.busy=function(on){
+    baseBusy(on);
+    const preview=$('preview');
+    if(on&&preview)preview.innerHTML='<div class="skeleton skeleton-plan" aria-busy="true"><span class="sr-only">공간 제약과 동선을 계산하는 중…</span><span class="skeleton-block" aria-hidden="true"></span></div>';
   };
 })();

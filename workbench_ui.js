@@ -19,14 +19,11 @@ function createPanel(kind,parent,id){
 function setupWorkbench(){
  const area=document.querySelector('main.workspace'),inspector=document.querySelector('.sidebar.right');
  for(const key of Object.keys(stageLabels))views[key]=createPanel('workbench',area,'view-'+key);
- views.dashboard.innerHTML='<div class="overview-lead" id="overviewSummary">프로젝트 입력을 불러오는 중입니다.</div>'+
- '<div class="overview-section-head"><div><span class="eyebrow-line">WORKSPACE</span><h3>어디에서 이어서 작업할까요?</h3></div><span class="minor">단계를 자유롭게 오갈 수 있습니다</span></div>'+
- '<div class="overview-actions">'+
- '<button type="button" data-overview-go="brief"><span class="step-no">01 / DEFINE</span><strong>브리프 정리</strong><small>목적·관람객·근거·제약 조건 편집</small><span class="step-arrow">↗</span></button>'+
- '<button type="button" data-overview-go="concept"><span class="step-no">02 / EXPLORE</span><strong>컨셉 비교</strong><small>서사와 경험 방향 3안 검토</small><span class="step-arrow">↗</span></button>'+
- '<button type="button" data-overview-go="spatial"><span class="step-no">03 / DESIGN</span><strong>공간 배치</strong><small>2D 캔버스·대안·객체 수정</small><span class="step-arrow">↗</span></button>'+
- '</div><div class="overview-bottom"><p><b>04 Critique</b>는 오류와 근거 검토, <b>05 Deliverables</b>는 동일 Revision의 HTML 산출물 확인입니다.</p><p>현장·권리·안전 전문 검토 및 사용자 승인은 별도 과정입니다.</p></div>';
- views.dashboard.addEventListener('click',event=>{const target=event.target.closest('[data-overview-go]');if(target)showWorkbench(target.dataset.overviewGo)});
+ views.dashboard.innerHTML=coverMarkup();
+ views.dashboard.addEventListener('click',event=>{
+  const go=event.target.closest('[data-overview-go]');if(go){showWorkbench(go.dataset.overviewGo);return}
+  const act=event.target.closest('[data-cover-action]');if(act)coverAction(act.dataset.coverAction);
+ });
  views.brief.innerHTML='<div class="workbench-panel"><h3>브랜드 브리프</h3>'+
  '<p class="workbench-description">이 입력은 왼쪽 JSON과 연결됩니다. 아직 브리프가 없는 공간 예제에도 추가할 수 있습니다.</p>'+
  '<div class="workbench-field"><label for="briefBrand">브랜드</label><input class="input" id="briefBrand" maxlength="100"></div>'+
@@ -301,14 +298,7 @@ async function refreshWorkbench(){
   $('briefRefs').innerHTML='<h3>근거와 공간 조건</h3><p>출처 '+esc((program.references||[]).length)+'건 · 존 '+esc((program.zones||[]).length)+
     '개 · 전시품 '+esc((program.assets||[]).length)+'개</p>'+
     '<p class="minor">참고자료는 사용자 제공 정보입니다. 사실 및 이용권은 별도로 확인해야 합니다. 세부 좌표·출처는 왼쪽 JSON에서 수정하세요.</p>';
-  $('overviewSummary').innerHTML='<span class="eyebrow-line">ACTIVE / EXHIBITION PROJECT</span>'+
-   '<div class="overview-lead-main"><div><h3>'+esc(program.project_id||'Exhibit Project')+'</h3>'+
-   '<p>브리프에서 공간·근거·기획 산출물까지, 하나의 Revision으로 연결합니다.</p></div>'+
-   '<span class="draft-badge">● 미승인 기획안</span></div>'+
-   '<div class="overview-data"><div><small>PROGRAM ZONES</small><strong>'+esc((program.zones||[]).length)+'</strong><span>입력된 존</span></div>'+
-   '<div><small>ALTERNATIVES</small><strong>'+esc(plan?.valid_count||0)+'</strong><span>생성된 후보</span></div>'+
-   '<div><small>SOURCE REVISION</small><strong>'+esc(plan?.source_revision??'—')+'</strong><span>현재 입력 기준</span></div></div>'+
-   '<p class="overview-disclaimer">샘플 또는 사용자 입력 기반의 개념 설계입니다. 실제 현장·권리·법규 확인 여부를 자동으로 보증하지 않습니다.</p>';
+  renderCover(program);
   $('deliverSummary').textContent=plan?'선택 후보 '+selected+' · 원본 프로젝트 Revision '+
     plan.source_revision+' · HTML/SVG/JSON 산출. 후보는 미승인 상태입니다.':'대안을 생성하면 여기에서 산출물을 확인할 수 있습니다.';
   $('revisionInspector').innerHTML='프로젝트 원본 Revision: <b>'+esc(plan?.source_revision??'—')+
@@ -472,6 +462,170 @@ function setupComparisonMarks(){
   if(panel)new MutationObserver(()=>markComparison(panel)).observe(panel,{childList:true});
  }
 }
+/* ---- Project cover sheet (first screen). Every value comes from the loaded program or the generated plan; nothing is estimated. ---- */
+const coverSiteStatus={assumed_not_surveyed:'가정 외곽 · 실측 전',drawing_imported_unverified:'도면 가져옴 · 현장 미검증'};
+const coverStageNames={brief:'브리프',concept:'컨셉',spatial:'공간 배치',critique:'검토',deliver:'산출물'};
+const coverStateNames={done:'진행됨',current:'다음 단계',todo:'대기',skipped:'생략됨'};
+function coverSkeleton(widths,label,block){
+ return '<span class="skeleton" aria-busy="true"><span class="sr-only">'+label+'</span>'+(block?'<span class="skeleton-block" aria-hidden="true"></span>':
+  widths.map(w=>'<span class="skeleton-bar" aria-hidden="true" style="width:'+w+'%"></span>').join(''))+'</span>';
+}
+function coverMarkup(){
+ return '<div class="cover">'+
+ '<section class="cover-sheet" aria-labelledby="coverTitle">'+
+  '<header class="cover-head"><div class="cover-titles"><h3 id="coverTitle">프로젝트를 불러오는 중…</h3><p class="cover-id" id="coverId"></p></div>'+
+  '<p class="cover-chips" id="coverChips"></p></header>'+
+  '<p class="cover-goal" id="coverGoal"></p>'+
+  '<div class="cover-drawing"><figure class="cover-plan"><div class="cover-plan-canvas" id="coverPlan">'+coverSkeleton([],'평면을 불러오는 중…',true)+'</div>'+
+  '<figcaption id="coverPlanCaption"></figcaption></figure>'+
+  '<div class="cover-program"><h4>존 프로그램</h4><ul id="coverZones">'+coverSkeleton([90,70,80,60],'존 목록을 불러오는 중…')+'</ul><p class="cover-program-sum" id="coverZoneSum"></p></div></div>'+
+  '<dl class="cover-titleblock" id="coverTitleBlock"></dl>'+
+ '</section>'+
+ '<div class="cover-side">'+
+  '<section class="cover-next" aria-labelledby="coverNextTitle" aria-live="polite"><h3 id="coverNextTitle">다음 할 일</h3>'+
+  '<p class="cover-next-step" id="coverNextStep">'+coverSkeleton([80,55],'다음 할 일을 계산하는 중…')+'</p><p class="cover-next-why" id="coverNextWhy"></p>'+
+  '<button type="button" class="primary" id="coverNextAction" data-cover-action="next" disabled>불러오는 중…</button></section>'+
+  '<section class="cover-flow" aria-labelledby="coverFlowTitle"><h3 id="coverFlowTitle">작업 흐름</h3><ol id="coverFlow">'+coverSkeleton([85,65,75,55,70],'작업 흐름을 불러오는 중…')+'</ol></section>'+
+ '<section class="cover-source" aria-labelledby="coverSourceTitle"><h3 id="coverSourceTitle">입력 바꾸기</h3>'+
+  '<p class="cover-source-note">변경 시 생성 후보 초기화 · 원본 CAD 수정 안 함</p>'+
+  '<div class="cover-source-row"><label class="sr-only" for="coverExample">시연 데이터 선택</label><select class="input" id="coverExample"></select>'+
+  '<button type="button" data-cover-action="example">예시 불러오기</button></div>'+
+  '<div class="cover-source-row"><button type="button" data-cover-action="dxf">현장 DXF 가져오기</button>'+
+  '<button type="button" data-cover-action="json">JSON 직접 편집</button></div></section>'+
+ '</div>'+
+ '<section class="cover-open" aria-labelledby="coverOpenTitle"><h3 id="coverOpenTitle">사람 확인이 남은 항목</h3><ul id="coverOpen"></ul></section>'+
+ '</div>';
+}
+function coverCandidate(){return plan?(plan.candidates.find(c=>c.id===selected)||plan.candidates[0]||null):null}
+function openInspectorPane(){
+ if(document.querySelector('.main')?.classList.contains('inspector-collapsed'))$('toggleInspector')?.click();
+}
+function coverNextStep(program){
+ if(!program){try{program=parseInput()}catch{program=null}}
+ if(!program)return {stage:'brief',label:'입력 JSON 고치기',step:'공간 프로그램 JSON에 구문 오류가 있습니다.',
+  why:'오류를 고치기 전에는 배치·컨셉을 계산할 수 없습니다.',run:()=>coverAction('json')};
+ const brief=program.brief||{},cand=coverCandidate();
+ if(!brief.goal||!brief.audience)return {stage:'brief',label:'브리프 작성',step:'브랜드 경험 목표와 관람객을 적으세요.',
+  why:'목표와 관람객이 있어야 규칙 기반 컨셉 3안과 기획 근거 검토가 만들어집니다. 공간만 먼저 시험하려면 Spatial 탭에서 배치안을 생성할 수 있습니다.',
+  run:()=>showWorkbench('brief')};
+ if(!plan||!cand)return {stage:'spatial',label:'배치안 생성',step:'현재 입력으로 공간 배치 대안을 계산하세요.',
+  why:'같은 입력 Revision에서 존 다각형·전시품 위치·동선을 '+esc($('optionCount')?.value||3)+'안 생성합니다. 생성만으로 프로젝트 원본은 바뀌지 않습니다.',
+  run:()=>$('generate').click()};
+ const concepts=cand.concepts||[];
+ if(concepts.length&&!cand.selected_concept_id)return {stage:'concept',label:'컨셉 고르기',step:concepts.length+'개 컨셉 초안 중 하나를 고르세요.',
+  why:'선택한 컨셉의 관람 순서로 이동 거리와 기획 근거 검토를 다시 계산합니다. 규칙 기반 초안이며 AI 생성 결과가 아닙니다.',
+  run:()=>showWorkbench('concept')};
+ if(concepts.length&&!(cand.expert_reviews||[]).length)return {stage:'critique',label:'BX 평가 기록',step:'선택한 컨셉을 사람이 평가하세요.',
+  why:'기하 검증 통과는 브랜드 경험 품질을 뜻하지 않습니다. 네 축 점수와 판단 근거를 남겨야 산출물에 검토 이력이 표시됩니다.',
+  run:()=>{showWorkbench('critique');openInspectorPane();showInspector('review')}};
+ return {stage:'deliver',label:'산출물 확인',step:esc(cand.id)+' 후보의 HTML 기획서와 발표자료를 확인하세요.',
+  why:'산출물은 입력 Revision '+esc(shortRevision(plan.source_revision))+' 기준 미승인 후보입니다. 프로젝트 반영은 별도의 명시 동작입니다.',
+  run:()=>showWorkbench('deliver')};
+}
+function coverAction(name){
+ if(name==='next'){coverNextStep().run();return}
+ if(name==='example'){$('example').value=$('coverExample').value;loadSample();return}
+ if(document.querySelector('.main')?.classList.contains('input-collapsed'))$('toggleInput')?.click();
+ const details=name==='dxf'?document.querySelector('.sidebar.left details.source-advanced'):$('programSourceDetails');
+ if(details)details.open=true;
+ const target=name==='dxf'?$('dxfFile'):$('program');
+ if(target){target.scrollIntoView({block:'center'});target.focus({preventScroll:true})}
+}
+function coverPlanSvg(site){
+ const b=(site?.boundary||[]).map(p=>[Number(p[0]),Number(p[1])]);
+ if(b.length<3||b.some(p=>!Number.isFinite(p[0])||!Number.isFinite(p[1])))
+  return '<p class="cover-plan-empty">현장 외곽(site.boundary)이 없어 평면을 그릴 수 없습니다.</p>';
+ const xs=b.map(p=>p[0]),ys=b.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ // 1 m = 100 user units: sub-1 font sizes render with broken glyph hinting in Chromium.
+ const k=100,w=Math.max(.01,x1-x0)*k,h=Math.max(.01,y1-y0)*k,s=Math.max(w,h),fs=s*(innerWidth<=680?.075:.048),pad=Math.max(s*.16,fs*2.9),f=n=>Number(n).toFixed(3);
+ const X=x=>f((x-x0)*k),Y=y=>f((y1-y)*k),pts=a=>a.map(p=>X(Number(p[0]))+','+Y(Number(p[1]))).join(' ');
+ const step=s>60*k?5:s>24*k?2:1;let grid='';
+ for(let g=Math.ceil(x0/step)*step;g<=x1;g+=step)grid+='<line x1="'+X(g)+'" y1="0" x2="'+X(g)+'" y2="'+f(h)+'"/>';
+ for(let g=Math.ceil(y0/step)*step;g<=y1;g+=step)grid+='<line x1="0" y1="'+Y(g)+'" x2="'+f(w)+'" y2="'+Y(g)+'"/>';
+ const obstacles=(site.obstacles||[]).filter(o=>Array.isArray(o.polygon)&&o.polygon.length>2)
+  .map(o=>'<polygon class="cover-obstacle" points="'+pts(o.polygon)+'"><title>'+esc(o.id||'장애물')+'</title></polygon>').join('');
+ const marker=(list,cls,text)=>(list||[]).filter(e=>Array.isArray(e.point)).map(e=>{
+  const cx=X(Number(e.point[0])),cy=Y(Number(e.point[1])),right=Number(cx)>w/2;
+  // Labels sit inside the outline, away from the wall line they mark.
+  return '<g class="'+cls+'"><title>'+esc(e.id||text)+'</title><circle cx="'+cx+'" cy="'+cy+'" r="'+f(fs*.55)+'"/>'+
+   '<text x="'+f(Number(cx)+(right?-fs*.9:fs*.9))+'" y="'+f(Number(cy)+fs*.3)+'" font-size="'+f(fs*.8)+'" text-anchor="'+(right?'end':'start')+'">'+text+'</text></g>'}).join('');
+ const tick=fs*.4,dy=h+pad*.45,dx=-pad*.45,tx=dx-fs*.7;
+ const dims='<g class="cover-dim">'+
+  '<line x1="0" y1="'+f(dy)+'" x2="'+f(w)+'" y2="'+f(dy)+'"/><line x1="0" y1="'+f(dy-tick)+'" x2="0" y2="'+f(dy+tick)+'"/><line x1="'+f(w)+'" y1="'+f(dy-tick)+'" x2="'+f(w)+'" y2="'+f(dy+tick)+'"/>'+
+  '<text x="'+f(w/2)+'" y="'+f(dy+fs*1.4)+'" font-size="'+f(fs)+'" text-anchor="middle">'+trimNumber(w/k)+' m</text>'+
+  '<line x1="'+f(dx)+'" y1="0" x2="'+f(dx)+'" y2="'+f(h)+'"/><line x1="'+f(dx-tick)+'" y1="0" x2="'+f(dx+tick)+'" y2="0"/><line x1="'+f(dx-tick)+'" y1="'+f(h)+'" x2="'+f(dx+tick)+'" y2="'+f(h)+'"/>'+
+  '<text x="'+f(tx)+'" y="'+f(h/2)+'" font-size="'+f(fs)+'" text-anchor="middle" transform="rotate(-90 '+f(tx)+' '+f(h/2)+')">'+trimNumber(h/k)+' m</text></g>';
+ return '<svg viewBox="'+f(-pad)+' '+f(-pad*.5)+' '+f(w+pad*1.5)+' '+f(h+pad*1.5)+'" preserveAspectRatio="xMidYMid meet" '+
+  'role="img" aria-label="입력된 현장 외곽 평면 · 가로 '+trimNumber(w/k)+'m, 세로 '+trimNumber(h/k)+'m · 장애물 '+(site.obstacles||[]).length+'개 · 입구 '+(site.entrances||[]).length+'개 · 출구 '+(site.exits||[]).length+'개">'+
+  '<defs><clipPath id="coverClip"><polygon points="'+pts(b)+'"/></clipPath></defs>'+
+  '<polygon class="cover-site" points="'+pts(b)+'"/><g class="cover-grid" clip-path="url(#coverClip)">'+grid+'</g>'+
+  '<polygon class="cover-site-edge" points="'+pts(b)+'"/>'+obstacles+marker(site.entrances,'cover-in','IN')+marker(site.exits,'cover-out','OUT')+dims+'</svg>';
+}
+function renderCover(program){
+ if(!$('coverTitle'))return;
+ if(!String($('program')?.value||'').trim())return; // first example still loading: keep the skeleton
+ const site=program.site||{},brief=program.brief||{},zones=program.zones||[],assets=program.assets||[],refs=program.references||[];
+ const cand=coverCandidate(),next=coverNextStep(Object.keys(program).length?program:null);
+ const boundary=Array.isArray(site.boundary)?site.boundary.map(p=>[Number(p[0]),Number(p[1])]):[];
+ const area=boundary.length>2?polygonArea(boundary):NaN;
+ const xs=boundary.map(p=>p[0]),ys=boundary.map(p=>p[1]);
+ const size=boundary.length>2?trimNumber(Math.max(...xs)-Math.min(...xs))+' × '+trimNumber(Math.max(...ys)-Math.min(...ys))+' m':'—';
+ const projectId=String(program.project_id||'프로젝트 ID 미지정');
+ $('coverTitle').textContent=brief.brand?String(brief.brand):projectId;
+ $('coverId').textContent=(brief.brand?[projectId,program.case_id]:[program.case_id||'케이스 ID 미지정']).filter(Boolean).join(' · ');
+ const siteLabel=coverSiteStatus[site.status]||(site.status?String(site.status):'현장 상태 미기재');
+ $('coverChips').innerHTML='<span class="cover-chip cover-chip--draft">미승인 기획안</span><span class="cover-chip">'+esc(siteLabel)+'</span>';
+ $('coverGoal').innerHTML='<span class="cover-goal-label">경험 목표</span>'+(brief.goal?'<span class="cover-goal-text">'+esc(brief.goal)+'</span>'+
+  (brief.audience?'<span class="cover-goal-aud">관람객 · '+esc(brief.audience)+'</span>':''):
+  '<span class="cover-goal-empty">아직 브리프가 없습니다. 목표와 관람객을 적으면 컨셉 초안을 비교할 수 있습니다.</span>');
+ $('coverPlan').innerHTML=coverPlanSvg(site);
+ $('coverPlanCaption').textContent='입력 외곽 평면 · 화면 맞춤, 축척 없음 · '+(site.evidence?'근거: '+site.evidence:'근거 미기재');
+ const target=zones.reduce((sum,z)=>sum+(Number(z.target_area_m2)||0),0);
+ $('coverZones').innerHTML=zones.length?zones.map(z=>'<li><span class="cover-zone-id">'+esc(z.id)+'</span><span class="cover-zone-name">'+esc(z.name||'')+'</span>'+
+  '<span class="cover-zone-area">'+(Number.isFinite(Number(z.target_area_m2))?trimNumber(z.target_area_m2)+' ㎡':'—')+'</span></li>').join(''):
+  '<li class="cover-zone-empty">입력된 존이 없습니다.</li>';
+ $('coverZoneSum').textContent='목표 합계 '+trimNumber(target)+' ㎡'+(Number.isFinite(area)?' / 외곽 '+trimNumber(area)+' ㎡':'')+' · 전시품 '+assets.length+'개';
+ const cells=[['프로젝트',esc(projectId)],['외곽 면적',Number.isFinite(area)?trimNumber(area)+' ㎡':'—'],['외곽 치수',size],
+  ['입력 Revision',plan?esc(shortRevision(plan.source_revision)):'생성 전'],['검토 상태','UNAPPROVED · CONCEPT ONLY']];
+ $('coverTitleBlock').innerHTML=cells.map(([k,v],i)=>'<div'+(i===cells.length-1?' class="cover-tb-status"':'')+'><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+ $('coverNextStep').innerHTML=next.step;$('coverNextWhy').innerHTML=next.why;
+ $('coverNextAction').textContent=next.label;$('coverNextAction').disabled=false;
+ const concepts=cand?.concepts||[],picked=concepts.find(c=>c.id===cand?.selected_concept_id);
+ const reviews=(cand?.expert_reviews||[]).length,reviewedRefs=new Set((cand?.human_source_reviews||[]).map(r=>r.reference_id));
+ const briefDone=!!(brief.goal&&brief.audience);
+ const rows=[
+  ['brief',briefDone?'done':'todo',briefDone?'목표·관람객 입력 · 레퍼런스 '+refs.length+'건':'목표 또는 관람객 미입력'],
+  ['concept',!plan?'todo':!concepts.length?'skipped':picked?'done':'todo',
+   !plan?'배치안 생성 후 규칙 기반 초안':!concepts.length?'브리프가 없어 초안 생략':picked?esc(picked.title):concepts.length+'안 · 아직 선택 안 함'],
+  ['spatial',plan?'done':'todo',plan?esc(plan.valid_count)+'/'+esc(plan.requested_count)+'안 기하 통과 · '+esc(cand?.id||'')+' 보는 중':'배치안 생성 전'],
+  ['critique',reviews?'done':'todo','사람 BX 평가 '+reviews+'건 · 출처 검토 '+reviewedRefs.size+'건'],
+  ['deliver','todo',plan?'HTML 기획서·발표자료·SVG·JSON · 미승인':'배치안 생성 후 열람']
+ ];
+ $('coverFlow').innerHTML=rows.map(([stage,state,detail],i)=>{
+  const now=stage===next.stage?'current':state;
+  return '<li><button type="button" data-overview-go="'+stage+'" class="cover-flow-row" data-state="'+now+'"'+(now==='current'?' aria-current="step"':'')+'>'+
+   '<span class="cover-flow-mark" aria-hidden="true"></span><span class="cover-flow-no">'+String(i+1).padStart(2,'0')+'</span>'+
+   '<span class="cover-flow-text"><b>'+coverStageNames[stage]+'</b><small>'+detail+'</small></span>'+
+   '<span class="cover-flow-state">'+coverStateNames[now]+'</span></button></li>'}).join('');
+ // Attention rows: noun + state + action. Explanations live in the title tooltip, not on the sheet.
+ const open=[];
+ const pendingRefs=refs.filter(r=>!reviewedRefs.has(r.id)).length;
+ if(site.status!=='surveyed')open.push(['현장 실측 대조',esc(siteLabel),'warn','dxf','DXF 가져오기','도면 단위·기둥·출입 위치를 현장에서 확인하기 전입니다.']);
+ if(site.cad_review)open.push(['CAD 개구부','기하만 반영','warn','','','문 폭·방화 등급·개폐 방식은 승인되지 않았습니다.']);
+ if(refs.length)open.push(['레퍼런스 출처·권리',pendingRefs?pendingRefs+'/'+refs.length+'건 미검토':refs.length+'건 검토 기록','' +(pendingRefs?'warn':'ok'),pendingRefs&&plan?'go:critique':'','출처 검토',
+  '검토 기록은 법적 허가 증명이 아닙니다.']);
+ open.push(['BX 기획자 평가',reviews?reviews+'건':'0건',reviews?'ok':'warn',plan&&!reviews?'go:critique':'','평가 기록','점수 평균이나 자동 순위는 만들지 않습니다.']);
+ open.push(['피난·접근성·소방·하중','판정 안 함','muted','','','이 프로그램은 판정하지 않습니다. 전문가 검토가 필요합니다.']);
+ $('coverOpen').innerHTML=open.map(([t,state,tone,act,label,why])=>'<li title="'+esc(why)+'"><b>'+t+'</b>'+
+  '<span class="cover-open-state" data-tone="'+tone+'">'+state+'</span>'+
+  (act?'<button type="button" '+(act.startsWith('go:')?'data-overview-go="'+act.slice(3)+'"':'data-cover-action="'+act+'"')+'>'+label+'</button>':'<span aria-hidden="true"></span>')+
+  '<span class="sr-only">'+esc(why)+'</span></li>').join('');
+ const select=$('coverExample'),source=$('example');
+ if(select&&source){if(!select.options.length)select.innerHTML=source.innerHTML;select.value=source.value}
+ document.dispatchEvent(new CustomEvent('exhibit:next-step'));
+}
+window.exhibitNextStep=()=>coverNextStep();
+
 setupWorkbench();
 // ARIA tab pattern: selected tab is tabbable; arrow keys move to adjacent stages.
 document.querySelector('#workflowNav')?.addEventListener('keydown',event=>{
