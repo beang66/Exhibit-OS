@@ -10,9 +10,11 @@ const page=tabs.find(t=>t.url==='about:blank'&&t.webSocketDebuggerUrl)||
  await (await fetch(root+'/json/new?about:blank',{method:'PUT'})).json();
 if(!page.webSocketDebuggerUrl)throw new Error('No temporary QA page');
 const socket=new WebSocket(page.webSocketDebuggerUrl);
-const pending=new Map();let serial=0,errors=[];
+const pending=new Map(),frames=new Map();let serial=0,errors=[];
 socket.addEventListener('message',event=>{
  const msg=JSON.parse(event.data);
+ if(msg.method==='Target.attachedToTarget'&&msg.params.targetInfo.type==='iframe')frames.set(msg.params.targetInfo.targetId,msg.params.sessionId);
+ if(msg.method==='Target.detachedFromTarget')for(const [id,session] of frames)if(session===msg.params.sessionId)frames.delete(id);
  if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails?.exception?.description||JSON.stringify(msg.params.exceptionDetails));
  if(msg.id&&pending.has(msg.id)){
   const {resolve,reject}=pending.get(msg.id);pending.delete(msg.id);
@@ -20,12 +22,12 @@ socket.addEventListener('message',event=>{
  }
 });
 await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true})});
-const cmd=(method,params={})=>new Promise((resolve,reject)=>{
+const cmd=(method,params={},sessionId)=>new Promise((resolve,reject)=>{
  const id=++serial;pending.set(id,{resolve,reject});
- socket.send(JSON.stringify({id,method,params}));
+ socket.send(JSON.stringify({id,method,params,sessionId}));
 });
-const evaljs=async(expression)=>{
- const r=await cmd('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
+const evaljs=async(expression,sessionId,contextId)=>{
+ const r=await cmd('Runtime.evaluate',{expression,contextId,awaitPromise:true,returnByValue:true},sessionId);
  if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);
  return r.result?.value;
 };
@@ -42,6 +44,58 @@ const assert=(p,m)=>{if(!p)throw Error(m)};
 const click=sel=>evaljs(`document.querySelector(${JSON.stringify(sel)}).click();true`);
 const go=stage=>click(`#workflowNav [data-stage=${stage}]`);
 const capture=async name=>fs.writeFileSync(path.join(after,name+'.png'),Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
+const key=async(key,windowsVirtualKeyCode)=>{
+ for(const type of ['keyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode,text:type==='keyDown'&&key==='Enter'?'\r':''});
+};
+const tap=async selector=>{
+ const {x,y}=await evaljs(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+ await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+ await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+};
+const noToast=()=>wait("!document.querySelector('.toast')",'notification queue dismissed');
+const review={};
+async function htmlPreview(format){
+ const url=await evaljs("document.querySelector('#deliverPreview iframe').src");
+ const expression=`(()=>{if(location.href!==${JSON.stringify(url)})return null;const drawn=e=>e.getBoundingClientRect().width>0;
+  const heading=document.querySelector('h1');
+  const content=${JSON.stringify(format)}==='presentation.html'?heading?.closest('.slide'):heading?.closest('.hero');
+  return content&&{heading:heading.textContent,visible:drawn(content),revision:content.textContent.match(/Revision (\\d+)/)?.[1],
+   visibleSlides:[...document.querySelectorAll('.slide')].filter(drawn).length,visibleButtons:[...document.querySelectorAll('button')].filter(drawn).length};})()`;
+ for(let attempt=0;attempt<30;attempt++){
+  for(const sessionId of frames.values()){
+   const data=await evaljs(expression,sessionId).catch(()=>null);
+   if(data)return data;
+  }
+  const {frameTree}=await cmd('Page.getFrameTree');
+  const frame=frameTree.childFrames?.find(({frame})=>frame.url===url)?.frame;
+  if(frame){
+   const data=await (async()=>{
+    const {executionContextId}=await cmd('Page.createIsolatedWorld',{frameId:frame.id});
+    return evaljs(expression,undefined,executionContextId);
+   })().catch(()=>null);
+   if(data)return data;
+  }
+  await new Promise(r=>setTimeout(r,100));
+ }
+ throw Error('HTML preview frame did not load: '+url);
+}
+async function standaloneHtml(url,isDeck){
+ const {targetId}=await cmd('Target.createTarget',{url:'about:blank',background:true});
+ try{
+  const {sessionId}=await cmd('Target.attachToTarget',{targetId,flatten:true});
+  await cmd('Page.navigate',{url},sessionId);
+  for(let attempt=0;attempt<30;attempt++){
+   const data=await evaljs(`(()=>{if(document.readyState!=='complete'||location.pathname!==${JSON.stringify(new URL(url).pathname)})return null;
+    const idx=document.querySelector('#idx'),before=idx?.textContent;
+    if(${isDeck})document.querySelector('#controls button[aria-label="다음 장표"]').click();
+    let printCalls=0;window.print=()=>{printCalls++};document.querySelector('button[onclick="window.print()"]').click();
+    return {before,after:idx?.textContent,printCalls};})()`,sessionId).catch(()=>null);
+   if(data)return data;
+   await new Promise(r=>setTimeout(r,100));
+  }
+  throw Error('Standalone HTML did not load: '+url);
+ }finally{await cmd('Target.closeTarget',{targetId})}
+}
 async function sample(key){
  await wait("!sampleLoading&&document.querySelector('#program').value.includes('project_id')",'initial program');
  await go('dashboard');await click('.project-utilities [data-example]');
@@ -50,6 +104,7 @@ async function sample(key){
 }
 try{
  await cmd('Page.enable');await cmd('Runtime.enable');
+ await cmd('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true});
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await cmd('Page.navigate',{url:studio});
  await wait("document.querySelector('#view-dashboard') && document.querySelector('#view-dashboard').hidden===false",'workbench loaded');
@@ -82,7 +137,18 @@ try{
  assert(await evaljs("getComputedStyle(document.querySelector('#spatialComparison')).display==='none'"),'Canvas mode must not duplicate comparison table');
  await evaljs("document.querySelector('#toggleCompare').click();true");
  assert(await evaljs("document.querySelector('#view-spatial').classList.contains('compare-mode') && document.querySelector('#toggleCompare').getAttribute('aria-pressed')==='true'"),'Compare mode toggle missing');
- await new Promise(r=>setTimeout(r,150));
+ await noToast();
+ const compareChoice='#spatialComparison article:nth-child(2) button[data-select]';
+ const compareId=await evaljs(`(()=>{const button=document.querySelector('${compareChoice}');button.focus();return document.activeElement===button&&button.dataset.select!==selected&&button.dataset.select})()`);
+ assert(compareId,'Comparison B must be a focusable different candidate');
+ await key('Enter',13);
+ await wait(`!candidateBusy&&assetModel&&selected===${JSON.stringify(compareId)}`,'candidate B selection '+compareId);
+ review.compareFocus=await evaljs(`document.activeElement.matches('${compareChoice}[aria-pressed=true]')`);
+ await capture('spatial-compare-focus-1440');
+ await key('Tab',9);
+ review.compareNextTab=await evaljs("document.activeElement.matches('#spatialComparison article:nth-child(3) button[data-select]')");
+ await click('#spatialComparison article:first-child button[data-select]');
+ await wait('assetModel&&selected===plan.candidates[0].id','restore candidate A');
  await capture('spatial-compare-1440');
  await evaljs("document.querySelector('#toggleCompare').click();true");
  assert(!await evaljs("document.querySelector('#view-spatial').classList.contains('compare-mode')"),'Compare mode did not return to canvas');
@@ -138,9 +204,20 @@ try{
  await go('deliver');
  const links=await evaljs("document.querySelectorAll('#exportLinks a[href]').length");
  assert(links===4,'deliverable links missing');
- const output=await evaljs(`(async()=>{const links=[...document.querySelectorAll('#exportLinks a')];const responses=await Promise.all(links.map(a=>fetch(a.href)));const texts=await Promise.all(responses.map(r=>r.text()));const m=JSON.parse(texts[3]);return {statuses:responses.map(r=>r.status),revision:m.revision,source:m.human_source_reviews[0].source_revision,bx:m.expert_reviews[0].source_revision,case:m.case_id,proposal:texts[0].includes(m.case_id)&&texts[0].includes('Revision '+m.revision),presentation:texts[1].includes(m.case_id)&&texts[1].includes('Revision '+m.revision),svg:texts[2].includes('<svg'),preview:document.querySelector('#deliverPreview iframe').src===links[0].href,bound:responses.every(r=>r.headers.get('X-Exhibit-Source-Revision')===String(plan.source_revision)&&r.headers.get('X-Exhibit-Candidate-Revision')===String(m.revision)&&r.headers.get('X-Exhibit-Snapshot')===outputSnapshot)}})()`);
+ const output=await evaljs(`(async()=>{const links=[...document.querySelectorAll('#exportLinks a')];const responses=await Promise.all(links.map(a=>fetch(a.href)));const texts=await Promise.all(responses.map(r=>r.text()));const m=JSON.parse(texts[3]);const frame=document.querySelector('#deliverPreview iframe'),p=new URL(frame.src),u=new URL(links[0].href);return {statuses:responses.map(r=>r.status),revision:m.revision,source:m.human_source_reviews[0].source_revision,bx:m.expert_reviews[0].source_revision,case:m.case_id,proposal:texts[0].includes(m.case_id)&&texts[0].includes('Revision '+m.revision),presentation:texts[1].includes(m.case_id)&&texts[1].includes('Revision '+m.revision),svg:texts[2].includes('<svg'),preview:frame.sandbox.length===0&&p.pathname===u.pathname&&[...u.searchParams].every(([k,v])=>p.searchParams.get(k)===v),bound:responses.every(r=>r.headers.get('X-Exhibit-Source-Revision')===String(plan.source_revision)&&r.headers.get('X-Exhibit-Candidate-Revision')===String(m.revision)&&r.headers.get('X-Exhibit-Snapshot')===outputSnapshot)}})()`);
  assert(output.statuses.every(x=>x===200)&&output.revision===output.source&&output.revision===output.bx&&output.proposal&&output.presentation&&output.svg&&output.preview&&output.bound,'Outputs do not match the reviewed candidate Revision '+JSON.stringify(output));
  const oldHref=await evaljs("document.querySelector('#exportLinks a').href");
+ const oldPreview=await evaljs("document.querySelector('#deliverPreview iframe').src");
+ await cmd('Emulation.setDeviceMetricsOverride',{width:1024,height:768,deviceScaleFactor:1,mobile:false});
+ await noToast();
+ const proposal=await htmlPreview('proposal.html');
+ await click('#deliverFormats [data-format="presentation.html"]');
+ const presentation=await htmlPreview('presentation.html');
+ review.preview={proposal,presentation};
+ review.previewIsolation=await evaljs(`(async()=>{const frame=document.querySelector('#deliverPreview iframe'),url=new URL(frame.src),p=await fetch(url);return frame.getAttribute('sandbox')===''&&frame.contentDocument===null&&p.headers.get('X-Exhibit-Snapshot')===outputSnapshot&&p.headers.get('X-Exhibit-Source-Revision')===String(plan.source_revision)&&p.headers.get('X-Exhibit-Candidate-Revision')===String(assetModel.revision)})()`);
+ await capture('deliverables-presentation-1024');
+ review.standalone={proposal:await standaloneHtml(oldHref,false),presentation:await standaloneHtml(await evaljs("document.querySelector('#exportLinks a[href*=\"presentation.html\"]').href"),true)};
+ await click('#deliverFormats [data-format="proposal.html"]');
  const scenes=['dashboard','brief','concept','spatial','critique','deliver'];
  const names=['project','brief','concept','spatial','critique','deliverables'];
  for(const [width,height] of [[1440,900],[1024,768],[390,844]]){
@@ -148,12 +225,42 @@ try{
   for(const [i,stage] of scenes.entries()){
    await go(stage);if(stage==='concept'&&await evaljs("!document.querySelector('#conceptDetail').hidden"))await click('#conceptDetail [data-close-detail]');
    if(stage==='critique')await click('[data-pane=critiqueIssues]');
-   await new Promise(r=>setTimeout(r,200));
+   if(stage==='deliver')await htmlPreview('proposal.html');
+   await new Promise(r=>setTimeout(r,240));
    const layout=await evaljs(`({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,width:innerWidth,active:document.querySelectorAll('.workbench-view:not([hidden])').length})`);
    assert(layout.scroll===layout.client&&layout.active===1,'Overflow or duplicate layout '+stage+' @'+width+' '+JSON.stringify(layout));
    await capture(names[i]+'-'+width);
   }
  }
+ review.tablet=[];
+ for(const width of [1024,960]){
+  await cmd('Emulation.setDeviceMetricsOverride',{width,height:768,deviceScaleFactor:1,mobile:false});
+  await go('spatial');
+  await evaljs("document.querySelector('#workflowNav [data-stage=spatial]').focus();true");await key('ArrowDown',40);
+  const nav=await evaljs(`(()=>{const nav=document.querySelector('#workflowNav');const tabs=[...nav.querySelectorAll('[role=tab]')];return {labels:tabs.map(t=>{const label=t.lastElementChild,r=label.getBoundingClientRect(),b=t.getBoundingClientRect();return {text:label.textContent,visible:r.width>10&&r.height>10&&getComputedStyle(label).clipPath==='none'&&r.left>=b.left&&r.right<=b.right,progress:t.dataset.progress}}),active:document.activeElement===tabs[4]&&tabs[4].getAttribute('aria-selected')==='true'&&tabs[4].tabIndex===0,roving:tabs.filter(t=>t.tabIndex===0).length,orientation:nav.getAttribute('aria-orientation')}})()`);
+  const ax=(await cmd('Accessibility.getFullAXTree')).nodes.filter(n=>n.role?.value==='tab'&&!n.ignored);
+  nav.names=ax.map(n=>n.name.value);
+  nav.resources=false;
+  review.tablet.push({width,...nav});
+  const railVisible=await evaljs("document.querySelector('.rail-resources').getBoundingClientRect().width>0");
+  if(railVisible){
+   await cmd('Emulation.setTouchEmulationEnabled',{enabled:true});
+   await tap('.rail-resources [data-go=concept]');
+   const refs=await evaljs("!document.querySelector('#view-concept').hidden&&document.activeElement.id==='refs'");
+   await tap('.rail-resources [data-settings=dxf]');
+   const dxf=await evaljs("!document.querySelector('#view-spatial').hidden&&document.querySelector('#inputPane').open&&document.querySelector('#dxfDetails').open");
+   await click('#inputPane [data-close-dialog]');await tap('.rail-resources [data-example]');
+   const example=await evaljs("document.querySelector('#exampleDialog').open&&document.activeElement.id==='example'");
+   await click('#exampleDialog [data-close-dialog]');
+   await go('critique');
+   await tap('#workflowNav [data-stage=spatial]');
+   await cmd('Emulation.setTouchEmulationEnabled',{enabled:false});
+   review.tablet.at(-1).resources=refs&&dxf&&example;
+   review.tablet.at(-1).touch=await evaljs("document.querySelector('#workflowNav [data-stage=spatial]').getAttribute('aria-selected')==='true'");
+  }
+  await go('spatial');await capture('spatial-nav-'+width);
+ }
+ await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await go('spatial');
  const pin=await evaljs("(()=>{const r=document.querySelector('.asset-pin circle').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
  await cmd('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...pin});
@@ -161,7 +268,21 @@ try{
  await wait("!document.querySelector('#inspectorPane').hidden",'mobile pin interaction');
  const mobileEdit=await evaljs("(()=>{const r=s=>document.querySelector(s).getBoundingClientRect().toJSON(),v=document.querySelector('#view-spatial');return {button:r('#moveAsset'),panel:r('#inspectorPane'),nav:r('#workflowNav'),transform:getComputedStyle(v).transform,position:getComputedStyle(document.querySelector('#inspectorPane')).position}})()");
  assert(mobileEdit.button.bottom<=mobileEdit.nav.top&&mobileEdit.button.top>=mobileEdit.panel.top,'Mobile edit action must sit above fixed navigation '+JSON.stringify(mobileEdit));
- await capture('spatial-selected-390');await click('#inspectorPane [data-close-detail]');
+ await capture('spatial-selected-390');
+ await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await evaljs("document.querySelector('#editAssetX').value=(Number(document.querySelector('#editAssetX').value)+0.1).toFixed(2);true");
+ await cmd('Emulation.setTouchEmulationEnabled',{enabled:true});
+ await tap('#moveAsset');
+ await wait("!candidateBusy&&assetModel?.revision===2&&document.querySelector('.toast-text')?.textContent.includes('검증을 통과')",'mobile touch save success');
+ const mobileToast=await evaljs(`(()=>{const toast=document.querySelector('.toast'),r=toast.getBoundingClientRect();return {reduced:getComputedStyle(toast).animationName==='none',actions:['moveAsset','undoAsset'].map(id=>{const b=document.getElementById(id),a=b.getBoundingClientRect();return !b.disabled&&b.contains(document.elementFromPoint(a.x+a.width/2,a.y+a.height/2))&&(r.bottom<=a.top||r.top>=a.bottom||r.right<=a.left||r.left>=a.right)})}})()`);
+ review.mobileToast=mobileToast;
+ await capture('spatial-saved-toast-390');
+ if(mobileToast.actions.every(Boolean))await tap('#undoAsset');else await click('#undoAsset');
+ await wait("!candidateBusy&&assetModel?.revision===1&&document.querySelector('.toast:last-child .toast-text')?.textContent.includes('되돌렸습니다')",'mobile undo');
+ await tap('.toast:last-child .toast-close');
+ review.mobileToast.dismissed=await evaljs("document.querySelector('.toast:last-child').classList.contains('is-leaving')");
+ await cmd('Emulation.setTouchEmulationEnabled',{enabled:false});
+ await click('#inspectorPane [data-close-detail]');
  await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await go('brief');await evaljs("window.qaGoal=document.querySelector('#briefGoal').value;document.querySelector('#briefGoal').value='';true");await click('#saveBrief');
  assert(await evaljs("document.activeElement.id==='briefGoal'&&document.activeElement.getAttribute('aria-invalid')==='true'&&getComputedStyle(document.activeElement).animationName==='none'"),'Reduced motion must preserve validation but suppress shake');
@@ -169,6 +290,7 @@ try{
  await cmd('Emulation.setEmulatedMedia',{features:[]});
  await go('brief');await click('#saveBrief');await go('deliver');
  assert(await evaljs("!document.querySelector('#deliverStale').hidden&&document.querySelector('#exportLinks a')===null&&document.querySelector('#applyChoice').disabled"),'Stale inputs must block export and apply');
+ await noToast();
  await capture('deliverables-stale-390');
  await sample('compact_72');
  await wait("plan===null && !JSON.parse(document.querySelector('#program').value).brief",'sample without narrative loaded');
@@ -176,6 +298,7 @@ try{
  await click('#spatialGenerate');
  await wait("!loading&&plan&&plan.valid_count>=1&&comparison&&assetModel",'no-visit-order comparison');
  assert(await evaljs(`fetch(${JSON.stringify(oldHref)}).then(r=>r.status)`)===409,'Old export must not resolve a reused candidate ID');
+ assert(await evaljs(`fetch(${JSON.stringify(oldPreview)}).then(r=>r.status)`)===409,'Old HTML preview must not resolve a reused candidate ID');
  assert(await evaljs("[...document.querySelectorAll('#candidates .inside p')].every(p=>!p.textContent.includes('미평가m'))"),'Unmeasured distance must not append m');
  await cmd('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
  await evaljs("showWorkbench('spatial');true");
@@ -218,6 +341,18 @@ try{
  assert(originalProject===afterProject,'Browser regression must not persist changes to the original project');
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
+ const failures=[
+  ...Object.entries({compareFocus:review.compareFocus,compareNextTab:review.compareNextTab,
+   proposal:proposal.visible&&proposal.visibleButtons===0&&proposal.revision===String(output.revision),
+   presentation:presentation.visible&&presentation.visibleSlides===1&&presentation.visibleButtons===0&&presentation.revision===String(output.revision),
+   previewIsolation:review.previewIsolation,
+   standalone:review.standalone.proposal.printCalls===1&&review.standalone.presentation.before==='1/7'&&review.standalone.presentation.after==='2/7'&&review.standalone.presentation.printCalls===1,
+   mobileToast:mobileToast.reduced&&mobileToast.actions.every(Boolean)&&mobileToast.dismissed,
+   tablet:review.tablet.every(x=>x.active&&x.roving===1&&x.orientation==='vertical'&&x.resources&&x.touch&&x.labels.length===6&&x.names.length===6&&new Set(x.labels.map(t=>t.text)).size===6&&x.labels.every(t=>t.visible&&x.names.some(n=>n.startsWith(t.text)))&&x.labels.filter(t=>t.progress==='done').length>=3)
+  }).filter(([,pass])=>!pass).map(([name])=>name)
+ ];
+ console.log('DESIGNER_REVIEW_REGRESSIONS '+JSON.stringify({...review,failures}));
+ assert(!failures.length,'Designer review regressions: '+failures.join(', '));
  const results={browser:'Chrome headless',tabs:tabCount,brief_inputs:true,generated_candidates:count,
   concept_cards:concepts,spatial_compare:true,vector_thumbnails:true,asset_pin:true,asset_move_revision:moved,
   asset_undo:true,mobile_next_action_visible:mobileCTA,deliverable_links:links,output,lshape,dxf,sheet,mobile_edit_above_dock:true,late_result_discarded:true,reduced_motion:true,expired_dxf_rejected:true,original_unchanged:true,uncaught_js_errors:errors.length};

@@ -283,11 +283,11 @@ function resetCandidate(){
 function pickCandidate(id,trigger){
  if(!plan?.candidates.some(c=>c.id===id)||candidateBusy||loading)return;
  if(selected===id)return;
+ const group=trigger.closest('#candidateSwitch,#candidates,#spatialComparison');
  assetSelected=null;assetTrigger=null;assetModel=null;conceptOpen=false;findingIndex=null;
  $('assetRows').replaceChildren();selected=id;
  render();
- const parent=trigger.closest('#candidateSwitch')?'candidateSwitch':'candidates';
- [...$(parent).querySelectorAll('button[data-select]')].find(btn=>btn.dataset.select===id)?.focus({preventScroll:true});
+ if(group)[...group.querySelectorAll('button[data-select]')].find(btn=>btn.dataset.select===id)?.focus({preventScroll:true});
 }
 function updateActions(){
  const waiting=loading||sampleLoading||cadPending||candidateBusy,cand=coverCandidate(),ready=Boolean(cand&&assetModel&&plan?.source_sha256);
@@ -436,7 +436,8 @@ function renderDeliverables(){
  previewKey=key;
  if(!ready){$('deliverPreview').innerHTML='<div class="empty"><p>배치안을 생성한 뒤 현재 후보에서 산출물을 확인하세요.</p><button type="button" data-go="spatial">공간으로 이동</button></div>';return}
  const url=exportUrl(c,deliverFormat);
- $('deliverPreview').innerHTML=deliverFormat.endsWith('.html')?`<iframe title="${format} 미리보기" sandbox src="${url}"></iframe>`:
+ const isDeck=deliverFormat==='presentation.html';
+ $('deliverPreview').innerHTML=deliverFormat.endsWith('.html')?`<p class="preview-hint minor">${isDeck?'첫 장표 · ':''}읽기 전용 · 전체 보기와 인쇄는 HTML을 새 탭에서 열어 이용하세요.</p><iframe${isDeck?' class="presentation-preview"':''} title="${format} 미리보기" sandbox src="${url}&amp;preview=1"></iframe>`:
   deliverFormat==='plan.svg'?`<img src="${url}" alt="${esc(c.id)} 배치도 · 후보 Revision ${esc(revision)}">`:
   deliverFormat==='data.json'?`<pre tabindex="0">${esc(JSON.stringify(assetModel,null,2))}</pre>`:
   '<p class="note">검토용 DXF는 CADCraft에서 별도 복사본으로 엽니다. 원본 CAD를 수정하거나 다시 가져오지 않습니다.</p>';

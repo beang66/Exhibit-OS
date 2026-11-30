@@ -106,10 +106,18 @@ def test_workbench_exports_reject_old_snapshot_even_with_same_candidate_revision
         assert artifact.headers["X-Exhibit-Snapshot"] == binding["snapshot"]
         assert artifact.headers["X-Exhibit-Candidate-Revision"] == str(raw.json()["revision"])
         assert artifact.headers["X-Exhibit-Source-Revision"] == str(rev)
+        if name.endswith(".html"):
+            preview = client.get(f"/general/output/{cid}/{name}", params={**binding, "preview": 1})
+            assert preview.status_code == 200
+            assert all(preview.headers[key] == artifact.headers[key] for key in (
+                "X-Exhibit-Source-Revision", "X-Exhibit-Candidate-Revision", "X-Exhibit-Snapshot"))
+            assert preview.headers["Content-Security-Policy"] == "sandbox; script-src 'none'; frame-ancestors 'self'"
+            assert "Content-Security-Policy" not in artifact.headers and "window.print()" in artifact.text
     changed = client.post(f"/api/general/candidates/{cid}/concepts/select", json={"source_revision": rev, "concept_id": cand["concepts"][0]["id"]})
     assert changed.status_code == 200
     assert client.get(f"/api/general/candidates/{cid}/data.json").json()["revision"] == raw.json()["revision"]
     assert client.get(f"/general/output/{cid}/proposal.html", params=binding).status_code == 409
+    assert client.get(f"/general/output/{cid}/presentation.html", params={**binding, "preview": 1}).status_code == 409
 
 
 def test_human_bx_review_does_not_follow_stale_candidate_revision():

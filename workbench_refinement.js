@@ -235,6 +235,7 @@
     item.querySelector('.toast-close').addEventListener('click',close);
     region.appendChild(item);
     while(region.children.length>3)region.firstElementChild.remove();
+    region.scrollTop=region.scrollHeight;
     const resume=()=>{clearTimeout(timer);if(!item.matches(':hover,:focus-within'))timer=setTimeout(close,4000)};
     resume();
     item.addEventListener('mouseenter',()=>clearTimeout(timer));item.addEventListener('focusin',()=>clearTimeout(timer));

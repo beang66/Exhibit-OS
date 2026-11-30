@@ -408,7 +408,7 @@ def general_studio():
 
 @app.get('/general/output/{candidate_id}/{artifact}')
 def workbench_output(candidate_id: str, artifact: Literal['proposal.html','presentation.html','plan.svg','data.json'],
-                     source_revision: int, source_sha256: str, snapshot: str):
+                     source_revision: int, source_sha256: str, snapshot: str, preview: bool = False):
     """Workbench previews/exports may never silently read a reused GEN id."""
     with LOCK:
         if (not _general_cache or model['revision'] != source_revision
@@ -427,7 +427,20 @@ def workbench_output(candidate_id: str, artifact: Literal['proposal.html','prese
             return Response(data, media_type='application/json', headers=headers)
         if artifact == 'plan.svg':
             return Response(render_svg(current,report), media_type='image/svg+xml', headers=headers)
-        return HTMLResponse((report_html if artifact == 'proposal.html' else presentation_html)(current), headers=headers)
+        html = (report_html if artifact == 'proposal.html' else presentation_html)(current)
+        if preview:
+            # Embedded HTML is read-only; standalone exports retain navigation and print.
+            headers['Content-Security-Policy'] = "sandbox; script-src 'none'; frame-ancestors 'self'"
+            if artifact == 'presentation.html':
+                html = html.replace('<script>', '<script type="text/plain">', 1)
+            html = html.replace('</head>', '''<style>
+header button,#controls{display:none}
+.slide:first-child{display:flex;width:100%;min-height:260px;max-height:none;overflow:visible;overflow-wrap:anywhere}
+.slide h1,.hero h1{font-size:clamp(24px,6vw,54px);overflow-wrap:anywhere}
+.hero .tag{white-space:normal}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>''', 1)
+        return HTMLResponse(html, headers=headers)
 
 @app.get('/api/general/examples')
 def general_examples():
