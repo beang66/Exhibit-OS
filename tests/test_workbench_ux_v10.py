@@ -100,6 +100,11 @@ def test_workbench_exports_reject_old_snapshot_even_with_same_candidate_revision
     raw = client.get(f"/api/general/candidates/{cid}/data.json")
     comp = client.get("/api/general/compare").json()
     binding = {"source_revision": rev, "source_sha256": comp["source_sha256"], "snapshot": sha256(raw.content).hexdigest()}
+    spatial = {"source_revision": rev, "source_sha256": generated["source_sha256"]}
+    bundle = client.get("/general/spatial", params={**spatial, "details": True})
+    assert bundle.status_code == 200 and bundle.headers["Cache-Control"] == "no-store"
+    assert bundle.json() == {"snapshots": {cid: binding["snapshot"]}, "models": {cid: raw.json()}, "comparison": comp}
+    assert generated["snapshots"] == bundle.json()["snapshots"]
     for name in ("proposal.html", "presentation.html", "plan.svg", "data.json"):
         artifact = client.get(f"/general/output/{cid}/{name}", params=binding)
         assert artifact.status_code == 200
@@ -116,8 +121,14 @@ def test_workbench_exports_reject_old_snapshot_even_with_same_candidate_revision
     changed = client.post(f"/api/general/candidates/{cid}/concepts/select", json={"source_revision": rev, "concept_id": cand["concepts"][0]["id"]})
     assert changed.status_code == 200
     assert client.get(f"/api/general/candidates/{cid}/data.json").json()["revision"] == raw.json()["revision"]
+    current = client.get("/general/spatial", params=spatial).json()
+    assert current == {"snapshots": {cid: changed.json()["candidate_snapshot"]}}
+    assert current["snapshots"] != generated["snapshots"]
     assert client.get(f"/general/output/{cid}/proposal.html", params=binding).status_code == 409
     assert client.get(f"/general/output/{cid}/presentation.html", params={**binding, "preview": 1}).status_code == 409
+    replaced = client.post("/api/general/generate", json={"program": example("lshape_216"), "count": 1}).json()
+    assert replaced["source_revision"] == rev and replaced["source_sha256"] != spatial["source_sha256"]
+    assert client.get("/general/spatial", params={**spatial, "details": True}).status_code == 409
 
 
 def test_human_bx_review_does_not_follow_stale_candidate_revision():

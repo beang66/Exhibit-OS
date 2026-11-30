@@ -1,5 +1,5 @@
 /* Exhibit OS — one model, six task-specific workspaces. */
-let workbenchStage='',assetModel=null,assetSelected=null,assetRequestToken=0,assetInvalid=false,outputSnapshot='';
+let workbenchStage='',assetModel=null,assetSelected=null,assetInvalid=false,outputSnapshot='';
 let assetTrigger=null,conceptOpen=false,findingIndex=null,deliverFormat='proposal.html';
 const undoCandidates=new Map(),views={};
 const stageLabels={dashboard:'프로젝트',brief:'브리프',concept:'컨셉',spatial:'공간',critique:'검토',deliver:'산출물'};
@@ -37,7 +37,7 @@ function setupWorkbench(){
  views.spatial.innerHTML=`<div class="spatial-heading">${sectionHead('공간','같은 입력에서 배치와 동선을 비교하고 전시품 좌표를 검증합니다.')}</div>
   <div class="canvas-toolbar"><div id="candidateSwitch" class="segments" aria-label="배치 대안"></div><div class="canvas-actions">
    <button id="toggleCompare" type="button" aria-pressed="false" aria-controls="spatialComparison">대안 비교</button><button id="spatialGenerate" type="button" data-generate>배치안 생성</button><button type="button" id="spatialSettings" data-settings="" aria-haspopup="dialog">고급 설정</button><button type="button" id="toolbarUndo">되돌리기</button><button class="primary" id="applyChoice" type="button">선택안 새 Revision으로 반영</button>
-  </div></div><p class="stale-warning" id="spatialStale" hidden></p>
+  </div></div><p class="stale-warning" id="spatialStale" role="status" tabindex="-1" hidden></p>
   <div id="spatialLayout" class="detail-layout"><div class="canvas-column"><div class="drawing-tools"><span>배치 검토도 · 미승인</span><div class="segments" title="Ctrl/⌘+휠 확대 · 드래그 이동"><button id="canvasZoomOut" aria-label="축소" type="button">−</button><button id="canvasZoomIn" aria-label="확대" type="button">＋</button><button id="canvasFit" type="button">화면 맞춤</button></div></div><div id="drawingSlot"></div><section id="spatialComparison" aria-label="공간 대안 비교"></section></div>
   <aside id="inspectorPane" class="selection-detail" aria-labelledby="assetHeading" hidden><div class="workbench-panel" id="assetEditor"><div class="detail-head"><h2 id="assetHeading">객체 속성</h2>${closeDetail('inspectorPane')}</div><p id="assetState" class="asset-state"></p><label for="editAssetId">전시품</label><select class="input" id="editAssetId"></select><div class="group"><div class="workbench-field"><label for="editAssetX">X (m)</label><input class="input" id="editAssetX" type="number" step="0.01" aria-describedby="assetError"></div><div class="workbench-field"><label for="editAssetY">Y (m)</label><input class="input" id="editAssetY" type="number" step="0.01" aria-describedby="assetError"></div></div><p id="assetError" class="asset-error" role="alert" hidden></p><p id="assetStatus" class="minor" role="status"></p><footer class="group asset-actions"><button id="moveAsset" type="button" class="primary">수정안 기하 검증·반영</button><button id="undoAsset" type="button">이전 수정 되돌리기</button></footer></div></aside></div>
   <div id="spatialHud"></div><details class="workbench-panel" id="assetLayer"><summary>전시품 레이어</summary><div id="assetRows" class="segments"></div></details>
@@ -63,11 +63,13 @@ function setupWorkbench(){
  $('moveAsset').onclick=submitAssetEdit;$('undoAsset').onclick=undoCandidateEdit;$('toolbarUndo').onclick=undoCandidateEdit;
  for(const id of ['editAssetX','editAssetY'])$(id).addEventListener('input',clearAssetError);
  $('quickGenerate').onclick=()=>coverNextStep().run();$('applyChoice').onclick=applyChoice;$('cadcraftOpen').onclick=openInCadcraft;
- $('toggleCompare').onclick=()=>setCompare(!views.spatial.classList.contains('compare-mode'));
+ $('toggleCompare').onclick=toggleSpatialComparison;
  for(const id of ['inputPane','exampleDialog'])$(id).addEventListener('close',e=>{
   const trigger=e.target.returnFocus;if(trigger?.isConnected&&trigger.getClientRects().length)trigger.focus({preventScroll:true});
  });
  document.addEventListener('click',workbenchClick);
+ window.addEventListener('focus',checkVisibleCandidates);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVisibleCandidates()});
  document.addEventListener('keydown',e=>{
   if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
   const detail={spatial:'inspectorPane',concept:'conceptDetail',critique:'findingDetail'}[workbenchStage];
@@ -83,7 +85,7 @@ function showWorkbench(name,focus=false){
   const active=tab.dataset.stage===name;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
  }
  document.body.dataset.stage=name;$('activeStage').textContent=stageLabels[name];
- if(changed){$('feedback').replaceChildren();window.scrollTo({top:0,behavior:'instant'});if(name==='deliver'){renderDeliverables();checkVisibleOutput()}}
+ if(changed){$('feedback').replaceChildren();window.scrollTo({top:0,behavior:'instant'});if(name==='deliver')renderDeliverables();checkVisibleCandidates()}
  if(focus)(views[name].querySelector('[data-page-title]')||views[name]).focus({preventScroll:true});
 }
 function openSettings(part='',trigger=document.activeElement){
@@ -239,7 +241,7 @@ async function submitAssetEdit(){
  await candidateAction(async(changed,c,snapshot)=>{
   undoCandidates.set(c.id,Math.min(10,(undoCandidates.get(c.id)||0)+1));
   c.errors=changed.validation.errors;
-  await syncCandidateAfterEdit(snapshot);
+  render();
   if(plan!==snapshot)return;
   $('assetStatus').textContent='기하 검사 통과 · 후보 Revision '+changed.candidate_revision+' · 새 출력은 현재 모델에서 다시 생성합니다.';
   exhibitToast('검증을 통과한 좌표를 미승인 후보에 반영했습니다.');
@@ -250,16 +252,11 @@ async function submitAssetEdit(){
 async function undoCandidateEdit(){
  if(!undoCandidates.get(selected)||['denied'].includes(currentInspectorState()))return;
  await candidateAction(async(out,c,snapshot)=>{
-  undoCandidates.set(c.id,Math.max(0,undoCandidates.get(c.id)-1));await syncCandidateAfterEdit(snapshot);
+  undoCandidates.set(c.id,Math.max(0,undoCandidates.get(c.id)-1));render();
   if(plan===snapshot){$('assetStatus').textContent='후보 Revision '+out.candidate_revision+'로 복원했습니다.';exhibitToast('이전 후보 상태로 되돌렸습니다.')}
  },(c,p)=>post(candidatePath(c.id)+'/undo',{source_revision:p.source_revision}));
 }
-async function syncCandidateAfterEdit(snapshot){
- const fresh=await call('/api/general/compare');
- if(plan!==snapshot)return;
- if(fresh.source_revision!==snapshot.source_revision||fresh.source_sha256!==snapshot.source_sha256)throw Object.assign(Error('입력 Revision 불일치'),{status:409});
- comparison=fresh;await render();
-}
+
 function programForDisplay(){try{return parseInput()}catch{return null}}
 function displayList(value){return Array.isArray(value)?value.filter(v=>v&&typeof v==='object'):[]}
 function displayProgram(){
@@ -277,17 +274,24 @@ function setCompare(active){
  $('toggleCompare').textContent=active?'도면으로 돌아가기':'대안 비교';updateInspectorState();
 }
 function resetCandidate(){
- assetRequestToken++;assetModel=null;outputSnapshot='';assetSelected=null;assetTrigger=null;conceptOpen=false;findingIndex=null;undoCandidates.clear();
+ assetModel=null;outputSnapshot='';assetSelected=null;assetTrigger=null;conceptOpen=false;findingIndex=null;undoCandidates.clear();
  $('candidateSwitch').replaceChildren();$('assetRows').replaceChildren();$('preview').removeAttribute('aria-busy');setCompare(false);
 }
-function pickCandidate(id,trigger){
+async function toggleSpatialComparison(){
+ const button=$('toggleCompare'),hadFocus=document.activeElement===button;
+ await candidateAction(()=>setCompare(!views.spatial.classList.contains('compare-mode')));
+ if(hadFocus&&workbenchStage==='spatial'&&document.activeElement===document.body)(stalePlan?$('spatialStale'):button).focus({preventScroll:true});
+}
+async function pickCandidate(id,trigger){
  if(!plan?.candidates.some(c=>c.id===id)||candidateBusy||loading)return;
- if(selected===id)return;
  const group=trigger.closest('#candidateSwitch,#candidates,#spatialComparison');
- assetSelected=null;assetTrigger=null;assetModel=null;conceptOpen=false;findingIndex=null;
- $('assetRows').replaceChildren();selected=id;
- render();
- if(group)[...group.querySelectorAll('button[data-select]')].find(btn=>btn.dataset.select===id)?.focus({preventScroll:true});
+ await candidateAction(()=>{
+  if(selected===id)return;
+  assetSelected=null;assetTrigger=null;conceptOpen=false;findingIndex=null;selected=id;render();
+ });
+ if(workbenchStage!=='spatial'||(document.activeElement!==document.body&&!group?.contains(document.activeElement)))return;
+ const restore=stalePlan?$('spatialStale'):[...(group?.querySelectorAll('button[data-select]')||[])].find(btn=>btn.dataset.select===id);
+ restore?.focus({preventScroll:true});
 }
 function updateActions(){
  const waiting=loading||sampleLoading||cadPending||candidateBusy,cand=coverCandidate(),ready=Boolean(cand&&assetModel&&plan?.source_sha256);
@@ -327,34 +331,21 @@ function refreshProject(program,hasInput){
  renderCover(program);
  if(hasInput&&!p){$('coverTitle').textContent='공간 프로그램 입력 오류';$('coverPlan').textContent='고급 설정에서 JSON을 수정하세요.'}
 }
-async function refreshWorkbench(syncBrief=false){
+function refreshWorkbench(syncBrief=false){
  const program=displayProgram(),cand=coverCandidate(),hasInput=Boolean($('program').value);
- refreshProject(program,hasInput);
- if(syncBrief)for(const key of ['brand','goal','audience'])$('brief'+key[0].toUpperCase()+key.slice(1)).value=program.brief?.[key]||'';
- renderEvidence(program,cand);renderCritique(cand);renderDeliverables();updateActions();
- if(stalePlan)$('spatialStale').textContent=stalePlan.detail+' 이전 후보 '+stalePlan.candidate+'는 다시 생성해야 합니다.';
- if(!cand)return;
- const snapshot=plan,token=++assetRequestToken,previous=assetModel;
- assetModel=null;outputSnapshot='';updateActions();renderDeliverables();
- if(!previous){$('preview').setAttribute('aria-busy','true');$('preview').innerHTML=coverSkeleton([],'도면을 불러오는 중…',true)}
- try{
-  const response=await fetch(candidatePath(cand.id)+'/data.json',{cache:'no-store'});
-  if(!response.ok)throw Object.assign(Error('후보를 다시 생성하세요.'),{status:response.status===404?409:response.status});
-  const bytes=await response.arrayBuffer(),json=JSON.parse(new TextDecoder().decode(bytes));
-  const digest=await crypto.subtle.digest('SHA-256',bytes);
-  if(token!==assetRequestToken||plan!==snapshot||selected!==cand.id)return;
-  if(json.project_id!==(program.project_id||'PJT-GENERAL')||json.case_id!==(program.case_id||'CASE-GENERAL'))throw Object.assign(Error('후보 모델이 현재 입력과 다릅니다.'),{status:409});
-  outputSnapshot=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');assetModel=json;
-  Object.assign(cand,{planning_review:json.planning_review,experience:json.experience_review||cand.experience,expert_reviews:json.expert_reviews||[],human_source_reviews:json.human_source_reviews||[]});
+ if(cand){
+  const json=spatialModels[cand.id];
+  assetModel=json;outputSnapshot=plan.snapshots[cand.id];
+  Object.assign(cand,{selected_concept_id:json.selected_concept_id,planning_review:json.planning_review,experience:json.experience_review||cand.experience,expert_reviews:json.expert_reviews||[],human_source_reviews:json.human_source_reviews||[]});
   refreshAssetOverlay(json);
   $('assetRows').innerHTML=json.assets.map(a=>`<button type="button" data-asset-row="${esc(a.id)}" aria-pressed="false">${esc(a.id)} · ${esc(a.zone_id)}</button>`).join('');
   if(assetSelected&&json.assets.some(a=>a.id===assetSelected))selectWorkbenchAsset(assetSelected);
-  paintAssetSelection();renderCover(program);renderCritique(cand);renderDeliverables();
- }catch(e){
-  if(token!==assetRequestToken||plan!==snapshot)return;
-  if(e.status===409)await failCandidate(e,snapshot);
-  else{showPlanEmpty(true);message('후보 도면을 불러오지 못했습니다. 배치안을 다시 생성하세요.',true)}
- }finally{if(token===assetRequestToken){$('preview').removeAttribute('aria-busy');updateActions()}}
+  paintAssetSelection();
+ }
+ refreshProject(program,hasInput);
+ if(syncBrief)for(const key of ['brand','goal','audience'])$('brief'+key[0].toUpperCase()+key.slice(1)).value=program.brief?.[key]||'';
+ if(stalePlan)$('spatialStale').textContent=stalePlan.detail+' 이전 후보 '+stalePlan.candidate+'는 다시 생성해야 합니다.';
+ renderEvidence(program,cand);renderCritique(cand);renderDeliverables();updateActions();
 }
 function renderEvidence(p,c){
  const refs=p.references,site=p.site,brief=p.brief||{},opts=c?.concepts||[];
@@ -446,15 +437,15 @@ function exportUrl(c,key){
  const query=new URLSearchParams({source_revision:plan.source_revision,source_sha256:plan.source_sha256,snapshot:outputSnapshot});
  return '/general/output/'+encodeURIComponent(c.id)+'/'+key+'?'+query;
 }
-async function checkVisibleOutput(){
- const snapshot=plan,c=coverCandidate(),digest=outputSnapshot;
- if(!c||!digest||!plan.source_sha256||candidateBusy)return;
- const r=await fetch(exportUrl(c,'data.json'),{cache:'no-store'}).catch(()=>null);
- if(workbenchStage==='deliver'&&plan===snapshot&&c.id===selected&&digest===outputSnapshot&&[404,409].includes(r?.status))
-  await failCandidate(Object.assign(Error('산출물 버전이 바뀌었습니다.'),{status:409}),snapshot);
+async function checkVisibleCandidates(){
+ const snapshot=plan,expected=snapshot?.snapshots;
+ if(!expected||candidateBusy||!['spatial','critique','deliver'].includes(workbenchStage))return;
+ try{await readSpatialSnapshot(snapshot,expected)}catch(e){
+  if(!candidateBusy&&plan===snapshot&&plan.snapshots===expected&&e.status===409)await failCandidate(e,snapshot);
+ }
 }
 function renderSpatialComparison(entries,keys,names,cell,pareto){
- $('spatialComparison').innerHTML=`<h2>대안 비교 · 동일 입력 Revision ${esc(comparison.source_revision)}</h2><p class="minor">방문 순서 ${esc(comparison.scenario.visitor_sequence?.join(' → ')||'미지정')} · 종합점수 없음</p><div class="spatial-compare-cards">${entries.map((x,i)=>`<article class="workbench-panel"><div class="detail-head"><h3>${candidateLetter(i)}안 · ${esc(x.candidate_id)}</h3><span class="tag">${esc(x.validation.status==='pass'?'기하 검사 통과':'기하 제약 위반')}</span></div><img src="${candidatePath(x.candidate_id)}/plan.svg" alt="${esc(x.candidate_id)} 평면"><dl>${keys.map(k=>`<div><dt>${esc(names[k])}</dt><dd>${cell(x.metrics[k])}</dd></div>`).join('')}</dl><p class="minor">${esc(pareto[x.pareto_status]||x.pareto_status)}</p><button type="button" data-select="${esc(x.candidate_id)}" aria-pressed="${x.candidate_id===selected}">${x.candidate_id===selected?'선택한 대안':'이 대안 살펴보기'}</button></article>`).join('')}</div><button type="button" id="comparisonEvidence">검토에서 지표 근거 보기</button>`;
+ $('spatialComparison').innerHTML=`<h2>대안 비교 · 동일 입력 Revision ${esc(comparison.source_revision)}</h2><p class="minor">방문 순서 ${esc(comparison.scenario.visitor_sequence?.join(' → ')||'미지정')} · 종합점수 없음</p><div class="spatial-compare-cards">${entries.map((x,i)=>`<article class="workbench-panel"><div class="detail-head"><h3>${candidateLetter(i)}안 · ${esc(x.candidate_id)}</h3><span class="tag">${esc(x.validation.status==='pass'?'기하 검사 통과':'기하 제약 위반')}</span></div><img width="320" height="190" src="${esc(candidateThumbnail(spatialModels[x.candidate_id]))}" alt="${esc(x.candidate_id)} 평면"><dl>${keys.map(k=>`<div><dt>${esc(names[k])}</dt><dd>${cell(x.metrics[k])}</dd></div>`).join('')}</dl><p class="minor">${esc(pareto[x.pareto_status]||x.pareto_status)}</p><button type="button" data-select="${esc(x.candidate_id)}" aria-pressed="${x.candidate_id===selected}">${x.candidate_id===selected?'선택한 대안':'이 대안 살펴보기'}</button></article>`).join('')}</div><button type="button" id="comparisonEvidence">검토에서 지표 근거 보기</button>`;
  $('comparisonEvidence').onclick=()=>{showWorkbench('critique');const tab=document.querySelector('[data-pane=critiqueCompare]');showSubpane(tab);tab.focus()};
 }
 /* ---- Drawing sheet: title block, measured scale and zone legend (decorates the drawing from workbench_refinement.js). ---- */
@@ -512,8 +503,7 @@ function syncSheet(){
  const preview=$('preview'),svg=preview.querySelector('svg.spatial-drawing'),block=sheetBlock();
  sheetObservers.forEach(o=>o.disconnect());sheetObservers=[];
  if(!svg||!assetModel||!plan){block.hidden=true;return}
- const model=assetModel,cand=plan.candidates.find(c=>c.id===selected)||plan.candidates[0]||{};
- let program={};try{program=parseInput()}catch{}
+ const model=assetModel;
  // Zone fills/strokes come from classes (semantic palette in CSS), not from per-polygon hex values.
  const polygons=[...svg.children].filter(n=>n.tagName.toLowerCase()==='polygon');
  const roles=new Map();
@@ -528,14 +518,14 @@ function syncSheet(){
  });
  const set=(key,html,full)=>{const cell=block.querySelector('[data-title-block='+key+']');
   cell.querySelector('.sheet-tb-value').innerHTML=html;if(full)cell.title=full};
- const projectId=model.project_id||program.project_id||plan.project_id||'미지정';
+ const projectId=model.project_id||'미지정';
  set('project',esc(projectId),projectId);
  set('variant',esc(selected),selected);
  const sourceHash=String(plan.source_sha256||'');
  set('revision','입력 '+esc(shortRevision(plan.source_revision))+' · 후보 '+esc(shortRevision(model.revision))+
   (sourceHash?'<small>원본 SHA-256 '+esc(sourceHash.slice(0,12))+'…</small>':''),
   '입력 Revision '+plan.source_revision+' / 후보 Revision '+model.revision+(sourceHash?' / SHA-256 '+sourceHash:''));
- const area=Number.isFinite(Number(cand.metrics?.site_area_m2))?Number(cand.metrics.site_area_m2):polygonArea(model.site.boundary);
+ const area=polygonArea(model.site.boundary);
  set('area',trimNumber(area)+' m²');
  set('status','UNAPPROVED · CONCEPT ONLY');
  block.querySelector('[data-title-block=revision]').dataset.revisionFull=String(plan.source_revision);
@@ -562,7 +552,7 @@ function markComparison(panel){
   if(td.textContent.trim()==='미평가'){td.classList.add('is-unrated');td.title='미평가 · 값을 계산하지 않았습니다'}
  });
  if(!comparison||!plan)return;
- const same=String(comparison.source_revision)===String(plan.source_revision);
+ const same=comparison.source_revision===plan.source_revision&&comparison.source_sha256===plan.source_sha256;
  const ids=(comparison.candidates||[]).map(x=>x.candidate_id);
  const banner=document.createElement('p');
  banner.className='compare-revision '+(same?'is-same':'is-stale');banner.dataset.sameRevision=String(same);

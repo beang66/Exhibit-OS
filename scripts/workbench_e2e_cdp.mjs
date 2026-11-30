@@ -31,10 +31,10 @@ const evaljs=async(expression,sessionId,contextId)=>{
  if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);
  return r.result?.value;
 };
-async function wait(assertion,label,timeout=18000){
+async function wait(assertion,label,timeout=18000,sessionId){
  const start=Date.now();
  while(Date.now()-start<timeout){
-  let ok=false;try{ok=await evaljs(assertion)}catch{}
+  let ok=false;try{ok=await evaljs(assertion,sessionId)}catch{}
   if(ok)return ok;
   await new Promise(r=>setTimeout(r,150));
  }
@@ -102,12 +102,78 @@ async function sample(key){
  await evaljs(`document.querySelector('#example').value=${JSON.stringify(key)};true`);await click('#loadExample');
  await wait(`!sampleLoading&&!document.querySelector('#exampleDialog').open&&document.querySelector('#program').value.includes('project_id')`,'loaded '+key);
 }
+async function spatialSnapshots(){
+ const originalProject=await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))");
+ const geometry="({revision:plan?.source_revision,hash:plan?.source_sha256,area:coverCandidate()?.metrics.site_area_m2,zones:assetModel?.zones.length})";
+ const compareB='#spatialComparison article:nth-child(2) button[data-select]';
+ const stale="!document.querySelector('#spatialStale').hidden";
+ const ready='!loading&&!candidateBusy&&comparison?.candidates.length===3&&assetModel';
+ await sample('compact_72_brief');await go('spatial');await click('#spatialGenerate');await wait(ready,'tab A generated');
+ const a=await evaljs(geometry);
+ const aProgram=await evaljs("document.querySelector('#program').value");
+ await go('deliver');const oldExport=await evaljs("document.querySelector('#exportLinks a').href");
+ await go('spatial');await click('#toggleCompare');
+ await wait("document.querySelector('#view-spatial').classList.contains('compare-mode')",'tab A in comparison');
+ const {targetId}=await cmd('Target.createTarget',{url:'about:blank',background:true});
+ try{
+  const {sessionId}=await cmd('Target.attachToTarget',{targetId,flatten:true});
+  await cmd('Runtime.enable',{},sessionId);await cmd('Page.navigate',{url:studio},sessionId);
+  const bEval=expr=>evaljs(expr,sessionId);
+  const bWait=(expr,label)=>wait(expr,label,18000,sessionId);
+  const bClick=selector=>bEval(`document.querySelector(${JSON.stringify(selector)}).click();true`);
+  await bWait("!sampleLoading&&document.querySelector('#program').value.includes('project_id')",'tab B initial program');
+  await bClick('.project-utilities [data-example]');
+  await bEval("document.querySelector('#example').value='lshape_216';true");await bClick('#loadExample');
+  await bWait("!sampleLoading&&!document.querySelector('#exampleDialog').open",'tab B L-shape example');
+  await bClick('#workflowNav [data-stage=spatial]');await bClick('#spatialSettings');await bClick('#programSourceDetails summary');
+  await bEval(`(()=>{const f=document.querySelector('#program'),p=JSON.parse(f.value);p.project_id='PJT-BRIEF-DEMO';p.case_id='CASE-BRIEF-72';f.value=JSON.stringify(p,null,2);f.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
+  await bClick('#generate');await bWait(ready,'tab B generated');
+  const b=await bEval(geometry);
+  assert(a.revision===b.revision&&a.hash!==b.hash&&a.area===72&&b.area===216&&a.zones===3&&b.zones===6,'Two tabs must share numeric Revision and IDs, not input hash or geometry: '+JSON.stringify({a,b}));
+  assert(await evaljs(`fetch(${JSON.stringify(oldExport)}).then(r=>r.status)`)===409,'Tab A previous export must return 409');
+  // Do not require a focus event: the formerly visible comparison action must also fail closed.
+  await evaljs(`{const button=document.querySelector('${compareB}');button?.focus();button?.click()} true`);
+  await wait(`(${stale})||(!candidateBusy&&selected==='GEN-02'&&assetModel)`,'tab A resolves candidate selection');
+  if(!await evaljs(stale)){
+   await click('#toggleCompare');
+   console.log('SPATIAL_SNAPSHOT_MISMATCH '+JSON.stringify(await evaljs(`({geometry:${geometry},labels:[...document.querySelectorAll('.zone-label-id')].map(n=>n.textContent),applyDisabled:document.querySelector('#applyChoice').disabled})`)));
+  }
+  assert(await evaljs(`(${stale})&&!document.querySelector('#preview .spatial-drawing,#spatialComparison article,#candidates .candidate,#comparisonPanel .compare-table')&&document.querySelector('#sheetBlock').hidden&&document.querySelector('#inspectorPane').hidden&&['toggleCompare','moveAsset','toolbarUndo','applyChoice'].every(id=>document.getElementById(id).disabled)&&!document.querySelector('#spatialGenerate').disabled`),'Tab A must hide stale drawings/metrics and block comparison, edit, Undo and apply');
+  await noToast();await capture('spatial-cross-tab-stale-1440');
+  await bClick('#toggleCompare');await bWait("document.querySelector('#view-spatial').classList.contains('compare-mode')&&document.querySelectorAll('#spatialComparison article img').length===3&&[...document.querySelectorAll('#spatialComparison article img')].every(i=>i.naturalWidth>0)",'tab B comparison is current');
+  await bClick(compareB);await bWait(`${ready}&&selected==='GEN-02'`,'tab B can select a new candidate');
+  await bClick('#toggleCompare');
+  await bWait("document.querySelectorAll('.zone-label-id').length===6",'tab B draws six zones');
+  await click('#spatialGenerate');await wait(ready,'tab A regenerated its own input');
+  assert(await evaljs(`plan.source_sha256===${JSON.stringify(a.hash)}&&assetModel.zones.length===3&&document.querySelector('#sheetBlock').innerText.includes('72 m²')&&!document.querySelector('#applyChoice').disabled`),'Tab A recovery must restore its own matching drawing, title and actions');
+  await noToast();await capture('spatial-cross-tab-recovered-1440');
+  // Same input and numeric candidate Revision, but an unselected alternative changes in the other tab.
+  await bEval(`(()=>{const f=document.querySelector('#program');f.value=${JSON.stringify(aProgram)};f.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
+  await bClick('#spatialGenerate');await bWait(ready,'tab B regenerated identical input');
+  assert(await evaljs('JSON.stringify(plan.snapshots)')===await bEval('JSON.stringify(plan.snapshots)'),'Identical generation must yield the same initial candidate snapshots');
+  await click('#toggleCompare');await wait("document.querySelector('#view-spatial').classList.contains('compare-mode')",'tab A enters identical-input comparison');
+  await cmd('Target.activateTarget',{targetId});
+  await bClick('#candidateSwitch [data-select=GEN-02]');await bWait(`${ready}&&selected==='GEN-02'`,'tab B selects its B candidate');
+  await bClick('#workflowNav [data-stage=concept]');await bClick('#conceptGallery button[data-workbench-concept]');
+  await bWait('!candidateBusy&&assetModel?.selected_concept_id','tab B selects a new concept');
+  const changed=await bEval("({input:plan.source_sha256,revision:assetModel.revision,snapshot:outputSnapshot})");
+  assert(changed.input===a.hash&&changed.revision===1&&changed.snapshot!==await evaljs("plan.snapshots['GEN-02']"),'Tab B must change candidate content without changing input or numeric Revision');
+  await cmd('Target.activateTarget',{targetId:page.id});
+  await wait(stale,'tab A detects same-input candidate change on returning to tab');
+  assert(await evaljs("!document.querySelector('#spatialComparison article,#preview .spatial-drawing')&&document.querySelector('#applyChoice').disabled"),'Same-input candidate change must also hide stale comparison and drawing');
+  assert(originalProject===await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))"),'Cross-tab check must not change the original project');
+  console.log('SPATIAL_SNAPSHOTS '+JSON.stringify({a,b,oldExport:409,blocked:true,recovered:true,sameInputCandidateChangeOnFocus:true}));
+ }finally{await cmd('Target.closeTarget',{targetId})}
+}
 try{
  await cmd('Page.enable');await cmd('Runtime.enable');
  await cmd('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true});
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await cmd('Page.navigate',{url:studio});
  await wait("document.querySelector('#view-dashboard') && document.querySelector('#view-dashboard').hidden===false",'workbench loaded');
+ if(process.env.EXO_QA_SPATIAL_ONLY){
+  await spatialSnapshots();assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
+ }else{
  const originalProject=await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))");
  assert(await evaljs(`(()=>{const p=document.querySelector('#view-dashboard'),tabs=[...document.querySelectorAll('#workflowNav [role=tab]')];return p.getAttribute('role')==='tabpanel'&&tabs.length===6&&tabs.every(t=>document.getElementById(t.getAttribute('aria-controls')).getAttribute('aria-labelledby')===t.id)})()`),'Six workspaces must expose labelled tab panels');
  assert(await evaljs(`!document.querySelector('#inputPane').getBoundingClientRect().width&&!document.querySelector('#inspectorPane').getBoundingClientRect().width&&document.querySelector('#quickGenerate').getBoundingClientRect().width>0`),'Project must have no work panels but retain the next action');
@@ -136,7 +202,7 @@ try{
  await evaljs("showWorkbench('spatial');true");
  assert(await evaljs("getComputedStyle(document.querySelector('#spatialComparison')).display==='none'"),'Canvas mode must not duplicate comparison table');
  await evaljs("document.querySelector('#toggleCompare').click();true");
- assert(await evaljs("document.querySelector('#view-spatial').classList.contains('compare-mode') && document.querySelector('#toggleCompare').getAttribute('aria-pressed')==='true'"),'Compare mode toggle missing');
+ await wait("document.querySelector('#view-spatial').classList.contains('compare-mode') && document.querySelector('#toggleCompare').getAttribute('aria-pressed')==='true'",'compare mode toggle');
  await noToast();
  const compareChoice='#spatialComparison article:nth-child(2) button[data-select]';
  const compareId=await evaljs(`(()=>{const button=document.querySelector('${compareChoice}');button.focus();return document.activeElement===button&&button.dataset.select!==selected&&button.dataset.select})()`);
@@ -151,7 +217,7 @@ try{
  await wait('assetModel&&selected===plan.candidates[0].id','restore candidate A');
  await capture('spatial-compare-1440');
  await evaljs("document.querySelector('#toggleCompare').click();true");
- assert(!await evaljs("document.querySelector('#view-spatial').classList.contains('compare-mode')"),'Compare mode did not return to canvas');
+ await wait("!document.querySelector('#view-spatial').classList.contains('compare-mode')",'compare mode returned to canvas');
  await evaljs("showWorkbench('concept');true");
  const concepts=await evaljs("document.querySelectorAll('#conceptGallery .concept-tile').length");
  assert(concepts===3,'concept gallery expected 3 cards');
@@ -340,6 +406,7 @@ try{
  const afterProject=await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))");
  assert(originalProject===afterProject,'Browser regression must not persist changes to the original project');
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await spatialSnapshots();
  assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
  const failures=[
   ...Object.entries({compareFocus:review.compareFocus,compareNextTab:review.compareNextTab,
@@ -357,6 +424,7 @@ try{
   concept_cards:concepts,spatial_compare:true,vector_thumbnails:true,asset_pin:true,asset_move_revision:moved,
   asset_undo:true,mobile_next_action_visible:mobileCTA,deliverable_links:links,output,lshape,dxf,sheet,mobile_edit_above_dock:true,late_result_discarded:true,reduced_motion:true,expired_dxf_rejected:true,original_unchanged:true,uncaught_js_errors:errors.length};
  console.log('BROWSER_WORKBENCH_E2E '+JSON.stringify(results));
+ }
 }finally{
  await cmd('Page.close').catch(()=>{});
  socket.close();

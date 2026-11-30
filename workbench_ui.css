@@ -162,7 +162,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #view-spatial .canvas-frame,#view-spatial .spatial-drawing{min-height:360px}#view-spatial .spatial-drawing{height:clamp(360px,56vh,680px);touch-action:pan-y}
 #view-spatial .metrics{margin-top:8px}#assetLayer{padding:8px 12px}#assetRows{margin-top:12px}#assetEditor{margin:0}#assetEditor .asset-actions{background:var(--color-surface);padding-top:8px}#assetEditor .group button{white-space:normal}
 #view-spatial.compare-mode :is(.drawing-tools,#drawingSlot,#spatialHud,#assetLayer,.workbench-dock){display:none}
-.spatial-compare-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}.spatial-compare-cards img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--color-sheet);margin-top:8px}
+.spatial-compare-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}.spatial-compare-cards img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:var(--color-sheet);margin-top:8px}
 .spatial-compare-cards dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-bottom:1px solid var(--color-line);padding:4px 0;font-variant-numeric:tabular-nums}.spatial-compare-cards dd{margin:0;font-weight:var(--weight-strong)}
 #view-critique .critique-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.critique-section strong{font-size:var(--text-md)}.critique-section p{margin-bottom:0}
 #planningReview{background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-sm)}#planningReview>.detail-head{padding:12px 16px}

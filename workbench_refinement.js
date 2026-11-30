@@ -199,21 +199,7 @@
     svg.append(svgEl('polygon',{points:points(boundary),fill:'none',stroke:'#315857','stroke-width':2}));
     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
   }
-  let thumbnailRequest=0;
-  const originalRender=window.render;
-  window.render=function(){
-    const rendered=originalRender();
-    const currentPlan=plan,request=++thumbnailRequest;
-    if(!currentPlan)return rendered;
-    for(const candidate of currentPlan.candidates){
-      call('/api/general/candidates/'+encodeURIComponent(candidate.id)+'/data.json').then(model=>{
-        if(plan!==currentPlan||request!==thumbnailRequest)return;
-        const image=[...document.querySelectorAll('#candidates img[data-select]')].find(el=>el.dataset.select===candidate.id);
-        if(image)image.src=candidateThumbnail(model);
-      }).catch(()=>{}); // Keep existing preview if a read-only thumbnail request fails.
-    }
-    return rendered;
-  };
+  window.candidateThumbnail=candidateThumbnail;
 })();
 
 /* ---- Feedback layer: skeleton while loading, toast after a save, shake on rejected input.

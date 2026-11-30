@@ -406,19 +406,44 @@ def refinement_javascript():
 def general_studio():
     return (BASE/'general_studio.html').read_text(encoding='utf-8')
 
+def _general_model_json(model):
+    return json.dumps(model, ensure_ascii=False, indent=2)
+
+def _general_snapshot(data):
+    return hashlib.sha256(data.encode('utf-8')).hexdigest()
+
+def _general_snapshot_map(candidates):
+    return {c['id']: _general_snapshot(_general_model_json(c['model'])) for c in candidates}
+
+def _workbench_source_matches(source_revision, source_sha256):
+    return (_general_cache and model['revision'] == source_revision
+            and _general_cache['source_revision'] == source_revision
+            and canonical_sha(_general_cache['program']) == source_sha256)
+
+@app.get('/general/spatial')
+def workbench_spatial(source_revision: int, source_sha256: str, details: bool = False):
+    """Read one locked snapshot for model drawings, thumbnails and comparison metrics."""
+    with LOCK:
+        if _general_cache is None or not _workbench_source_matches(source_revision, source_sha256):
+            raise HTTPException(409, '공간 입력이 바뀌었습니다. 배치안을 다시 생성하세요.')
+        candidates = _general_cache['result']['candidates']
+        result = {'snapshots': _general_snapshot_map(candidates)}
+        if details:
+            result['models'] = {c['id']: c['model'] for c in candidates}
+            result['comparison'] = compare_candidates(_general_cache['program'], candidates, source_revision)
+        return JSONResponse(result, headers={'Cache-Control':'no-store'})
+
 @app.get('/general/output/{candidate_id}/{artifact}')
 def workbench_output(candidate_id: str, artifact: Literal['proposal.html','presentation.html','plan.svg','data.json'],
                      source_revision: int, source_sha256: str, snapshot: str, preview: bool = False):
     """Workbench previews/exports may never silently read a reused GEN id."""
     with LOCK:
-        if (not _general_cache or model['revision'] != source_revision
-                or _general_cache['source_revision'] != source_revision
-                or canonical_sha(_general_cache['program']) != source_sha256):
+        if not _workbench_source_matches(source_revision, source_sha256):
             raise HTTPException(409, '원본과 다릅니다. 배치안을 다시 생성한 뒤 내보내세요.')
         candidate = _general_candidate(candidate_id)
         current, report = candidate['model'], candidate['report']
-        data = json.dumps(current, ensure_ascii=False, indent=2)
-        if hashlib.sha256(data.encode('utf-8')).hexdigest() != snapshot:
+        data = _general_model_json(current)
+        if _general_snapshot(data) != snapshot:
             raise HTTPException(409, '후보가 바뀌었습니다. 현재 후보에서 산출물을 다시 여세요.')
         headers = {'Cache-Control':'no-store','X-Exhibit-Source-Revision':str(source_revision),
                    'X-Exhibit-Candidate-Revision':str(current['revision']),'X-Exhibit-Snapshot':snapshot}
@@ -491,7 +516,8 @@ def general_generate(req:GeneralGenerate):
         if model['revision']!=base_revision:raise HTTPException(409,'Source project changed while generating layouts; retry')
         _general_cache={'source_revision':base_revision,'program':json.loads(json.dumps(req.program)),'result':result}
         cands=result['candidates']
-        return {'source_revision':base_revision,'valid_count':len(cands),'requested_count':req.count,
+        return {'source_revision':base_revision,'source_sha256':canonical_sha(req.program),
+          'snapshots':_general_snapshot_map(cands),'valid_count':len(cands),'requested_count':req.count,
           'candidates':[{'id':x['id'],'label':x['label'],'metrics':x['metrics'],
                'errors':x['report']['errors'],'warnings':x['report']['warnings'],
                'review_items':x['report'].get('review_items',0),
@@ -544,6 +570,7 @@ def general_concept_select(candidate_id:str,req:GeneralConceptPick):
         c['experience']=journey
         c['model']['planning_review']=planning_review(c['model'])
         return {'selected_concept_id':option['id'],'experience':journey,
+                'candidate_snapshot':_general_snapshot(_general_model_json(c['model'])),
                 'planning_review':c['model']['planning_review'],
                 'approved':False,'project_modified':False,
                 'note':'Offline planning hypothesis selected for this preview; site geometry unchanged'}
@@ -563,6 +590,7 @@ def general_source_review(candidate_id:str,req:SourceReviewRequest):
             raise HTTPException(422,str(exc)) from exc
         c['model']['planning_review']=planning_review(c['model'])
         return {'source_review':entry,'planning_review':c['model']['planning_review'],
+                'candidate_snapshot':_general_snapshot(_general_model_json(c['model'])),
                 'approved':False,'project_modified':False}
 
 
@@ -580,6 +608,7 @@ def general_expert_review(candidate_id:str,req:ExpertReviewRequest):
             raise HTTPException(422,str(exc)) from exc
         c['model']['planning_review']=planning_review(c['model'])
         return {'expert_review':entry,'planning_review':c['model']['planning_review'],
+                'candidate_snapshot':_general_snapshot(_general_model_json(c['model'])),
                 'approved':False,'project_modified':False}
 
 
@@ -615,6 +644,7 @@ def general_move_asset(candidate_id:str,req:CandidateAssetMove):
         c['model']=proposed
         c['report']=report
         return {'moved':True,'candidate_revision':proposed['revision'],
+                'candidate_snapshot':_general_snapshot(_general_model_json(proposed)),
                 'stale_outputs':delta['stale_outputs'],
                 'asset':next(a for a in proposed['assets'] if a['id']==req.asset_id),
                 'validation':report,'approved':False,'project_modified':False}
@@ -633,6 +663,7 @@ def general_undo_asset(candidate_id:str,req:CandidateUndo):
         if not report['valid']:raise HTTPException(422,'Previous candidate is no longer valid')
         c['model']=restored;c['report']=report
         return {'undone':True,'candidate_revision':restored['revision'],
+                'candidate_snapshot':_general_snapshot(_general_model_json(restored)),
                 'approved':False,'project_modified':False}
 
 
@@ -689,7 +720,7 @@ def general_candidate_presentation(candidate_id:str):
 @app.get('/api/general/candidates/{candidate_id}/data.json')
 def general_candidate_json(candidate_id:str):
     with LOCK:c=_general_candidate(candidate_id)
-    return Response(json.dumps(c['model'],ensure_ascii=False,indent=2),media_type='application/json',
+    return Response(_general_model_json(c['model']),media_type='application/json',
         headers={'Content-Disposition':'attachment; filename="exhibit-os-general-concept.json"'})
 
 @app.post('/api/general/apply')

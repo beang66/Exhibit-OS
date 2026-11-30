@@ -64,7 +64,7 @@
 </div></main></div></div>
 <script>
 const $=id=>document.getElementById(id);
-let plan=null,selected=null,loading=false,pendingCad=null,comparison=null;
+let plan=null,selected=null,loading=false,pendingCad=null,comparison=null,spatialModels=null;
 let sourceRev=null,stalePlan=null,inputVersion=0,sampleLoading=false,candidateBusy=false,cadPending=false;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function message(text,bad=false){const target=$('inputPane').open?$('settingsFeedback'):$('feedback');target.innerHTML=text?`<div class="${bad?'error':'note ok'}">${esc(text)}</div>`:''}
@@ -99,7 +99,7 @@ async function loadSample(initial=false){
 function invalidatePlans(reason){
  inputVersion++;
  if(plan)stalePlan={revision:plan.source_revision,candidate:selected,detail:reason||'입력 조건이 바뀌었습니다.'};
- plan=null;selected=null;comparison=null;resetCandidate();
+ plan=null;selected=null;comparison=null;spatialModels=null;resetCandidate();
  $('candidates').replaceChildren();$('spatialComparison').replaceChildren();
  $('comparisonPanel').innerHTML='<h3>동일 입력 대안 비교</h3><p>배치안을 생성하면 거리·면적·검증 상태를 비교할 수 있습니다.</p>';
  $('experienceReview').textContent='현재 분석할 배치안이 없습니다.';$('zoneList').replaceChildren();
@@ -121,22 +121,26 @@ async function generate(){
  let data;try{data=parseInput()}catch(e){openSettings('json');message(e.message,true);window.exhibitRejectInput($('program'));$('program').focus();return}
  if($('inputPane').open)$('inputPane').close();
  invalidatePlans();const version=inputVersion;busy(true);message('');refreshWorkbench();
+ let next;
  try{
-  const next=await post('/api/general/generate',{program:data,count:+$('optionCount').value,resolution:+$('resolution').value});
+  next=await post('/api/general/generate',{program:data,count:+$('optionCount').value,resolution:+$('resolution').value});
   if(version!==inputVersion)return;
   if(!next.candidates?.length){const rejected=(next.rejected||[]).map(v=>v.reason||v.code).filter(Boolean);throw Error(rejected.join(' · ')||'모든 대안이 기하 조건에 맞지 않습니다.')}
-  const compared=await call('/api/general/compare').catch(e=>{if(e.status===409)throw e;return null});
+  const bundle=await readSpatialSnapshot(next,next.snapshots,true);
   if(version!==inputVersion)return;
   plan=next;sourceRev=next.source_revision;selected=next.candidates[0].id;stalePlan=null;
-  comparison=compared;plan.source_sha256=compared?.source_sha256;
+  comparison=bundle.comparison;spatialModels=bundle.models;
   $('alternatives').textContent=`${next.valid_count}/${next.requested_count}`;
   if(next.valid_count<next.requested_count)message(`요청 ${next.requested_count}안 중 ${next.valid_count}안이 기하 검사를 통과했습니다. ${rejectionSummary(next.rejected)}`);
   render();
-  if(!compared)$('comparisonPanel').textContent='비교 지표를 불러오지 못했습니다. 배치안을 다시 생성하세요.';
  }catch(e){
   if(version!==inputVersion)return;
   if(e.status===409)await syncSourceRevision();
-  if(version===inputVersion){showPlanEmpty(true);message('입력 조건을 조정한 뒤 다시 생성하세요. '+e.message,true)}
+  if(version!==inputVersion)return;
+  if(e.status===409&&next){
+   stalePlan={revision:next.source_revision,candidate:next.candidates[0].id,detail:'후보 또는 공간 입력이 바뀌었습니다.'};
+   showPlanEmpty();refreshWorkbench();
+  }else{showPlanEmpty(true);message('입력 조건을 조정한 뒤 다시 생성하세요. '+e.message,true)}
  }finally{busy(false);if(version!==inputVersion&&!plan)showPlanEmpty();updateActions()}
 }
 function rejectionSummary(rejected){return (rejected||[]).map(x=>[x.id||x.label||x.variant,x.message||x.reason||x.code].filter(Boolean).join(' · ')).filter(Boolean).join(' / ')}
@@ -190,8 +194,7 @@ function renderComparison(){
  }
 }
 function render(){if(!plan)return;const c=coverCandidate();
- const images=new Map([...$('candidates').querySelectorAll('img[data-select]')].map(img=>[img.dataset.select,img.src]));
- $('candidates').innerHTML=plan.candidates.map((x,i)=>`<article class="candidate ${x.id===selected?'selected':''}"><img data-select="${esc(x.id)}" src="${esc(images.get(x.id)||candidatePath(x.id)+'/plan.svg')}" alt="${esc(x.label)}"><div class="inside"><h3>${candidateLetter(i)} · ${esc(x.label)}</h3><p>관람 지표 미평가 · 기하 오류 ${esc(x.errors)}건</p><button type="button" data-select="${esc(x.id)}" aria-pressed="${x.id===selected}">${x.id===selected?'선택한 대안':esc(x.id)+' 살펴보기'}</button></div></article>`).join('');
+ $('candidates').innerHTML=plan.candidates.map((x,i)=>`<article class="candidate ${x.id===selected?'selected':''}"><img data-select="${esc(x.id)}" width="320" height="190" src="${esc(candidateThumbnail(spatialModels[x.id]))}" alt="${esc(x.label)}"><div class="inside"><h3>${candidateLetter(i)} · ${esc(x.label)}</h3><p>관람 지표 미평가 · 기하 오류 ${esc(x.errors)}건</p><button type="button" data-select="${esc(x.id)}" aria-pressed="${x.id===selected}">${x.id===selected?'선택한 대안':esc(x.id)+' 살펴보기'}</button></div></article>`).join('');
  $('candidateSwitch').innerHTML=plan.candidates.map((x,i)=>`<button type="button" data-select="${esc(x.id)}" title="${esc(x.label)}" aria-pressed="${x.id===selected}">${candidateLetter(i)}안</button>`).join('');
  $('area').textContent=c.metrics.site_area_m2+'㎡';$('zones').textContent=c.zone_count;$('errors').textContent=c.errors;
  $('errors').classList.toggle('has-errors',c.errors>0);
@@ -212,23 +215,41 @@ function render(){if(!plan)return;const c=coverCandidate();
  return refreshWorkbench();
 }
 const candidatePath=id=>'/api/general/candidates/'+encodeURIComponent(id);
+const staleCandidateError=()=>Object.assign(Error('후보 또는 프로젝트 원본이 바뀌었습니다.'),{status:409});
+async function readSpatialSnapshot(p,expected,details=false){
+ const query=new URLSearchParams({source_revision:p.source_revision,source_sha256:p.source_sha256,details});
+ const bundle=await call('/general/spatial?'+query);
+ const ids=p.candidates.map(c=>c.id);
+ if(Object.keys(bundle.snapshots).length!==ids.length||ids.some(id=>!expected[id]||expected[id]!==bundle.snapshots[id])||
+    (details&&(bundle.comparison.source_revision!==p.source_revision||bundle.comparison.source_sha256!==p.source_sha256||
+     bundle.comparison.candidates.length!==ids.length||ids.some((id,i)=>!bundle.models[id]||bundle.comparison.candidates[i].candidate_id!==id))))throw staleCandidateError();
+ return bundle;
+}
 async function failCandidate(err,snapshot){
  if(plan!==snapshot)return;
  if(err.status===409&&!/No candidate edit to undo/.test(err.message)){
+  const spatialFocus=workbenchStage==='spatial'&&views.spatial.contains(document.activeElement);
   invalidatePlans('후보 또는 프로젝트 원본이 바뀌었습니다.');refreshWorkbench();
+  if(spatialFocus)$('spatialStale').focus({preventScroll:true});
+  if(!['spatial','deliver'].includes(workbenchStage))message('현재 후보를 사용할 수 없습니다. 공간에서 배치안을 다시 생성하세요.',true);
   await syncSourceRevision();updateActions();renderDeliverables();
-  message('현재 후보를 사용할 수 없습니다. 같은 입력으로 배치안을 다시 생성하세요.',true);
  }else message(err.message,true);
 }
-async function candidateAction(action,operation,onError=failCandidate){
+async function candidateAction(action,operation=()=>true,onError=failCandidate){
  if(!plan?.source_sha256||!selected||!assetModel||!outputSnapshot||candidateBusy||loading||sampleLoading)return;
  const snapshot=plan,c=coverCandidate();candidateBusy=true;updateActions();
  try{
-  const current=await fetch(exportUrl(c,'data.json'),{cache:'no-store'});
+  await readSpatialSnapshot(snapshot,snapshot.snapshots);
   if(plan!==snapshot)return;
-  if(!current.ok)throw Object.assign(Error('현재 후보를 확인할 수 없습니다. 다시 시도하세요.'),{status:current.status===404?409:current.status});
   const out=await operation(c,snapshot);
-  if(plan===snapshot)await action(out,c,snapshot);
+  if(plan!==snapshot||!out)return;
+  if(out.candidate_snapshot){
+   const expected={...snapshot.snapshots,[c.id]:out.candidate_snapshot};
+   const bundle=await readSpatialSnapshot(snapshot,expected,true);
+   if(plan!==snapshot)return;
+   snapshot.snapshots=expected;comparison=bundle.comparison;spatialModels=bundle.models;
+  }
+  await action(out,c,snapshot);
  }catch(e){if(plan===snapshot)await onError(e,snapshot)}finally{candidateBusy=false;updateActions()}
 }
 async function selectConcept(conceptId){
@@ -246,9 +267,12 @@ async function openInCadcraft(){
  (e,p)=>e.status===409?failCandidate(e,p):message('CADCraft를 열지 못했습니다. 로컬 설치와 연결 상태를 확인하세요.',true));
 }
 async function applyChoice(){
- if(!plan||candidateBusy||!confirm(`${selected}을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.`))return;
  await candidateAction(o=>{sourceRev=o.revision;invalidatePlans('프로젝트 원본을 새 Revision으로 반영했습니다.');refreshWorkbench();message(`원본 Revision ${o.revision}에 미승인 상태로 반영했습니다. 기하 오류 ${o.report.errors}건. 전문가 승인 전입니다.`)},
- (c,p)=>post('/api/general/apply',{candidate_id:c.id,source_revision:p.source_revision}));
+ async(c,p)=>{
+  if(!confirm(`${c.id}을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.`))return null;
+  await readSpatialSnapshot(p,p.snapshots);
+  if(plan===p)return post('/api/general/apply',{candidate_id:c.id,source_revision:p.source_revision});
+ });
 }
 function cadSvg(c){
  const b=c.boundary,xx=b.map(p=>p[0]),yy=b.map(p=>p[1]),xmin=Math.min(...xx),ymin=Math.min(...yy),xmax=Math.max(...xx),ymax=Math.max(...yy);
