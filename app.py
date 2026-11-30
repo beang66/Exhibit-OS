@@ -22,7 +22,7 @@ from ai_engine import (basic_brief, normalize_brief, offline_concepts, ai_concep
 from html_export import report_html, presentation_html
 from general_layout import generate_layouts, apply_generated_layout, FeasibilityError
 from experience_review import evaluate_itinerary
-from candidate_comparison import compare_candidates
+from candidate_comparison import canonical_sha, compare_candidates
 from engine import change_asset
 from planning_evidence import planning_review
 from review_workflow import reference_review, expert_review, AXES
@@ -405,6 +405,29 @@ def refinement_javascript():
 @app.get('/general',response_class=HTMLResponse)
 def general_studio():
     return (BASE/'general_studio.html').read_text(encoding='utf-8')
+
+@app.get('/general/output/{candidate_id}/{artifact}')
+def workbench_output(candidate_id: str, artifact: Literal['proposal.html','presentation.html','plan.svg','data.json'],
+                     source_revision: int, source_sha256: str, snapshot: str):
+    """Workbench previews/exports may never silently read a reused GEN id."""
+    with LOCK:
+        if (not _general_cache or model['revision'] != source_revision
+                or _general_cache['source_revision'] != source_revision
+                or canonical_sha(_general_cache['program']) != source_sha256):
+            raise HTTPException(409, '원본과 다릅니다. 배치안을 다시 생성한 뒤 내보내세요.')
+        candidate = _general_candidate(candidate_id)
+        current, report = candidate['model'], candidate['report']
+        data = json.dumps(current, ensure_ascii=False, indent=2)
+        if hashlib.sha256(data.encode('utf-8')).hexdigest() != snapshot:
+            raise HTTPException(409, '후보가 바뀌었습니다. 현재 후보에서 산출물을 다시 여세요.')
+        headers = {'Cache-Control':'no-store','X-Exhibit-Source-Revision':str(source_revision),
+                   'X-Exhibit-Candidate-Revision':str(current['revision']),'X-Exhibit-Snapshot':snapshot}
+        if artifact == 'data.json':
+            headers['Content-Disposition'] = 'attachment; filename="exhibit-os-general-concept.json"'
+            return Response(data, media_type='application/json', headers=headers)
+        if artifact == 'plan.svg':
+            return Response(render_svg(current,report), media_type='image/svg+xml', headers=headers)
+        return HTMLResponse((report_html if artifact == 'proposal.html' else presentation_html)(current), headers=headers)
 
 @app.get('/api/general/examples')
 def general_examples():

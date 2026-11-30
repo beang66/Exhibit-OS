@@ -4,28 +4,40 @@
 *{box-sizing:border-box}body{background:var(--color-paper);color:var(--color-ink);margin:0;font:var(--text-sm)/1.55 var(--font-ui)}button,input,textarea,select{font:inherit}button,a.btn{cursor:pointer;border:1px solid var(--color-line-strong);background:var(--color-surface);padding:8px 12px;color:var(--color-ink);border-radius:var(--radius-sm);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,a.btn:hover{background:var(--color-soft)}button:disabled{cursor:wait;opacity:.55}.primary{background:var(--color-action)!important;color:var(--color-on-action)!important;border-color:var(--color-action)!important;font-weight:var(--weight-strong)}.minor{font-size:var(--text-xs);color:var(--color-muted)}.mono{font-family:ui-monospace,Consolas,monospace}a{color:var(--color-action)}h1,h2,h3{margin:0}h1{font-size:var(--text-lg);letter-spacing:-.5px}h2{font-size:var(--text-md)}h3{font-size:var(--text-xs)}.app{display:grid;grid-template-rows:auto 1fr;min-height:100vh}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;background:var(--color-header);border-bottom:1px solid var(--color-line);padding:16px 24px}.brand{display:flex;gap:12px;align-items:center}.ex{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--color-surface);color:var(--color-ink);display:grid;place-items:center;font-size:var(--text-md);font-weight:var(--weight-strong)}.brand small{display:block;color:var(--color-muted);font-size:var(--text-xs)}.bar{display:flex;gap:8px;align-items:center}.tag{border:1px solid var(--color-warning-line);background:var(--color-warning-bg);color:var(--color-warning);font-size:var(--text-xs);border-radius:var(--radius-sm);padding:4px 8px;white-space:nowrap}.main{display:grid;grid-template-columns:minmax(275px,340px) minmax(520px,1fr) minmax(240px,320px);min-height:calc(100vh - 77px)}.sidebar{background:var(--color-surface);padding:23px 19px;max-height:calc(100vh - 77px);overflow:auto}.sidebar.left{border-right:1px solid var(--color-line)}.sidebar.right{border-left:1px solid var(--color-line)}.workspace{padding:23px;min-width:0}.sectiontop{font-size:var(--text-xs);letter-spacing:1.8px;color:var(--color-action);font-weight:850;text-transform:uppercase;margin:0 0 7px}.subhead{color:var(--color-muted);font-size:var(--text-xs);margin:5px 0 18px;line-height:1.65}.formgroup{margin:14px 0}.formgroup label{display:block;font-weight:var(--weight-strong);color:var(--color-muted);font-size:var(--text-xs);margin-bottom:8px}.input{background:var(--color-surface);color:var(--color-ink);border:1px solid var(--color-line-strong);border-radius:var(--radius-sm);padding:8px;width:100%;outline:none}.input:focus{border-color:var(--color-action)}textarea.input{min-height:330px;resize:vertical;font:11px/1.6 ui-monospace,Consolas,monospace;tab-size:2}.group{display:flex;gap:8px}.group>*{min-width:0}.group button{white-space:nowrap}hr{border:none;border-top:1px solid var(--color-line);margin:19px 0}.note{border:1px solid var(--color-warning-line);background:var(--color-warning-bg);color:var(--color-warning);border-radius:var(--radius-sm);padding:12px;font-size:var(--text-xs);line-height:1.7;margin:16px 0}.note.ok{border-color:var(--color-success-line);background:var(--color-success-bg);color:var(--color-success)}.error{border:1px solid var(--color-danger-line);background:var(--color-danger-bg);color:var(--color-danger);border-radius:var(--radius-sm);padding:12px;white-space:pre-line;line-height:1.6;font-size:var(--text-xs)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.metric{border:1px solid var(--color-line);background:var(--color-surface);border-radius:var(--radius-sm);padding:12px}.metric span{display:block;color:var(--color-muted);font-size:var(--text-xs)}.metric b{display:block;font-size:var(--text-lg);margin-top:4px;font-variant-numeric:tabular-nums}.preview{background:var(--color-sheet);border:1px solid var(--color-line);border-radius:var(--radius-sm);overflow:hidden;min-height:430px;display:grid;place-items:center}.preview img{width:100%;display:block;object-fit:contain}.preview .empty{text-align:center;color:var(--color-muted);max-width:500px;padding:36px;line-height:1.9}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.candidate{border:1px solid var(--color-line);border-radius:var(--radius-sm);background:var(--color-surface);overflow:hidden}.candidate.selected{border-color:var(--color-focus)}.candidate img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--color-sheet);cursor:pointer}.candidate .inside{padding:12px}.candidate h3{font-size:var(--text-sm)}.candidate .inside p{color:var(--color-muted);font-size:var(--text-xs);margin:6px 0 12px}.candidate button{width:100%;font-size:var(--text-xs)}.comparison{margin:18px 0;border:1px solid var(--color-line);border-radius:10px;padding:13px;background:var(--color-soft)}.compare-scroll{overflow:auto}.compare-table{border-collapse:collapse;width:100%;font-size:var(--text-xs);min-width:580px}.compare-table th,.compare-table td{border-bottom:1px solid var(--color-line);padding:9px 7px;text-align:left;vertical-align:top}.compare-table th{color:var(--color-action)}.compare-table td[aria-current=true]{font-weight:700}.comparison .minor{margin:8px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.actions button,.actions a{font-size:var(--text-xs)}.zrow{display:grid;grid-template-columns:51px 1fr 56px;gap:8px;padding:8px 0;border-bottom:1px solid var(--color-line);font-size:var(--text-xs);align-items:baseline}.zrow span:last-child{text-align:right;color:var(--color-action)}.loading{opacity:.6;pointer-events:none}.tiny{font-size:var(--text-xs)}.check{display:flex;gap:7px;margin:11px 0;align-items:flex-start;color:var(--color-muted);font-size:var(--text-xs)}.bullet{width:7px;height:7px;flex:none;background:var(--color-action);border-radius:50%;margin-top:6px}.hide{display:none!important}.footer{margin-top:32px;color:var(--color-muted);font-size:var(--text-xs)}details{margin-top:12px}summary{cursor:pointer;color:var(--color-ink)}code{color:var(--color-muted)}
 @media(max-width:1250px){.main{grid-template-columns:300px minmax(470px,1fr)}.sidebar.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--color-line);max-height:none}.workspace{padding:16px}}@media(max-width:780px){.main{display:block}.sidebar{max-height:none}.bar .tag{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.preview{min-height:260px}.top{padding:12px}}
 </style><link rel="stylesheet" href="/general/workbench.css"><link rel="stylesheet" href="/general/refinement.css"></head><body><div class="app">
-<header class="top"><div class="brand"><div class="ex">EX</div><div><h1>EXHIBIT OS</h1><small>Experience Design Workbench · v0.9.4</small></div></div><div class="project-ctx" id="projectContext"><small>현재 프로젝트</small><b id="projectName">전시 공간 기획 · 예시 미검증</b></div><div class="bar"><span class="tag">CONCEPT ONLY / NOT FOR CONSTRUCTION</span><a class="btn" href="/">기존 Studio</a><a class="btn" href="/api/proposal.html" target="_blank" rel="noopener">현재 HTML 기획서</a></div></header>
-<nav class="workspace-nav" id="workflowNav" role="tablist" aria-label="전시 기획 작업 영역">
-<button type="button" role="tab" data-stage="dashboard">Project</button>
-<button type="button" role="tab" data-stage="brief">01 Brief</button>
-<button type="button" role="tab" data-stage="concept">02 Concept</button>
-<button type="button" role="tab" data-stage="spatial">03 Spatial</button>
-<button type="button" role="tab" data-stage="critique">04 Critique</button>
-<button type="button" role="tab" data-stage="deliver">05 Deliverables</button>
-<span class="workspace-state" id="workspaceState" role="status" aria-live="polite">미승인 작업 공간</span>
-</nav>
-<div class="main">
-<aside class="sidebar left"><div class="sectiontop">입력 · Site & Program</div><h2>도면·존·전시품 조건</h2><p class="subhead">예시를 선택하거나 JSON을 직접 편집하세요. 존 개수·면적·장비 크기를 자유롭게 지정할 수 있습니다.</p>
-<div class="formgroup"><label>시연 데이터</label><div class="group"><select id="example" class="input"><option value="rectangle_120">120㎡ 직사각형</option><option value="lshape_216">216㎡ L자형</option><option value="compact_72">72㎡ 소형</option><option value="compact_72_brief">72㎡ 브랜드 브리프·레퍼런스 예제</option><option value="compact_72_public_references">72㎡ 공개 공식 출처 검토 예제</option></select><button id="loadExample">불러오기</button></div></div>
-<div class="formgroup"><details class="source-advanced"><summary>현장 DXF 도면 가져오기</summary><div class="source-advanced-body"><label for="dxfFile">DXF 입력 · 단위·레이어 검토</label><input type="file" id="dxfFile" class="input" accept=".dxf"><div class="group" style="margin-top:8px"><select class="input" id="dxfUnits" aria-label="DXF 도면 단위"><option value="auto">도면 $INSUNITS</option><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ft">feet</option><option value="in">inch</option></select><button id="inspectDXF">도면 추출</button></div><p class="minor">SITE_BOUNDARY·OBSTACLE·ENTRANCE·EXIT 레이어를 읽습니다. 원본을 수정하지 않으며 추출 결과는 수동 검수가 필요합니다.</p></div></details></div>
-<div id="cadReview" class="note hide"></div><div class="formgroup"><details class="source-advanced" id="programSourceDetails"><summary>고급 편집 · 공간 프로그램 JSON</summary><div class="source-advanced-body"><label for="program">공간 프로그램 원본</label><textarea class="input" id="program" spellcheck="false"></textarea><div class="group" style="margin-top:9px"><button id="formatJSON">JSON 정리</button><button id="downloadProgram">조건 저장</button></div></div></details></div>
-<div class="formgroup"><div class="group"><div style="flex:1"><label>배치 대안 수</label><select class="input" id="optionCount"><option value="3">3안</option><option value="4">4안</option><option value="2">2안</option><option value="1">1안</option></select></div><div style="flex:1"><label>동선 탐색 해상도</label><select id="resolution" class="input"><option value="0.5">0.5m (권장)</option><option value="0.35">0.35m (정밀)</option><option value="0.75">0.75m (빠름)</option></select></div></div></div>
-<button class="primary" id="generate" style="width:100%;padding:13px;font-size:var(--text-sm)">공간 배치 대안 생성</button><div class="note">입력의 <b>target_area_m2</b>는 목표 배분 비율, <b>min_area_m2</b>는 최소 이용 가능 면적입니다. <b>visitor_sequence</b>에 원하는 방문 존 순서(예: ["Z1","Z2","Z3"])를 쓰면 해당 순서로 걸어야 하는 이동 거리·되돌아가는 거리를 대안별로 계산합니다. 실제 경험 품질·실측 확인·법규 판단은 자동 승인하지 않습니다.</div></aside>
-<main class="workspace"><div class="sectiontop">02 / Plans & Evidence</div><h2>존·동선·전시품 자동 배치</h2><p class="subhead">같은 입력에서 생성한 대안별로 공간 분할, 설치 가능한 객체 위치, 실제 장애물을 피하는 제안 동선을 비교합니다.</p><div id="feedback"></div>
+<aside class="project-rail" aria-label="프로젝트 탐색">
+  <div class="product-mark"><span class="ex" aria-hidden="true">EX</span><div><b>EXHIBIT OS</b><small>전시 기획 워크벤치</small></div></div>
+  <div class="rail-project"><small>현재 프로젝트</small><b id="railProjectName">불러오는 중…</b></div>
+  <nav class="workspace-nav" id="workflowNav" role="tablist" aria-label="전시 기획 작업 영역">
+    <button type="button" role="tab" data-stage="dashboard"><span class="nav-marker" aria-hidden="true">⌂</span><span>프로젝트</span></button>
+    <button type="button" role="tab" data-stage="brief"><span class="nav-marker" aria-hidden="true">1</span><span>브리프</span></button>
+    <button type="button" role="tab" data-stage="concept"><span class="nav-marker" aria-hidden="true">2</span><span>컨셉</span></button>
+    <button type="button" role="tab" data-stage="spatial"><span class="nav-marker" aria-hidden="true">3</span><span>공간</span></button>
+    <button type="button" role="tab" data-stage="critique"><span class="nav-marker" aria-hidden="true">4</span><span>검토</span></button>
+    <button type="button" role="tab" data-stage="deliver"><span class="nav-marker" aria-hidden="true">5</span><span>산출물</span></button>
+  </nav>
+  <div class="rail-resources"><small>자료</small><button type="button" data-go="concept" data-focus="refs">레퍼런스</button><button type="button" data-settings="dxf">현장 조건·도면</button><button type="button" data-example aria-haspopup="dialog">시연 데이터</button></div>
+  <footer class="rail-footer"><a href="/">기존 Studio</a><small>v0.9.4 · 미승인 작업 공간</small></footer>
+</aside>
+<div class="main product-main">
+<header class="product-header">
+  <div class="product-path" id="projectContext"><b id="projectName">프로젝트 불러오는 중…</b><span aria-hidden="true">›</span><strong id="activeStage">프로젝트</strong><small>현장 미검증</small></div>
+  <span class="tag" id="workspaceState">미승인·개념용</span>
+  <span id="workflowProgress" role="status">현재 단계 확인 중…</span>
+  <button id="quickGenerate" type="button" class="primary" data-primary-cta disabled>불러오는 중…</button>
+</header>
+<dialog id="exampleDialog" aria-labelledby="coverSourceTitle"><div class="detail-head"><h2 id="coverSourceTitle">시연 데이터</h2><button type="button" data-close-dialog>닫기</button></div>
+<p class="note">가상·미검증 예시입니다. 불러오면 작업 중인 입력과 생성 후보가 바뀝니다. 프로젝트 원본은 바뀌지 않습니다.</p>
+<label for="example">예시 공간 프로그램</label><div class="group"><select id="example" class="input"><option value="rectangle_120">120㎡ 직사각형</option><option value="lshape_216">216㎡ L자형</option><option value="compact_72">72㎡ 소형</option><option value="compact_72_brief">72㎡ 브랜드 브리프·레퍼런스 예제</option><option value="compact_72_public_references">72㎡ 공개 공식 출처 검토 예제</option></select><button class="primary" id="loadExample" type="button">불러오기</button></div><p id="exampleFeedback" role="alert" hidden></p></dialog>
+<dialog id="inputPane" aria-labelledby="settingsTitle"><div class="detail-head"><h2 id="settingsTitle">공간 고급 설정</h2><button type="button" data-close-dialog>닫기</button></div><p class="minor">도면의 단위와 존·전시품 조건을 검토합니다. 입력을 수정하면 이전 후보는 사용할 수 없습니다.</p><div id="settingsFeedback" aria-live="polite"></div>
+<div class="formgroup"><details class="source-advanced" id="dxfDetails"><summary>현장 DXF 도면 가져오기</summary><div class="source-advanced-body"><label for="dxfFile">DXF 입력 · 단위·레이어 검토</label><input type="file" id="dxfFile" class="input" accept=".dxf"><div class="group" style="margin-top:8px"><select class="input" id="dxfUnits" aria-label="DXF 도면 단위"><option value="auto">도면 $INSUNITS</option><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="ft">feet</option><option value="in">inch</option></select><button id="inspectDXF">도면 추출</button></div><p class="minor"><a href="/api/example.dxf" download>시연 DXF 받기</a> · DXF 원본은 수정하지 않습니다. 추출 결과는 수동 검수가 필요합니다.</p><div id="cadReview" class="note hide"></div></div></details></div>
+<div class="formgroup"><details class="source-advanced" id="programSourceDetails"><summary>공간 프로그램 JSON</summary><div class="source-advanced-body"><label for="program">공간 프로그램 원본</label><textarea class="input" id="program" spellcheck="false" aria-describedby="settingsFeedback"></textarea><div class="group"><button id="formatJSON">JSON 정리</button><button id="downloadProgram">조건 저장</button></div><p class="minor"><code>target_area_m2</code>는 목표 배분, <code>min_area_m2</code>는 최소 가용 면적입니다. <code>visitor_sequence</code>로 방문 순서를 지정하면 이동·반복 거리를 계산합니다.</p></div></details></div>
+<details class="source-advanced" open><summary>배치 생성</summary><div class="source-advanced-body"><div class="group"><div><label for="optionCount">배치 대안 수</label><select class="input" id="optionCount"><option value="3">3안</option><option value="4">4안</option><option value="2">2안</option><option value="1">1안</option></select></div><div><label for="resolution">동선 탐색 해상도</label><select id="resolution" class="input"><option value="0.5">0.5m (권장)</option><option value="0.35">0.35m (정밀)</option><option value="0.75">0.75m (빠름)</option></select></div></div></div></details>
+<button class="primary" id="generate" type="button">공간 배치 대안 생성</button></dialog>
+<main class="workspace" id="workspace" tabindex="-1"><div id="feedback" aria-live="polite"></div><div id="workspaceParts" hidden>
 <div class="metrics"><div class="metric"><span>현장 면적</span><b id="area">—</b></div><div class="metric"><span>존 수</span><b id="zones">—</b></div><div class="metric"><span>생성된 대안</span><b id="alternatives">—</b></div><div class="metric"><span>기하 오류</span><b id="errors">—</b></div></div>
-<div class="preview" id="preview"><div class="empty">왼쪽에서 공간 조건을 선택한 뒤 <b>배치 대안 생성</b>을 누르세요.<br>사각형뿐 아니라 L자형 도면, 기둥, 다른 면적과 존 개수도 시험할 수 있습니다.</div></div>
-<div class="actions" id="exportLinks"></div><div class="cards" id="candidates"></div><section class="comparison" id="comparisonPanel" aria-label="배치 대안 다목적 비교"><h3>대안 비교 · 동일 입력 기준</h3><p class="minor">배치안을 생성하면 동일 방문 시퀀스 기준의 거리·면적·검증 상태를 비교합니다.</p></section><div class="note ok" id="resultNote">생성된 대안은 미승인 기획안입니다. 적용하기 전에는 기존 설계 모델이 변경되지 않습니다.</div></main>
-<aside class="sidebar right"><div class="sectiontop">03 / Checks & Decisions</div><h2>선택안의 근거</h2><p class="subhead">면적과 동선의 계산 결과, 제한된 검증 범위, 시공 전 미해결 항목을 구분합니다.</p><div id="conceptOptions" class="note">브리프에 goal과 audience를 입력하면 규칙 기반 컨셉 초안 3안이 표시됩니다.</div><div id="planningReview" class="note">컨셉을 선택하면 브랜드·스토리라인·레퍼런스 검토 항목을 확인할 수 있습니다.</div><details class="note" id="sourceReviewPanel"><summary><b>레퍼런스 출처·권리 수동 검토 입력</b></summary>
+<div class="preview" id="preview"></div>
+<div class="cards" id="candidates"></div><section class="comparison" id="comparisonPanel" aria-label="배치 대안 다목적 비교"></section><div class="note" id="resultNote">기하 검사는 현장·법규·권리 승인이 아닙니다. 검토 결과는 미승인 후보에만 기록합니다.</div>
+<div id="planningReview"></div><details class="note" id="sourceReviewPanel"><summary><b>레퍼런스 출처·권리 검토 기록</b></summary>
 <p class="minor">실제 자료를 검토한 사람이 판단 근거를 기록합니다. 자동 검증/허가를 의미하지 않습니다.</p>
 <label for="refReviewId">레퍼런스</label><select id="refReviewId" class="input"></select>
 <label for="refReviewVerdict">출처 대조</label><select id="refReviewVerdict" class="input">
@@ -48,21 +60,86 @@
 <div id="bxAxisInputs"></div>
 <label for="bxNextAction">우선 수정 사항(15자 이상)</label><textarea id="bxNextAction" class="input" rows="3" placeholder="구체적으로 무엇을 수정하고 어떤 증거로 재검토할지"></textarea>
 <button id="recordBXReview" type="button">선택 컨셉 평가 기록</button>
-<div id="bxReviewHistory" class="minor"></div></details><div id="experienceReview" class="note">visitor_sequence를 입력하면 관람 시퀀스의 이동 거리 비교를 보여줍니다. 짧은 동선이 곧 좋은 전시라는 뜻은 아닙니다.</div><div id="zoneList" class="minor">배치 결과가 여기에 표시됩니다.</div><hr><div class="sectiontop">REVIEW FLAGS</div><div class="check"><span class="bullet"></span><span>현장 실측·도면 단위·기둥·출입 위치는 사람이 확인</span></div><div class="check"><span class="bullet"></span><span>계산된 길은 제안 동선이며 피난·접근성 법적 승인 아님</span></div><div class="check"><span class="bullet"></span><span>장비 치수·가동 반경·하중·전원·권리는 공급사/전문가 확인</span></div><div class="check"><span class="bullet"></span><span>적합 후보를 만들 수 없으면 원인 표시 후 사용자 입력 수정</span></div><div class="footer">같은 데이터 모델에 기반한 HTML 제안서·SVG·JSON 출력을 사용합니다. PowerPoint 출력은 제공하지 않습니다.</div></aside>
-</div></div>
+<div id="bxReviewHistory" class="minor"></div></details><div id="experienceReview" class="note"></div><div id="zoneList" class="minor"></div>
+</div></main></div></div>
 <script>
 const $=id=>document.getElementById(id);
-let plan=null;let selected=null;let loading=false;let pendingCad=null;let comparison=null;
+let plan=null,selected=null,loading=false,pendingCad=null,comparison=null;
+let sourceRev=null,stalePlan=null,inputVersion=0,sampleLoading=false,candidateBusy=false,cadPending=false;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function message(text,bad=false){$('feedback').innerHTML=`<div class="${bad?'error':'note ok'}">${esc(text)}</div>`}
-async function call(url,opt){let r=await fetch(url,opt);let obj;try{obj=await r.json()}catch(e){obj={detail:'Server response could not be decoded'}};if(!r.ok){let d=obj.detail||obj;let text=typeof d==='object'?`${d.code||'REQUEST_FAILED'}: ${d.message||JSON.stringify(d)}`:d;throw Error(text)}return obj}
-async function loadSample(){try{let data=await call('/api/general/examples/'+$('example').value);$('program').value=JSON.stringify(data,null,2);plan=null;selected=null;comparison=null;pendingCad=null;$('comparisonPanel').innerHTML='<h3>대안 비교</h3><p>배치 대안을 새로 생성하세요.</p>';$('candidates').innerHTML='';$('exportLinks').innerHTML='';$('preview').innerHTML='<div class="empty">새 입력 조건으로 배치를 생성하세요.</div>';$('cadReview').classList.add('hide');message('예시 입력을 불러왔습니다. 생성 버튼으로 실제 공간 연산을 수행하세요.');if(typeof refreshWorkbench==='function')refreshWorkbench()}catch(e){message(e.message,true)}}
-function invalidatePlans(){if(!plan)return;plan=null;selected=null;comparison=null;$('candidates').innerHTML='';$('exportLinks').innerHTML='';$('preview').innerHTML='<div class="empty">입력이 변경됐습니다. 기존 배치를 다시 생성하세요.</div>';$('comparisonPanel').innerHTML='<h3>대안 비교</h3><p>입력이 변경됐습니다. 동일 조건으로 다시 생성해야 비교·반영할 수 있습니다.</p>';message('입력 조건이 수정됐습니다. 이전 배치안을 적용하지 말고 다시 생성하세요.')}
-function parseInput(){try{return JSON.parse($('program').value)}catch(e){throw Error('공간 프로그램 JSON 구문 오류: '+e.message)}}
-function busy(on){loading=on;$('generate').disabled=on;$('generate').textContent=on?'공간 제약·동선을 계산하는 중…':'공간 배치 대안 생성'}
-async function generate(){if(loading)return;busy(true);comparison=null;$('comparisonPanel').innerHTML='<h3>대안 비교</h3><p>동일 입력의 비교 지표를 계산하는 중…</p>';$('candidates').innerHTML='';$('exportLinks').innerHTML='';$('zoneList').textContent='계산 중…';
- try{const data=parseInput();const o=await call('/api/general/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({program:data,count:+$('optionCount').value,resolution:+$('resolution').value})});plan=o;selected=o.candidates[0]?.id;$('area').textContent= (o.candidates[0]?.metrics?.site_area_m2||'—')+'㎡';$('zones').textContent=o.candidates[0]?.zone_count||'—';$('alternatives').textContent=`${o.valid_count}/${o.requested_count}`;$('errors').textContent=o.candidates[0]?.errors??'—';if(o.valid_count<o.requested_count){message(`부분 생성: 요청 ${o.requested_count}안 중 ${o.valid_count}안만 기하 검증에 통과했습니다. 불가능한 대안은 폐기했습니다.`)}else{message(`${o.valid_count}개 대안 생성 완료. 현장·전문가 승인은 별개입니다.`)}render();try{comparison=await call('/api/general/compare');renderComparison()}catch(err){$('comparisonPanel').textContent='대안 비교 실패: '+err.message}}
- catch(e){message(e.message,true);$('preview').innerHTML='<div class="empty">조건을 충족하는 배치를 생성하지 못했습니다. 왼쪽 JSON의 공간 경계, 요구 면적, 전시품 크기 또는 경로 폭을 조정하세요.</div>';$('zoneList').textContent='요건 완화 또는 도면 검토 필요'}finally{busy(false)}}
+function message(text,bad=false){const target=$('inputPane').open?$('settingsFeedback'):$('feedback');target.innerHTML=text?`<div class="${bad?'error':'note ok'}">${esc(text)}</div>`:''}
+async function call(url,opt){
+ const r=await fetch(url,{cache:'no-store',...opt});
+ const obj=await r.json().catch(()=>({detail:'응답을 읽지 못했습니다. 다시 시도하세요.'}));
+ if(!r.ok){const d=obj.detail||obj;throw Object.assign(Error(typeof d==='object'?`${d.code||'REQUEST_FAILED'}: ${d.message||JSON.stringify(d)}`:d),{status:r.status,detail:d})}
+ return obj;
+}
+const post=(url,data)=>call(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+async function syncSourceRevision(){
+ try{const {model}=await call('/api/model');sourceRev=model.revision;return sourceRev}catch{return null}
+}
+async function loadSample(initial=false){
+ if(loading||sampleLoading||candidateBusy||cadPending)return;
+ const key=$('example').value,version=inputVersion;
+ sampleLoading=true;$('loadExample').disabled=true;$('exampleFeedback').hidden=true;
+ updateActions();
+ try{
+  const data=await call('/api/general/examples/'+encodeURIComponent(key));
+  if(version!==inputVersion)return;
+  $('program').value=JSON.stringify(data,null,2);$('program').removeAttribute('aria-invalid');pendingCad=null;$('cadReview').classList.add('hide');
+  invalidatePlans();refreshWorkbench(true);
+  if($('exampleDialog').open)$('exampleDialog').close();
+  if(!initial)message('가상 예시를 불러왔습니다. 현재 입력으로 배치안을 생성할 수 있습니다.');
+ }catch{
+  const text='시연 데이터를 불러오지 못했습니다. 다시 불러오세요.';
+  if($('exampleDialog').open){$('exampleFeedback').textContent=text;$('exampleFeedback').hidden=false}
+  else{message(text,true);$('coverPlan').textContent=text;$('coverTitle').textContent='프로젝트 로드 실패';$('coverZones').replaceChildren();$('coverFlow').replaceChildren()}
+ }finally{sampleLoading=false;$('loadExample').disabled=false;updateActions()}
+}
+function invalidatePlans(reason){
+ inputVersion++;
+ if(plan)stalePlan={revision:plan.source_revision,candidate:selected,detail:reason||'입력 조건이 바뀌었습니다.'};
+ plan=null;selected=null;comparison=null;resetCandidate();
+ $('candidates').replaceChildren();$('spatialComparison').replaceChildren();
+ $('comparisonPanel').innerHTML='<h3>동일 입력 대안 비교</h3><p>배치안을 생성하면 거리·면적·검증 상태를 비교할 수 있습니다.</p>';
+ $('experienceReview').textContent='현재 분석할 배치안이 없습니다.';$('zoneList').replaceChildren();
+ for(const id of ['area','zones','alternatives','errors'])$(id).textContent='—';
+ if(!loading)showPlanEmpty();
+}
+function parseInput(){
+ try{const p=JSON.parse($('program').value);if(!p||typeof p!=='object'||Array.isArray(p))throw Error();return p}
+ catch{throw Error('공간 프로그램 JSON 오류: 올바른 JSON 객체를 입력하세요.')}
+}
+function busy(on){
+ loading=on;$('generate').textContent=on?'공간 제약·동선을 계산하는 중…':'공간 배치 대안 생성';updateActions();
+ if(on){$('preview').setAttribute('aria-busy','true');$('preview').innerHTML=coverSkeleton([],'공간 제약·동선을 계산하는 중…',true)}
+ else $('preview').removeAttribute('aria-busy');
+}
+async function generate(){
+ if(loading||sampleLoading||candidateBusy||cadPending)return;
+ showWorkbench('spatial');
+ let data;try{data=parseInput()}catch(e){openSettings('json');message(e.message,true);window.exhibitRejectInput($('program'));$('program').focus();return}
+ if($('inputPane').open)$('inputPane').close();
+ invalidatePlans();const version=inputVersion;busy(true);message('');refreshWorkbench();
+ try{
+  const next=await post('/api/general/generate',{program:data,count:+$('optionCount').value,resolution:+$('resolution').value});
+  if(version!==inputVersion)return;
+  if(!next.candidates?.length){const rejected=(next.rejected||[]).map(v=>v.reason||v.code).filter(Boolean);throw Error(rejected.join(' · ')||'모든 대안이 기하 조건에 맞지 않습니다.')}
+  const compared=await call('/api/general/compare').catch(e=>{if(e.status===409)throw e;return null});
+  if(version!==inputVersion)return;
+  plan=next;sourceRev=next.source_revision;selected=next.candidates[0].id;stalePlan=null;
+  comparison=compared;plan.source_sha256=compared?.source_sha256;
+  $('alternatives').textContent=`${next.valid_count}/${next.requested_count}`;
+  if(next.valid_count<next.requested_count)message(`요청 ${next.requested_count}안 중 ${next.valid_count}안이 기하 검사를 통과했습니다. ${rejectionSummary(next.rejected)}`);
+  render();
+  if(!compared)$('comparisonPanel').textContent='비교 지표를 불러오지 못했습니다. 배치안을 다시 생성하세요.';
+ }catch(e){
+  if(version!==inputVersion)return;
+  if(e.status===409)await syncSourceRevision();
+  if(version===inputVersion){showPlanEmpty(true);message('입력 조건을 조정한 뒤 다시 생성하세요. '+e.message,true)}
+ }finally{busy(false);if(version!==inputVersion&&!plan)showPlanEmpty();updateActions()}
+}
+function rejectionSummary(rejected){return (rejected||[]).map(x=>[x.id||x.label||x.variant,x.message||x.reason||x.code].filter(Boolean).join(' · ')).filter(Boolean).join(' / ')}
 function renderComparison(){
  if(!comparison||!plan)return;
  const names={itinerary_length_m:'관람 순서 이동거리 (m)',repeated_segment_length_m:'반복 이동거리 (m)',
@@ -102,7 +179,7 @@ function renderComparison(){
   const best=index===5?Math.max(...valid):Math.min(...valid);
   cells.forEach((td,i)=>{if(values[i]===best){td.classList.add('comparison-best');td.title='이 측정 지표에서 상대적으로 유리함 (종합 품질 순위 아님)'}});
  });
- const spatial=$('spatialComparison');if(spatial)spatial.innerHTML=$('comparisonPanel').innerHTML;
+ renderSpatialComparison(entries,chosen,names,cell,para);
  for(const item of entries){
   const card=[...document.querySelectorAll('#candidates .candidate')].find(el=>el.querySelector('[data-select]')?.dataset.select===item.candidate_id);
   if(!card)continue;
@@ -112,63 +189,67 @@ function renderComparison(){
   if(summary)summary.textContent='관람 이동 '+value(dist,'m')+' · 면적 편차 '+value(area,'㎡')+' · 기하 오류 '+item.validation.errors+'건';
  }
 }
-function render(){if(!plan)return;const c=plan.candidates.find(x=>x.id===selected)||plan.candidates[0];selected=c.id;const image='/api/general/candidates/'+encodeURIComponent(c.id)+'/plan.svg?rev='+plan.source_revision;
- $('preview').innerHTML=`<img alt="${esc(c.label)} 공간 설계 개념 배치도" src="${image}">`;
- $('candidates').innerHTML=plan.candidates.map(x=>`<article class="candidate ${x.id===selected?'selected':''}"><img data-select="${esc(x.id)}" src="/api/general/candidates/${encodeURIComponent(x.id)}/plan.svg?rev=${plan.source_revision}" alt="${esc(x.label)}"><div class="inside"><h3>${esc(x.label)} · ${esc(x.id)}</h3><p>${x.experience?.status==="computed_proxy"?`관람 순서 이동 ${x.experience.itinerary_length_m}m · 되돌아간 구간 ${x.experience.repeated_segment_length_m}m · 거리순위 ${x.experience.journey_distance_rank??'—'}`:"관람 순서 미지정"} · 기하 오류 ${x.errors}건</p><button data-select="${esc(x.id)}">${x.id===selected?'현재 비교 중':'이 대안 살펴보기'}</button></div></article>`).join('');
- document.querySelectorAll('[data-select]').forEach(el=>el.onclick=()=>{selected=el.dataset.select;render()});
+function render(){if(!plan)return;const c=coverCandidate();
+ const images=new Map([...$('candidates').querySelectorAll('img[data-select]')].map(img=>[img.dataset.select,img.src]));
+ $('candidates').innerHTML=plan.candidates.map((x,i)=>`<article class="candidate ${x.id===selected?'selected':''}"><img data-select="${esc(x.id)}" src="${esc(images.get(x.id)||candidatePath(x.id)+'/plan.svg')}" alt="${esc(x.label)}"><div class="inside"><h3>${candidateLetter(i)} · ${esc(x.label)}</h3><p>관람 지표 미평가 · 기하 오류 ${esc(x.errors)}건</p><button type="button" data-select="${esc(x.id)}" aria-pressed="${x.id===selected}">${x.id===selected?'선택한 대안':esc(x.id)+' 살펴보기'}</button></div></article>`).join('');
+ $('candidateSwitch').innerHTML=plan.candidates.map((x,i)=>`<button type="button" data-select="${esc(x.id)}" title="${esc(x.label)}" aria-pressed="${x.id===selected}">${candidateLetter(i)}안</button>`).join('');
  $('area').textContent=c.metrics.site_area_m2+'㎡';$('zones').textContent=c.zone_count;$('errors').textContent=c.errors;
  $('errors').classList.toggle('has-errors',c.errors>0);
- const concepts=c.concepts||plan.concepts||[];
- $('conceptOptions').innerHTML=concepts.length?
- '<b>컨셉 초안 3안 · AI 생성 아님</b><p class="minor">같은 공간 배치에 대하여 경험 스토리 순서를 비교합니다. 선택은 미승인 후보에만 반영됩니다.</p>'+
- concepts.map(o=>`<div class="zrow" style="display:block"><b>${esc(o.title)}</b><p class="tiny">${esc(o.spatial_thesis)}</p><p class="tiny">관련 입력 근거: ${esc((o.reference_ids||[]).join(', ')||'미등록')} · 독립 검증 전</p><button data-concept="${esc(o.id)}">${o.id===c.selected_concept_id?'선택된 컨셉':'이 컨셉 선택'}</button></div>`).join(''):
- '브리프가 없거나 유효하지 않아 컨셉 초안 생성을 생략했습니다. JSON에 brief.goal과 brief.audience를 작성하세요.';
- $('conceptOptions').querySelectorAll('[data-concept]').forEach(el=>el.onclick=()=>selectConcept(el.dataset.concept));
+ const refBefore=$('refReviewId').value;
  $('refReviewId').innerHTML=(c.reference_evidence||[]).map(ref=>'<option value="'+esc(ref.id)+'">'+esc(ref.id)+' · '+esc(ref.title)+'</option>').join('');
+ if([...$('refReviewId').options].some(o=>o.value===refBefore))$('refReviewId').value=refBefore;
  $('bxReviewHistory').innerHTML=(c.expert_reviews||[]).length?
  '<b>기록된 사람 평가:</b> '+(c.expert_reviews||[]).map(x=>
  esc(x.concept_id)+' ('+esc(x.reviewer)+')').join(' / '):
  '아직 사람 평가 기록이 없습니다.';
- const review=c.planning_review;
- $('planningReview').innerHTML=review?
- '<b>기획 근거 검토 · '+esc(review.status)+'</b><p class="minor">레퍼런스 '+review.reference_count+'건 · 자동 검증/브랜드 승인 아님</p>'+
- review.findings.map(f=>'<div class="zrow" style="display:block"><b>'+esc(f.code)+'</b> · '+esc(f.severity)+
- '<p class="tiny">'+esc(f.observation)+'</p><p class="tiny">후속: '+esc(f.action)+'</p></div>').join(''):
- '기획 근거 검토가 아직 실행되지 않았습니다.';
+
  $('experienceReview').innerHTML=c.experience?.status==='computed_proxy'?
  `<b>요청된 관람 순서</b>: ${esc(c.experience.sequence.join(' → '))}<br><b>예상 이동 거리</b>: ${c.experience.itinerary_length_m}m · 직선거리 하한 ${c.experience.straight_line_lower_bound_m}m · 되돌아가는 구간 ${c.experience.repeated_segment_length_m}m (${c.experience.repeated_travel_pct}%)<br><span class='minor'>존별 출입지점 기준 격자 경로 계산치입니다. 체류·감성·시야·피난·접근성 품질은 검증하지 않습니다.</span>`:
  '방문 순서가 지정되지 않아 경험 기반 거리 비교는 수행하지 않았습니다. JSON에 visitor_sequence를 명시하세요.';
  $('zoneList').innerHTML=`<div class="note ok">총면적 ${c.metrics.site_area_m2}㎡, 실제 가용면적 ${c.metrics.net_site_area_m2}㎡, 장애물 면적 ${c.metrics.obstacle_area_m2}㎡, 경로 총길이 ${c.metrics.route_length_m}m</div>`+
  Object.entries(c.metrics).filter(([key,value])=>typeof value==='object'&&value.gross_area_m2!==undefined).map(([key,value])=>`<div class="zrow"><b>${esc(key)}</b><span>총 ${value.gross_area_m2}㎡ / 가용 ${value.net_area_m2}㎡<br><span class="tiny">최소 가용 ${value.minimum_net_m2}㎡</span></span><span>✓</span></div>`).join('');
- const prefix='/api/general/candidates/'+encodeURIComponent(c.id);
- $('exportLinks').innerHTML=`<a class="btn" target="_blank" rel="noopener" href="${prefix}/proposal.html">HTML 제안서 보기</a><a class="btn" target="_blank" rel="noopener" href="${prefix}/presentation.html">HTML 발표자료</a><a class="btn" target="_blank" rel="noopener" href="${prefix}/data.json">공간 모델 JSON</a><a class="btn" target="_blank" rel="noopener" href="${prefix}/plan.svg">SVG 배치도</a><button id="cadcraftOpen">CADCraft에서 검토용 DXF 열기</button><button class="primary" id="applyChoice">선택안 새 Revision으로 반영</button>`;
- $('applyChoice').onclick=applyChoice;
- $('cadcraftOpen').onclick=openInCadcraft;
  renderComparison();
- if(typeof refreshWorkbench==='function')refreshWorkbench();
+ return refreshWorkbench();
+}
+const candidatePath=id=>'/api/general/candidates/'+encodeURIComponent(id);
+async function failCandidate(err,snapshot){
+ if(plan!==snapshot)return;
+ if(err.status===409&&!/No candidate edit to undo/.test(err.message)){
+  invalidatePlans('후보 또는 프로젝트 원본이 바뀌었습니다.');refreshWorkbench();
+  await syncSourceRevision();updateActions();renderDeliverables();
+  message('현재 후보를 사용할 수 없습니다. 같은 입력으로 배치안을 다시 생성하세요.',true);
+ }else message(err.message,true);
+}
+async function candidateAction(action,operation,onError=failCandidate){
+ if(!plan?.source_sha256||!selected||!assetModel||!outputSnapshot||candidateBusy||loading||sampleLoading)return;
+ const snapshot=plan,c=coverCandidate();candidateBusy=true;updateActions();
+ try{
+  const current=await fetch(exportUrl(c,'data.json'),{cache:'no-store'});
+  if(plan!==snapshot)return;
+  if(!current.ok)throw Object.assign(Error('현재 후보를 확인할 수 없습니다. 다시 시도하세요.'),{status:current.status===404?409:current.status});
+  const out=await operation(c,snapshot);
+  if(plan===snapshot)await action(out,c,snapshot);
+ }catch(e){if(plan===snapshot)await onError(e,snapshot)}finally{candidateBusy=false;updateActions()}
 }
 async function selectConcept(conceptId){
- if(!plan||!selected)return;
- try{
-  const url='/api/general/candidates/'+encodeURIComponent(selected)+'/concepts/select';
-  const o=await call(url,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({concept_id:conceptId,source_revision:plan.source_revision})});
-  const c=plan.candidates.find(x=>x.id===selected);
+ if(coverCandidate()?.selected_concept_id===conceptId){openConceptDetail();return}
+ await candidateAction(async(o,c)=>{
   c.selected_concept_id=o.selected_concept_id;c.experience=o.experience;c.planning_review=o.planning_review;
-  render();message('선택한 규칙 기반 컨셉을 미승인 후보에 반영했습니다. 프로젝트 원본은 변경되지 않았습니다.');
- }catch(e){message(e.message,true)}
+  await render();if(workbenchStage==='concept')openConceptDetail();
+  exhibitToast('선택한 컨셉을 미승인 후보에 반영했습니다.');
+ },(c,p)=>post(candidatePath(c.id)+'/concepts/select',{concept_id:conceptId,source_revision:p.source_revision}));
 }
 async function openInCadcraft(){
- if(!plan||!selected)return;
- try{
-  const url='/api/general/candidates/'+encodeURIComponent(selected)+'/cadcraft/open';
-  const result=await call(url,{method:'POST',headers:{'X-Exhibit-OS-Action':'open-cadcraft'}});
+ await candidateAction(result=>{
   message('CADCraft에 미승인 검토용 DXF 열기 요청을 보냈습니다. 원본 파일과 현 프로젝트는 수정하지 않았습니다. 파일: '+result.preview_file);
- }catch(e){message('CADCraft 연결 실패: '+e.message,true)}
+ },c=>call(candidatePath(c.id)+'/cadcraft/open',{method:'POST',headers:{'X-Exhibit-OS-Action':'open-cadcraft'}}),
+ (e,p)=>e.status===409?failCandidate(e,p):message('CADCraft를 열지 못했습니다. 로컬 설치와 연결 상태를 확인하세요.',true));
 }
-async function applyChoice(){if(!plan)return;if(!confirm(`${selected}을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.`))return;
- try{const o=await call('/api/general/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({candidate_id:selected,source_revision:plan.source_revision})});message(`적용됨: Revision ${o.revision}, 기하 오류 ${o.report.errors}건. 전문가 승인 전입니다.`);comparison=null;$('comparisonPanel').innerHTML='<h3>대안 비교</h3><p>프로젝트 Revision이 변경됐습니다. 새로운 배치안을 생성하세요.</p>';$('exportLinks').innerHTML='<a class="btn primary" target="_blank" href="/api/proposal.html">반영된 HTML 제안서 열기</a><a class="btn" target="_blank" href="/api/presentation.html">HTML 발표자료 보기</a><a class="btn" href="/">편집 Studio 이동</a>';plan=null;}
- catch(e){message(e.message,true)}}
+async function applyChoice(){
+ if(!plan||candidateBusy||!confirm(`${selected}을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.`))return;
+ await candidateAction(o=>{sourceRev=o.revision;invalidatePlans('프로젝트 원본을 새 Revision으로 반영했습니다.');refreshWorkbench();message(`원본 Revision ${o.revision}에 미승인 상태로 반영했습니다. 기하 오류 ${o.report.errors}건. 전문가 승인 전입니다.`)},
+ (c,p)=>post('/api/general/apply',{candidate_id:c.id,source_revision:p.source_revision}));
+}
 function cadSvg(c){
  const b=c.boundary,xx=b.map(p=>p[0]),yy=b.map(p=>p[1]),xmin=Math.min(...xx),ymin=Math.min(...yy),xmax=Math.max(...xx),ymax=Math.max(...yy);
  const path=pts=>pts.map(p=>`${Number(p[0])},${-Number(p[1])}`).join(' ');
@@ -194,27 +275,35 @@ function cadReviewPanel(o){
  $('acceptCadReview').onclick=applyCadReview;
 }
 async function applyCadReview(){
+ if(cadPending||loading||sampleLoading)return;
  if(!pendingCad){message('먼저 DXF를 검토하세요.',true);return}
+ const review=pendingCad,version=inputVersion;cadPending=true;updateActions();
  const accepted=[...$('cadReview').querySelectorAll('[data-door]:checked')].map(x=>x.dataset.door);
  try{
-   const out=await call('/api/general/dxf/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:pendingCad.token,accepted_door_ids:accepted})});
+   const out=await post('/api/general/dxf/review',{token:review.token,accepted_door_ids:accepted});
+   if(version!==inputVersion||review!==pendingCad)return;
    let p=parseInput(),c=out.candidate;
    p.site.boundary=c.boundary;p.site.obstacles=c.obstacles;p.site.entrances=c.entrances;p.site.exits=c.exits;
    p.site.status='drawing_imported_unverified';p.site.source_format='dxf';p.site.cad_review=c.cad_review;
    p.site.evidence=`CAD ${c.filename}, ${c.source_units}. Reviewed opening cuts: ${accepted.join(',')||'none'}; NOT surveyed/approved`;
-   $('program').value=JSON.stringify(p,null,2);pendingCad=null;$('cadReview').classList.add('hide');invalidatePlans();
+   $('program').value=JSON.stringify(p,null,2);pendingCad=null;$('cadReview').classList.add('hide');invalidatePlans();refreshWorkbench(true);
    message(`CAD 기하 검토 반영: 차단 장애물 ${c.obstacles.length}개, 채택된 개구부 ${accepted.length}개. 아직 프로젝트 원본에는 저장되지 않았습니다. JSON을 검토하고 배치안을 생성하세요.`);
- }catch(e){message(e.message,true)}
+ }catch(e){if(e.status===409){pendingCad=null;$('cadReview').classList.add('hide');message('도면 검토 정보가 만료됐습니다. 같은 DXF를 다시 추출하세요.',true)}else message(e.message,true)}
+ finally{cadPending=false;updateActions()}
 }
 async function inspectDXF(){
+ if(cadPending||loading||sampleLoading)return;
  const file=$('dxfFile').files[0];if(!file){message('DXF 파일을 선택하세요.',true);return}
- let form=new FormData();form.append('file',file);form.append('units',$('dxfUnits').value);
- pendingCad=null;$('cadReview').classList.add('hide');
+ const units=$('dxfUnits').value,version=inputVersion;
+ const form=new FormData();form.append('file',file);form.append('units',units);
+ pendingCad=null;$('cadReview').classList.add('hide');cadPending=true;updateActions();
  try{
   const o=await call('/api/general/dxf/inspect',{method:'POST',body:form});
+  if(version!==inputVersion||file!==$('dxfFile').files[0]||units!==$('dxfUnits').value)return;
   cadReviewPanel(o);
   message(`DXF 분석 완료. 벽 ${o.candidate.walls.length}개·개구부 후보 ${o.candidate.door_candidates.length}개를 먼저 검토하세요. 검토 전에는 공간 프로그램 JSON을 변경하지 않습니다.`);
- }catch(e){message(e.message,true)}
+ }catch(e){message('DXF 레이어와 단위를 확인하고 다시 추출하세요. '+e.message,true)}
+ finally{cadPending=false;updateActions()}
 }
 function downloadProgram(){const s=$('program').value;try{JSON.parse(s)}catch(e){message('유효한 JSON이 아닙니다.',true);return}let blob=new Blob([s],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='exhibit-os-site-program.json';a.click();URL.revokeObjectURL(url)}
 const AXES={
@@ -227,139 +316,37 @@ $('bxAxisInputs').innerHTML=Object.entries(AXES).map(([axis,label])=>
  '<label for="score_'+axis+'">'+esc(label)+'</label>'+
  '<select class="input" id="score_'+axis+'">'+[1,2,3,4,5].map(n=>
  '<option value="'+n+'"'+(n===3?' selected':'')+'>'+n+' / 5</option>').join('')+'</select>'+
- '<textarea class="input" rows="2" id="reason_'+axis+'" placeholder="이 항목을 판단한 구체적인 근거를 15자 이상 기록"></textarea>').join('');
+ '<label for="reason_'+axis+'">'+esc(label)+' 근거 (15자 이상)</label><textarea class="input" rows="2" id="reason_'+axis+'" placeholder="구체적인 판단 근거를 기록하세요"></textarea>').join('');
 async function recordReference(){
- if(!plan||!selected)return;
- try{
- const c=plan.candidates.find(x=>x.id===selected),ref=$('refReviewId').value;
- if(!ref)throw Error('검토할 레퍼런스를 먼저 선택하세요.');
- const result=await call('/api/general/candidates/'+encodeURIComponent(selected)+'/source-review',{
- method:'POST',headers:{'Content-Type':'application/json'},
- body:JSON.stringify({source_revision:plan.source_revision,reference_id:ref,
+ const ref=$('refReviewId').value;
+ if(!ref||!validateFields({refReviewer:1,refRationale:15},'sourceFormError'))return;
+ const data={reference_id:ref,
  verdict:$('refReviewVerdict').value,rights_status:$('refReviewRights').value,
- reviewer:$('refReviewer').value,rationale:$('refRationale').value})});
- c.human_source_reviews=(c.human_source_reviews||[]).concat(result.source_review);
- c.planning_review=result.planning_review;
- render();message('출처 검토를 현재 미승인 후보 Revision에 기록했습니다. 독립 검증이나 법적 사용 허가는 아닙니다.');
- }catch(e){message(e.message,true)}
+ reviewer:$('refReviewer').value,rationale:$('refRationale').value};
+ await candidateAction(async(result,c)=>{
+  c.human_source_reviews=(c.human_source_reviews||[]).concat(result.source_review);c.planning_review=result.planning_review;
+  await render();exhibitToast('출처 검토를 미승인 후보에 기록했습니다.');
+ },(c,p)=>post(candidatePath(c.id)+'/source-review',{...data,source_revision:p.source_revision}));
 }
 async function recordBXReview(){
- if(!plan||!selected)return;
- try{
- const c=plan.candidates.find(x=>x.id===selected);
- if(!c.selected_concept_id)throw Error('먼저 컨셉을 선택해야 평가할 수 있습니다.');
+ if(!coverCandidate()?.selected_concept_id)return;
+ if(!validateFields({bxReviewer:1,...Object.fromEntries(Object.keys(AXES).map(k=>['reason_'+k,15])),bxNextAction:15},'bxFormError'))return;
  const scores={},rationales={};
  Object.keys(AXES).forEach(k=>{scores[k]=Number($('score_'+k).value);rationales[k]=$('reason_'+k).value});
- const result=await call('/api/general/candidates/'+encodeURIComponent(selected)+'/expert-review',{
- method:'POST',headers:{'Content-Type':'application/json'},
- body:JSON.stringify({source_revision:plan.source_revision,concept_id:c.selected_concept_id,
- reviewer:$('bxReviewer').value,scores,rationales,next_action:$('bxNextAction').value})});
- c.expert_reviews=(c.expert_reviews||[]).concat(result.expert_review);
- c.planning_review=result.planning_review;
- render();message('BX 평가를 현재 미승인 후보에 기록했습니다. 사람의 주관적 평가이며 현장·브랜드 승인과 별개입니다.');
- }catch(e){message(e.message,true)}
+ const data={reviewer:$('bxReviewer').value,scores,rationales,next_action:$('bxNextAction').value};
+ await candidateAction(async(result,c)=>{
+  c.expert_reviews=(c.expert_reviews||[]).concat(result.expert_review);c.planning_review=result.planning_review;
+  await render();exhibitToast('BX 평가를 미승인 후보에 기록했습니다.');
+ },(c,p)=>post(candidatePath(c.id)+'/expert-review',{...data,source_revision:p.source_revision,concept_id:c.selected_concept_id}));
 }
-$('program').addEventListener('input',invalidatePlans);
+$('program').addEventListener('input',()=>{invalidatePlans();refreshWorkbench(true)});
+for(const id of ['optionCount','resolution'])$(id).addEventListener('change',()=>{invalidatePlans();refreshWorkbench()});
+for(const id of ['dxfUnits','dxfFile'])$(id).addEventListener('change',()=>{pendingCad=null;$('cadReview').classList.add('hide');updateActions()});
 $('recordReference').onclick=recordReference;
 $('recordBXReview').onclick=recordBXReview;
-$('loadExample').onclick=loadSample;$('example').onchange=loadSample;$('generate').onclick=generate;$('formatJSON').onclick=()=>{try{$('program').value=JSON.stringify(parseInput(),null,2)}catch(e){message(e.message,true)}};$('inspectDXF').onclick=inspectDXF;$('downloadProgram').onclick=downloadProgram;
-loadSample();
+$('loadExample').onclick=()=>loadSample();$('generate').onclick=generate;$('formatJSON').onclick=()=>{try{$('program').value=JSON.stringify(parseInput(),null,2);message('JSON 형식을 정리했습니다.')}catch(e){message(e.message,true);exhibitRejectInput($('program'));$('program').focus()}};$('inspectDXF').onclick=inspectDXF;$('downloadProgram').onclick=downloadProgram;
 </script><script src="/general/workbench.js"></script><script src="/general/refinement.js"></script>
 <script>
-/* v0.9.4 product shell: one screen-specific primary CTA, kept outside the tab nav. */
-(()=>{
- const quick=document.querySelector('#quickGenerate'),tools=document.querySelector('.shell-tools'),
-  header=document.querySelector('.top'),state=document.querySelector('#workspaceState');
- if(!quick||!tools||!header)return;
- if(state)state.after(tools);else header.append(tools);
- const go=stage=>document.querySelector('#workflowNav [data-stage="'+stage+'"]')?.click();
- const generate=()=>document.querySelector('#generate').click();
- const CTA={
-  dashboard:[()=>window.exhibitNextStep?.().label||'브리프 작성',()=>window.exhibitNextStep?window.exhibitNextStep().run():go('brief')],
-  brief:['컨셉·배치안 생성',generate],
-  concept:['공간 도면 보기',()=>go('spatial')],
-  spatial:['배치안 생성',generate],
-  critique:['산출물 확인',()=>go('deliver')],
-  deliver:['HTML 기획서 열기',()=>window.open('/api/proposal.html','_blank','noopener')]
- };
- const stage=()=>CTA[document.body.dataset.stage]?document.body.dataset.stage:'dashboard';
- quick.setAttribute('data-primary-cta','');
- quick.addEventListener('click',e=>{
-  const act=CTA[stage()][1];e.stopImmediatePropagation();e.preventDefault();act();
- },true);
- function paint(){
-  const entry=CTA[stage()][0],label=typeof entry==='function'?entry():entry;
-  if(quick.disabled||quick.dataset.ctaLabel===label&&quick.textContent.includes(label))return;
-  quick.dataset.ctaLabel=label;quick.setAttribute('aria-label',label);
-  quick.title=label;quick.innerHTML='<span class="tool-glyph" aria-hidden="true">＋</span> '+label;
- }
- new MutationObserver(paint).observe(quick,{childList:true,attributes:true,attributeFilter:['disabled']});
- new MutationObserver(paint).observe(document.body,{attributes:true,attributeFilter:['data-stage']});
- document.addEventListener('exhibit:next-step',paint);
- const example=document.querySelector('#example'),name=document.querySelector('#projectName');
- // The loaded program is the source of truth. The example dropdown may change before a request finishes.
- const project=()=>{
-  if(!name)return;
-  const input=document.querySelector('#program');
-  let program;
-  try{program=JSON.parse(input?.value||'null')}catch{
-   name.textContent='입력 오류 · 확인 필요';name.title='공간 프로그램 JSON을 확인하세요';return;
-  }
-  const boundary=program?.site?.boundary;
-  if(!Array.isArray(boundary)||boundary.length<3){
-   name.textContent='프로젝트 불러오는 중';name.title='공간 프로그램 불러오는 중';return;
-  }
-  const signedArea=boundary.reduce((sum,point,index)=>{
-   const next=boundary[(index+1)%boundary.length];
-   return sum+Number(point[0])*Number(next[1])-Number(next[0])*Number(point[1]);
-  },0);
-  const area=Math.abs(signedArea)/2;
-  const areaLabel=Number.isFinite(area)?Number(area.toFixed(2)).toLocaleString('ko-KR')+'㎡':'면적 확인 필요';
-  const projectId=String(program.project_id||'프로젝트 ID 미지정');
-  const meta=document.querySelector('#projectContext small');
-  if(meta)meta.textContent=areaLabel+' · 현장 미검증';
-  name.textContent=projectId;
-  name.title=projectId+' · '+areaLabel+' · 개념 설계 · 현장 미검증';
-  name.dataset.projectId=projectId;
-  name.dataset.siteArea=Number.isFinite(area)?String(Number(area.toFixed(2))):'';
- };
- window.syncProjectContext=project;
- document.querySelector('#program')?.addEventListener('input',project);
- /* side panels: the project cover opens full width; raw data stays collapsed until asked for,
-    and on wide screens the inspector opens once when work moves past the cover (unless toggled by the user). */
- const main=document.querySelector('.main');
- if(main){
-  const wide=innerWidth>1050;
-  main.classList.add('input-collapsed','inspector-collapsed');
-  let inspectorTouched=false;
-  document.querySelector('#toggleInspector')?.addEventListener('click',()=>{inspectorTouched=true});
-  new MutationObserver(()=>{
-   if(inspectorTouched||document.body.dataset.stage==='dashboard'||innerWidth<=1050)return;
-   inspectorTouched=true;main.classList.remove('inspector-collapsed');
-   document.querySelector('#toggleInspector')?.setAttribute('aria-expanded','true');
-  }).observe(document.body,{attributes:true,attributeFilter:['data-stage']});
-  document.querySelector('#toggleInput')?.setAttribute('aria-expanded',String(!main.classList.contains('input-collapsed')));
-  document.querySelector('#toggleInspector')?.setAttribute('aria-expanded',String(!main.classList.contains('inspector-collapsed')));
-  const compact=window.matchMedia('(max-width: 1050px)');
-  compact.addEventListener('change',event=>{
-   main.classList.toggle('input-collapsed',event.matches);
-   main.classList.toggle('inspector-collapsed',event.matches);
-   document.querySelector('#toggleInput')?.setAttribute('aria-expanded',String(!event.matches));
-   document.querySelector('#toggleInspector')?.setAttribute('aria-expanded',String(!event.matches));
-  });
- }
- const workflowNav=document.querySelector('#workflowNav');
- const workflowProgress=document.createElement('span');
- workflowProgress.id='workflowProgress';workflowProgress.className='workflow-progress';
- workflowProgress.setAttribute('role','status');workflowProgress.setAttribute('aria-live','polite');
- header.append(workflowProgress);
- const syncProgress=()=>{
-  const tabs=[...workflowNav.querySelectorAll('button[data-stage]')];
-  const active=tabs.findIndex(tab=>tab.dataset.stage===document.body.dataset.stage);
-  workflowProgress.textContent='단계 '+Math.max(1,active+1)+'/'+tabs.length;
- };
- new MutationObserver(syncProgress).observe(document.body,{attributes:true,attributeFilter:['data-stage']});
- if(example)example.addEventListener('change',project);
- syncProgress();project();paint();
-})();
+syncSourceRevision().then(updateActions);
+loadSample(true);
 </script></body></html>

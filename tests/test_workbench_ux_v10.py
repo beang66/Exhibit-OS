@@ -1,5 +1,6 @@
 """P0 route shortcuts and Notion-11 Workbench: backend edit/reject/undo contract."""
 from copy import deepcopy
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -88,6 +89,27 @@ def test_workbench_assets_and_navigation_sources_are_served_as_files():
     assert "showWorkbench" in js.text
     assert "refreshAssetOverlay" in js.text
     assert "submitAssetEdit" in js.text
+
+
+def test_workbench_exports_reject_old_snapshot_even_with_same_candidate_revision(monkeypatch):
+    client = TestClient(app.app)
+    monkeypatch.setattr(app, "_general_cache", None)
+    generated = client.post("/api/general/generate", json={"program": example("compact_72_brief"), "count": 1}).json()
+    cand = generated["candidates"][0]
+    cid, rev = cand["id"], generated["source_revision"]
+    raw = client.get(f"/api/general/candidates/{cid}/data.json")
+    comp = client.get("/api/general/compare").json()
+    binding = {"source_revision": rev, "source_sha256": comp["source_sha256"], "snapshot": sha256(raw.content).hexdigest()}
+    for name in ("proposal.html", "presentation.html", "plan.svg", "data.json"):
+        artifact = client.get(f"/general/output/{cid}/{name}", params=binding)
+        assert artifact.status_code == 200
+        assert artifact.headers["X-Exhibit-Snapshot"] == binding["snapshot"]
+        assert artifact.headers["X-Exhibit-Candidate-Revision"] == str(raw.json()["revision"])
+        assert artifact.headers["X-Exhibit-Source-Revision"] == str(rev)
+    changed = client.post(f"/api/general/candidates/{cid}/concepts/select", json={"source_revision": rev, "concept_id": cand["concepts"][0]["id"]})
+    assert changed.status_code == 200
+    assert client.get(f"/api/general/candidates/{cid}/data.json").json()["revision"] == raw.json()["revision"]
+    assert client.get(f"/general/output/{cid}/proposal.html", params=binding).status_code == 409
 
 
 def test_human_bx_review_does_not_follow_stale_candidate_revision():

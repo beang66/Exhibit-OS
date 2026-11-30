@@ -1,6 +1,8 @@
 /* VQ-01..03 regression: real Chrome CDP, read-only UI navigation and sample data. */
 import fs from 'node:fs';
-const root='http://127.0.0.1:9222';
+import path from 'node:path';
+const root=process.env.EXO_CDP_URL||'http://127.0.0.1:9222';
+const studio=process.env.EXO_STUDIO_URL||'http://127.0.0.1:8765/general';
 const targets=await(await fetch(root+'/json/list')).json();
 const page=targets.find(x=>x.url==='about:blank'&&x.webSocketDebuggerUrl)||
   await(await fetch(root+'/json/new?about:blank',{method:'PUT'})).json();
@@ -24,13 +26,15 @@ async function wait(expr,name,timeout=12000){
  throw Error('TIMEOUT '+name);
 }
 const assert=(ok,message)=>{if(!ok)throw Error(message)};
-const screenshots='workspace/qa-p1-';
+const dir=process.env.EXO_QA_OUTPUT||'workspace';
+fs.mkdirSync(dir,{recursive:true});
+const screenshots=path.join(dir,'qa-p1-');
 const results={viewports:[],navKeyboard:false,invalidJson:false,errors:0};
 try{
  await cmd('Page.enable');await cmd('Runtime.enable');
- for(const [width,height] of [[1440,900],[1280,800],[960,768],[390,844]]){
+ for(const [width,height] of [[1440,900],[1280,800],[1024,768],[960,768],[390,844]]){
   await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
-  await cmd('Page.navigate',{url:'http://127.0.0.1:8765/general'});
+  await cmd('Page.navigate',{url:studio});
   await wait("document.querySelector('#projectName')&&document.querySelector('#program')&&document.querySelector('#view-dashboard')&&!document.querySelector('#view-dashboard').hidden",'page load');
   await wait("document.querySelector('#program').value.includes('project_id')&&document.querySelector('#projectName').dataset.projectId",'project sync');
   const initial=await evaluate("({name:document.querySelector('#projectName').textContent,meta:document.querySelector('#projectContext small').textContent,id:JSON.parse(document.querySelector('#program').value).project_id,area:Number(document.querySelector('#projectName').dataset.siteArea),selected:document.querySelector('#example').value})");
@@ -39,7 +43,7 @@ try{
   if(width===1440||width===390){
    fs.writeFileSync(screenshots+'default-120-'+width+'.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
   }
-  await evaluate("document.querySelector('#example').value='compact_72_brief';document.querySelector('#loadExample').click();true");
+  await evaluate("document.querySelector('.project-utilities [data-example]').click();document.querySelector('#example').value='compact_72_brief';document.querySelector('#loadExample').click();true");
   await wait("document.querySelector('#projectName').dataset.projectId==='PJT-BRIEF-DEMO'&&document.querySelector('#projectName').dataset.siteArea==='72'",'72m2 loaded');
   const context=await evaluate("({name:document.querySelector('#projectName').textContent,meta:document.querySelector('#projectContext small').textContent,id:document.querySelector('#projectName').dataset.projectId,area:document.querySelector('#projectName').dataset.siteArea,program:JSON.parse(document.querySelector('#program').value).project_id})");
   assert(context.meta.includes('72㎡')&&context.name.includes(context.id),'Loaded header mismatch @'+width+': '+JSON.stringify(context));
@@ -55,20 +59,20 @@ try{
   }
   await evaluate("showWorkbench('deliver');true");
   await sleep(120);
-  const nav=await evaluate("(()=>{const bar=document.querySelector('#workflowNav');const tab=bar.querySelector('[data-stage=deliver]');const b=bar.getBoundingClientRect(),t=tab.getBoundingClientRect();const progress=document.querySelector('#workflowProgress');const p=progress.getBoundingClientRect();return {active:tab.getAttribute('aria-selected'),left:t.left,right:t.right,barLeft:b.left,barRight:b.right,progressLeft:p.left,progress:progress.textContent,scroll:bar.scrollLeft,scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth}})()");
+  const nav=await evaluate("(()=>{const bar=document.querySelector('#workflowNav');const tab=bar.querySelector('[data-stage=deliver]');const b=bar.getBoundingClientRect(),t=tab.getBoundingClientRect();const progress=document.querySelector('#workflowProgress');const p=progress.getBoundingClientRect();return {active:tab.getAttribute('aria-selected'),left:t.left,right:t.right,barLeft:b.left,barRight:b.right,progressLeft:p.left,progress:progress.textContent,scroll:bar.scrollLeft,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,innerWidth:innerWidth}})()");
   assert(nav.active==='true','Deliverable tab not selected @'+width);
-  assert(nav.left>=nav.barLeft-2&&nav.right<=nav.barRight-(width===390?40:0)+3,'Deliverable tab obscured @'+width+': '+JSON.stringify(nav));
-  assert(nav.scrollWidth===width,'Page overflow @'+width+': '+JSON.stringify(nav));
-  if(width===390)assert(nav.progress==='단계 6/6','Mobile progress incorrect '+JSON.stringify(nav));
+  assert(nav.left>=nav.barLeft-2&&nav.right<=nav.barRight+3,'Deliverable tab obscured @'+width+': '+JSON.stringify(nav));
+  assert(nav.scrollWidth===nav.clientWidth,'Page overflow @'+width+': '+JSON.stringify(nav));
+  if(width===390)assert(nav.progress==='현재 단계 2 컨셉','Progress should reflect project, not viewing tab '+JSON.stringify(nav));
   fs.writeFileSync(screenshots+'deliver-'+width+'.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
   const record={width,height,header:context.name+' / '+context.meta,lastTabVisible:true,navScroll:nav.scroll};
   if(width===390){
-    const dock=await evaluate("(()=>{const d=document.querySelector('.shell-tools').getBoundingClientRect();return {top:d.top,bottom:d.bottom,left:d.left,right:d.right,controls:[...document.querySelectorAll('#toggleInput,#toggleInspector')].map(el=>({text:el.textContent.trim(),size:parseFloat(getComputedStyle(el).fontSize),width:el.getBoundingClientRect().width}))}})()");
+    const dock=await evaluate("(()=>{const d=document.querySelector('#workflowNav').getBoundingClientRect();return {top:d.top,bottom:d.bottom,left:d.left,right:d.right,controls:[...document.querySelectorAll('#workflowNav [role=tab]')].map(el=>({text:el.lastElementChild.textContent.trim(),size:parseFloat(getComputedStyle(el).fontSize),width:el.getBoundingClientRect().width}))}})()");
     assert(dock.left>=0&&dock.right<=width,'Dock horizontal overflow '+JSON.stringify(dock));
-    assert(dock.controls.every(x=>x.size>=11&&x.width>=64&&/데이터|속성/.test(x.text)),'Dock control labels not visible '+JSON.stringify(dock));
+    assert(dock.controls.length===6&&dock.controls.every(x=>x.size>=12&&x.width>=44&&x.text),'Six readable dock controls not visible '+JSON.stringify(dock));
     await evaluate("showWorkbench('brief');document.querySelector('#saveBrief').scrollIntoView({block:'end',behavior:'instant'});true");
     await sleep(150);
-    const scroll=await evaluate("(()=>{const b=document.querySelector('#saveBrief').getBoundingClientRect(),dock=document.querySelector('.shell-tools').getBoundingClientRect();return {buttonBottom:b.bottom,buttonTop:b.top,dockTop:dock.top,scrollY,scrollHeight:document.documentElement.scrollHeight,viewport:innerHeight}})()");
+    const scroll=await evaluate("(()=>{const b=document.querySelector('#saveBrief').getBoundingClientRect(),dock=document.querySelector('#workflowNav').getBoundingClientRect();return {buttonBottom:b.bottom,buttonTop:b.top,dockTop:dock.top,scrollY,scrollHeight:document.documentElement.scrollHeight,viewport:innerHeight}})()");
     assert(scroll.buttonBottom<scroll.dockTop-2,'Brief save button obscured by dock '+JSON.stringify(scroll));
     fs.writeFileSync(screenshots+'brief-scrolled-390.png',Buffer.from((await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
     record.dock=dock;record.briefScroll=scroll;

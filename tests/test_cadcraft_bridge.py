@@ -87,7 +87,11 @@ def test_api_never_launches_without_direct_user_action(sample_model, tmp_path, m
 
 
 def test_ui_exposes_cadcraft_button():
-    r = TestClient(app.app).get("/general")
-    assert r.status_code == 200
-    assert "cadcraftOpen" in r.text
-    assert "openInCadcraft" in r.text
+    client = TestClient(app.app)
+    html = client.get("/general")
+    js = client.get("/general/workbench.js")
+    assert html.status_code == js.status_code == 200
+    assert "/general/workbench.js" in html.text
+    assert 'id="cadcraftOpen"' in js.text
+    assert "$('cadcraftOpen').onclick=openInCadcraft" in js.text
+    assert "X-Exhibit-OS-Action" in html.text

@@ -3,65 +3,10 @@
 (() => {
   'use strict';
   const NS='http://www.w3.org/2000/svg';
-  const root=document.querySelector('.main');
-  const nav=document.querySelector('#workflowNav');
-  const controls=document.createElement('div');
-  controls.className='shell-tools';
-  controls.innerHTML='<button id="quickGenerate" type="button" class="quick-generate" title="현재 브리프로 공간 배치안 생성"><span class="tool-glyph">＋</span> 배치안 생성</button>'+
-    '<button id="toggleInput" type="button" aria-expanded="false" aria-controls="inputPane" title="공간 원본 데이터 및 설정 표시"><span class="tool-glyph">☷</span> 데이터</button>'+
-    '<button id="toggleInspector" type="button" aria-expanded="true" aria-controls="inspectorPane" title="검증 및 객체 속성 표시"><span class="tool-glyph">◫</span> 속성</button>';
-  nav.append(controls);
-  // A single, compact workbench header: workflow tabs and actions share one row.
-  const header=document.querySelector('.top');
-  header.insertBefore(nav,header.querySelector('.workspace-state'));
-  document.querySelector('.sidebar.left').id='inputPane';
-  document.querySelector('.sidebar.right').id='inspectorPane';
-  root.classList.add('input-collapsed');
-  function updateToggles(){
-    document.querySelector('#toggleInput').setAttribute('aria-expanded',String(!root.classList.contains('input-collapsed')));
-    document.querySelector('#toggleInspector').setAttribute('aria-expanded',String(!root.classList.contains('inspector-collapsed')));
-  }
-  document.querySelector('#quickGenerate').onclick=()=>document.querySelector('#generate').click();
-  const legacyClick=document.querySelector('#generate').onclick;
-  document.querySelector('#generate').onclick=async()=>{
-    const quick=document.querySelector('#quickGenerate');quick.disabled=true;quick.innerHTML='<span class="tool-glyph">◌</span> 생성 중';
-    try{await legacyClick();if(plan?.valid_count)showWorkbench('spatial')}
-    finally{quick.disabled=false;quick.innerHTML='<span class="tool-glyph">＋</span> 배치안 생성'}
-  };
-  document.querySelector('#toggleInput').onclick=()=>{root.classList.toggle('input-collapsed');updateToggles()};
-  document.querySelector('#toggleInspector').onclick=()=>{root.classList.toggle('inspector-collapsed');updateToggles()};
-  updateToggles();
-
-  // Put the spatial drawing before the data summary, making geometry the workbench focus.
-  const spatial=document.querySelector('#view-spatial'),preview=document.querySelector('#preview'),metrics=spatial.querySelector('.metrics');
-  const toolbar=document.createElement('div');
-  toolbar.className='canvas-toolbar';
-  toolbar.innerHTML='<div><div class="toolbar-title">공간 배치도</div><div class="toolbar-detail">실제 입력 모델 · Ctrl/⌘+휠 확대 / 드래그 이동</div></div>'+
-    '<div class="canvas-actions"><span class="canvas-status">개념 설계</span><button id="toggleCompare" type="button" aria-pressed="false">3안 비교</button><button id="canvasZoomOut" aria-label="축소" type="button">−</button><button id="canvasZoomIn" aria-label="확대" type="button">+</button><button id="canvasFit" type="button">화면 맞춤</button></div>';
-  spatial.insertBefore(toolbar,preview);
-  document.querySelector('#toggleCompare').onclick=()=>{
-    const active=spatial.classList.toggle('compare-mode'),button=document.querySelector('#toggleCompare');
-    button.textContent=active?'도면으로 돌아가기':'3안 비교';button.setAttribute('aria-pressed',String(active));
-  };
-  preview.after(metrics);
-  // An architectural drawing title block, outside the regenerated SVG/preview content.
-  const sheet=document.createElement('div');
-  sheet.className='drawing-title-block';
-  sheet.setAttribute('aria-label','공간 배치도 도면 정보');
-  sheet.innerHTML='<div class="sheet-identity"><span class="sheet-kicker">EXHIBIT OS / SPATIAL SHEET</span><strong>공간 배치 검토도</strong><span class="sheet-note">도면 축척은 화면 맞춤 · 실측 및 시공 승인 아님</span></div>'+
-    '<div class="sheet-cell"><span>INPUT REVISION</span><b id="sheetRevision">—</b></div>'+
-    '<div class="sheet-cell"><span>ALTERNATIVE</span><b id="sheetVariant">—</b></div>'+
-    '<div class="sheet-cell sheet-status"><span>REVIEW STATUS</span><b>미승인 / DRAFT</b></div>';
-  metrics.before(sheet);
-  function updateSheet(){
-    document.querySelector('#sheetRevision').textContent=plan?.source_revision ? String(plan.source_revision) : '—';
-    document.querySelector('#sheetVariant').textContent=selected ? String(selected) : '—';
-  }
-  new MutationObserver(updateSheet).observe(preview,{childList:true,subtree:false});
-  updateSheet();
-  const stat=spatial.querySelector('#candidates');
-  if(stat){const heading=document.createElement('div');heading.className='canvas-toolbar';heading.innerHTML='<div class="toolbar-title">배치 대안</div><span class="toolbar-detail">선택한 대안의 도면과 지표를 비교합니다</span>';stat.before(heading)}
+  const preview=document.querySelector('#preview'),mobile=matchMedia('(max-width:760px)');
   let currentSvg=null, currentVB={x:0,y:0,w:1000,h:640}, fitBox={x:0,y:0,w:1000,h:640}, drag=null;
+  let resetFit;
+  mobile.addEventListener('change',()=>resetFit?.());
   const palette=[
     ['#d9e8e4','#306d65'],['#e4e5ef','#6979a1'],['#eee5d8','#9e7954'],
     ['#dce9ef','#527c8d'],['#e6e7d8','#78855d'],['#eadfe8','#8c708d']
@@ -133,7 +78,7 @@
     const path=points=>points.map(p=>fmt(X(p[0]))+','+fmt(Y(p[1]))).join(' ');
     const frame=document.createElement('div');frame.className='canvas-frame';
     frame.setAttribute('aria-label','입력 공간 기반 전시 배치도');
-    const svg=svgEl('svg',{class:'spatial-drawing',viewBox:'0 0 1000 640',role:'img','aria-label':'전시 조닝, 동선 및 전시품 위치를 표시한 인터랙티브 배치도'});
+    const svg=svgEl('svg',{class:'spatial-drawing',viewBox:'0 0 1000 640',role:'group','aria-label':'전시 구역, 동선과 전시품 위치를 표시한 배치도'});
     currentSvg=svg;
     const defs=svgEl('defs');
     const pattern=svgEl('pattern',{id:'workbench-grid',width:28,height:28,patternUnits:'userSpaceOnUse'});
@@ -141,8 +86,7 @@
     defs.append(pattern);svg.append(defs);
     svg.append(svgEl('rect',{x:0,y:0,width:WORLD_W,height:WORLD_H,fill:'#edf2f1'}));
     svg.append(svgEl('rect',{x:0,y:0,width:WORLD_W,height:WORLD_H,fill:'url(#workbench-grid)'}));
-    svg.append(svgEl('text',{x:46,y:49,fill:'#5f7576','font-size':13,'font-weight':700,'letter-spacing':1},'SPATIAL MODEL'));
-    svg.append(svgEl('text',{x:954,y:49,fill:'#718384','font-size':12,'text-anchor':'end'},'CONCEPT / REV '+model.revision));
+
     // Paint all zone polygons first: later polygons must never cover an earlier label.
     for(let i=0;i<model.zones.length;i++){
       const zone=model.zones[i],theme=palette[i%palette.length];
@@ -172,7 +116,7 @@
       pin.append(svgEl('circle',{cx:fmt(ax),cy:fmt(ay),r:14,fill:'#185f58',stroke:'#fff','stroke-width':2}));
       pin.append(svgEl('text',{x:fmt(ax),y:fmt(ay+4.3),fill:'#fff','font-size':11,
         'font-weight':750,'text-anchor':'middle','pointer-events':'none'},String(index+1)));
-      pin.addEventListener('click',()=>{selectWorkbenchAsset(asset.id);showWorkbench('spatial');showInspector('properties')});
+      pin.addEventListener('click',()=>selectWorkbenchAsset(asset.id,pin));
       pin.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pin.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
       svg.append(pin);
     }
@@ -186,9 +130,9 @@
       svg.append(svgEl('text',{x:fmt(X(portal.point[0])+12),y:fmt(Y(portal.point[1])-12),fill:'#9c613b','font-size':11},'OUT'));
     }
     // Draw labels above routes and all polygon fills. Hide extra lines in narrow triangular zones.
+    const segments=model.circulation.edges.map(edge=>[positions.get(edge.from),positions.get(edge.to)]).filter(pair=>pair[0]&&pair[1]);
     for(let i=0;i<model.zones.length;i++){
       const zone=model.zones[i],theme=palette[i%palette.length];
-      const segments=model.circulation.edges.map(edge=>[positions.get(edge.from),positions.get(edge.to)]).filter(pair=>pair[0]&&pair[1]);
       const {p:[px,py],clearance,routeClearance}=zoneLabelPoint(zone,model.assets,segments);
       const room=clearance*scale,routeRoom=routeClearance*scale;
       const label=svgEl('g',{class:'zone-label','aria-label':zone.id+' '+(zone.name||'')});
@@ -200,11 +144,8 @@
       if(room>47&&routeRoom>52)label.append(svgEl('text',{class:'zone-label-detail',x:fmt(X(px)),y:fmt(Y(py)+37),'text-anchor':'middle',fill:'#52686b','font-size':11},fmt(zone.intended_area_m2)+' m²'));
       svg.append(label);
     }
-    // Scale and north marker.
-    const unit=Math.max(1,Math.round((x1-x0)/6));
-    svg.append(svgEl('line',{x1:45,y1:WORLD_H-50,x2:fmt(45+unit*scale),y2:WORLD_H-50,stroke:'#45636a','stroke-width':3}));
-    svg.append(svgEl('text',{x:45,y:WORLD_H-59,fill:'#667d80','font-size':11},unit+' m'));
-    svg.append(svgEl('text',{x:944,y:WORLD_H-41,fill:'#53696c','font-size':11,'font-weight':800},'N ↑'));
+    svg.dataset.unitsPerMeter=scale;
+    svg.dataset.scaleMeters=Math.min(1,Math.max(x1-x0,y1-y0)/4);
     frame.append(svg);
     const foot=document.createElement('div');foot.className='canvas-overlay';
     foot.innerHTML='<span>'+model.zones.length+'개 존</span><span>'+model.assets.length+'개 전시품</span><span>미승인 배치안</span>';
@@ -214,16 +155,11 @@
     selector.replaceChildren(...model.assets.map(asset=>{
       const option=document.createElement('option');option.value=asset.id;option.textContent=asset.id+' · '+asset.zone_id;return option;
     }));
-    if(model.assets.length){
-      selectWorkbenchAsset(model.assets.some(a=>a.id===assetSelected)?assetSelected:model.assets[0].id);
-    }else document.querySelector('#assetStatus').textContent='선택 가능한 전시품이 없습니다.';
-    fitBox=window.matchMedia('(max-width:680px)').matches?
-      {x:X(x0)-48,y:Y(y1)-48,w:scale*(x1-x0)+96,h:scale*(y1-y0)+96}:
-      {x:0,y:0,w:WORLD_W,h:WORLD_H};
-    setVB(fitBox);
+    resetFit=()=>{fitBox=mobile.matches?{x:X(x0)-48,y:Y(y1)-48,w:scale*(x1-x0)+96,h:scale*(y1-y0)+96}:{x:0,y:0,w:WORLD_W,h:WORLD_H};setVB(fitBox)};
+    resetFit();
     svg.addEventListener('wheel',ev=>{if(!ev.ctrlKey&&!ev.metaKey)return;ev.preventDefault();zoom(ev.deltaY<0?1.12:1/1.12)},{passive:false});
     svg.addEventListener('pointerdown',ev=>{
-      if(ev.target.closest('.asset-pin'))return;
+      if(ev.pointerType==='touch'||ev.button!==0||ev.target.closest('.asset-pin'))return;
       drag={x:ev.clientX,y:ev.clientY,box:{...currentVB}};
       svg.setPointerCapture(ev.pointerId);
     });
@@ -238,15 +174,6 @@
   }
   // Preserve all original model/UX contracts, replacing only preview drawing.
   refreshAssetOverlay=render;
-  const originalUpdate=selectWorkbenchAsset;
-  selectWorkbenchAsset=function(id){
-    originalUpdate(id);
-    document.querySelectorAll('.spatial-drawing .asset-pin').forEach(pin=>{
-      pin.setAttribute('aria-pressed',String(pin.dataset.asset===id));
-      const circle=pin.querySelector('circle');
-      if(circle)circle.setAttribute('fill',pin.dataset.asset===id?'#e17e4f':'#185f58');
-    });
-  };
   // Thumbnails interpret the same validated candidate JSON as the large spatial canvas.
   function candidateThumbnail(model){
     const boundary=model.site.boundary;
@@ -275,9 +202,9 @@
   let thumbnailRequest=0;
   const originalRender=window.render;
   window.render=function(){
-    originalRender();
+    const rendered=originalRender();
     const currentPlan=plan,request=++thumbnailRequest;
-    if(!currentPlan)return;
+    if(!currentPlan)return rendered;
     for(const candidate of currentPlan.candidates){
       call('/api/general/candidates/'+encodeURIComponent(candidate.id)+'/data.json').then(model=>{
         if(plan!==currentPlan||request!==thumbnailRequest)return;
@@ -285,6 +212,7 @@
         if(image)image.src=candidateThumbnail(model);
       }).catch(()=>{}); // Keep existing preview if a read-only thumbnail request fails.
     }
+    return rendered;
   };
 })();
 
@@ -293,9 +221,6 @@
    prefers-reduced-motion disables the animations (see refinement.css). ---- */
 (function(){
   const $=id=>document.getElementById(id);
-  const skeleton=(lines,label)=>'<div class="skeleton" aria-busy="true"><span class="sr-only">'+label+'</span>'+
-    lines.map(w=>'<span class="skeleton-bar" aria-hidden="true" style="width:'+w+'%"></span>').join('')+'</div>';
-  window.exhibitSkeleton=skeleton;
 
   // Toast: one polite live region, auto-dismiss after 4 s, at most 3 visible.
   const region=document.createElement('div');
@@ -305,13 +230,15 @@
     const item=document.createElement('div');item.className='toast';
     item.innerHTML='<span class="toast-mark" aria-hidden="true"></span><span class="toast-text"></span><button type="button" class="toast-close" aria-label="알림 닫기">닫기</button>';
     item.querySelector('.toast-text').textContent=text;
-    const close=()=>{item.classList.add('is-leaving');setTimeout(()=>item.remove(),180)};
+    let timer;
+    const close=()=>{clearTimeout(timer);item.classList.add('is-leaving');setTimeout(()=>item.remove(),180)};
     item.querySelector('.toast-close').addEventListener('click',close);
     region.appendChild(item);
     while(region.children.length>3)region.firstElementChild.remove();
-    let timer=setTimeout(close,4000);
-    item.addEventListener('mouseenter',()=>clearTimeout(timer));
-    item.addEventListener('mouseleave',()=>{timer=setTimeout(close,2000)});
+    const resume=()=>{clearTimeout(timer);if(!item.matches(':hover,:focus-within'))timer=setTimeout(close,4000)};
+    resume();
+    item.addEventListener('mouseenter',()=>clearTimeout(timer));item.addEventListener('focusin',()=>clearTimeout(timer));
+    item.addEventListener('mouseleave',resume);item.addEventListener('focusout',()=>setTimeout(resume,0));
   }
   window.exhibitToast=toast;
 
@@ -323,31 +250,10 @@
   new MutationObserver(list=>{for(const m of list)if(m.target.getAttribute('aria-invalid')==='true')shake(m.target)})
     .observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-invalid']});
   window.exhibitRejectInput=el=>{if(!el)return;if(el.getAttribute('aria-invalid')==='true')shake(el);else el.setAttribute('aria-invalid','true')};
-  document.addEventListener('input',e=>{if(e.target.getAttribute?.('aria-invalid')==='true'&&e.target.id!=='editAssetX'&&e.target.id!=='editAssetY')e.target.removeAttribute('aria-invalid')});
-
-  // Saves report through message(); successful save wording becomes a toast, rejected input shakes its field.
-  const baseMessage=window.message;
-  if(typeof baseMessage==='function')window.message=function(text,bad){
-    baseMessage(text,bad);
-    if(!bad&&/(반영|기록|저장)했습니다/.test(text))toast(String(text).split('. ')[0].replace(/\.$/,'')+'.');
-    if(bad&&/JSON 구문 오류/.test(text))window.exhibitRejectInput($('program'));
-  };
-  const baseSaveBrief=window.saveWorkbenchBrief;
-  if(typeof baseSaveBrief==='function')window.saveWorkbenchBrief=function(){
-    let first=null;
-    for(const id of ['briefGoal','briefAudience']){const el=$(id);if(el&&!el.value.trim()){window.exhibitRejectInput(el);first=first||el}}
-    if(first)first.focus(); // focus the first rejected field (Web Interface Guidelines)
-    const result=baseSaveBrief.apply(this,arguments);
-    for(const id of ['briefGoal','briefAudience']){const el=$(id);if(el&&el.value.trim())el.removeAttribute('aria-invalid')}
-    return result;
-  };
-  if($('saveBrief'))$('saveBrief').onclick=window.saveWorkbenchBrief;
-
-  // Skeleton in the plan preview while a generation request is in flight.
-  const baseBusy=window.busy;
-  if(typeof baseBusy==='function')window.busy=function(on){
-    baseBusy(on);
-    const preview=$('preview');
-    if(on&&preview)preview.innerHTML='<div class="skeleton skeleton-plan" aria-busy="true"><span class="sr-only">공간 제약과 동선을 계산하는 중…</span><span class="skeleton-block" aria-hidden="true"></span></div>';
-  };
+  document.addEventListener('input',e=>{
+    if(e.target.getAttribute?.('aria-invalid')!=='true')return;
+    e.target.removeAttribute('aria-invalid');e.target.classList.remove('is-shaking');
+    const id=e.target.getAttribute('aria-describedby'),form=e.target.closest('form,details,dialog');
+    if(id&&form&&!form.querySelector('[aria-invalid=true]')&&$(id)?.matches('p'))$(id).hidden=true;
+  });
 })();

@@ -77,4 +77,6 @@ def test_selecting_candidate_concept_changes_html_not_source_project():
     assert revision["concept_options"][1]["source_revision"] == revision["revision"]
     assert revision["selected_concept_id"] == concept["id"]
     assert validate(revision)["valid"]
-    assert "conceptOptions" in client.get("/general").text
+    ui = client.get("/general/workbench.js")
+    assert ui.status_code == 200
+    assert 'id="conceptGallery"' in ui.text and 'data-workbench-concept' in ui.text
