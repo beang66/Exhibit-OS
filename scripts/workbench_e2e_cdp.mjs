@@ -165,13 +165,84 @@ async function spatialSnapshots(){
   console.log('SPATIAL_SNAPSHOTS '+JSON.stringify({a,b,oldExport:409,blocked:true,recovered:true,sameInputCandidateChangeOnFocus:true}));
  }finally{await cmd('Target.closeTarget',{targetId})}
 }
+async function conceptSnapshots(){
+ const state="({input:plan.source_sha256,sourceRevision:plan.source_revision,revision:assetModel.revision,snapshot:outputSnapshot,concept:assetModel.selected_concept_id})";
+ const original=await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))");
+ const flow='#conceptGallery [data-workbench-concept=CON-FLOW]',hero='#conceptGallery [data-workbench-concept=CON-HERO]';
+ const detail="!document.querySelector('#conceptDetail').hidden";
+ const stale="document.querySelector('#conceptStale')?.hidden===false";
+ const ready='!loading&&!candidateBusy&&assetModel';
+ const staleState=`(${stale})&&!document.querySelector('#conceptGallery .is-selected,#conceptGallery [data-workbench-concept],#refs [data-ref-review]')&&!(${detail})&&document.querySelector('#quickGenerate').textContent==='배치안 생성'&&document.querySelector('#recordBXReview').disabled`;
+ await sample('compact_72_brief');await go('spatial');
+ const selectFlow=async(generateButton)=>{
+  await click(generateButton);await wait(ready,'tab A generation');
+  await go('concept');await click(flow);
+  await wait(`${ready}&&assetModel.selected_concept_id==='CON-FLOW'&&(${detail})`,'tab A chooses CON-FLOW');
+ };
+ await selectFlow('#spatialGenerate');
+ await noToast();
+ assert(await evaljs("document.activeElement.matches('#conceptDetail [data-close-detail]')"),'Current concept detail must focus its close control');
+ await click('#conceptDetail [data-close-detail]');
+ assert(await evaljs(`!(${detail})&&document.activeElement.matches('${flow}')`),'Closing concept detail must restore focus to its card');
+ await key('Enter',13);
+ await wait(`(${detail})&&document.activeElement.matches('#conceptDetail [data-close-detail]')`,'reopen current concept detail with Enter');
+ await capture('concept-current-detail-1440');
+ await key('Escape',27);
+ assert(await evaljs(`!(${detail})&&document.activeElement.matches('${flow}')`),'Escape must restore focus to the selected concept card');
+ await capture('concept-detail-return-focus-1440');
+ const {targetId}=await cmd('Target.createTarget',{url:'about:blank',background:true});
+ try{
+  const {sessionId}=await cmd('Target.attachToTarget',{targetId,flatten:true});
+  await cmd('Runtime.enable',{},sessionId);await cmd('Page.navigate',{url:studio},sessionId);
+  const bEval=expr=>evaljs(expr,sessionId);
+  const bWait=(expr,label)=>wait(expr,label,18000,sessionId);
+  const bClick=selector=>bEval(`document.querySelector(${JSON.stringify(selector)}).click();true`);
+  await bWait("!sampleLoading&&document.querySelector('#program').value.includes('project_id')",'tab B initial program');
+  await bClick('.project-utilities [data-example]');
+  await bEval("document.querySelector('#example').value='compact_72_brief';true");await bClick('#loadExample');
+  await bWait("!sampleLoading&&!document.querySelector('#exampleDialog').open",'tab B same example');
+  const replaceWithHero=async()=>{
+   const a=await evaljs(state);
+   await bClick('#workflowNav [data-stage=spatial]');await bClick('#spatialGenerate');await bWait(ready,'tab B generation');
+   await bClick('#workflowNav [data-stage=concept]');await bClick(hero);
+   await bWait(`${ready}&&assetModel.selected_concept_id==='CON-HERO'`,'tab B chooses CON-HERO');
+   const b=await bEval(state);
+   assert(a.input===b.input&&a.sourceRevision===b.sourceRevision&&a.revision===b.revision&&a.concept==='CON-FLOW'&&b.concept==='CON-HERO'&&a.snapshot!==b.snapshot,'Same input and numeric revisions must have different concept snapshots: '+JSON.stringify({a,b}));
+   return {a,b};
+  };
+  const changed=await replaceWithHero();
+  // No focus/visibility transition: opening the selected card itself must validate.
+  await key('Enter',13);
+  await wait(`(${stale})||(${detail})`,'tab A resolves old concept detail');
+  const observed=await evaljs(`({stale:${stale},selection:document.querySelector('#conceptGallery .is-selected small')?.textContent,detail:(${detail}),next:document.querySelector('#quickGenerate').textContent})`);
+  assert(await evaljs(staleState),'Tab A must not open its older concept as current: '+JSON.stringify({changed,observed}));
+  assert(await evaljs("document.activeElement.id==='conceptStale'"),'Invalidating the focused concept card must move focus to the warning');
+  await capture('concept-cross-tab-stale-1440');
+  const recover='#conceptGallery [data-generate]';
+  await selectFlow(recover);
+  assert(await evaljs(`!(${stale})&&document.activeElement.matches('#conceptDetail [data-close-detail]')`),'Regeneration should restore normal concept detail and focus');
+  await go('brief');await replaceWithHero();await go('concept');
+  await wait(staleState,'entering Concept invalidates stale selection without a click',4000);
+  await selectFlow(recover);
+  // Leave the previously opened detail on tab A, change tab B, then return to A.
+  await cmd('Target.activateTarget',{targetId});await replaceWithHero();
+  await cmd('Target.activateTarget',{targetId:page.id});
+  await wait(staleState,'returning to the tab closes stale detail without a click',4000);
+  await go('spatial');assert(await evaljs("!document.querySelector('#spatialStale').hidden&&document.querySelector('#applyChoice').disabled"),'Concept invalidation must also block Spatial apply');
+  await go('deliver');assert(await evaljs("!document.querySelector('#deliverStale').hidden&&!document.querySelector('#exportLinks a')"),'Concept invalidation must also block current exports');
+  assert(original===await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))"),'Concept regression must not persist changes to the original project');
+  console.log('CONCEPT_SNAPSHOTS '+JSON.stringify({changed,openBlocked:true,entryBlocked:true,returnBlocked:true,recovered:true,focusRestored:true,originalUnchanged:true}));
+ }finally{await cmd('Target.closeTarget',{targetId})}
+}
 try{
  await cmd('Page.enable');await cmd('Runtime.enable');
  await cmd('Target.setAutoAttach',{autoAttach:true,waitForDebuggerOnStart:false,flatten:true});
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await cmd('Page.navigate',{url:studio});
  await wait("document.querySelector('#view-dashboard') && document.querySelector('#view-dashboard').hidden===false",'workbench loaded');
- if(process.env.EXO_QA_SPATIAL_ONLY){
+ if(process.env.EXO_QA_CONCEPT_ONLY){
+  await conceptSnapshots();assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
+ }else if(process.env.EXO_QA_SPATIAL_ONLY){
   await spatialSnapshots();assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
  }else{
  const originalProject=await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))");
@@ -407,6 +478,7 @@ try{
  assert(originalProject===afterProject,'Browser regression must not persist changes to the original project');
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await spatialSnapshots();
+ await conceptSnapshots();
  assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
  const failures=[
   ...Object.entries({compareFocus:review.compareFocus,compareNextTab:review.compareNextTab,

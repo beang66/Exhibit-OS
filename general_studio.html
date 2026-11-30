@@ -102,6 +102,7 @@ function invalidatePlans(reason){
  plan=null;selected=null;comparison=null;spatialModels=null;resetCandidate();
  $('candidates').replaceChildren();$('spatialComparison').replaceChildren();
  $('comparisonPanel').innerHTML='<h3>동일 입력 대안 비교</h3><p>배치안을 생성하면 거리·면적·검증 상태를 비교할 수 있습니다.</p>';
+ $('bxReviewHistory').textContent='아직 사람 평가 기록이 없습니다.';
  $('experienceReview').textContent='현재 분석할 배치안이 없습니다.';$('zoneList').replaceChildren();
  for(const id of ['area','zones','alternatives','errors'])$(id).textContent='—';
  if(!loading)showPlanEmpty();
@@ -228,10 +229,11 @@ async function readSpatialSnapshot(p,expected,details=false){
 async function failCandidate(err,snapshot){
  if(plan!==snapshot)return;
  if(err.status===409&&!/No candidate edit to undo/.test(err.message)){
-  const spatialFocus=workbenchStage==='spatial'&&views.spatial.contains(document.activeElement);
+  const warningId={spatial:'spatialStale',concept:'conceptStale'}[workbenchStage];
+  const restoreFocus=warningId&&views[workbenchStage].contains(document.activeElement);
   invalidatePlans('후보 또는 프로젝트 원본이 바뀌었습니다.');refreshWorkbench();
-  if(spatialFocus)$('spatialStale').focus({preventScroll:true});
-  if(!['spatial','deliver'].includes(workbenchStage))message('현재 후보를 사용할 수 없습니다. 공간에서 배치안을 다시 생성하세요.',true);
+  if(restoreFocus)$(warningId).focus({preventScroll:true});
+  if(!warningId&&workbenchStage!=='deliver')message('현재 후보를 사용할 수 없습니다. 공간에서 배치안을 다시 생성하세요.',true);
   await syncSourceRevision();updateActions();renderDeliverables();
  }else message(err.message,true);
 }
@@ -253,7 +255,12 @@ async function candidateAction(action,operation=()=>true,onError=failCandidate){
  }catch(e){if(plan===snapshot)await onError(e,snapshot)}finally{candidateBusy=false;updateActions()}
 }
 async function selectConcept(conceptId){
- if(coverCandidate()?.selected_concept_id===conceptId){openConceptDetail();return}
+ const hadFocus=$('conceptGallery').contains(document.activeElement);
+ if(coverCandidate()?.selected_concept_id===conceptId){
+  await candidateAction(()=>{if(workbenchStage==='concept')openConceptDetail()});
+  if(hadFocus&&workbenchStage==='concept'&&stalePlan&&document.activeElement===document.body)$('conceptStale').focus({preventScroll:true});
+  return;
+ }
  await candidateAction(async(o,c)=>{
   c.selected_concept_id=o.selected_concept_id;c.experience=o.experience;c.planning_review=o.planning_review;
   await render();if(workbenchStage==='concept')openConceptDetail();

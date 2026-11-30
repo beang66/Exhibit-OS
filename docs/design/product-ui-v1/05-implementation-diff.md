@@ -37,9 +37,15 @@ EXO-UX-02 `t_c57e13b5` · 설계 인수 `b35bafe` · 제품 `/general`. 아래�
 - **구현:** 동일한 입력 Revision·입력 SHA-256·대안별 모델 SHA-256을 확인한 스냅샷 묶음으로만 도면, 표제란, 비교 지표 및 썸네일을 렌더한다. 비교의 도면 중심 썸네일은 하단 배치 대안과 같은 렌더러를 사용한다. 탭에 돌아오거나 후보·비교·편집/반영을 조작할 때 불일치를 확인하면 이전 그림/표/속성을 숨기고 조작을 막으며 현재 입력에서 재생성하도록 안내한다.
 - **같은 경로 재검수:** 탭 A에서 `compact_72_brief`를 생성한 뒤 `대안 비교`. 탭 B에서 `lshape_216`을 열고 고급 설정 JSON의 `project_id`·`case_id`만 `PJT-BRIEF-DEMO`·`CASE-BRIEF-72`로 바꿔 생성. A로 돌아오면 [공간 stale 경고와 재생성 안내](after/spatial-cross-tab-stale-1440.png), 재생성하면 [A의 72㎡·3존 복구](after/spatial-cross-tab-recovered-1440.png). B에서 정상 비교·6존 도면을 확인했다. 같은 72㎡ 입력을 두 탭에서 사용하면서 B의 컨셉만 바꿔 후보 Revision 1을 유지한 경우에도, A로 돌아오면 스냅샷 불일치로 잠긴다.
 
+## Designer 3차 검수 지적 반영 · F-34/35/61
+
+- **이전 화면:** A의 `GEN-01`에 `CON-FLOW`, B의 같은 후보에 `CON-HERO`를 고르면 입력 SHA-256과 두 숫자 Revision은 같아도 후보 내용은 다르다. 이전 A는 `CON-FLOW · 선택됨`, 선택 상세, `BX 평가 기록`을 현재 결정처럼 표시했다.
+- **구현:** 컨셉 화면 진입 및 브라우저 탭 복귀와 선택된 카드의 상세 열기에서 기존 후보 SHA-256 검사를 쓴다. 불일치하면 이전 선택·상세·평가 진입/기록을 현재 근거로 보여 주지 않고, [Revision 불일치 경고와 배치안 다시 생성](after/concept-cross-tab-stale-1440.png)을 표시한다. 사라진 카드·상세에 있던 포커스는 경고로 이동한다. 입력 브리프와 사용자 제공 레퍼런스 읽기는 유지한다.
+- **같은 경로 재검수:** `/general` 두 탭에서 각각 같은 `compact_72_brief`로 생성. A `메시지 흐름 중심(CON-FLOW)`을 선택하고 상세 닫기 → B `대표 체험 중심(CON-HERO)` 선택 → A의 컨셉으로 다시 들어가거나 이미 열려 있는 A 탭으로 돌아온다. 별도로 탭 전환 이벤트 없이 A의 기존 카드에서 Enter만 눌러도 같은 경고가 나온다. 재생성하고 다시 선택하면 [정상 상세와 닫기 포커스](after/concept-current-detail-1440.png)가 복구되고, 닫기 또는 Esc는 [현재 선택 카드로 포커스](after/concept-detail-return-focus-1440.png)를 돌려준다. 원본 프로젝트를 변경하지 않았고 공간 반영·산출물 차단도 유지한다.
+
 ## 실화면 재검수에 넘길 증거
 
 - [대안 비교](after/spatial-compare-1440.png) · [거부된 좌표](after/spatial-rejected-1440.png) · [선택형 속성 1280](after/spatial-selected-1280.png) · [선택형 속성 390](after/spatial-selected-390.png) · [960 공간](after/spatial-960.png) · [L자형 216㎡](after/spatial-lshape-390.png) · [stale 산출물](after/deliverables-stale-390.png).
 - 브라우저로 찾아낸 390px 결함: 화면 진입 애니메이션의 `transform`이 `position: fixed` 속성 시트 기준을 뷰포트에서 본문으로 바꿔 저장 버튼이 화면 밖에 있었다. 진입을 불투명도만 변경하도록 수정하고 실제 좌표 클릭·저장 버튼 위치를 재검증한 뒤 캡처했다.
-- 재제출 `after/`는 기본 6화면 × 3폭(18장), 상태와 보강 폭(14장)으로 총 32장이다. 기본 화면은 토스트가 모두 닫힌 뒤에, 저장 성공은 알림이 표시된 순간에 따로 캡처했다.
-- Designer가 위 캡처와 `/general`을 8개 게이트로 **독립 렌더·육안 재검수**해야 한다. Development는 Chrome 렌더의 DOM과 상호작용을 확인했다. Aside 접근성 스냅샷은 성공했으나 스크린샷 요청은 시간 초과돼 PNG를 육안으로 대조하지 않았다. 실무 BX UT, 실기기, 종합 접근성 감사, CADCraft GUI, 실제 고객 CAD는 별도다.
+- 재제출 `after/`는 기본 6화면 × 3폭(18장), 상태와 보강 폭(17장)으로 총 35장이다. 기본 화면은 토스트가 모두 닫힌 뒤에, 저장 성공은 알림이 표시된 순간에 따로 캡처했다.
+- Designer가 위 캡처와 `/general`을 8개 게이트로 **독립 렌더·육안 재검수**해야 한다. Development는 Chrome 렌더의 DOM·상호작용과 Aside의 접근성 트리를 확인했다. 워커는 PNG 픽셀을 육안으로 대조하지 않았다. 실무 BX UT, 실기기, 종합 접근성 감사, CADCraft GUI, 실제 고객 CAD는 별도다.

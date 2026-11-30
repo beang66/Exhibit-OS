@@ -33,7 +33,7 @@ function setupWorkbench(){
   <footer class="group"><button id="saveBrief" type="submit" class="primary">브리프 변경사항 반영</button></footer>
   <p class="minor">입력에 반영하면 이전 후보는 무효화됩니다. 현장 승인 또는 외부 업로드는 하지 않습니다.</p>
   </form><aside class="brief-rail" aria-label="브리프 근거"><section class="workbench-panel brief-toc"><h2>문서 구성</h2><a href="#briefBrand">브랜드</a><a href="#briefGoal">경험 목표</a><a href="#briefAudience">관람객·타깃</a></section><div id="briefRefs"></div></aside></div>`;
- views.concept.innerHTML=`${sectionHead('컨셉','같은 배치에서 관람 경험과 이야기 순서를 비교합니다.')}<div id="conceptLayout" class="detail-layout"><div><div class="brief-strip" id="conceptBrief"></div><h2 class="subheading">컨셉 초안 <span class="badge badge--template">AI 생성 아님</span></h2><div id="conceptGallery" class="concept-gallery"></div><section id="refs" class="ref-board" tabindex="-1"></section></div><aside id="conceptDetail" class="workbench-panel selection-detail" aria-label="선택한 컨셉 상세" hidden></aside></div>`;
+ views.concept.innerHTML=`${sectionHead('컨셉','같은 배치에서 관람 경험과 이야기 순서를 비교합니다.')}<p id="conceptStale" class="stale-warning" role="status" tabindex="-1" hidden></p><div id="conceptLayout" class="detail-layout"><div><div class="brief-strip" id="conceptBrief"></div><h2 class="subheading">컨셉 초안 <span class="badge badge--template">AI 생성 아님</span></h2><div id="conceptGallery" class="concept-gallery"></div><section id="refs" class="ref-board" tabindex="-1"></section></div><aside id="conceptDetail" class="workbench-panel selection-detail" aria-label="선택한 컨셉 상세" hidden></aside></div>`;
  views.spatial.innerHTML=`<div class="spatial-heading">${sectionHead('공간','같은 입력에서 배치와 동선을 비교하고 전시품 좌표를 검증합니다.')}</div>
   <div class="canvas-toolbar"><div id="candidateSwitch" class="segments" aria-label="배치 대안"></div><div class="canvas-actions">
    <button id="toggleCompare" type="button" aria-pressed="false" aria-controls="spatialComparison">대안 비교</button><button id="spatialGenerate" type="button" data-generate>배치안 생성</button><button type="button" id="spatialSettings" data-settings="" aria-haspopup="dialog">고급 설정</button><button type="button" id="toolbarUndo">되돌리기</button><button class="primary" id="applyChoice" type="button">선택안 새 Revision으로 반영</button>
@@ -318,7 +318,7 @@ function updateActions(){
  for(const b of document.querySelectorAll('button[data-select],button[data-workbench-concept],button[data-generate]'))b.disabled=waiting||('workbenchConcept'in b.dataset&&!ready);
  for(const id of ['canvasZoomOut','canvasZoomIn','canvasFit'])$(id).disabled=!assetModel;
  $('assetLayer').hidden=!assetModel?.assets.length;
- $('spatialStale').hidden=loading||!stalePlan;
+ for(const id of ['spatialStale','conceptStale'])$(id).hidden=loading||!stalePlan;
  updateInspectorState();
 }
 function refreshProject(program,hasInput){
@@ -345,22 +345,25 @@ function refreshWorkbench(syncBrief=false){
  refreshProject(program,hasInput);
  if(syncBrief)for(const key of ['brand','goal','audience'])$('brief'+key[0].toUpperCase()+key.slice(1)).value=program.brief?.[key]||'';
  if(stalePlan)$('spatialStale').textContent=stalePlan.detail+' 이전 후보 '+stalePlan.candidate+'는 다시 생성해야 합니다.';
+ $('conceptStale').textContent=stalePlan?stalePlan.detail+' 이전 컨셉 선택과 상세를 사용할 수 없습니다.':'';
  renderEvidence(program,cand);renderCritique(cand);renderDeliverables();updateActions();
 }
 function renderEvidence(p,c){
  const refs=p.references,site=p.site,brief=p.brief||{},opts=c?.concepts||[];
+ const canGenerate=brief.goal&&brief.audience;
  $('briefRefs').innerHTML=`<section class="workbench-panel"><div class="detail-head"><h2>레퍼런스 <small>${refs.length}건</small></h2><button type="button" data-settings="json">JSON에서 편집</button></div>${refs.map(ref=>`<p class="ref-row"><code>${esc(ref.id||'ID 미정')}</code><b>${esc(ref.title||'제목 미정')}</b><span class="tag">사용자 제공 · 미검증</span></p>`).join('')||'<p>제공된 레퍼런스가 없습니다.</p>'}</section><section class="workbench-panel"><h2>현장 조건</h2><p>${esc(coverSiteStatus[site.status]||'현장 미검증')} · ${p.zones.length}개 존 · ${p.assets.length}개 전시품</p><p>${esc(site.evidence||'현장 근거가 입력되지 않았습니다.')}</p><button type="button" data-settings="dxf">공간 고급 설정 열기</button></section>`;
  $('conceptBrief').innerHTML=`<span class="minor">브리프 요약 · ${esc(brief.brand||'브랜드 미정')}</span><b>${esc(brief.goal||'경험 목표 미입력')}</b><span class="minor">관람객 · ${esc(brief.audience||'미정')}</span>`;
  $('conceptGallery').innerHTML=opts.map(opt=>{
   const active=opt.id===c.selected_concept_id;
   return `<article class="concept-tile ${active?'is-selected':''}"><small class="mono">${esc(opt.id)}${active?' · 선택됨':''}</small><h3>${esc(opt.title)}</h3><p>${esc(opt.spatial_thesis)}</p><p class="minor">대표 존 <b>${esc(opt.hero_zone_id)}</b> · 근거 ${esc(opt.reference_ids.join(', ')||'미등록')}</p><ol class="story-sequence" aria-label="방문 순서">${opt.sequence.map(z=>`<li${z===opt.hero_zone_id?' class="hero-zone"':''}>${esc(z)}</li>`).join('')}</ol><button type="button" data-workbench-concept="${esc(opt.id)}"${active?' aria-controls="conceptDetail"':''}>${active?'선택한 컨셉 · 상세 보기':'이 컨셉 선택'}</button></article>`;
- }).join('')||`<div class="workbench-panel task-empty"><p>${brief.goal&&brief.audience?'배치안을 생성하면 컨셉 초안을 비교할 수 있습니다.':'경험 목표와 관람객이 있어야 규칙 기반 초안이 만들어집니다.'}</p><button type="button" class="primary" ${brief.goal&&brief.audience?'data-generate':'data-go="brief"'}>${brief.goal&&brief.audience?'배치안 생성':'브리프 작성하기'}</button></div>`;
+ }).join('')||`<div class="workbench-panel task-empty"><p>${canGenerate?(stalePlan?'현재 입력으로 배치안을 다시 생성한 뒤 컨셉을 선택하세요.':'배치안을 생성하면 컨셉 초안을 비교할 수 있습니다.'):'경험 목표와 관람객이 있어야 규칙 기반 초안이 만들어집니다.'}</p><button type="button" class="primary" ${canGenerate?'data-generate':'data-go="brief"'}>${canGenerate?(stalePlan?'배치안 다시 생성':'배치안 생성'):'브리프 작성하기'}</button></div>`;
  $('refs').innerHTML=`<h2 class="subheading">레퍼런스 보드 <small>${refs.length}건 · 독립 검증 전</small></h2><div class="ref-grid">${refs.map(r=>`<article class="workbench-panel ref-note"><code>${esc(r.id||'ID 미정')}${r.zone_id?' · '+esc(r.zone_id):''}</code><h3>${esc(r.title||'제목 미정')}</h3><p>${esc(r.observation||'관찰 내용 미기재')}</p><p class="minor">출처: ${esc(r.source||'미기재')}</p><span class="tag">사용자 제공 · 미검증</span> ${c&&r.id?`<button type="button" data-ref-review="${esc(r.id)}">출처 검토 기록</button>`:''}</article>`).join('')||'<p>제공된 레퍼런스가 없습니다.</p>'}</div>`;
  renderConceptDetail();
 }
 function renderConceptDetail(){
  const c=coverCandidate(),opt=c?.concepts?.find(x=>x.id===c.selected_concept_id),detail=$('conceptDetail');
  detail.hidden=!(opt&&conceptOpen);$('conceptLayout').classList.toggle('has-detail',!detail.hidden);
+ if(detail.hidden)detail.replaceChildren();
  if(!detail.hidden)detail.innerHTML=`<div class="detail-head"><h2>선택한 컨셉</h2>${closeDetail(detail.id)}</div><span class="tag">규칙 템플릿 · AI 생성 아님</span><h3>${esc(opt.title)}</h3><p>${esc(opt.spatial_thesis)}</p><h3>영향 가설</h3><p>${esc(opt.impact_hypothesis)}</p><h3>제작 시 확인</h3><p>${esc(opt.production_caveat)}</p><p>근거 ${esc(opt.reference_ids.join(', ')||'미등록')}</p><button type="button" data-go="critique" data-focus="planningReview">검토 항목 보기</button>`;
 }
 function openConceptDetail(){conceptOpen=true;renderConceptDetail();$('conceptDetail').querySelector('button')?.focus({preventScroll:true})}
@@ -439,7 +442,7 @@ function exportUrl(c,key){
 }
 async function checkVisibleCandidates(){
  const snapshot=plan,expected=snapshot?.snapshots;
- if(!expected||candidateBusy||!['spatial','critique','deliver'].includes(workbenchStage))return;
+ if(!expected||candidateBusy||!['concept','spatial','critique','deliver'].includes(workbenchStage))return;
  try{await readSpatialSnapshot(snapshot,expected)}catch(e){
   if(!candidateBusy&&plan===snapshot&&plan.snapshots===expected&&e.status===409)await failCandidate(e,snapshot);
  }
