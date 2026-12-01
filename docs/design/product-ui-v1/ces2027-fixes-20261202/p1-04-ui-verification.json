@@ -1,0 +1,12 @@
+{
+  "flow_passed": true,
+  "no_javascript_errors": true,
+  "failed_input_preserved": true,
+  "failed_candidate_absent": true,
+  "correct_entity_link": true,
+  "recovery_focus": true,
+  "retry_valid": true,
+  "original_dimensions_restored": true,
+  "no_horizontal_overflow": true,
+  "single_failure_heading": true
+}

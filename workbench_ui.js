@@ -44,6 +44,7 @@ function setupWorkbench(){
   <div class="canvas-toolbar"><div id="candidateSwitch" class="segments" aria-label="배치 대안"></div><div class="canvas-actions">
    <details id="spatialMore" class="spatial-more" open><summary>도구</summary><div class="spatial-secondary"><button id="toggleCompare" type="button" aria-pressed="false" aria-controls="spatialComparison">대안 비교</button><button id="spatialGenerate" type="button" data-generate>배치안 생성</button><button type="button" id="spatialSettings" data-settings="" aria-haspopup="dialog">고급 설정</button><button type="button" id="toolbarUndo">되돌리기</button></div></details><button class="primary" id="applyChoice" type="button" title="선택안을 프로젝트의 새 Revision으로 반영">프로젝트에 반영</button>
   </div></div>${staleNotice('spatialStale')}
+  <section id="generationRecovery" class="generation-recovery" role="alert" tabindex="-1" hidden></section>
   <div id="spatialLayout" class="detail-layout"><div class="canvas-column"><div class="drawing-tools"><span>배치 검토도 · 미승인</span><div class="segments" title="Ctrl/⌘+휠 확대 · 드래그 또는 이동 버튼으로 보기 위치 조정"><button id="canvasZoomOut" aria-label="축소" type="button">−</button><button id="canvasZoomIn" aria-label="확대" type="button">＋</button><button id="canvasFit" type="button">화면 맞춤</button><details id="canvasPan" class="canvas-pan"><summary>이동</summary><div class="canvas-pan-buttons" role="group" aria-label="도면 보기 위치 이동"><button type="button" data-canvas-pan="0,-1" aria-label="도면의 위쪽 보기">↑</button><button type="button" data-canvas-pan="-1,0" aria-label="도면의 왼쪽 보기">←</button><button type="button" data-canvas-pan="1,0" aria-label="도면의 오른쪽 보기">→</button><button type="button" data-canvas-pan="0,1" aria-label="도면의 아래쪽 보기">↓</button></div></details></div></div><div id="drawingSlot"></div><section id="spatialComparison" aria-label="공간 대안 비교"></section></div>
   <aside id="inspectorPane" class="selection-detail" aria-labelledby="assetHeading" hidden><div class="workbench-panel" id="assetEditor"><div class="detail-head"><h2 id="assetHeading">객체 속성</h2>${closeDetail('inspectorPane')}</div><p id="assetState" class="asset-state"></p><label for="editAssetId">전시품</label><select class="input" id="editAssetId"></select><div class="group"><div class="workbench-field"><label for="editAssetX">X (m)</label><input class="input" id="editAssetX" type="number" step="0.01" aria-describedby="assetError"></div><div class="workbench-field"><label for="editAssetY">Y (m)</label><input class="input" id="editAssetY" type="number" step="0.01" aria-describedby="assetError"></div></div><p id="assetError" class="asset-error" role="alert" hidden></p><p id="assetStatus" class="minor" role="status"></p><footer class="group asset-actions"><button id="moveAsset" type="button" class="primary">수정안 기하 검증·반영</button><button id="undoAsset" type="button">이전 수정 되돌리기</button></footer></div></aside></div>
   <div id="spatialHud"></div><details class="workbench-panel" id="assetLayer"><summary>전시품 레이어</summary><div id="assetRows" class="segments"></div></details>
@@ -118,11 +119,12 @@ function showSubpane(button){
  for(const item of group.querySelectorAll('[data-pane]')){const on=item===button;item.setAttribute('aria-pressed',String(on));item.setAttribute('aria-controls',item.dataset.pane);$(item.dataset.pane).hidden=!on}
 }
 function workbenchClick(event){
- const b=event.target.closest('[data-overview-go],[data-cover-action],[data-go],[data-settings],[data-example],[data-close-dialog],[data-close-detail],[data-generate],[data-pane],[data-select],[data-asset-row],[data-workbench-concept],[data-finding],[data-ref-review],[data-format]');
+ const b=event.target.closest('[data-overview-go],[data-cover-action],[data-go],[data-settings],[data-generation-input],[data-example],[data-close-dialog],[data-close-detail],[data-generate],[data-pane],[data-select],[data-asset-row],[data-workbench-concept],[data-finding],[data-ref-review],[data-format]');
  if(!b)return;const d=b.dataset;
  if('closeDialog'in d){b.closest('dialog').close();return}
  if('example'in d){const popup=$('exampleDialog');popup.returnFocus=b;popup.showModal();$('example').focus();return}
  if('settings'in d){openSettings(d.settings,b);return}
+ if('generationInput'in d){focusGenerationInput(d.generationInput,d.entity||'',b);return}
  if('closeDetail'in d){closeSelection(d.closeDetail);return}
  if('generate'in d){if(b.id!=='briefGenerate'||canGenerateFromBrief())generate();return}
  if(d.pane){showSubpane(b);return}
@@ -304,6 +306,57 @@ async function undoCandidateEdit(){
 }
 
 function programForDisplay(){try{return parseInput()}catch{return null}}
+const generationGuidance={
+ PORTAL_BLOCKED:['출입점에 동선을 연결하지 못했습니다.','출입점 위치·인근 전시품·동선 폭을 함께 확인하세요.','site'],
+ PATH_DISCONNECTED:['입구와 출구 사이의 동선이 끊겨 있습니다.','벽·장애물·전시품과 동선 폭을 확인하세요.','site'],
+ ASSET_NOT_FIT:['전시품을 배정된 존 안에 배치하지 못했습니다.','전시품 치수·서비스 여유·존 배분을 확인하세요.','assets'],
+ SERVICE_CLEARANCE:['전시품의 서비스 여유 공간이 존 밖으로 나갑니다.','전시품 치수와 필요한 여유 공간, 존 배분을 확인하세요.','assets'],
+ ASSET_SERVICE_CLEARANCE:['전시품 사이의 서비스 여유 공간이 겹칩니다.','각 전시품의 치수·여유 공간과 존 배분을 확인하세요.','assets'],
+ OBSTACLE_SERVICE_CLEARANCE:['서비스 여유 공간이 고정 장애물과 겹칩니다.','장애물 위치와 해당 전시품의 공간 조건을 확인하세요.','assets'],
+ ZONE_INACCESSIBLE:['방문할 존까지 동선을 연결하지 못했습니다.','존 배분과 전시품·장애물·동선 폭을 확인하세요.','zones'],
+ ZONE_NET_AREA:['존의 최소 가용 면적을 확보하지 못했습니다.','목표 배분·최소 가용 면적과 장애물 면적을 확인하세요.','zones'],
+ INSUFFICIENT_AREA:['현장 면적보다 존의 최소 요구 면적이 큽니다.','현장 외곽과 존별 최소 가용 면적을 확인하세요.','zones'],
+ ZONE_ADJACENCY:['요청한 존 인접 조건을 충족하지 못했습니다.','서로 인접해야 하는 존과 필요한 공유 경계 길이를 확인하세요.','zones'],
+ ASSET_DIMENSIONS:['전시품의 치수가 빠져 있거나 올바르지 않습니다.','폭·깊이·높이를 확인해 미터 단위로 입력하세요.','assets'],
+ ROUTING_GRID_LIMIT:['현재 해상도로 계산할 수 있는 범위를 넘었습니다.','고급 설정의 동선 탐색 해상도를 확인하세요.','resolution'],
+ NO_ROUTE_GRID:['설정한 폭의 동선을 놓을 공간이 없습니다.','현장 외곽·장애물·전시품과 동선 폭을 확인하세요.','site']
+};
+function renderGenerationFailure(error,{partial=false}={}){
+ const detail=typeof error.detail==='object'&&error.detail?error.detail:{code:'REQUEST_FAILED',message:error.message};
+ const groups=new Map(),rejected=detail.details?.rejected||[detail];
+ for(const attempt of rejected){
+  const issues=attempt.details?.issues||attempt.issues||[attempt];
+  for(const issue of issues){
+   const code=issue.code||attempt.code||'REQUEST_FAILED';
+   const entity=issue.entity||issue.details?.entity||(code.startsWith('ZONE_')?issue.details?.zone_id:'')||((issue.message||'').match(/^([A-Za-z0-9_-]+):/)||[])[1]||'';
+   const key=code+'|'+entity+'|'+(issue.details?.adjacent_to||''),entry=groups.get(key)||{code,entity,details:issue.details||{},messages:new Set(),variants:new Set()};
+   if(issue.message)entry.messages.add(issue.message);
+   if(Number.isInteger(attempt.variant))entry.variants.add(attempt.variant+1);
+   groups.set(key,entry);
+  }
+ }
+ const program=displayProgram(),entities=[...program.zones,...program.assets,...program.site.entrances,...program.site.exits];
+ const rows=[...groups.values()].map(item=>{
+  const info=generationGuidance[item.code]||['입력 조건으로 배치안을 생성하지 못했습니다.','아래 세부 원인과 입력 조건을 확인해 주세요.','program'];
+  const found=entities.find(x=>x.id===item.entity),label=found?.name?found.name+' · '+item.entity:item.entity;
+  const shared=item.code==='ZONE_ADJACENCY'&&Number.isFinite(item.details.actual_shared_m)&&Number.isFinite(item.details.required_m)?` · ${item.entity} ↔ ${item.details.adjacent_to}: 공유 경계 ${item.details.actual_shared_m.toFixed(2)}m / 요구 ${item.details.required_m.toFixed(2)}m`:'';
+  return `<li><div><h3>${esc(label?label+' — '+info[0]:info[0])}</h3><p>${esc(info[1]+shared)}</p><small>${esc(item.code)}${item.variants.size?' · 탐색 안 '+[...item.variants].join(', '):''}</small></div><button type="button" data-generation-input="${esc(info[2])}" data-entity="${esc(item.entity)}">관련 입력 확인</button></li>`;
+ }).join('');
+ const serviceFailure=!partial&&error.status!==422;
+ const panel=$('generationRecovery'),diagnostics=`<ul>${rows}</ul><details><summary>계산기의 상세 진단</summary><pre tabindex="0">${esc(JSON.stringify(detail,null,2))}</pre></details>`;
+ panel.dataset.partial=String(partial);panel.setAttribute('role',partial?'note':'alert');
+ views.spatial.classList.toggle('has-generation-failure',!partial);
+ panel.innerHTML=partial?`<details><summary>일부 탐색 안이 제외된 이유 · ${groups.size}개 항목</summary><p>현재 후보는 기하 검사를 통과했습니다. 제외된 탐색 안의 원인을 확인할 수 있습니다.</p>${diagnostics}</details>`:serviceFailure?`<h2>배치 계산 요청을 완료하지 못했습니다</h2><p>입력은 유지했습니다. 연결 상태와 상세 응답을 확인한 뒤 다시 시도하세요.</p><button type="button" data-generate>다시 시도</button><details><summary>상세 응답</summary><pre tabindex="0">${esc(JSON.stringify(detail,null,2))}</pre></details>`:`<h2>배치안을 만들지 못했습니다</h2><p>입력한 조건은 유지했습니다. 아래 항목을 수정한 뒤 다시 생성할 수 있습니다.</p>${diagnostics}`;
+ panel.hidden=false;if(!partial){panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'})}
+}
+function focusGenerationInput(kind,entity,trigger){
+ if(typeof openProgramEditor==='function'&&['site','zones','assets','program'].includes(kind)){openProgramEditor(kind==='program'?'zones':kind,entity,trigger);return}
+ openSettings(kind==='resolution'?'':'json',trigger);
+ if(kind==='resolution'){$('resolution').focus();return}
+ const field=$('program'),key=entity?JSON.stringify(entity):JSON.stringify(kind==='site'?'site':kind==='assets'?'assets':'zones');
+ const index=field.value.indexOf(key);field.focus();if(index>=0)field.setSelectionRange(index,index+key.length);
+ $('settingsFeedback').innerHTML='<p class="note">'+esc(entity?entity+'의 입력 조건을 선택했습니다.':'관련 입력 조건을 확인하세요.')+'</p>';
+}
 function displayList(value){return Array.isArray(value)?value.filter(v=>v&&typeof v==='object'):[]}
 function displayProgram(){
  const raw=programForDisplay()||{},site=raw.site||{};

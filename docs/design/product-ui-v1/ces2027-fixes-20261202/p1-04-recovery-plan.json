@@ -1,0 +1,109 @@
+{
+  "name": "p1-04-recovery",
+  "actions": [
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && Boolean(plan)"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "click",
+      "selector": "#spatialSettings"
+    },
+    {
+      "type": "click",
+      "selector": "#programSourceDetails summary"
+    },
+    {
+      "type": "fill",
+      "selector": "#program",
+      "file": "p1-04-impossible-program.json"
+    },
+    {
+      "type": "select",
+      "selector": "#optionCount",
+      "value": "1"
+    },
+    {
+      "type": "click",
+      "selector": "#generate"
+    },
+    {
+      "type": "wait",
+      "expression": "!loading && !document.querySelector(\"#generationRecovery\").hidden && document.querySelector(\"#generationRecovery\").textContent.includes(\"AI-EXPLAINER\")",
+      "timeout": 120000
+    },
+    {
+      "type": "read",
+      "expression": "({inputPreserved:JSON.parse(document.querySelector(\"#program\").value).assets.find(a=>a.id===\"AI-EXPLAINER\").dimensions_m,failure:document.querySelector(\"#generationRecovery\").textContent,links:[...document.querySelectorAll(\"[data-generation-input]\")].map(b=>({kind:b.dataset.generationInput,entity:b.dataset.entity})),hasCandidate:Boolean(plan),sourceRev})"
+    },
+    {
+      "type": "capture",
+      "name": "p1-04-actionable-failure-desktop"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "capture",
+      "name": "p1-04-actionable-failure-mobile"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "click",
+      "selector": "[data-generation-input=\"assets\"][data-entity=\"AI-EXPLAINER\"]"
+    },
+    {
+      "type": "read",
+      "expression": "({dialog:document.querySelector(\"#inputPane\").open,focused:document.activeElement.id,selection:document.querySelector(\"#program\").value.slice(document.querySelector(\"#program\").selectionStart,document.querySelector(\"#program\").selectionEnd)})"
+    },
+    {
+      "type": "fill",
+      "selector": "#program",
+      "file": "p0-02-visitor-program.json"
+    },
+    {
+      "type": "viewport",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "type": "click",
+      "selector": "#generate"
+    },
+    {
+      "type": "wait",
+      "expression": "!loading && Boolean(plan?.candidates.length)",
+      "timeout": 180000
+    },
+    {
+      "type": "read",
+      "expression": "({validCount:plan.valid_count,requestedCount:plan.requested_count,candidates:plan.candidates.map(c=>({id:c.id,errors:c.errors,metric:c.metrics.geometry_errors})),sourceRev,assetDimensions:assetModel.assets.find(a=>a.id===\"AI-EXPLAINER\").dimensions_m,input:JSON.parse(document.querySelector(\"#program\").value).assets.find(a=>a.id===\"AI-EXPLAINER\").dimensions_m})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "capture",
+      "name": "p1-04-success-after-correction"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

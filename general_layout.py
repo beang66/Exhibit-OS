@@ -19,7 +19,8 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
-from engine import asset_shape, render_svg, validate
+from engine import (asset_shape, render_svg, validate, service_envelope,
+                    covered_with_tolerance, overlaps_above_tolerance)
 from experience_review import evaluate_itinerary
 from ai_engine import basic_brief, normalize_brief, offline_general_concepts
 from planning_evidence import normalize_references, planning_review
@@ -227,21 +228,24 @@ def _place_assets(site,obstacles,zones_dict,asset_spec,seed:int,variant:int,site
         candidates=[(rp.x,rp.y)] + [(x,y) for x in xs for y in ys]
         best=None
         for x,y in candidates:
+            # Evaluate the coordinates that the candidate actually stores.
+            x,y=round(x,8),round(y,8)
             for rot in [0,90]:
                 shape=translate(rotate(box(-w/2,-d/2,w/2,d/2),rot,origin=(0,0)),xoff=x,yoff=y)
-                if not region.covers(shape.buffer(clearance)):
+                envelope=service_envelope(shape,clearance)
+                if not covered_with_tolerance(region,envelope):
                     continue
-                if any(ob.intersects(shape.buffer(clearance)) for ob in obstacles):continue
-                if any(sh.intersects(shape.buffer(clearance+.05)) for sh in used):continue
+                if any(overlaps_above_tolerance(ob,envelope) for ob in obstacles):continue
+                if any(overlaps_above_tolerance(sh,envelope) for sh in used):continue
                 compact_dist=math.hypot(x-region.centroid.x,y-region.centroid.y)
                 # Alternate placements between variants; deterministic results with stable IDs.
                 score=compact_dist + (0 if rot==(variant%2)*90 else .035)+ rng.random()*.018
-                if best is None or score<best[0]:best=(score,x,y,rot,shape)
+                if best is None or score<best[0]:best=(score,x,y,rot,envelope)
         if best is None:
             raise FeasibilityError('ASSET_NOT_FIT',f'{a["id"]} cannot fit within zone {a["zone_id"]} with clearance',
-              {'zone_id':a['zone_id'],'dimensions_m':[w,d,h],'clearance_m':clearance})
-        _,x,y,rot,shape=best
-        used.append(shape.buffer(clearance))
+              {'entity':a['id'],'zone_id':a['zone_id'],'dimensions_m':[w,d,h],'clearance_m':clearance})
+        _,x,y,rot,envelope=best
+        used.append(envelope)
         result.append({'id':a['id'],'name':a.get('name',a['id']),'zone_id':a['zone_id'],
            'type':a.get('type','concept_exhibit'),'position':[round(x,8),round(y,8),float(a.get('z_m',0))],
            'rotation_deg':rot,'dimensions_m':[w,d,h],'service_clearance_m':clearance,
@@ -286,7 +290,8 @@ def _routing(site,obstacles,zones,assets,siteinfo,width,resolution,visitor_seque
             if any(path.intersection(o).area>1e-5 for o in obstacles):continue
             if any(path.intersection(asset_shape(a)).area>1e-5 for a in assets):continue
             return k
-        raise FeasibilityError('PORTAL_BLOCKED',f'{marker.get("id","PORTAL")}: no safe concept route connection from entry/exit marker')
+        raise FeasibilityError('PORTAL_BLOCKED',f'{marker.get("id","PORTAL")}: no safe concept route connection from entry/exit marker',
+                               {'entity':marker.get('id','PORTAL')})
     start=portal(siteinfo['entrances'][0]);end=portal(siteinfo['exits'][0])
     # Global reachable component and shortest path from entrance to exit.
     pred={start:None};queue=deque([start])

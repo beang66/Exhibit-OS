@@ -103,6 +103,8 @@ async function loadSample(initial=false){
 }
 function invalidatePlans(reason){
  inputVersion++;
+ if($('generationRecovery')){$('generationRecovery').hidden=true;$('generationRecovery').replaceChildren()}
+ if(views.spatial)views.spatial.classList.remove('has-generation-failure');
  if(plan)stalePlan={revision:plan.source_revision,candidate:selected,detail:reason||'입력 조건이 바뀌었습니다.'};
  exhibitClearToasts('candidate');
  plan=null;selected=null;comparison=null;spatialModels=null;resetCandidate();
@@ -143,7 +145,7 @@ async function generate(){
   plan=next;sourceRev=next.source_revision;selected=next.candidates[0].id;stalePlan=null;
   comparison=bundle.comparison;spatialModels=bundle.models;
   $('alternatives').textContent=`${next.valid_count}/${next.requested_count}`;
-  if(next.valid_count<next.requested_count)message(`요청 ${next.requested_count}안 중 ${next.valid_count}안이 기하 검사를 통과했습니다. ${rejectionSummary(next.rejected)}`);
+  if(next.valid_count<next.requested_count){message(`요청 ${next.requested_count}안 중 ${next.valid_count}안이 기하 검사를 통과했습니다.`);renderGenerationFailure({detail:{code:'PARTIAL_LAYOUTS',details:{rejected:next.rejected}}},{partial:true})}
   render();
  }catch(e){
   if(version!==inputVersion)return;
@@ -152,7 +154,7 @@ async function generate(){
   if(e.status===409&&next){
    stalePlan={revision:next.source_revision,candidate:next.candidates[0].id,detail:'후보 또는 공간 입력이 바뀌었습니다.'};
    showPlanEmpty();refreshWorkbench();
-  }else{showPlanEmpty(true);message('입력 조건을 조정한 뒤 다시 생성하세요. '+e.message,true)}
+  }else{showPlanEmpty(true);if(e.status===409)message('프로젝트 또는 후보가 다른 창에서 변경되었습니다. 현재 입력을 보존한 뒤 프로젝트 화면에서 저장본을 다시 열어 주세요.',true);else renderGenerationFailure(e)}
  }finally{busy(false);if(version!==inputVersion&&!plan)showPlanEmpty();updateActions()}
 }
 function rejectionSummary(rejected){return (rejected||[]).map(x=>[x.id||x.label||x.variant,x.message||x.reason||x.code].filter(Boolean).join(' · ')).filter(Boolean).join(' / ')}

@@ -42,6 +42,21 @@ def asset_shape(asset):
     return translate(shape, xoff=x, yoff=y)
 
 
+def service_envelope(footprint, clearance_m):
+    """Required service footprint, including the square corners of a rotated asset."""
+    return footprint.buffer(clearance_m, cap_style=3, join_style=2)
+
+
+def covered_with_tolerance(container, footprint):
+    """Containment uses the existing EPS metre tolerance, including boundary contact."""
+    return container.buffer(EPS).covers(footprint)
+
+
+def overlaps_above_tolerance(first, second):
+    """Contact alone is allowed; intersection greater than EPS square metres is not."""
+    return first.intersection(second).area > EPS
+
+
 def validate(model: dict) -> dict:
     issues = []
     def emit(code, level, entity, message):
@@ -115,19 +130,19 @@ def validate(model: dict) -> dict:
             emit("ASSET_ZONE_REF", "error", aid, f"Unknown zone {asset['zone_id']}")
             continue
         obj = asset_shape(asset)
-        if not zone_shapes[asset["zone_id"]].buffer(EPS).covers(obj):
+        if not covered_with_tolerance(zone_shapes[asset["zone_id"]], obj):
             emit("ASSET_OUT_OF_ZONE", "error", aid, "Asset footprint leaves associated zone")
-        clearance = obj.buffer(asset["service_clearance_m"], cap_style=3, join_style=2)
-        if not zone_shapes[asset["zone_id"]].buffer(EPS).covers(clearance):
+        clearance = service_envelope(obj, asset["service_clearance_m"])
+        if not covered_with_tolerance(zone_shapes[asset["zone_id"]], clearance):
             emit("SERVICE_CLEARANCE", "error", aid, "Required service-clearance buffer leaves assigned zone; cannot accept this footprint")
         if site_height is not None and asset["position"][2]+asset["dimensions_m"][2] > site_height+EPS:
             emit("ASSET_HEIGHT", "error", aid, "Asset exceeds assumed site height")
     for idx, a in enumerate(model["assets"]):
         for b in model["assets"][idx+1:]:
-            if asset_shape(a).intersection(asset_shape(b)).area > EPS:
+            if overlaps_above_tolerance(asset_shape(a), asset_shape(b)):
                 emit("ASSET_COLLISION", "error", f"{a['id']}+{b['id']}", "Asset footprints intersect")
-            elif (asset_shape(a).buffer(a["service_clearance_m"], cap_style=3, join_style=2)
-                  .intersection(asset_shape(b).buffer(b["service_clearance_m"], cap_style=3, join_style=2)).area > EPS):
+            elif overlaps_above_tolerance(service_envelope(asset_shape(a), a["service_clearance_m"]),
+                                          service_envelope(asset_shape(b), b["service_clearance_m"])):
                 emit("ASSET_SERVICE_CLEARANCE", "error", f"{a['id']}+{b['id']}", "Required service-clearance footprints overlap")
 
     # Site obstacles overlay zone polygons; they are NOT additional assignable floor area.
@@ -143,9 +158,9 @@ def validate(model: dict) -> dict:
         obstacle_shapes.append((obst["id"],shp))
         for asset in model["assets"]:
             shape=asset_shape(asset)
-            if shp.intersection(shape).area > EPS:
+            if overlaps_above_tolerance(shp, shape):
                 emit("OBSTACLE_ASSET_COLLISION", "error", f"{obst['id']}+{asset['id']}", "Fixed obstacle intersects display footprint")
-            elif shp.intersection(shape.buffer(asset["service_clearance_m"], cap_style=3, join_style=2)).area > EPS:
+            elif overlaps_above_tolerance(shp, service_envelope(shape, asset["service_clearance_m"])):
                 emit("OBSTACLE_SERVICE_CLEARANCE", "error", f"{obst['id']}+{asset['id']}", "Fixed obstacle intersects required service clearance")
 
     nodes = model["circulation"]["nodes"]
