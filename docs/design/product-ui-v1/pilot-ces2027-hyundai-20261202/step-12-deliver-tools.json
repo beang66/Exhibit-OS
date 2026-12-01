@@ -1,0 +1,422 @@
+{
+  "at": "2026-12-01T17:18:24.063Z",
+  "tabId": "9DD73334D9CCCCD02640770F675E5193",
+  "scenario": "step-12-deliver-tools",
+  "steps": [
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=deliver]",
+      "elapsedMs": 63
+    },
+    {
+      "type": "click",
+      "selector": "details:has([data-drawing-set-run]) > summary",
+      "elapsedMs": 12
+    },
+    {
+      "type": "capture",
+      "name": "22-hyundai-drawing-tools-1440",
+      "elapsedMs": 305,
+      "value": "22-hyundai-drawing-tools-1440.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 3,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n산출물\n미승인·개념용 · Rev 1\n현재 단계 4 검토\nBX 평가 기록\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n산출물\n\n선택한 후보의 문서와 모델을 같은 Revision으로 확인합니다.\n\nHTML 기획서\n전시 기획서\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\nRev 1 · 미승인\nGEN-01 · Rev 1\nHTML 발표자료\n발표자료\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\nRev 1 · 미승인\nGEN-01 · Rev 1\nSVG 배치도\nGEN-01 · Rev 1\n공간 모델 JSON\nGEN-01 · Rev 1\n검토용 DXF\nGEN-01 · Rev 1\nHTML 기획서\n미승인·개념용\n\nGEN-01 · 입력 Revision 1 · 후보 Revision 1\n\n프로젝트 원본\nRev 1\n후보 내부\nRev 1\n승인\n전문 승인 전\nHTML 기획서 열기 ↗\nHTML 발표자료 열기 ↗\nSVG 배치도 열기 ↗\n공간 모델 JSON 받기\n\n읽기 전용 · 전체 보기와 인쇄는 HTML을 새 탭에서 열어 이용하세요.\n\n기본설계 도면·3D 모델\n기본설계 시트\n\n평면·입면·단면을 한 시트에서 확인합니다.\n\nCandidate GEN-01 / revision 1 / draft\n\n절단선 A–A′\n\n평면의 로컬 좌표(미터)로 시작점 A와 끝점 A′를 입력하세요. 절단선은 현장 내부를 통과해야 합니다.\n\nA · X (m)\nA · Y (m)\nA′ · X (m)\nA′ · Y (m)\n기본설계 HTML 열기\n기본설계 SVG 열기\nRevision 산출물 세트 · 평면·입면·단면·BLEND\n\n위 절단선으로 같은 Revision에서 평면도·입면도·단면도 SVG와 편집 가능한 Blender(.blend) 모델을 한 번에 만듭니다. 생성한 파일은 모두 같은 Spatial JSON(SHA-256 표기)에서 파생됩니다. Blender가 없으면 BLEND만 빼고 도면 3종(SVG)을 만들 수 있습니다. 기본 생성에는 재질·조명·카메라·렌더가 들어가지 않으며, 아래 렌더 옵션을 켠 경우에만 추가로 만듭니다.\n\nBlender 사용 가능 · C:/Users/JB/AppData/Local/Programs/Blender Foundation/blender-5.2.5-windows-x64/blender.exe\n\n재질·조명·카메라 렌더 포함\n(시점 4종 PNG + 스타일 적용 BLEND)\n렌더 품질\n초안 (Workbench · 1280×720)\n표준 (EEVEE · 1920×1080 · 16샘플)\n\n아이소·탑·정면·입구 시점을 같은 Revision에서 렌더합니다. 높이를 모르는 객체는 평면 그대로이며 개념 시각화입니다(제안서·시공 승인 아님). 이 옵션은 BLEND가 있을 때만 적용됩니다.\n\n도면 3종 + BLEND 생성\n도면 3종만 생성 (BLEND 제외)\n\nCADCraft에서 검토용 DXF 열기\n프로젝트 원본 · 후보와 별도 · 전문 승인 아님\n현재 원본 HTML 기획서 ↗\n현재 원본 HTML 발표자료 ↗\n\n기획서·발표자료는 HTML, 기술 자료는 SVG·JSON입니다. PowerPoint는 제공하지 않습니다.",
+        "headings": [
+          "산출물",
+          "HTML 기획서",
+          "기본설계 시트"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "BX 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "HTML 기획서\n전시 기획서\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 ",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "proposal.html"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "HTML 발표자료\n발표자료\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "presentation.html"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "SVG 배치도\nGEN-01 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "plan.svg"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "공간 모델 JSON\nGEN-01 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "data.json"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "검토용 DXF\nGEN-01 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "dxf"
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "HTML 기획서 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-01/proposal.html?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "HTML 발표자료 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-01/presentation.html?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "SVG 배치도 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-01/plan.svg?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "공간 모델 JSON 받기",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-01/data.json?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+            "data": {}
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "기본설계 도면·3D 모델",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-ax",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-ay",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-bx",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-by",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "기본설계 HTML 열기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "기본설계 SVG 열기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawingRenderToggle",
+            "text": "",
+            "value": "on",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "renderToggle": ""
+            }
+          },
+          {
+            "tag": "SELECT",
+            "id": "drawingRenderPreset",
+            "text": "초안 (Workbench · 1280×720)\n표준 (EEVEE · 1920×1080 · 16샘플)",
+            "value": "draft",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "renderPreset": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면 3종 + BLEND 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "drawingSetRun": "full",
+              "blenderMissing": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면 3종만 생성 (BLEND 제외)",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "drawingSetRun": "svg"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "cadcraftOpen",
+            "text": "CADCraft에서 검토용 DXF 열기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "현재 원본 HTML 기획서 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/api/proposal.html",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "현재 원본 HTML 발표자료 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/api/presentation.html",
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "drawing": "<details class=\"deliver-drawing\" open=\"\"><summary>기본설계 도면·3D 모델</summary><div id=\"drawingSheetHost\"><form id=\"drawingSheetForm\" class=\"workbench-panel\" method=\"get\" action=\"/api/general/candidates/GEN-01/drawing-sheet.html\" target=\"_blank\" rel=\"noopener\"><h3>기본설계 시트</h3><p>평면·입면·단면을 한 시트에서 확인합니다.</p><input type=\"hidden\" name=\"version\" value=\"739b04003ec6c2049a6fe6712f6068179b88a6d13537f1fe4c8523d94a02bce1\"><p role=\"status\" data-drawing-status=\"\">Candidate GEN-01 / revision 1 / draft</p><fieldset aria-describedby=\"drawingCutHelp\"><legend>절단선 A–A′</legend><p id=\"drawingCutHelp\">평면의 로컬 좌표(미터)로 시작점 A와 끝점 A′를 입력하세요. 절단선은 현장 내부를 통과해야 합니다.</p><div class=\"drawing-cut-fields\"><div class=\"workbench-field\"><label for=\"drawing-ax\">A · X (m)</label><input class=\"input\" type=\"number\" step=\"any\" min=\"-10000000\" max=\"10000000\" id=\"drawing-ax\" name=\"ax\" autocomplete=\"off\" required=\"\"></div><div class=\"workbench-field\"><label for=\"drawing-ay\">A · Y (m)</label><input class=\"input\" type=\"number\" step=\"any\" min=\"-10000000\" max=\"10000000\" id=\"drawing-ay\" name=\"ay\" autocomplete=\"off\" required=\"\"></div><div class=\"workbench-field\"><label for=\"drawing-bx\">A′ · X (m)</label><input class=\"input\" type=\"number\" step=\"any\" min=\"-10000000\" max=\"10000000\" id=\"drawing-bx\" name=\"bx\" autocomplete=\"off\" required=\"\"></div><div class=\"workbench-field\"><label for=\"drawing-by\">A′ · Y (m)</label><input class=\"input\" type=\"number\" step=\"any\" min=\"-10000000\" max=\"10000000\" id=\"drawing-by\" name=\"by\" autocomplete=\"off\" required=\"\"></div></div><div class=\"actions\"><button type=\"submit\" class=\"primary\">기본설계 HTML 열기</button><button type=\"submit\" formaction=\"/api/general/candidates/GEN-01/drawing-sheet.svg\">기본설계 SVG 열기</button></div><div class=\"drawing-set\" role=\"group\" aria-labelledby=\"drawingSetTitle\"><h4 id=\"drawingSetTitle\">Revision 산출물 세트 · 평면·입면·단면·BLEND</h4><p>위 절단선으로 같은 Revision에서 평면도·입면도·단면도 SVG와 편집 가능한 Blender(.blend) 모델을 한 번에 만듭니다. 생성한 파일은 모두 같은 Spatial JSON(SHA-256 표기)에서 파생됩니다. Blender가 없으면 BLEND만 빼고 도면 3종(SVG)을 만들 수 있습니다. 기본 생성에는 재질·조명·카메라·렌더가 들어가지 않으며, 아래 렌더 옵션을 켠 경우에만 추가로 만듭니다.</p><p class=\"minor drawing-set-note\" id=\"drawingBlenderNote\" role=\"status\" data-blender-status=\"\">Blender 사용 가능 · C:/Users/JB/AppData/Local/Programs/Blender Foundation/blender-5.2.5-windows-x64/blender.exe</p><div class=\"drawing-set-render\" data-render-options=\"\"><label class=\"drawing-set-check\" for=\"drawingRenderToggle\"><input type=\"checkbox\" id=\"drawingRenderToggle\" data-render-toggle=\"\" aria-describedby=\"drawingRenderHint\"> 재질·조명·카메라 렌더 포함 <span class=\"minor\">(시점 4종 PNG + 스타일 적용 BLEND)</span></label><div class=\"workbench-field\"><label for=\"drawingRenderPreset\">렌더 품질</label><select class=\"input\" id=\"drawingRenderPreset\" data-render-preset=\"\"><option value=\"draft\" selected=\"\">초안 (Workbench · 1280×720)</option><option value=\"standard\">표준 (EEVEE · 1920×1080 · 16샘플)</option></select></div><p class=\"minor\" id=\"drawingRenderHint\" data-render-hint=\"\">아이소·탑·정면·입구 시점을 같은 Revision에서 렌더합니다. 높이를 모르는 객체는 평면 그대로이며 개념 시각화입니다(제안서·시공 승인 아님). 이 옵션은 BLEND가 있을 때만 적용됩니다.</p></div><div class=\"actions\"><button type=\"button\" class=\"primary\" data-drawing-set-run=\"full\" aria-describedby=\"drawingBlenderNote\" data-blender-missing=\"\" aria-disabled=\"false\">도면 3종 + BLEND 생성</button><button type=\"button\" data-drawing-set-run=\"svg\">도면 3종만 생성 (BLEND 제외)</button></div><p role=\"status\" aria-live=\"polite\" data-drawing-set-status=\"\"></p><p role=\"alert\" class=\"drawing-set-error\" data-drawing-set-error=\"\" hidden=\"\"></p><div class=\"drawing-set-result\" data-drawing-set-result=\"\" hidden=\"\"></div></div></fieldset></form></div><button type=\"button\" id=\"cadcraftOpen\">CADCraft에서 검토용 DXF 열기</button></details>",
+        "iframes": [
+          {
+            "id": "",
+            "src": "http://127.0.0.1:8766/general/output/GEN-01/proposal.html?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc&preview=1",
+            "title": "HTML 기획서 미리보기"
+          }
+        ]
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "network": [
+    {
+      "requestId": "50120.67",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&details=false",
+      "status": 200,
+      "timestamp": 309781.03074,
+      "elapsedMs": 9
+    }
+  ]
+}

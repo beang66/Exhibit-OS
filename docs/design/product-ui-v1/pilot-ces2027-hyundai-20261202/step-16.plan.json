@@ -1,0 +1,17 @@
+{
+  "name": "step-16-reopen-project",
+  "newTab": true,
+  "actions": [
+    {
+      "type": "capture",
+      "name": "27-hyundai-reopen-project-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{const p=JSON.parse(document.querySelector(\"#program\").value);return {project_id:p.project_id,case_id:p.case_id,brief:p.brief,zones:p.zones?.map(z=>({id:z.id,name:z.name})),assets:p.assets?.length,hasSaveControls:Array.from(document.querySelectorAll(\"button,a\")).map(e=>e.innerText).filter(t=>/저장|열기|불러오기/.test(t))}})()"
+    }
+  ]
+}

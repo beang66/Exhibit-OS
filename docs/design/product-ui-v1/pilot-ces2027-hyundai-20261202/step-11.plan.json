@@ -1,0 +1,57 @@
+{
+  "name": "step-11-move-and-undo",
+  "actions": [
+    {
+      "type": "fill",
+      "selector": "#editAssetX",
+      "text": "15.00"
+    },
+    {
+      "type": "click",
+      "selector": "#moveAsset"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"#undoAsset\")?.disabled===false",
+      "timeout": 20000
+    },
+    {
+      "type": "capture",
+      "name": "19-hyundai-asset-moved-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "click",
+      "selector": "#undoAsset"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"#undoAsset\")?.disabled===true&&document.querySelector(\"#editAssetX\")?.value===\"14.50\"",
+      "timeout": 20000
+    },
+    {
+      "type": "capture",
+      "name": "20-hyundai-asset-restored-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=critique]"
+    },
+    {
+      "type": "click",
+      "selector": "[data-pane=\"critiquePeople\"]"
+    },
+    {
+      "type": "capture",
+      "name": "21-hyundai-review-form-1440"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

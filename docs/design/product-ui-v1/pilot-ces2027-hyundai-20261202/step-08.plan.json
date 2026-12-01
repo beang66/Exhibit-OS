@@ -1,0 +1,32 @@
+{
+  "name": "step-08-spatial-edit-inspect",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=spatial]"
+    },
+    {
+      "type": "click",
+      "selector": "#toggleCompare"
+    },
+    {
+      "type": "click",
+      "selector": "#assetLayer > summary"
+    },
+    {
+      "type": "click",
+      "selector": "[data-asset-row=\"MOBILITY-MOCKUP\"]"
+    },
+    {
+      "type": "capture",
+      "name": "18-hyundai-selected-asset-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "read",
+      "expression": "Array.from(document.querySelectorAll(\"input,select,textarea\")).filter(e=>e.getBoundingClientRect().width>0).map(e=>({id:e.id,value:e.value,type:e.type}))"
+    }
+  ]
+}

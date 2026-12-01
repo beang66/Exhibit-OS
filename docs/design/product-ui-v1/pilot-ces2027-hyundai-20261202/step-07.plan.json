@@ -1,0 +1,59 @@
+{
+  "name": "step-07-concept-select",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-FLOW\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector('[data-workbench-concept=\"CON-FLOW\"]')?.getAttribute(\"aria-pressed\")===\"true\"",
+      "timeout": 60000
+    },
+    {
+      "type": "capture",
+      "name": "14-hyundai-concept-selected-1440"
+    },
+    {
+      "type": "read",
+      "expression": "({detail:document.querySelector(\"#conceptDetail\")?.innerText,selected:Array.from(document.querySelectorAll(\"[data-workbench-concept]\")).map(e=>({id:e.dataset.workbenchConcept,pressed:e.getAttribute(\"aria-pressed\"),text:e.innerText}))})"
+    },
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=spatial]"
+    },
+    {
+      "type": "click",
+      "selector": "#toggleCompare"
+    },
+    {
+      "type": "capture",
+      "name": "15-hyundai-comparison-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=critique]"
+    },
+    {
+      "type": "capture",
+      "name": "16-hyundai-critique-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=deliver]"
+    },
+    {
+      "type": "capture",
+      "name": "17-hyundai-deliver-1440"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

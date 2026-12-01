@@ -1,0 +1,134 @@
+[
+  {
+    "filename": "hyundai-ces2027-proposal.html",
+    "url": "file:///C:/myproject/Exhibit-OS-Spatial-Studio/docs/design/product-ui-v1/pilot-ces2027-hyundai-20261202/hyundai-ces2027-proposal.html",
+    "tabId": "1A9717FE51FACEBDEDF2418086A0550C",
+    "capture": "28-hyundai-export-proposal-1440.png",
+    "title": "메시지 흐름 중심 · Exhibit OS",
+    "text": "EXHIBIT OS / CONCEPT REPORT\n브리프조닝전시품검토\n인쇄 / PDF\nCONCEPT PROPOSAL · HYUNDAI-CES2027-CONCEPT-01 · REVISION 1\n메시지 흐름 중심\n\n입력한 관람 흐름에 따라 설명과 경험을 순서대로 제시하는 초안\n\nNOT FOR CONSTRUCTION · HUMAN APPROVAL REQUIRED\n01 — BRIEF & METRICS\n프로젝트 목적과 검증 범위\n브랜드 / 의뢰인\n\n현대자동차 CES 2027 · 제안·미승인\n\n목표\n\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n\n관람객\n\n모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.\n\n예산·일정\n\n미정 — 전시품·미디어·구조·설치·운영 견적 미실시 / CES 공식 행사: 2027-01-06~2027-01-09, Las Vegas 현지. 현대자동차 참가·부스 계획, 설치·철수·콘텐츠 제작 일정은 미확인.\n\n배치 자동 생성은 기하 개념을 검토하는 도구입니다. 도면 실측, 규정 적용, 피난·접근성, 구조·전기 및 로봇 안전의 적합 판정을 제공하지 않습니다.\n\nSITE AREA\n1,200.0㎡\n도면·자료 상태: assumed_not_surveyed\nZONES\n7\n제안 배치, 미승인\nGEOMETRY\n0 오류\n추가 검토 4건 · 구현된 규칙에 한함\n02 — SPATIAL WORLD MODEL\n공간 구성과 관람 동선\nEXHIBIT OS / HYUNDAI-CES2027-CONCEPT-01 / Spatial Model v0.8.2\nCONCEPT ONLY · REV 1 · assumed_not_surveyed\nZ1\n140.0 m²\nZ2\n300.0 m²\nZ3\n219.99999998 m²\nZ4\n180.0 m²\nZ5\n99.99999998 m²\nZ6\n160.00000003 m²\nZ7\n100.0 m²\nOPS-STORE\nMOBILITY-MOCKUP\nROBOT-MEDIA\nENERGY-MODEL\nMEETING-A\nMEETING-B\nAI-EXPLAINER\nWELCOME\nSDV-CONSOLE\nEVIDENCE-WALL\nZONE PROGRAM\nZ1 · 질문의 광장\n140.0㎡\nZ2 · 나의 이동\n300.0㎡\nZ3 · 보이지 않는 지능\n219.99999998㎡\nZ4 · 에너지의 순환\n180.0㎡\nZ5 · 근거와 다음 단계\n99.99999998㎡\nZ6 · 파트너 라운지\n160.00000003㎡\nZ7 · 운영·지원\n100.0㎡\nGeometry errors: 0 · open reviews: 4\nNOT FOR CONSTRUCTION · dimensions/access, building codes and equipment safety UNVERIFIED\n\n존의 외곽·장비·제안 동선은 같은 구조화된 Revision 1 데이터에서 생성됩니다. 방향·인접·시야는 현장 적용 전 검증이 필요합니다.\n\nZONE\tEXPERIENCE & KEY MESSAGE\tAREA\tCODE\nZ1 — 질문의 광장\t어떤 움직임이 당신의 하루를 바꾸나요? 관람객의 문제와 관심사를 선택한다.\t140.0㎡\tZN-EXP\nZ2 — 나의 이동\t소프트웨어와 AI가 이동 경험을 어떻게 바꾸는지 차량 모형·상호작용 화면으로 체험한다.\t300.0㎡\tZN-EXP\nZ3 — 보이지 않는 지능\t체험의 뒤에 있는 인식·판단·작동 원리를 영상과 모형으로 해설한다. 실물 로봇 확보 전.\t220.0㎡\tZN-EXP\nZ4 — 에너지의 순환\t이동의 에너지 가치사슬을 모형과 디지털 콘텐츠로 연결한다. 실제 수소 사용 없음.\t180.0㎡\tZN-EXP\nZ5 — 근거와 다음 단계\t현재 공개된 사실·계획·제안·미검증을 구분하고 후속 질문을 남긴다.\t100.0㎡\tZN-EXP\nZ6 — 파트너 라운지\t관심 분야를 실제 협업 대화와 다음 미팅으로 연결한다. 자동 수집·전송 없음.\t160.0㎡\tZN-EXP\nZ7 — 운영·지원\t운영 인력·물품·설비를 위한 비공개 지원 공간의 면적 가정. 관람 순서에서 제외.\t100.0㎡\tZN-EXP\n관람 시퀀스 · 이동거리 계산\n\n요청 순서: Z1 → Z2 → Z3 → Z4 → Z5 → Z6 → Z7\n\n예상 이동거리 160.05m · 반복 이동 구간 74.0m (46.2%)\n\n존 접근 지점 간 최단 경로를 기준으로 계산한 개념 지표입니다. 실제 방문 순서·시야·체류·혼잡·피난·접근성은 검증되지 않았습니다.\n\n03 — EVIDENCE & STORY\n레퍼런스·스토리라인 근거\n\n선택한 스토리라인: Z1 → Z2 → Z3 → Z4 → Z5 → Z6 → Z7 · 중심 존: Z4\n\n다음 레퍼런스는 사용자가 입력한 자료입니다. 출처·권리·사실 관계는 독립 검증되지 않았으며, 기획 결정을 자동 승인하지 않습니다.\n\nID\t레퍼런스\t출처\t사용자 관찰\t관련 존\nREF-CES2027\tCES 2027 일정·모빌리티 공식 안내\tCTA / CES 공식 발표, 2026-11-02 · 원문 링크\tCES 2027은 1월 6–9일 라스베이거스. 참가사 목록의 Kia를 현대자동차 독립 부스 확정으로 해석하지 않는다.\tZ1\nREF-HMC-STRATEGY\t현대자동차 2026 CEO Investor Day\tHyundai Motor Company 공식 발표, 2026-08-26 · 원문 링크\tProgress for Humanity, 소프트웨어·AI·모빌리티의 방향을 기획 근거로 참조. 발표된 계획은 달성 사실이나 CES 2027 출품 확정이 아니다.\tZ2\nREF-HMG-CES2026\t현대자동차그룹 CES 2026 AI 로보틱스 전시\tHyundai Worldwide 공식 브랜드 저널, 2026-01-07 · 원문 링크\t6개 존과 실험·시연 중심 전시 사례. 그룹/보스턴다이내믹스 자산의 과거 사례이며 2027 현대자동차 부스의 확정 테마·전시품이 아니다.\tZ3\nREF-HMC-CES2024\t현대자동차 CES 2024 수소·소프트웨어 비전\tHyundai Motor Company 공식 발표, 2024-01-08 · 원문 링크\t수소 가치사슬과 소프트웨어·AI를 일상 경험에 연결한 과거 메시지를 참조한다. 이번 에너지 모형은 별도 기획 제안이다.\tZ4\n출처 대조 및 이용권 검토 이력\n\n사용자 또는 검토자의 수동 진술입니다. 독립적인 출처 사실 검증이나 저작권 허가증을 대체하지 않습니다.\n\n자료 ID\t대조 결과\t권리 보고\t검토자\t판단 근거\n수동 대조 기록 없음\n04 — EXHIBIT FOOTPRINT\n전시품 구성 및 크기 가정\nASSET\tZONE\tDIMENSIONS M\tEVIDENCE STATUS\nOPS-STORE\tZ7\t5.0 × 3.0 × 2.4\tconcept_unapproved\nMOBILITY-MOCKUP\tZ2\t5.2 × 2.2 × 1.8\tconcept_unapproved\nROBOT-MEDIA\tZ3\t4.0 × 2.0 × 2.5\tconcept_unapproved\nENERGY-MODEL\tZ4\t3.0 × 2.0 × 1.8\tconcept_unapproved\nMEETING-A\tZ6\t3.0 × 2.0 × 1.1\tconcept_unapproved\nMEETING-B\tZ6\t3.0 × 2.0 × 1.1\tconcept_unapproved\nAI-EXPLAINER\tZ3\t3.0 × 1.6 × 1.1\tconcept_unapproved\nWELCOME\tZ1\t2.4 × 1.2 × 2.2\tconcept_unapproved\nSDV-CONSOLE\tZ2\t2.0 × 1.2 × 1.5\tconcept_unapproved\nEVIDENCE-WALL\tZ5\t4.0 × 0.6 × 2.4\tconcept_unapproved\n05 — CRITIQUE & DECISION\n크리틱과 후속 검증\n\n문제의 심각도와 원본 ID를 함께 기록합니다. 오류 0건은 현재 계산 범위에서만 유효합니다.\n\nLEVEL\tENTITY\tCHECK\tFINDING\nreview\tSITE-001\tSITE_HEIGHT_UNKNOWN\tSite height not supplied; overhead clearance was not evaluated\nreview\tSITE-001\tSITE_UNVERIFIED\tSite geometry and dimensions are concept assumptions; no measured data\nreview\tRK-SITE\tOPEN_RISK\tCAD/drawing dimensions, obstacles, accesses and emergency routes require on-site professional verification\nreview\tRK-CODES\tOPEN_RISK\tConcept route widths are not evidence of legal egress or accessibility compliance\n기획 근거·스토리 일관성 점검\n\n규칙 기반 검토 · Revision 1 · 승인 전 · 실제 브랜드·시장·UX 조사 아님\n\n수준\t축\t코드\t관찰\t다음 조치\ninfo\tcirculation\tJOURNEY_DISTANCE_PROXY\tConceptual walking distance 160.05m; repeated segment 74.0m\tReview sightlines, experience intensity, crowding and accessibility on site\nreview\tevidence\tSOURCE_REVIEW_PENDING\t4 user sources have no documented source review\tCompare the cited source with the stated observation; record the reviewer and rationale\nreview\tevidence\tREFERENCES_UNVERIFIED\t4 user-provided references; none independently verified\tConfirm authorship, relevance, licensing and source accuracy before external claims\nreview\texperience\tBX_REVIEW_PENDING\tNo BX reviewer assessment has been recorded for CON-FLOW\tHave a human assess message, audience, story and spatial feasibility\n기획자 컨셉별 평가 이력\n\n전문 기획자/검토자의 평가가 아직 기록되지 않았습니다.\n\n대외 제출 전 기획자 승인 및 관련 분야 전문가 검토가 필요합니다. 자동 생성 결과를 승인된 시공도면으로 사용하지 마세요.\n\nEXHIBIT OS / PJT-HYUNDAI-CES2027-PILOT · HYUNDAI-CES2027-CONCEPT-01 · Revision 1 · HTML master · generated from structured spatial model",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "메시지 흐름 중심"
+      },
+      {
+        "tag": "H2",
+        "text": "프로젝트 목적과 검증 범위"
+      },
+      {
+        "tag": "H3",
+        "text": "브랜드 / 의뢰인"
+      },
+      {
+        "tag": "H3",
+        "text": "목표"
+      },
+      {
+        "tag": "H3",
+        "text": "관람객"
+      },
+      {
+        "tag": "H3",
+        "text": "예산·일정"
+      },
+      {
+        "tag": "H2",
+        "text": "공간 구성과 관람 동선"
+      },
+      {
+        "tag": "H3",
+        "text": "관람 시퀀스 · 이동거리 계산"
+      },
+      {
+        "tag": "H2",
+        "text": "레퍼런스·스토리라인 근거"
+      },
+      {
+        "tag": "H3",
+        "text": "출처 대조 및 이용권 검토 이력"
+      },
+      {
+        "tag": "H2",
+        "text": "전시품 구성 및 크기 가정"
+      },
+      {
+        "tag": "H2",
+        "text": "크리틱과 후속 검증"
+      },
+      {
+        "tag": "H3",
+        "text": "기획 근거·스토리 일관성 점검"
+      },
+      {
+        "tag": "H3",
+        "text": "기획자 컨셉별 평가 이력"
+      }
+    ],
+    "overflow": false,
+    "documentHeight": 5850,
+    "errors": []
+  },
+  {
+    "filename": "hyundai-ces2027-presentation.html",
+    "url": "file:///C:/myproject/Exhibit-OS-Spatial-Studio/docs/design/product-ui-v1/pilot-ces2027-hyundai-20261202/hyundai-ces2027-presentation.html",
+    "tabId": "7570A5193ED1551661BE4440D3AB5B48",
+    "capture": "29-hyundai-export-presentation-1440.png",
+    "title": "Exhibit OS · HTML Presentation",
+    "text": "EXHIBIT OS · CONCEPT PROPOSAL\n메시지 흐름 중심\n\n브리프 · 공간 제약 · 경험 설계 · 검증\n\nHYUNDAI-CES2027-CONCEPT-01 · Revision 1 · 미승인\n←\n1/7\n→\n인쇄",
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "메시지 흐름 중심"
+      },
+      {
+        "tag": "H2",
+        "text": "어떤 경험을 제안하는가"
+      },
+      {
+        "tag": "H2",
+        "text": "공간 배치와 동선"
+      },
+      {
+        "tag": "H2",
+        "text": "경험 존 구성"
+      },
+      {
+        "tag": "H2",
+        "text": "스토리 순서와 근거 상태"
+      },
+      {
+        "tag": "H2",
+        "text": "검증된 것과 아직 확인할 것"
+      },
+      {
+        "tag": "H2",
+        "text": "전문가 검증과 승인 후 확정"
+      }
+    ],
+    "overflow": false,
+    "documentHeight": 900,
+    "errors": []
+  },
+  {
+    "filename": "hyundai-ces2027-plan.svg",
+    "url": "file:///C:/myproject/Exhibit-OS-Spatial-Studio/docs/design/product-ui-v1/pilot-ces2027-hyundai-20261202/hyundai-ces2027-plan.svg",
+    "tabId": "3307B3056400E6C236D80B0F566D487B",
+    "capture": "30-hyundai-export-plan-1440.png",
+    "title": "",
+    "headings": [],
+    "overflow": false,
+    "documentHeight": 900,
+    "errors": []
+  },
+  {
+    "filename": "hyundai-ces2027-elevation.svg",
+    "url": "file:///C:/myproject/Exhibit-OS-Spatial-Studio/docs/design/product-ui-v1/pilot-ces2027-hyundai-20261202/hyundai-ces2027-elevation.svg",
+    "tabId": "450D27C9021EF7C035AE4E4C0A1A50FD",
+    "capture": "31-hyundai-export-elevation-1440.png",
+    "title": "Exhibit OS 기본설계 시트",
+    "headings": [],
+    "overflow": false,
+    "documentHeight": 1048,
+    "errors": []
+  }
+]

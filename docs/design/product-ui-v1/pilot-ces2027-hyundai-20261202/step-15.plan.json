@@ -1,0 +1,41 @@
+{
+  "name": "step-15-apply-project",
+  "acceptDialogText": "GEN-01을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=spatial]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"#applyChoice\")?.disabled===false"
+    },
+    {
+      "type": "click",
+      "selector": "#applyChoice"
+    },
+    {
+      "type": "wait",
+      "expression": "document.body.innerText.includes(\"원본 Revision 2에 미승인 상태로 반영\")",
+      "timeout": 30000
+    },
+    {
+      "type": "capture",
+      "name": "25-hyundai-applied-project-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=dashboard]"
+    },
+    {
+      "type": "capture",
+      "name": "26-hyundai-project-after-apply-1440"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

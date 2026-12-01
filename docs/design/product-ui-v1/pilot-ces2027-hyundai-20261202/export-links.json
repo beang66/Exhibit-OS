@@ -1,0 +1,22 @@
+[
+  {
+    "label": "HTML 기획서 열기 ↗",
+    "url": "http://127.0.0.1:8766/general/output/GEN-01/proposal.html?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+    "filename": "hyundai-ces2027-proposal.html"
+  },
+  {
+    "label": "HTML 발표자료 열기 ↗",
+    "url": "http://127.0.0.1:8766/general/output/GEN-01/presentation.html?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+    "filename": "hyundai-ces2027-presentation.html"
+  },
+  {
+    "label": "SVG 배치도 열기 ↗",
+    "url": "http://127.0.0.1:8766/general/output/GEN-01/plan.svg?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+    "filename": "hyundai-ces2027-plan.svg"
+  },
+  {
+    "label": "공간 모델 JSON 받기",
+    "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+    "filename": "hyundai-ces2027-data.json"
+  }
+]

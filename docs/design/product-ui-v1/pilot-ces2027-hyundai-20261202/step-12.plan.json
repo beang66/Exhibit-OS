@@ -1,0 +1,24 @@
+{
+  "name": "step-12-deliver-tools",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=deliver]"
+    },
+    {
+      "type": "click",
+      "selector": "details:has([data-drawing-set-run]) > summary"
+    },
+    {
+      "type": "capture",
+      "name": "22-hyundai-drawing-tools-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "read",
+      "expression": "({drawing:document.querySelector(\"[data-drawing-set-run]\")?.closest(\"details\")?.outerHTML.slice(0,14000),iframes:Array.from(document.querySelectorAll(\"iframe\")).map(e=>({id:e.id,src:e.src,title:e.title}))})"
+    }
+  ]
+}

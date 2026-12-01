@@ -1,0 +1,538 @@
+{
+  "at": "2026-12-01T17:00:07.264Z",
+  "tabId": "9DD73334D9CCCCD02640770F675E5193",
+  "scenario": "step-02-brief-and-concept",
+  "steps": [
+    {
+      "type": "fill",
+      "selector": "#briefBrand",
+      "elapsedMs": 10
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "elapsedMs": 11
+    },
+    {
+      "type": "fill",
+      "selector": "#briefAudience",
+      "elapsedMs": 7
+    },
+    {
+      "type": "click",
+      "selector": "#saveBrief",
+      "elapsedMs": 8
+    },
+    {
+      "type": "capture",
+      "name": "03-brief-entered",
+      "elapsedMs": 47,
+      "value": "03-brief-entered.png"
+    },
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=concept]",
+      "elapsedMs": 18
+    },
+    {
+      "type": "capture",
+      "name": "04-concept-before-spatial",
+      "elapsedMs": 85,
+      "value": "04-concept-before-spatial.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 2,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "현대자동차 CES 2027 · 제안·미승인\n컨셉\n미승인·개념용 · Rev 1\n현재 단계 3 공간\n배치안 생성\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n컨셉\nAI 생성 아님\n컨셉 초안 비교·선택\n브리프 요약 · 현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n관람객 · 모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.\n\n배치안을 생성하면 컨셉 초안을 비교할 수 있습니다.\n\n배치안 생성\n레퍼런스 보드\n0건 · 독립 검증 전\n\n제공된 레퍼런스가 없습니다.\n\n브리프를 입력에 반영했습니다.\n닫기",
+        "headings": [
+          "컨셉",
+          "컨셉 초안 비교·선택",
+          "레퍼런스 보드\n0건 · 독립 검증 전"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "generate": "배치안 생성"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=brief]",
+      "elapsedMs": 4
+    },
+    {
+      "type": "click",
+      "selector": "[data-settings=json]",
+      "elapsedMs": 50
+    },
+    {
+      "type": "capture",
+      "name": "05-json-entry",
+      "elapsedMs": 91,
+      "value": "05-json-entry.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 9,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "현대자동차 CES 2027 · 제안·미승인\n공간\n미승인·개념용 · Rev 1\n현재 단계 3 공간\n배치안 생성\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n공간 고급 설정\n닫기\n\n도면의 단위와 존·전시품 조건을 검토합니다. 입력을 수정하면 이전 후보는 사용할 수 없습니다.\n\n현장 DXF 도면 가져오기\n공간 프로그램 JSON\n공간 프로그램 원본\nJSON 정리\n조건 저장\n\ntarget_area_m2는 목표 배분, min_area_m2는 최소 가용 면적입니다. visitor_sequence로 방문 순서를 지정하면 이동·반복 거리를 계산합니다.\n\n배치 생성\n배치 대안 수\n3안\n4안\n2안\n1안\n동선 탐색 해상도\n0.5m (권장)\n0.35m (정밀)\n0.75m (빠름)\n공간 배치 대안 생성\n공간\n도구\n프로젝트에 반영\n−\n＋\n화면 맞춤\n아직 배치안이 없습니다\n\n공간 조건을 바탕으로 미승인 배치안을 계산합니다.\n\n배치안 생성\n현장 면적\n—\n존 수\n—\n생성된 대안\n—\n기하 오류\n—\n배치 대안\n동선 분석\n브리프를 입력에 반영했습니다.\n닫기",
+        "headings": [
+          "공간 고급 설정",
+          "공간",
+          "아직 배치안이 없습니다"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "closeDialog": ""
+            }
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "현장 DXF 도면 가져오기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "dxfFile",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SELECT",
+            "id": "dxfUnits",
+            "text": "DXF 도면 단위",
+            "value": "auto",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "inspectDXF",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": "/api/example.dxf",
+            "data": {}
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "공간 프로그램 JSON",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "program",
+            "text": "",
+            "value": "{\n  \"project_id\": \"PJT-RECT\",\n  \"case_id\": \"CASE-RECT-120\",\n  \"route_width_m\": 0.9,\n  \"site\": {\n    \"boundary\": [\n      [\n        0,\n        0\n      ],\n      [\n        12,\n        0\n      ],\n      [\n        12,\n        10\n      ],\n      [\n        0,\n        10\n      ]\n    ],\n    \"height_m\": 4.2,\n    \"status\": \"assumed_not_surveyed\",\n    \"evidence\":",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "formatJSON",
+            "text": "JSON 정리",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "downloadProgram",
+            "text": "조건 저장",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "배치 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SELECT",
+            "id": "optionCount",
+            "text": "3안\n4안\n2안\n1안",
+            "value": "3",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SELECT",
+            "id": "resolution",
+            "text": "0.5m (권장)\n0.35m (정밀)\n0.75m (빠름)",
+            "value": "0.5",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "generate",
+            "text": "공간 배치 대안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "도구",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toggleCompare",
+            "text": "",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialGenerate",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "generate": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialSettings",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toolbarUndo",
+            "text": "",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "applyChoice",
+            "text": "프로젝트에 반영",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomOut",
+            "text": "−",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomIn",
+            "text": "＋",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasFit",
+            "text": "화면 맞춤",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "generate": "배치안 생성"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "배치 대안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAlternatives"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "동선 분석",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAnalysis"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "network": []
+}

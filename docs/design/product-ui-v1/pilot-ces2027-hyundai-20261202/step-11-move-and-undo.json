@@ -1,0 +1,1487 @@
+{
+  "at": "2026-12-01T17:17:13.522Z",
+  "tabId": "9DD73334D9CCCCD02640770F675E5193",
+  "scenario": "step-11-move-and-undo",
+  "steps": [
+    {
+      "type": "fill",
+      "selector": "#editAssetX",
+      "elapsedMs": 14
+    },
+    {
+      "type": "click",
+      "selector": "#moveAsset",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 588,
+      "value": 588
+    },
+    {
+      "type": "capture",
+      "name": "19-hyundai-asset-moved-1440",
+      "elapsedMs": 337,
+      "value": "19-hyundai-asset-moved-1440.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 4,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n공간\n미승인·개념용 · Rev 1\n현재 단계 4 검토\nBX 평가 기록\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n공간\n\n배치와 동선을 비교하고, 전시품을 선택해 위치를 조정합니다.\n\nA안\n대안 비교\n배치안 다시 생성\n고급 설정\n되돌리기\n프로젝트에 반영\n배치 검토도 · 미승인\n−\n＋\n화면 맞춤\n이동\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n입구\n입구\n출구\n출구\n질문의 광장\n나의 이동\nZ2 · 300 m²\n보이지 않는지능\nZ3 · 220 m²\n에너지의순환\nZ4 · 180 m²\n근거와다음 단계\n파트너라운지\n운영·지원\n7개 존\n10개 전시품\n미승인 배치안\n프로젝트 ID\nPJT-HYUNDAI-CES2027-PILOT\nRevision\n입력 1 · 후보 2\n원본 SHA-256 2e9064b406bb…\n배치 대안\nGEN-01\n면적\n1200 m²\n검토 상태\n미승인 · 개념 검토용\n화면 축척\n1 m\n화면용 · 인쇄·실측 축척 아님\n범례\n기타 존 Z1, Z2, Z3, Z4, Z7\n마무리·연계 존 Z5, Z6\n\n존 색은 이름 기반 자동 분류이며 승인·법규 구분이 아닙니다. 각 존은 색 외에 ID·라벨·선 모양으로도 구분합니다. 선: 동선 · 갈색 영역: 고정 장애물 · 원 숫자: 전시품 · 녹색 점: 입구 / 주황 점: 출구.\n\n전시품 레이어\nOPS-STORE · Z7\nMOBILITY-MOCKUP · Z2\nROBOT-MEDIA · Z3\nENERGY-MODEL · Z4\nMEETING-A · Z6\nMEETING-B · Z6\nAI-EXPLAINER · Z3\nWELCOME · Z1\nSDV-CONSOLE · Z2\nEVIDENCE-WALL · Z5\n객체 속성\n닫기\n\n편집 가능\nX/Y 좌표를 수정하면 기하 검증을 거쳐 미승인 후보에만 반영됩니다.\n\n전시품\nOPS-STORE · Z7\nMOBILITY-MOCKUP · Z2\nROBOT-MEDIA · Z3\nENERGY-MODEL · Z4\nMEETING-A · Z6\nMEETING-B · Z6\nAI-EXPLAINER · Z3\nWELCOME · Z1\nSDV-CONSOLE · Z2\nEVIDENCE-WALL · Z5\nX (m)\nY (m)\n\n기하 검사 통과 · 후보 Revision 2 · 새 출력은 현재 모델에서 다시 생성합니다.\n\n수정안 기하 검증·반영\n이전 수정 되돌리기\n현장 면적\n1200㎡\n존 수\n7\n생성된 대안\n1/3\n기하 오류\n0\n배치 대안\n동선 분석\nA · 균형형\n\n관람 이동 136.05m · 면적 편차 0.00㎡ · 기하 오류 0건\n\n선택한 대안\n검증을 통과한 좌표를 미승인 후보에 반영했습니다.\n닫기",
+        "headings": [
+          "공간",
+          "객체 속성",
+          "A · 균형형"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "BX 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "A안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "select": "GEN-01"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toggleCompare",
+            "text": "대안 비교",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialGenerate",
+            "text": "배치안 다시 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "generate": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialSettings",
+            "text": "고급 설정",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toolbarUndo",
+            "text": "되돌리기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "applyChoice",
+            "text": "프로젝트에 반영",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomOut",
+            "text": "−",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomIn",
+            "text": "＋",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasFit",
+            "text": "화면 맞춤",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "이동",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 위쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "0,-1"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 왼쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "-1,0"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 오른쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "1,0"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 아래쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "0,1"
+            }
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "전시품 레이어",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "OPS-STORE · Z7",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "OPS-STORE"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "MOBILITY-MOCKUP · Z2",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "MOBILITY-MOCKUP"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "ROBOT-MEDIA · Z3",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "ROBOT-MEDIA"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "ENERGY-MODEL · Z4",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "ENERGY-MODEL"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "MEETING-A · Z6",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "MEETING-A"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "MEETING-B · Z6",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "MEETING-B"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "AI-EXPLAINER · Z3",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "AI-EXPLAINER"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "WELCOME · Z1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "WELCOME"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "SDV-CONSOLE · Z2",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "SDV-CONSOLE"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "EVIDENCE-WALL · Z5",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "EVIDENCE-WALL"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "closeDetail": "inspectorPane"
+            }
+          },
+          {
+            "tag": "SELECT",
+            "id": "editAssetId",
+            "text": "OPS-STORE · Z7\nMOBILITY-MOCKUP · Z2\nROBOT-MEDIA · Z3\nENERGY-MODEL · Z4\nMEETING-A · Z6\nMEETING-B · Z6\nAI-EXPLAINER · Z3\nWELCOME · Z1\nSDV-CONSOLE · Z2\nEVIDENCE-WALL · Z5",
+            "value": "MOBILITY-MOCKUP",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "editAssetX",
+            "text": "",
+            "value": "15.00",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "editAssetY",
+            "text": "",
+            "value": "10.00",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "moveAsset",
+            "text": "수정안 기하 검증·반영",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "undoAsset",
+            "text": "이전 수정 되돌리기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "배치 대안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAlternatives"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "동선 분석",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAnalysis"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "선택한 대안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "select": "GEN-01"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#undoAsset",
+      "elapsedMs": 5
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 531,
+      "value": 531
+    },
+    {
+      "type": "capture",
+      "name": "20-hyundai-asset-restored-1440",
+      "elapsedMs": 323,
+      "value": "20-hyundai-asset-restored-1440.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 3,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n공간\n미승인·개념용 · Rev 1\n현재 단계 4 검토\nBX 평가 기록\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n공간\n\n배치와 동선을 비교하고, 전시품을 선택해 위치를 조정합니다.\n\nA안\n대안 비교\n배치안 다시 생성\n고급 설정\n되돌리기\n프로젝트에 반영\n배치 검토도 · 미승인\n−\n＋\n화면 맞춤\n이동\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n입구\n입구\n출구\n출구\n질문의 광장\n나의 이동\nZ2 · 300 m²\n보이지 않는지능\nZ3 · 220 m²\n에너지의순환\nZ4 · 180 m²\n근거와다음 단계\n파트너라운지\n운영·지원\n7개 존\n10개 전시품\n미승인 배치안\n프로젝트 ID\nPJT-HYUNDAI-CES2027-PILOT\nRevision\n입력 1 · 후보 1\n원본 SHA-256 2e9064b406bb…\n배치 대안\nGEN-01\n면적\n1200 m²\n검토 상태\n미승인 · 개념 검토용\n화면 축척\n1 m\n화면용 · 인쇄·실측 축척 아님\n범례\n기타 존 Z1, Z2, Z3, Z4, Z7\n마무리·연계 존 Z5, Z6\n\n존 색은 이름 기반 자동 분류이며 승인·법규 구분이 아닙니다. 각 존은 색 외에 ID·라벨·선 모양으로도 구분합니다. 선: 동선 · 갈색 영역: 고정 장애물 · 원 숫자: 전시품 · 녹색 점: 입구 / 주황 점: 출구.\n\n전시품 레이어\nOPS-STORE · Z7\nMOBILITY-MOCKUP · Z2\nROBOT-MEDIA · Z3\nENERGY-MODEL · Z4\nMEETING-A · Z6\nMEETING-B · Z6\nAI-EXPLAINER · Z3\nWELCOME · Z1\nSDV-CONSOLE · Z2\nEVIDENCE-WALL · Z5\n객체 속성\n닫기\n\n편집 가능\nX/Y 좌표를 수정하면 기하 검증을 거쳐 미승인 후보에만 반영됩니다.\n\n전시품\nOPS-STORE · Z7\nMOBILITY-MOCKUP · Z2\nROBOT-MEDIA · Z3\nENERGY-MODEL · Z4\nMEETING-A · Z6\nMEETING-B · Z6\nAI-EXPLAINER · Z3\nWELCOME · Z1\nSDV-CONSOLE · Z2\nEVIDENCE-WALL · Z5\nX (m)\nY (m)\n\n후보 Revision 1로 복원했습니다.\n\n수정안 기하 검증·반영\n이전 수정 되돌리기\n현장 면적\n1200㎡\n존 수\n7\n생성된 대안\n1/3\n기하 오류\n0\n배치 대안\n동선 분석\nA · 균형형\n\n관람 이동 136.05m · 면적 편차 0.00㎡ · 기하 오류 0건\n\n선택한 대안\n검증을 통과한 좌표를 미승인 후보에 반영했습니다.\n닫기\n이전 후보 상태로 되돌렸습니다.\n닫기",
+        "headings": [
+          "공간",
+          "객체 속성",
+          "A · 균형형"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "BX 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "A안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "select": "GEN-01"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toggleCompare",
+            "text": "대안 비교",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialGenerate",
+            "text": "배치안 다시 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "generate": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialSettings",
+            "text": "고급 설정",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toolbarUndo",
+            "text": "되돌리기",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "applyChoice",
+            "text": "프로젝트에 반영",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomOut",
+            "text": "−",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomIn",
+            "text": "＋",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasFit",
+            "text": "화면 맞춤",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "이동",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 위쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "0,-1"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 왼쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "-1,0"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 오른쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "1,0"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 아래쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "0,1"
+            }
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "전시품 레이어",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "OPS-STORE · Z7",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "OPS-STORE"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "MOBILITY-MOCKUP · Z2",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "MOBILITY-MOCKUP"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "ROBOT-MEDIA · Z3",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "ROBOT-MEDIA"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "ENERGY-MODEL · Z4",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "ENERGY-MODEL"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "MEETING-A · Z6",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "MEETING-A"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "MEETING-B · Z6",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "MEETING-B"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "AI-EXPLAINER · Z3",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "AI-EXPLAINER"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "WELCOME · Z1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "WELCOME"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "SDV-CONSOLE · Z2",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "SDV-CONSOLE"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "EVIDENCE-WALL · Z5",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "EVIDENCE-WALL"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "closeDetail": "inspectorPane"
+            }
+          },
+          {
+            "tag": "SELECT",
+            "id": "editAssetId",
+            "text": "OPS-STORE · Z7\nMOBILITY-MOCKUP · Z2\nROBOT-MEDIA · Z3\nENERGY-MODEL · Z4\nMEETING-A · Z6\nMEETING-B · Z6\nAI-EXPLAINER · Z3\nWELCOME · Z1\nSDV-CONSOLE · Z2\nEVIDENCE-WALL · Z5",
+            "value": "MOBILITY-MOCKUP",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "editAssetX",
+            "text": "",
+            "value": "14.50",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "editAssetY",
+            "text": "",
+            "value": "10.00",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "moveAsset",
+            "text": "수정안 기하 검증·반영",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "undoAsset",
+            "text": "이전 수정 되돌리기",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "배치 대안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAlternatives"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "동선 분석",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAnalysis"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "선택한 대안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "select": "GEN-01"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=critique]",
+      "elapsedMs": 7
+    },
+    {
+      "type": "click",
+      "selector": "[data-pane=\"critiquePeople\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "capture",
+      "name": "21-hyundai-review-form-1440",
+      "elapsedMs": 296,
+      "value": "21-hyundai-review-form-1440.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 3,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n검토\n미승인·개념용 · Rev 1\n현재 단계 4 검토\nBX 평가 기록\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n검토\n\n항목별 근거를 확인하고 다음 조치를 기록합니다.\n\n기하 검사\n오류 0건\nBX 평가\n평가 대기\n균형형 · 후보 Rev 1\n검토 항목\n대안 비교\n사람 평가\n\n선택한 컨셉의 점수는 주관적 기록이며 인증이 아닙니다.\n\nBX 기획자 평가 입력 (수동)\n\n선택한 컨셉을 사람이 평가합니다. 1=부족, 3=혼재, 5=검토자 판단상 근거가 충분함. 객관적 품질 인증이 아닙니다.\n\n평가자\n브랜드 메시지 명료성\n1 / 5\n2 / 5\n3 / 5\n4 / 5\n5 / 5\n브랜드 메시지 명료성 근거 (15자 이상)\n관람객·타깃 적합성\n1 / 5\n2 / 5\n3 / 5\n4 / 5\n5 / 5\n관람객·타깃 적합성 근거 (15자 이상)\n관람 경험 흐름\n1 / 5\n2 / 5\n3 / 5\n4 / 5\n5 / 5\n관람 경험 흐름 근거 (15자 이상)\n공간·운영 실현성\n1 / 5\n2 / 5\n3 / 5\n4 / 5\n5 / 5\n공간·운영 실현성 근거 (15자 이상)\n우선 수정 사항(15자 이상)\n 선택 컨셉 평가 기록\n아직 사람 평가 기록이 없습니다.\n검증을 통과한 좌표를 미승인 후보에 반영했습니다.\n닫기\n이전 후보 상태로 되돌렸습니다.\n닫기",
+        "headings": [
+          "검토",
+          "기하 검사",
+          "BX 평가"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "BX 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "검토 항목",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "critiqueIssues"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "대안 비교",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "critiqueCompare"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "사람 평가",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "critiquePeople"
+            }
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "BX 기획자 평가 입력 (수동)",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "bxReviewer",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SELECT",
+            "id": "score_message_clarity",
+            "text": "1 / 5\n2 / 5\n3 / 5\n4 / 5\n5 / 5",
+            "value": "3",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "reason_message_clarity",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SELECT",
+            "id": "score_audience_fit",
+            "text": "1 / 5\n2 / 5\n3 / 5\n4 / 5\n5 / 5",
+            "value": "3",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "reason_audience_fit",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SELECT",
+            "id": "score_experience_sequence",
+            "text": "1 / 5\n2 / 5\n3 / 5\n4 / 5\n5 / 5",
+            "value": "3",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "reason_experience_sequence",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SELECT",
+            "id": "score_spatial_feasibility",
+            "text": "1 / 5\n2 / 5\n3 / 5\n4 / 5\n5 / 5",
+            "value": "3",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "reason_spatial_feasibility",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "TEXTAREA",
+            "id": "bxNextAction",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "recordBXReview",
+            "text": "선택 컨셉 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "network": [
+    {
+      "requestId": "50120.44",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&details=false",
+      "status": 200,
+      "timestamp": 309710.446618,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "50120.45",
+      "url": "http://127.0.0.1:8766/api/general/candidates/GEN-01/assets/move",
+      "status": 200,
+      "timestamp": 309710.641026,
+      "elapsedMs": 193,
+      "bodyFile": "step-11-move-and-undo-response-1.json"
+    },
+    {
+      "requestId": "50120.46",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&details=true",
+      "status": 200,
+      "timestamp": 309710.859812,
+      "elapsedMs": 218
+    },
+    {
+      "requestId": "50120.49",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=10f07a8d7c1682e4f7c8140b0c68d606b8cca42f2bd0de2d6dad9a694516a777",
+      "status": 200,
+      "timestamp": 309711.030711,
+      "elapsedMs": 26
+    },
+    {
+      "requestId": "50120.47",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 309711.03097,
+      "elapsedMs": 26,
+      "bodyFile": "step-11-move-and-undo-response-4.json"
+    },
+    {
+      "requestId": "50120.48",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 309711.031099,
+      "elapsedMs": 26,
+      "bodyFile": "step-11-move-and-undo-response-5.json"
+    },
+    {
+      "requestId": "50120.55",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&details=false",
+      "status": 200,
+      "timestamp": 309711.37966,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "50120.56",
+      "url": "http://127.0.0.1:8766/api/general/candidates/GEN-01/undo",
+      "status": 200,
+      "timestamp": 309711.566521,
+      "elapsedMs": 186,
+      "bodyFile": "step-11-move-and-undo-response-7.json"
+    },
+    {
+      "requestId": "50120.57",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&details=true",
+      "status": 200,
+      "timestamp": 309711.758812,
+      "elapsedMs": 192
+    },
+    {
+      "requestId": "50120.60",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&snapshot=597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+      "status": 200,
+      "timestamp": 309711.908631,
+      "elapsedMs": 18
+    },
+    {
+      "requestId": "50120.58",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 309711.90887,
+      "elapsedMs": 19,
+      "bodyFile": "step-11-move-and-undo-response-10.json"
+    },
+    {
+      "requestId": "50120.59",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 309711.909037,
+      "elapsedMs": 19,
+      "bodyFile": "step-11-move-and-undo-response-11.json"
+    },
+    {
+      "requestId": "50120.66",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&details=false",
+      "status": 200,
+      "timestamp": 309712.2488,
+      "elapsedMs": 8
+    }
+  ]
+}

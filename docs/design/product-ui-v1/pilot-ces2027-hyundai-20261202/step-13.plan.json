@@ -1,0 +1,49 @@
+{
+  "name": "step-13-drawing-render",
+  "actions": [
+    {
+      "type": "fill",
+      "selector": "#drawing-ax",
+      "text": "0"
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-ay",
+      "text": "10"
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-bx",
+      "text": "40"
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-by",
+      "text": "10"
+    },
+    {
+      "type": "click",
+      "selector": "#drawingRenderToggle"
+    },
+    {
+      "type": "click",
+      "selector": "[data-drawing-set-run=\"full\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"[data-drawing-set-result]\")?.hidden===false||document.querySelector(\"[data-drawing-set-error]\")?.hidden===false",
+      "timeout": 180000
+    },
+    {
+      "type": "capture",
+      "name": "23-hyundai-drawing-render-result-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "read",
+      "expression": "({status:document.querySelector(\"[data-drawing-set-status]\")?.innerText,error:document.querySelector(\"[data-drawing-set-error]\")?.innerText,result:document.querySelector(\"[data-drawing-set-result]\")?.innerText,links:Array.from(document.querySelectorAll(\"[data-drawing-set-result] a\")).map(a=>({label:a.innerText,url:a.href}))})"
+    }
+  ]
+}

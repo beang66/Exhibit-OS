@@ -1,0 +1,282 @@
+{
+  "at": "2026-12-01T17:14:00.704Z",
+  "tabId": "9DD73334D9CCCCD02640770F675E5193",
+  "scenario": "step-06-concept",
+  "steps": [
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=concept]",
+      "elapsedMs": 19
+    },
+    {
+      "type": "capture",
+      "name": "13-hyundai-concept-1440",
+      "elapsedMs": 302,
+      "value": "13-hyundai-concept-1440.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 2,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n컨셉\n미승인·개념용 · Rev 1\n현재 단계 2 컨셉\n컨셉 고르기\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n컨셉\nAI 생성 아님\n\n3개 초안 · 아직 선택하지 않았습니다.\n\n컨셉 초안 비교·선택\n브리프 요약 · 현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n관람객 · 모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.\n컨셉 01\n메시지 흐름 중심\n\n입력한 관람 흐름에 따라 설명과 경험을 순서대로 제시하는 초안\n\n01\n질문의 광장\n어떤 움직임이 당신의 하루를 바꾸나요? 관람객의 문제와 관심사를 선택한다.\n02\n나의 이동\n소프트웨어와 AI가 이동 경험을 어떻게 바꾸는지 차량 모형·상호작용 화면으로 체험한다.\n03\n보이지 않는 지능\n체험의 뒤에 있는 인식·판단·작동 원리를 영상과 모형으로 해설한다. 실물 로봇 확보 전.\n04\n에너지의 순환\n대표 경험\n05\n근거와 다음 단계\n현재 공개된 사실·계획·제안·미검증을 구분하고 후속 질문을 남긴다.\n06\n파트너 라운지\n관심 분야를 실제 협업 대화와 다음 미팅으로 연결한다. 자동 수집·전송 없음.\n07\n운영·지원\n운영 인력·물품·설비를 위한 비공개 지원 공간의 면적 가정. 관람 순서에서 제외.\n연결 근거 1건\n이 컨셉 선택\n컨셉 02\n대표 체험 중심\n\nZ2의 핵심 장면을 초반에 배치하는 전시 경험 가설\n\n01\n질문의 광장\n어떤 움직임이 당신의 하루를 바꾸나요? 관람객의 문제와 관심사를 선택한다.\n02\n나의 이동\n대표 경험\n03\n보이지 않는 지능\n체험의 뒤에 있는 인식·판단·작동 원리를 영상과 모형으로 해설한다. 실물 로봇 확보 전.\n04\n에너지의 순환\n이동의 에너지 가치사슬을 모형과 디지털 콘텐츠로 연결한다. 실제 수소 사용 없음.\n05\n근거와 다음 단계\n현재 공개된 사실·계획·제안·미검증을 구분하고 후속 질문을 남긴다.\n06\n파트너 라운지\n관심 분야를 실제 협업 대화와 다음 미팅으로 연결한다. 자동 수집·전송 없음.\n07\n운영·지원\n운영 인력·물품·설비를 위한 비공개 지원 공간의 면적 가정. 관람 순서에서 제외.\n연결 근거 1건\n이 컨셉 선택\n컨셉 03\n기억에 남는 결말 중심\n\n입장 후 경험을 연결하고 마지막 존에서 핵심 메시지를 재확인하는 초안\n\n01\n질문의 광장\n어떤 움직임이 당신의 하루를 바꾸나요? 관람객의 문제와 관심사를 선택한다.\n02\n운영·지원\n운영 인력·물품·설비를 위한 비공개 지원 공간의 면적 가정. 관람 순서에서 제외.\n03\n파트너 라운지\n관심 분야를 실제 협업 대화와 다음 미팅으로 연결한다. 자동 수집·전송 없음.\n04\n근거와 다음 단계\n현재 공개된 사실·계획·제안·미검증을 구분하고 후속 질문을 남긴다.\n05\n에너지의 순환\n이동의 에너지 가치사슬을 모형과 디지털 콘텐츠로 연결한다. 실제 수소 사용 없음.\n06\n보이지 않는 지능\n체험의 뒤에 있는 인식·판단·작동 원리를 영상과 모형으로 해설한다. 실물 로봇 확보 전.\n07\n나의 이동\n대표 경험\n연결 근거 1건\n이 컨셉 선택\n레퍼런스 보드\n4건 · 독립 검증 전\nREF-CES2027 · Z1\nCES 2027 일정·모빌리티 공식 안내\n\nCES 2027은 1월 6–9일 라스베이거스. 참가사 목록의 Kia를 현대자동차 독립 부스 확정으로 해석하지 않는다.\n\n출처: CTA / CES 공식 발표, 2026-11-02\n\n사용자 제공 · 미검증 출처 검토 기록\nREF-HMC-STRATEGY · Z2\n현대자동차 2026 CEO Investor Day\n\nProgress for Humanity, 소프트웨어·AI·모빌리티의 방향을 기획 근거로 참조. 발표된 계획은 달성 사실이나 CES 2027 출품 확정이 아니다.\n\n출처: Hyundai Motor Company 공식 발표, 2026-08-26\n\n사용자 제공 · 미검증 출처 검토 기록\nREF-HMG-CES2026 · Z3\n현대자동차그룹 CES 2026 AI 로보틱스 전시\n\n6개 존과 실험·시연 중심 전시 사례. 그룹/보스턴다이내믹스 자산의 과거 사례이며 2027 현대자동차 부스의 확정 테마·전시품이 아니다.\n\n출처: Hyundai Worldwide 공식 브랜드 저널, 2026-01-07\n\n사용자 제공 · 미검증 출처 검토 기록\nREF-HMC-CES2024 · Z4\n현대자동차 CES 2024 수소·소프트웨어 비전\n\n수소 가치사슬과 소프트웨어·AI를 일상 경험에 연결한 과거 메시지를 참조한다. 이번 에너지 모형은 별도 기획 제안이다.\n\n출처: Hyundai Motor Company 공식 발표, 2024-01-08\n\n사용자 제공 · 미검증 출처 검토 기록",
+        "headings": [
+          "컨셉",
+          "컨셉 초안 비교·선택",
+          "메시지 흐름 중심",
+          "대표 체험 중심",
+          "기억에 남는 결말 중심",
+          "레퍼런스 보드\n4건 · 독립 검증 전",
+          "CES 2027 일정·모빌리티 공식 안내",
+          "현대자동차 2026 CEO Investor Day",
+          "현대자동차그룹 CES 2026 AI 로보틱스 전시",
+          "현대자동차 CES 2024 수소·소프트웨어 비전"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "컨셉 고르기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "이 컨셉 선택",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "workbenchConcept": "CON-FLOW"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "이 컨셉 선택",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "workbenchConcept": "CON-HERO"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "이 컨셉 선택",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "workbenchConcept": "CON-RECALL"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "출처 검토 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "refReview": "REF-CES2027"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "출처 검토 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "refReview": "REF-HMC-STRATEGY"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "출처 검토 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "refReview": "REF-HMG-CES2026"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "출처 검토 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "refReview": "REF-HMC-CES2024"
+            }
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": [
+        {
+          "tag": "BUTTON",
+          "id": "CON-FLOW",
+          "text": "이 컨셉 선택"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "CON-HERO",
+          "text": "이 컨셉 선택"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "CON-RECALL",
+          "text": "이 컨셉 선택"
+        }
+      ]
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "network": [
+    {
+      "requestId": "50120.25",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&details=false",
+      "status": 200,
+      "timestamp": 309517.629327,
+      "elapsedMs": 6
+    }
+  ]
+}

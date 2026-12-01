@@ -1,0 +1,20 @@
+{
+  "name": "step-06-concept",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=concept]"
+    },
+    {
+      "type": "capture",
+      "name": "13-hyundai-concept-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "read",
+      "expression": "Array.from(document.querySelectorAll('#conceptGallery [data-workbench-concept]')).map(e=>({tag:e.tagName,id:e.getAttribute('data-workbench-concept'),text:e.innerText}))"
+    }
+  ]
+}

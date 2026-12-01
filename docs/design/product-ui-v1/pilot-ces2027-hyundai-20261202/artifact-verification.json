@@ -1,0 +1,250 @@
+{
+  "source_head": "e8733b63b496f32558444988af028ce862d20c2b",
+  "png": [
+    {
+      "file": "01-start-project.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 63647
+    },
+    {
+      "file": "02-start-brief.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 39899
+    },
+    {
+      "file": "03-brief-entered.png",
+      "width": 758,
+      "height": 482,
+      "bytes": 27807
+    },
+    {
+      "file": "04-concept-before-spatial.png",
+      "width": 758,
+      "height": 482,
+      "bytes": 52992
+    },
+    {
+      "file": "05-json-entry.png",
+      "width": 758,
+      "height": 482,
+      "bytes": 28702
+    },
+    {
+      "file": "06-program-json.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 68769
+    },
+    {
+      "file": "07-hyundai-brief-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 67012
+    },
+    {
+      "file": "08-hyundai-concept-blocked-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 80682
+    },
+    {
+      "file": "10-generation-failed-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 49081
+    },
+    {
+      "file": "11-generation-recovery-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 46919
+    },
+    {
+      "file": "12-hyundai-spatial-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 102358
+    },
+    {
+      "file": "13-hyundai-concept-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 119611
+    },
+    {
+      "file": "14-hyundai-concept-selected-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 142356
+    },
+    {
+      "file": "15-hyundai-comparison-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 67500
+    },
+    {
+      "file": "16-hyundai-critique-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 68034
+    },
+    {
+      "file": "17-hyundai-deliver-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 91288
+    },
+    {
+      "file": "18-hyundai-selected-asset-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 87567
+    },
+    {
+      "file": "19-hyundai-asset-moved-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 93188
+    },
+    {
+      "file": "20-hyundai-asset-restored-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 92461
+    },
+    {
+      "file": "21-hyundai-review-form-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 58812
+    },
+    {
+      "file": "22-hyundai-drawing-tools-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 64630
+    },
+    {
+      "file": "23-hyundai-drawing-render-result-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 77527
+    },
+    {
+      "file": "24-hyundai-drawing-svg-result-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 84622
+    },
+    {
+      "file": "25-hyundai-applied-project-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 48958
+    },
+    {
+      "file": "26-hyundai-project-after-apply-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 100080
+    },
+    {
+      "file": "27-hyundai-reopen-project-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 63764
+    },
+    {
+      "file": "28-hyundai-export-proposal-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 73846
+    },
+    {
+      "file": "29-hyundai-export-presentation-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 383616
+    },
+    {
+      "file": "30-hyundai-export-plan-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 84145
+    },
+    {
+      "file": "31-hyundai-export-elevation-1440.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 78239
+    },
+    {
+      "file": "error-1796144528724.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 46919
+    },
+    {
+      "file": "error-1796145330288.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 99915
+    }
+  ],
+  "exports": [
+    {
+      "file": "hyundai-ces2027-proposal.html",
+      "bytes": 48177,
+      "sha256": "4233e7c010e4af243406d07eccc79959e3a7e1f486dd5eb82c7ae0f84c5ab741",
+      "matches_manifest": true
+    },
+    {
+      "file": "hyundai-ces2027-presentation.html",
+      "bytes": 41587,
+      "sha256": "917e1c7f8c2a4af59a6949d27f06b1140649a352698f51e0d7d0f831a3fc1f38",
+      "matches_manifest": true
+    },
+    {
+      "file": "hyundai-ces2027-plan.svg",
+      "bytes": 33068,
+      "sha256": "3aea8dab15cbbb7ba23f3024f647f8104bc81e86d9b168bf50a37f0bf8852d7c",
+      "matches_manifest": true
+    },
+    {
+      "file": "hyundai-ces2027-data.json",
+      "bytes": 86206,
+      "sha256": "597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+      "matches_manifest": true
+    },
+    {
+      "file": "hyundai-ces2027-drawing-source.json",
+      "bytes": 86206,
+      "sha256": "597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+      "matches_manifest": true
+    },
+    {
+      "file": "hyundai-ces2027-plan-drawing.svg",
+      "bytes": 25472,
+      "sha256": "e3116eed24690a7744c11e1efa4c30ed7e28e24ea4746d4af04ed1edbb26a8b4",
+      "matches_manifest": true
+    },
+    {
+      "file": "hyundai-ces2027-elevation.svg",
+      "bytes": 11836,
+      "sha256": "5f962a98c88e9b6030f427e871da148c870652aca580b5ace290ac70fce44591",
+      "matches_manifest": true
+    },
+    {
+      "file": "hyundai-ces2027-section.svg",
+      "bytes": 6706,
+      "sha256": "3055e6c123c3942dfb98d9030a46d6ffed19923984bb7e3d3bc87277cd87de25",
+      "matches_manifest": true
+    }
+  ],
+  "total_files": 109,
+  "total_bytes": 3517488,
+  "application_diff": ""
+}

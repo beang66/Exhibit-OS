@@ -1,0 +1,25 @@
+{
+  "name": "step-14-drawing-svg",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "[data-drawing-set-run=\"svg\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"[data-drawing-set-result]\")?.hidden===false||document.querySelector(\"[data-drawing-set-error]\")?.hidden===false",
+      "timeout": 60000
+    },
+    {
+      "type": "capture",
+      "name": "24-hyundai-drawing-svg-result-1440"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "read",
+      "expression": "({status:document.querySelector(\"[data-drawing-set-status]\")?.innerText,error:document.querySelector(\"[data-drawing-set-error]\")?.innerText,result:document.querySelector(\"[data-drawing-set-result]\")?.innerText,links:Array.from(document.querySelectorAll(\"[data-drawing-set-result] a\")).map(a=>({label:a.innerText,url:a.href}))})"
+    }
+  ]
+}

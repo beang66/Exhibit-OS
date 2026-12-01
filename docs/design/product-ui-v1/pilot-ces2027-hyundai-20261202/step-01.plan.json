@@ -1,0 +1,1 @@
+{"name":"step-01-start","actions":[{"type":"capture","name":"01-start-project"},{"type":"inspect"},{"type":"click","selector":"#workflowNav [data-stage=brief]"},{"type":"capture","name":"02-start-brief"},{"type":"inspect"}]}

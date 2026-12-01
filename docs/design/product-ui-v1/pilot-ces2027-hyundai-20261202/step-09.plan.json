@@ -1,0 +1,9 @@
+{
+  "name": "step-09-inspect-layer",
+  "actions": [
+    {
+      "type": "read",
+      "expression": "({layer:document.querySelector(\"#assetLayer\")?.outerHTML.slice(0,1000),parent:document.querySelector(\"#assetLayer\")?.parentElement?.outerHTML.slice(0,1500),summaries:Array.from(document.querySelectorAll(\"details\")).map(e=>({id:e.id,open:e.open,summary:e.querySelector(\"summary\")?.outerHTML}))})"
+    }
+  ]
+}

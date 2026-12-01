@@ -1,0 +1,28 @@
+{
+  "name": "step-10-spatial-selected",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#assetLayer > summary"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"#assetLayer\")?.open===true"
+    },
+    {
+      "type": "click",
+      "selector": "[data-asset-row=\"MOBILITY-MOCKUP\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"#editAssetX\")?.getBoundingClientRect().width>0"
+    },
+    {
+      "type": "capture",
+      "name": "18-hyundai-selected-asset-1440"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

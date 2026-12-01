@@ -1,0 +1,85 @@
+{
+  "at": "2026-12-01T17:16:14.628Z",
+  "tabId": "9DD73334D9CCCCD02640770F675E5193",
+  "scenario": "step-09-inspect-layer",
+  "steps": [
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "layer": "<details class=\"workbench-panel\" id=\"assetLayer\"><summary>전시품 레이어</summary><div id=\"assetRows\" class=\"segments\"><button type=\"button\" data-asset-row=\"OPS-STORE\" aria-pressed=\"false\">OPS-STORE · Z7</button><button type=\"button\" data-asset-row=\"MOBILITY-MOCKUP\" aria-pressed=\"false\">MOBILITY-MOCKUP · Z2</button><button type=\"button\" data-asset-row=\"ROBOT-MEDIA\" aria-pressed=\"false\">ROBOT-MEDIA · Z3</button><button type=\"button\" data-asset-row=\"ENERGY-MODEL\" aria-pressed=\"false\">ENERGY-MODEL · Z4</button><button type=\"button\" data-asset-row=\"MEETING-A\" aria-pressed=\"false\">MEETING-A · Z6</button><button type=\"button\" data-asset-row=\"MEETING-B\" aria-pressed=\"false\">MEETING-B · Z6</button><button type=\"button\" data-asset-row=\"AI-EXPLAINER\" aria-pressed=\"false\">AI-EXPLAINER · Z3</button><button type=\"button\" data-asset-row=\"WELCOME\" aria-pressed=\"false\">WELCOME · Z1</button><button type=\"button\" data-asset-row=\"SDV-CONSOLE\" aria-pressed=\"false\">SDV-CONSOLE · Z2</button><button type=\"button\" d",
+        "parent": "<div id=\"drawingSlot\"><div class=\"preview\" id=\"preview\"><div class=\"canvas-frame\" aria-label=\"입력 공간 기반 전시 배치도\"><svg class=\"spatial-drawing\" viewBox=\"0 0 1000 640\" role=\"group\" aria-label=\"전시 구역, 동선과 전시품 위치를 표시한 배치도\" data-units-per-meter=\"16\" data-scale-meters=\"1\"><defs><pattern id=\"workbench-grid\" width=\"28\" height=\"28\" patternUnits=\"userSpaceOnUse\"><path d=\"M 28 0 L 0 0 0 28\" fill=\"none\" stroke=\"#e3e9e7\" stroke-width=\".8\"></path></pattern></defs><rect x=\"0\" y=\"0\" width=\"1000\" height=\"640\" fill=\"#edf2f1\"></rect><rect x=\"0\" y=\"0\" width=\"1000\" height=\"640\" fill=\"url(#workbench-grid)\"></rect><polygon class=\"sheet-zone\" data-zone-role=\"other\" data-zone-id=\"Z1\" points=\"292,240 292,560 180,560 180,240\" fill=\"color(srgb 0.910902 0.910902 0.916549)\" stroke=\"rgb(113, 113, 122)\" stroke-dasharray=\"2px, 3px\" stroke-width=\"2\" stroke-linejoin=\"round\"></polygon><polygon class=\"sheet-zone\" data-zone-role=\"other\" data-zone-id=\"Z2\" points=\"532,240 532,560 292,560 292,240\" fill=\"color(srgb 0.910902 0.910902 0.916549)\" stroke=\"rgb(113, 113, 122)\" stroke-dasharray=\"2px, 3px\" stroke-width=\"2\" stroke-linejoin=\"round\"></polygon><polygon class=\"sheet-zone\" data-zone-role=\"other\" data-zone-id=\"Z3\" points=\"180,80 532,80 532,240 180,240\" fill=\"color(srgb 0.910902 0.910902 0.916549)\" stroke=\"rgb(113, 113, 122)\" stroke-dasharray=\"2px, 3px\" stroke-width=\"2\" stroke-linejoin=\"round\"></polygon><polygon class=\"sheet-zone\" data-zone-role=\"other\" data-zone-id=\"Z4\" points=\"532,560 532,311.11 717.14,311.11 717.14,",
+        "summaries": [
+          {
+            "id": "dxfDetails",
+            "open": false,
+            "summary": "<summary>현장 DXF 도면 가져오기</summary>"
+          },
+          {
+            "id": "programSourceDetails",
+            "open": true,
+            "summary": "<summary>공간 프로그램 JSON</summary>"
+          },
+          {
+            "id": "",
+            "open": true,
+            "summary": "<summary>배치 생성</summary>"
+          },
+          {
+            "id": "coverInputOutline",
+            "open": false,
+            "summary": "<summary>입력 외곽과 근거</summary>"
+          },
+          {
+            "id": "spatialMore",
+            "open": true,
+            "summary": "<summary>도구</summary>"
+          },
+          {
+            "id": "canvasPan",
+            "open": false,
+            "summary": "<summary>이동</summary>"
+          },
+          {
+            "id": "sheetDetails",
+            "open": true,
+            "summary": "<summary><span id=\"sheetSummary\" class=\"sheet-summary\"><b>A안 · 1200 m²</b><span>입력 1 · 후보 1 · 미승인</span></span><span class=\"sheet-disclosure\">도면 정보·범례 <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"></path></svg></span></summary>"
+          },
+          {
+            "id": "assetLayer",
+            "open": false,
+            "summary": "<summary>전시품 레이어</summary>"
+          },
+          {
+            "id": "",
+            "open": false,
+            "summary": "<summary>존별 면적</summary>"
+          },
+          {
+            "id": "sourceReviewPanel",
+            "open": false,
+            "summary": "<summary><b>레퍼런스 출처·권리 검토 기록</b></summary>"
+          },
+          {
+            "id": "",
+            "open": false,
+            "summary": "<summary>지표 계산 근거와 객체 ID</summary>"
+          },
+          {
+            "id": "expertReviewPanel",
+            "open": true,
+            "summary": "<summary><b>BX 기획자 평가 입력 (수동)</b></summary>"
+          },
+          {
+            "id": "",
+            "open": false,
+            "summary": "<summary>기본설계 도면·3D 모델</summary>"
+          }
+        ]
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "network": []
+}

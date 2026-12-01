@@ -1,0 +1,1 @@
+{"detail":{"code":"BLEND_VERIFY_FAILED","message":"BLEND 재오픈 비교에서 1건이 일치하지 않습니다.","failed_checks":["AI-EXPLAINER world footprint corners == source footprint (tol 1e-05)"]}}

@@ -1,0 +1,316 @@
+{
+  "at": "2026-12-01T17:04:40.843Z",
+  "tabId": "9DD73334D9CCCCD02640770F675E5193",
+  "scenario": "step-04-recovery-no-adjacency",
+  "steps": [
+    {
+      "type": "capture",
+      "name": "10-generation-failed-1440",
+      "elapsedMs": 99,
+      "value": "10-generation-failed-1440.png"
+    },
+    {
+      "type": "click",
+      "selector": "#spatialSettings",
+      "elapsedMs": 13
+    },
+    {
+      "type": "fill",
+      "selector": "#program",
+      "elapsedMs": 912
+    },
+    {
+      "type": "click",
+      "selector": "#formatJSON",
+      "elapsedMs": 18
+    },
+    {
+      "type": "press",
+      "elapsedMs": 3
+    },
+    {
+      "type": "click",
+      "selector": "#quickGenerate",
+      "elapsedMs": 7
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 47828,
+      "value": 47828
+    },
+    {
+      "type": "capture",
+      "name": "11-generation-recovery-1440",
+      "elapsedMs": 81,
+      "value": "11-generation-recovery-1440.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 2,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n공간\n미승인·개념용 · Rev 1\n현재 단계 3 공간\n배치안 생성\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n입력 조건을 조정한 뒤 다시 생성하세요. NO_FEASIBLE_LAYOUT: No placement satisfies every implemented geometry constraint\n공간\n\n배치와 동선을 비교하고, 전시품을 선택해 위치를 조정합니다.\n\n대안 비교\n배치안 생성\n고급 설정\n되돌리기\n프로젝트에 반영\n배치 검토도 · 미승인\n−\n＋\n화면 맞춤\n배치안을 만들지 못했습니다\n\n외곽·요구 면적·전시품 크기와 동선 폭을 검토하세요.\n\n고급 설정에서 조건 수정\n현장 면적\n—\n존 수\n—\n생성된 대안\n—\n기하 오류\n—\n배치 대안\n동선 분석",
+        "headings": [
+          "공간",
+          "배치안을 만들지 못했습니다"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toggleCompare",
+            "text": "대안 비교",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialGenerate",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "generate": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialSettings",
+            "text": "고급 설정",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toolbarUndo",
+            "text": "되돌리기",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "applyChoice",
+            "text": "프로젝트에 반영",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomOut",
+            "text": "−",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomIn",
+            "text": "＋",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasFit",
+            "text": "화면 맞춤",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "고급 설정에서 조건 수정",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "json"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "배치 대안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAlternatives"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "동선 분석",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAnalysis"
+            }
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "network": [
+    {
+      "requestId": "50120.14",
+      "url": "http://127.0.0.1:8766/api/general/generate",
+      "status": 422,
+      "timestamp": 309006.50874,
+      "elapsedMs": 47715,
+      "bodyFile": "step-04-recovery-no-adjacency-response-0.json"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "8765": {
+    "sha256": "aa8415a4f69a5d1eb3b2b4c458526d7e50ed697884486d4c47212c1d9d618afd",
+    "project_id": "PJT-011",
+    "case_id": "CASE-001",
+    "revision": 1,
+    "selected_concept_id": null,
+    "zones": 11,
+    "assets": 3
+  },
+  "8766": {
+    "sha256": "72d3aacae3d2342654fd43de96cb749f9391b6aa4ace95ac5ca5aaf2f2a823dd",
+    "project_id": "PJT-HYUNDAI-CES2027-PILOT",
+    "case_id": "HYUNDAI-CES2027-CONCEPT-01",
+    "revision": 2,
+    "selected_concept_id": "CON-FLOW",
+    "zones": 7,
+    "assets": 10
+  },
+  "original_8765_unchanged": true,
+  "persisted_file": {
+    "exists": true,
+    "project_id": "PJT-HYUNDAI-CES2027-PILOT",
+    "revision": 2,
+    "selected_concept_id": "CON-FLOW",
+    "sha256": "d155fde340a8dd7de29fcd677f3b0a919c25c2259b98f3599dc7cf68e5ee7563"
+  }
+}

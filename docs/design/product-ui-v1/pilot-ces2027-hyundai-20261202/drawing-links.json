@@ -1,0 +1,22 @@
+[
+  {
+    "label": "원본 Spatial JSON 받기",
+    "url": "http://127.0.0.1:8766/api/general/drawing-sets/06e71d11cbf09254/files/spatial_json",
+    "filename": "hyundai-ces2027-drawing-source.json"
+  },
+  {
+    "label": "다운로드",
+    "url": "http://127.0.0.1:8766/api/general/drawing-sets/06e71d11cbf09254/files/plan",
+    "filename": "hyundai-ces2027-plan-drawing.svg"
+  },
+  {
+    "label": "다운로드",
+    "url": "http://127.0.0.1:8766/api/general/drawing-sets/06e71d11cbf09254/files/elevation",
+    "filename": "hyundai-ces2027-elevation.svg"
+  },
+  {
+    "label": "다운로드",
+    "url": "http://127.0.0.1:8766/api/general/drawing-sets/06e71d11cbf09254/files/section",
+    "filename": "hyundai-ces2027-section.svg"
+  }
+]

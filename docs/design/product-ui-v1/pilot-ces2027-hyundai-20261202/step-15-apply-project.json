@@ -1,0 +1,648 @@
+{
+  "at": "2026-12-01T17:21:38.950Z",
+  "tabId": "9DD73334D9CCCCD02640770F675E5193",
+  "scenario": "step-15-apply-project",
+  "steps": [
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=spatial]",
+      "elapsedMs": 13
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1,
+      "value": 1
+    },
+    {
+      "type": "click",
+      "selector": "#applyChoice",
+      "elapsedMs": 10
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 324,
+      "value": 324
+    },
+    {
+      "type": "capture",
+      "name": "25-hyundai-applied-project-1440",
+      "elapsedMs": 299,
+      "value": "25-hyundai-applied-project-1440.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 1,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n공간\n미승인·개념용 · Rev 2\n현재 단계 3 공간\n배치안 생성\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n원본 Revision 2에 미승인 상태로 반영했습니다. 기하 오류 0건. 전문가 승인 전입니다.\n공간\n\n배치와 동선을 비교하고, 전시품을 선택해 위치를 조정합니다.\n\n대안 비교\n배치안 생성\n고급 설정\n되돌리기\n프로젝트에 반영\n\n프로젝트 원본을 새 Revision으로 반영했습니다. 이전 후보 GEN-01는 다시 생성해야 합니다.\n\n배치 검토도 · 미승인\n−\n＋\n화면 맞춤\n이전 배치안은 사용할 수 없습니다\n\n공간 조건을 바탕으로 미승인 배치안을 계산합니다.\n\n배치안 생성\n현장 면적\n—\n존 수\n—\n생성된 대안\n—\n기하 오류\n—\n배치 대안\n동선 분석",
+        "headings": [
+          "공간",
+          "이전 배치안은 사용할 수 없습니다"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toggleCompare",
+            "text": "대안 비교",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialGenerate",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "generate": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialSettings",
+            "text": "고급 설정",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toolbarUndo",
+            "text": "되돌리기",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "applyChoice",
+            "text": "프로젝트에 반영",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomOut",
+            "text": "−",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomIn",
+            "text": "＋",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasFit",
+            "text": "화면 맞춤",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "generate": "배치안 생성"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "배치 대안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAlternatives"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "동선 분석",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAnalysis"
+            }
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#workflowNav [data-stage=dashboard]",
+      "elapsedMs": 29
+    },
+    {
+      "type": "capture",
+      "name": "26-hyundai-project-after-apply-1440",
+      "elapsedMs": 312,
+      "value": "26-hyundai-project-after-apply-1440.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 3,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n프로젝트\n미승인·개념용 · Rev 2\n현재 단계 3 공간\n배치안 생성\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n\nPJT-HYUNDAI-CES2027-PILOT · HYUNDAI-CES2027-CONCEPT-01\n\n현대자동차 CES 2027 · 제안·미승인\n\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n\n배치안 생성\n\n프로젝트 원본을 새 Revision으로 반영했습니다. 이전 후보 GEN-01를 사용할 수 없습니다. 배치안을 다시 생성해야 합니다.\n\nIN\nIN\nOUT\nOUT\n40 m\n30 m\n현장 평면 · 가정 도면\n프로젝트 진행\n브리프\n목표·관람객 입력 · 레퍼런스 4건\n입력됨\n컨셉\n배치안 생성 후 규칙 기반 초안\n생성 전\n공간 배치\n배치안 생성 전\n생성 전\n검토\n사람 BX 평가 0건 · 출처 검토 0건\n평가 대기\n산출물\n배치안 생성 후 열람\n생성 전\n최근 작업\n경험 목표\n입력됨\n관람객\n입력됨\n공간 프로그램\n7개 존\n컨셉 보드\n배치안 생성 후 제공\nIN\nIN\nOUT\nOUT\n40 m\n30 m\n공간 배치\n생성 전\n현장 실측 대조\n레퍼런스 출처·권리\nBX 기획자 평가\n피난·접근성·소방·하중\n검토 체크리스트\n4개 확인 항목 · 0건 평가 · 0건 출처\n프로젝트 근거\n미승인 기획안\n가정 외곽 · 실측 전\n\n경험 목표\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n관람객 · 모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.\n\n다음 행동\n\n현재 입력으로 공간 배치 대안을 계산하세요.\n\n같은 입력 Revision에서 존 다각형·전시품 위치·동선을 3안 생성합니다. 생성만으로 프로젝트 원본은 바뀌지 않습니다.\n입력 외곽과 근거\n입력 외곽 평면 · 화면 맞춤, 축척 없음 · 근거: 앱 실무 검증용 가상 부스 40×30m=1,200㎡. 현대자동차의 2027 CES 참가·부스 위치·면적·도면은 미확인. 기둥·천장·리깅·설비 정보 없음. 출입점은 제안 관람 방향이며 법정 출구가 아님. [검증 3차] 자동 배치된 근거 보드가 첫 출구를 막아, 미확정 출구 가정을 (40,8)에서 (40,3)으로 이동했다. 실제 현장 가능 여부 미검증.\n프로젝트\nPJT-HYUNDAI-CES2027-PILOT\n외곽 면적\n1200 ㎡\n외곽 치수\n40 × 30 m\n입력 Revision\n생성 전\n검토 상태\nUNAPPROVED · CONCEPT ONLY\n존 프로그램\nZ1\n질문의 광장\n140 ㎡\nZ2\n나의 이동\n300 ㎡\nZ3\n보이지 않는 지능\n220 ㎡\nZ4\n에너지의 순환\n180 ㎡\nZ5\n근거와 다음 단계\n100 ㎡\nZ6\n파트너 라운지\n160 ㎡\nZ7\n운영·지원\n100 ㎡\n\n목표 합계 1200 ㎡ / 외곽 1200 ㎡ · 전시품 10개\n\n사람 확인이 남은 항목\n현장 실측 대조\n가정 외곽 · 실측 전\n확인 항목\n도면 단위·기둥·출입 위치를 현장에서 확인하기 전입니다.\n레퍼런스 출처·권리\n4/4건 미검토\n검토 기록은 법적 허가 증명이 아닙니다.\nBX 기획자 평가\n0건\n점수 평균이나 자동 순위는 만들지 않습니다.\n피난·접근성·소방·하중\n판정 안 함\n이 프로그램은 판정하지 않습니다. 전문가 검토가 필요합니다.\n시연 데이터 불러오기\n산출물 보기\n기존 Studio ↗",
+        "headings": [
+          "현대자동차 CES 2027 · 제안·미승인",
+          "현장 평면 · 가정 도면",
+          "프로젝트 진행",
+          "최근 작업",
+          "프로젝트 근거",
+          "다음 행동",
+          "존 프로그램",
+          "사람 확인이 남은 항목"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "coverNextAction",
+            "text": "배치안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "coverAction": "next"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "브리프\n목표·관람객 입력 · 레퍼런스 4건\n입력됨",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "brief",
+              "state": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "컨셉\n배치안 생성 후 규칙 기반 초안\n생성 전",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "concept",
+              "state": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "공간 배치\n배치안 생성 전\n생성 전",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "spatial",
+              "state": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "검토\n사람 BX 평가 0건 · 출처 검토 0건\n평가 대기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique",
+              "state": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "산출물\n배치안 생성 후 열람\n생성 전",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "deliver",
+              "state": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "경험 목표\n입력됨\n관람객\n입력됨\n공간 프로그램\n7개 존\n컨셉 보드\n배치안 생성 후 제공",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "concept"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "IN\nIN\nOUT\nOUT\n40 m\n30 m\n공간 배치\n생성 전",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "spatial"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 실측 대조\n레퍼런스 출처·권리\nBX 기획자 평가\n피난·접근성·소방·하중\n검토 체크리스트\n4개 확인 항목 · 0건 평가 · 0건 출처",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique"
+            }
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "입력 외곽과 근거",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "확인 항목",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터 불러오기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "산출물 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "deliver"
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "GEN-01을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.",
+      "accepted": true
+    }
+  ],
+  "network": [
+    {
+      "requestId": "50120.71",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&details=false",
+      "status": 200,
+      "timestamp": 309975.886076,
+      "elapsedMs": 22
+    },
+    {
+      "requestId": "50120.72",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&details=false",
+      "status": 200,
+      "timestamp": 309975.886596,
+      "elapsedMs": 13
+    },
+    {
+      "requestId": "50120.73",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=1&source_sha256=2e9064b406bb4bd1a7fcf42a1cfb9bd71c44fc71e457d481422202feee76f179&details=false",
+      "status": 200,
+      "timestamp": 309975.926439,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "50120.74",
+      "url": "http://127.0.0.1:8766/api/general/apply",
+      "status": 200,
+      "timestamp": 309976.124435,
+      "elapsedMs": 198,
+      "bodyFile": "step-15-apply-project-response-3.json"
+    }
+  ]
+}

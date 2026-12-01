@@ -1,0 +1,30 @@
+[
+  {
+    "label": "원본 Spatial JSON 받기",
+    "url": "http://127.0.0.1:8766/api/general/drawing-sets/06e71d11cbf09254/files/spatial_json",
+    "filename": "hyundai-ces2027-drawing-source.json",
+    "bytes": 86206,
+    "sha256": "597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc"
+  },
+  {
+    "label": "다운로드",
+    "url": "http://127.0.0.1:8766/api/general/drawing-sets/06e71d11cbf09254/files/plan",
+    "filename": "hyundai-ces2027-plan-drawing.svg",
+    "bytes": 25472,
+    "sha256": "e3116eed24690a7744c11e1efa4c30ed7e28e24ea4746d4af04ed1edbb26a8b4"
+  },
+  {
+    "label": "다운로드",
+    "url": "http://127.0.0.1:8766/api/general/drawing-sets/06e71d11cbf09254/files/elevation",
+    "filename": "hyundai-ces2027-elevation.svg",
+    "bytes": 11836,
+    "sha256": "5f962a98c88e9b6030f427e871da148c870652aca580b5ace290ac70fce44591"
+  },
+  {
+    "label": "다운로드",
+    "url": "http://127.0.0.1:8766/api/general/drawing-sets/06e71d11cbf09254/files/section",
+    "filename": "hyundai-ces2027-section.svg",
+    "bytes": 6706,
+    "sha256": "3055e6c123c3942dfb98d9030a46d6ffed19923984bb7e3d3bc87277cd87de25"
+  }
+]

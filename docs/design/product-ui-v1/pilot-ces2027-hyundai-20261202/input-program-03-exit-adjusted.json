@@ -1,0 +1,288 @@
+{
+  "project_id": "PJT-HYUNDAI-CES2027-PILOT",
+  "case_id": "HYUNDAI-CES2027-CONCEPT-01",
+  "geometry_unit": "m",
+  "route_width_m": 2.4,
+  "visitor_sequence": [
+    "Z1",
+    "Z2",
+    "Z3",
+    "Z4",
+    "Z5",
+    "Z6"
+  ],
+  "site": {
+    "boundary": [
+      [
+        0,
+        0
+      ],
+      [
+        40,
+        0
+      ],
+      [
+        40,
+        30
+      ],
+      [
+        0,
+        30
+      ]
+    ],
+    "source_kind": "planning_assumption",
+    "status": "assumed_not_surveyed",
+    "evidence": "앱 실무 검증용 가상 부스 40×30m=1,200㎡. 현대자동차의 2027 CES 참가·부스 위치·면적·도면은 미확인. 기둥·천장·리깅·설비 정보 없음. 출입점은 제안 관람 방향이며 법정 출구가 아님. [검증 3차] 자동 배치된 근거 보드가 첫 출구를 막아, 미확정 출구 가정을 (40,8)에서 (40,3)으로 이동했다. 실제 현장 가능 여부 미검증.",
+    "obstacles": [],
+    "entrances": [
+      {
+        "id": "ENTRY-MAIN",
+        "point": [
+          0,
+          8
+        ],
+        "status": "assumed"
+      },
+      {
+        "id": "ENTRY-PARTNER",
+        "point": [
+          0,
+          22
+        ],
+        "status": "assumed"
+      }
+    ],
+    "exits": [
+      {
+        "id": "EXIT-PUBLIC",
+        "point": [
+          40,
+          3
+        ],
+        "status": "assumed"
+      },
+      {
+        "id": "EXIT-PARTNER",
+        "point": [
+          40,
+          22
+        ],
+        "status": "assumed"
+      }
+    ]
+  },
+  "zones": [
+    {
+      "id": "Z1",
+      "name": "질문의 광장",
+      "target_area_m2": 140,
+      "min_area_m2": 100,
+      "message": "어떤 움직임이 당신의 하루를 바꾸나요? 관람객의 문제와 관심사를 선택한다."
+    },
+    {
+      "id": "Z2",
+      "name": "나의 이동",
+      "target_area_m2": 300,
+      "min_area_m2": 220,
+      "message": "소프트웨어와 AI가 이동 경험을 어떻게 바꾸는지 차량 모형·상호작용 화면으로 체험한다.",
+      "adjacent_to": [
+        "Z3"
+      ],
+      "min_shared_boundary_m": 3
+    },
+    {
+      "id": "Z3",
+      "name": "보이지 않는 지능",
+      "target_area_m2": 220,
+      "min_area_m2": 160,
+      "message": "체험의 뒤에 있는 인식·판단·작동 원리를 영상과 모형으로 해설한다. 실물 로봇 확보 전."
+    },
+    {
+      "id": "Z4",
+      "name": "에너지의 순환",
+      "target_area_m2": 180,
+      "min_area_m2": 120,
+      "message": "이동의 에너지 가치사슬을 모형과 디지털 콘텐츠로 연결한다. 실제 수소 사용 없음."
+    },
+    {
+      "id": "Z5",
+      "name": "근거와 다음 단계",
+      "target_area_m2": 100,
+      "min_area_m2": 70,
+      "message": "현재 공개된 사실·계획·제안·미검증을 구분하고 후속 질문을 남긴다."
+    },
+    {
+      "id": "Z6",
+      "name": "파트너 라운지",
+      "target_area_m2": 160,
+      "min_area_m2": 100,
+      "message": "관심 분야를 실제 협업 대화와 다음 미팅으로 연결한다. 자동 수집·전송 없음.",
+      "adjacent_to": [
+        "Z7"
+      ],
+      "min_shared_boundary_m": 2
+    },
+    {
+      "id": "Z7",
+      "name": "운영·지원",
+      "target_area_m2": 100,
+      "min_area_m2": 80,
+      "message": "운영 인력·물품·설비를 위한 비공개 지원 공간의 면적 가정. 관람 순서에서 제외."
+    }
+  ],
+  "assets": [
+    {
+      "id": "WELCOME",
+      "zone_id": "Z1",
+      "name": "관심사 선택 키오스크 · 규격 가정",
+      "dimensions_m": [
+        2.4,
+        1.2,
+        2.2
+      ],
+      "service_clearance_m": 0.8
+    },
+    {
+      "id": "MOBILITY-MOCKUP",
+      "zone_id": "Z2",
+      "name": "이동 경험 모형 · 실제 차종 미확정",
+      "dimensions_m": [
+        5.2,
+        2.2,
+        1.8
+      ],
+      "service_clearance_m": 1.5
+    },
+    {
+      "id": "SDV-CONSOLE",
+      "zone_id": "Z2",
+      "name": "SDV 체험 콘솔 · 콘텐츠 제안",
+      "dimensions_m": [
+        2,
+        1.2,
+        1.5
+      ],
+      "service_clearance_m": 1
+    },
+    {
+      "id": "ROBOT-MEDIA",
+      "zone_id": "Z3",
+      "name": "로보틱스 영상 무대 · 실물 시연 아님",
+      "dimensions_m": [
+        4,
+        2,
+        2.5
+      ],
+      "service_clearance_m": 1.2
+    },
+    {
+      "id": "AI-EXPLAINER",
+      "zone_id": "Z3",
+      "name": "AI 작동 원리 테이블 · 제안",
+      "dimensions_m": [
+        3,
+        1.6,
+        1.1
+      ],
+      "service_clearance_m": 1
+    },
+    {
+      "id": "ENERGY-MODEL",
+      "zone_id": "Z4",
+      "name": "에너지 가치사슬 모형 · 가스 사용 없음",
+      "dimensions_m": [
+        3,
+        2,
+        1.8
+      ],
+      "service_clearance_m": 1
+    },
+    {
+      "id": "EVIDENCE-WALL",
+      "zone_id": "Z5",
+      "name": "근거·개발 단계 보드 · 미승인",
+      "dimensions_m": [
+        4,
+        0.6,
+        2.4
+      ],
+      "service_clearance_m": 1
+    },
+    {
+      "id": "MEETING-A",
+      "zone_id": "Z6",
+      "name": "파트너 상담 테이블 A",
+      "dimensions_m": [
+        3,
+        2,
+        1.1
+      ],
+      "service_clearance_m": 1
+    },
+    {
+      "id": "MEETING-B",
+      "zone_id": "Z6",
+      "name": "파트너 상담 테이블 B",
+      "dimensions_m": [
+        3,
+        2,
+        1.1
+      ],
+      "service_clearance_m": 1
+    },
+    {
+      "id": "OPS-STORE",
+      "zone_id": "Z7",
+      "name": "운영·보관 모듈 · 설비 검토 전",
+      "dimensions_m": [
+        5,
+        3,
+        2.4
+      ],
+      "service_clearance_m": 0.8
+    }
+  ],
+  "brief": {
+    "brand": "현대자동차 CES 2027 · 제안·미승인",
+    "goal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.",
+    "audience": "모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.",
+    "experience": "기획 제안: 움직임을 증명하다. 사람의 질문에서 시작해 체험과 기술 근거를 연결하는 6단계 관람 흐름. 로봇은 권리·확보·안전 검증 전이므로 영상/모형을 기본안으로 둔다.",
+    "constraints": "공식 2027 현대자동차 부스 계획 미확인. 40×30m·1,200㎡, 존 면적·물품 치수·여유 공간은 앱 검증용 가정. 실제 도면·천장·기둥·하중·전원·소음·대기열·인력·권리·안전 검토 전. 2.4m 동선은 개념 가정이며 피난·접근성 적합 판정 아님. [검증 3차] 인접·동선 폭·전시품 여유 조건은 원안대로 유지. 자동배치와 출구 충돌을 피하려고 가정 출구 위치만 변경했으며 실측 승인 전이다.",
+    "budget": "미정 — 전시품·미디어·구조·설치·운영 견적 미실시",
+    "schedule": "CES 공식 행사: 2027-01-06~2027-01-09, Las Vegas 현지. 현대자동차 참가·부스 계획, 설치·철수·콘텐츠 제작 일정은 미확인."
+  },
+  "references": [
+    {
+      "id": "REF-CES2027",
+      "title": "CES 2027 일정·모빌리티 공식 안내",
+      "source": "CTA / CES 공식 발표, 2026-11-02",
+      "observation": "CES 2027은 1월 6–9일 라스베이거스. 참가사 목록의 Kia를 현대자동차 독립 부스 확정으로 해석하지 않는다.",
+      "zone_id": "Z1",
+      "source_url": "https://www.ces.tech/press-releases/largest-mobility-footprint-ever-at-ces-2027"
+    },
+    {
+      "id": "REF-HMC-STRATEGY",
+      "title": "현대자동차 2026 CEO Investor Day",
+      "source": "Hyundai Motor Company 공식 발표, 2026-08-26",
+      "observation": "Progress for Humanity, 소프트웨어·AI·모빌리티의 방향을 기획 근거로 참조. 발표된 계획은 달성 사실이나 CES 2027 출품 확정이 아니다.",
+      "zone_id": "Z2",
+      "source_url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001260?category=corporate&topic=cp-corporate-information"
+    },
+    {
+      "id": "REF-HMG-CES2026",
+      "title": "현대자동차그룹 CES 2026 AI 로보틱스 전시",
+      "source": "Hyundai Worldwide 공식 브랜드 저널, 2026-01-07",
+      "observation": "6개 존과 실험·시연 중심 전시 사례. 그룹/보스턴다이내믹스 자산의 과거 사례이며 2027 현대자동차 부스의 확정 테마·전시품이 아니다.",
+      "zone_id": "Z3",
+      "source_url": "https://www.hyundai.com/worldwide/en/brand-journal/mobility-solution/ces-2026-robotics-exhibition"
+    },
+    {
+      "id": "REF-HMC-CES2024",
+      "title": "현대자동차 CES 2024 수소·소프트웨어 비전",
+      "source": "Hyundai Motor Company 공식 발표, 2024-01-08",
+      "observation": "수소 가치사슬과 소프트웨어·AI를 일상 경험에 연결한 과거 메시지를 참조한다. 이번 에너지 모형은 별도 기획 제안이다.",
+      "zone_id": "Z4",
+      "source_url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000000394"
+    }
+  ]
+}
