@@ -13,3 +13,5 @@
 {"at":"2026-12-01T19:15:13.968Z","scenario":"p1-04-recovery","ok":true,"log":"p1-04-recovery.json","steps":25}
 {"at":"2026-12-01T19:30:35.546Z","scenario":"p1-05-selected-portals","ok":true,"log":"p1-05-selected-portals.json","steps":16}
 {"at":"2026-12-01T19:32:28.841Z","scenario":"p1-05-reopen","ok":true,"log":"p1-05-reopen.json","steps":15}
+{"at":"2026-12-01T19:37:17.122Z","scenario":"p1-06-prepare-ui","ok":true,"log":"p1-06-prepare-ui.json","steps":7}
+{"at":"2026-12-01T19:46:10.324Z","scenario":"p1-06-drawing-set","ok":true,"log":"p1-06-drawing-set.json","steps":23}

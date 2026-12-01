@@ -1,0 +1,32 @@
+{
+  "name": "p1-06-prepare-ui",
+  "actions": [
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && Boolean(plan)"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver"
+    },
+    {
+      "type": "click",
+      "selector": ".deliver-drawing > summary"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"#drawing-ax\") && !document.querySelector(\"#drawing-ax\").closest(\"fieldset\").disabled"
+    },
+    {
+      "type": "read",
+      "expression": "({fields:[...document.querySelectorAll(\".drawing-cut-fields input\")].map(i=>({name:i.name,value:i.value})),presets:[...document.querySelector(\"#drawingRenderPreset\").options].map(o=>({id:o.value,label:o.textContent})),blender:document.querySelector(\"[data-blender-status]\").textContent,selected:coverCandidate().id,snapshot:outputSnapshot})"
+    },
+    {
+      "type": "capture",
+      "name": "p1-06-ready-to-export"
+    }
+  ]
+}

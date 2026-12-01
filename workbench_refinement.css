@@ -570,6 +570,8 @@ body:not([data-stage="spatial"]):not([data-stage="critique"]) .sidebar.right>.se
 .generation-recovery li>div{min-width:0}.generation-recovery h3{font-size:var(--text-sm);overflow-wrap:anywhere}
 .generation-recovery li p{font-size:var(--text-sm);margin:4px 0}.generation-recovery small{color:var(--color-muted)}
 .generation-recovery li button{flex:none}.generation-recovery pre{max-height:280px;overflow:auto;font-size:var(--text-xs);white-space:pre-wrap;overflow-wrap:anywhere}
+.drawing-set-error pre{max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--text-xs)}
+.drawing-set-error p{overflow-wrap:anywhere}.drawing-set-error button{margin-top:var(--space-1)}
 @media(max-width:680px){.generation-recovery{padding:var(--space-2)}.generation-recovery li{align-items:stretch;flex-direction:column}.generation-recovery li button{align-self:flex-start;min-height:44px}}
 @media(max-width:680px){
  .project-dialog{padding:var(--space-2)}

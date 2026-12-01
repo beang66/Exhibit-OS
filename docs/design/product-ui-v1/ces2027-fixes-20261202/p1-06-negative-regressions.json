@@ -1,0 +1,213 @@
+{
+  "phase": "P1-06 negative regressions",
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "26",
+    "time": "8.464",
+    "timestamp": "2026-12-02T04:47:05.306813+09:00",
+    "hostname": "AJB"
+  },
+  "original_test_blend": {
+    "blend_sha256_at_verify": "d209da6dd2183426489a74ede953365323368f4d771be32e890adf12642a9989",
+    "blend_sha256_after_tests": "d209da6dd2183426489a74ede953365323368f4d771be32e890adf12642a9989",
+    "failed": 0,
+    "total": 74,
+    "source_json_sha256": "1ded397dcfe7f2fef757ea2f946b3216aec636d92d9b30aa3c5a66673c7e51ac"
+  },
+  "cases": [
+    {
+      "mutation": "position",
+      "total": 70,
+      "failed": 2,
+      "editability": "not_run_source_mismatch",
+      "blender_version": "5.2.5 LTS",
+      "data_json_sha256": "1ded397dcfe7f2fef757ea2f946b3216aec636d92d9b30aa3c5a66673c7e51ac",
+      "blend_sha256": "b3be5c3ff5fc72531c6cb9070ea29e103b3a99ce8660c482f8d84435bb31e22a",
+      "failed_rows": [
+        {
+          "check": "PLC-ROBOT location == position",
+          "ok": false,
+          "detail": "(8.3100004196167, 2.297297239303589, 0.0)"
+        },
+        {
+          "check": "PLC-ROBOT world footprint corners == source footprint (tol 1e-05)",
+          "ok": false,
+          "detail": "[(7.56000042, 1.697297215), (9.06000042, 1.697297215), (9.06000042, 2.897297382), (7.56000042, 2.897297382)] vs [(7.550000000000001, 1.6972972999999998), (7.550000000000001, 2.8972973), (9.05, 1.6972972999999998), (9.05, 2.8972973)]",
+          "object_id": "PLC-ROBOT",
+          "reason": "coordinate_mismatch",
+          "actual_corners": [
+            [
+              7.56000042,
+              1.697297215
+            ],
+            [
+              9.06000042,
+              1.697297215
+            ],
+            [
+              9.06000042,
+              2.897297382
+            ],
+            [
+              7.56000042,
+              2.897297382
+            ]
+          ],
+          "expected_corners": [
+            [
+              7.550000000000001,
+              1.6972972999999998
+            ],
+            [
+              7.550000000000001,
+              2.8972973
+            ],
+            [
+              9.05,
+              1.6972972999999998
+            ],
+            [
+              9.05,
+              2.8972973
+            ]
+          ],
+          "matched_corners": [
+            [
+              7.550000000000001,
+              1.6972972999999998
+            ],
+            [
+              9.05,
+              1.6972972999999998
+            ],
+            [
+              9.05,
+              2.8972973
+            ],
+            [
+              7.550000000000001,
+              2.8972973
+            ]
+          ],
+          "max_error_m": 0.01000041999999901,
+          "tolerance_m": 1e-05
+        }
+      ]
+    },
+    {
+      "mutation": "missing",
+      "total": 61,
+      "failed": 2,
+      "editability": "not_run_source_mismatch",
+      "blender_version": "5.2.5 LTS",
+      "data_json_sha256": "1ded397dcfe7f2fef757ea2f946b3216aec636d92d9b30aa3c5a66673c7e51ac",
+      "blend_sha256": "c835eebd7ce0ad7640c9abd75e7d3d5fe3b72015d72553b90cd0820d330e1911",
+      "failed_rows": [
+        {
+          "check": "object set == source ids (+ derived height ref)",
+          "ok": false,
+          "detail": "missing=['PLC-ROBOT'] extra=[]"
+        },
+        {
+          "check": "PLC-ROBOT exists",
+          "ok": false,
+          "detail": "source object is missing",
+          "object_id": "PLC-ROBOT"
+        }
+      ]
+    },
+    {
+      "mutation": "vertex_count",
+      "total": 70,
+      "failed": 1,
+      "editability": "not_run_source_mismatch",
+      "blender_version": "5.2.5 LTS",
+      "data_json_sha256": "1ded397dcfe7f2fef757ea2f946b3216aec636d92d9b30aa3c5a66673c7e51ac",
+      "blend_sha256": "fc9ce96ffaeac0fa87253c0083ee76f8f890aa3bfb004add0d889ac6178d47c9",
+      "failed_rows": [
+        {
+          "check": "PLC-ROBOT mesh vertex count == 8",
+          "ok": false,
+          "detail": "7",
+          "object_id": "PLC-ROBOT"
+        }
+      ]
+    },
+    {
+      "mutation": "nonfinite",
+      "total": 70,
+      "failed": 3,
+      "editability": "not_run_source_mismatch",
+      "blender_version": "5.2.5 LTS",
+      "data_json_sha256": "1ded397dcfe7f2fef757ea2f946b3216aec636d92d9b30aa3c5a66673c7e51ac",
+      "blend_sha256": "44af0eec887d111a6e8ca42302f5d61d3abcfca3230bbf4a206b4ac3723613bb",
+      "failed_rows": [
+        {
+          "check": "PLC-ROBOT finite world vertex coords",
+          "ok": false,
+          "detail": "",
+          "object_id": "PLC-ROBOT"
+        },
+        {
+          "check": "PLC-ROBOT z span == [position.z, position.z+h]",
+          "ok": false,
+          "detail": "(nan, nan)",
+          "object_id": "PLC-ROBOT"
+        },
+        {
+          "check": "PLC-ROBOT world footprint corners == source footprint (tol 1e-05)",
+          "ok": false,
+          "detail": "[(nan, nan), (9.050000191, 1.697297215), (9.050000191, 2.897297382), (7.550000191, 2.897297382), (7.550000191, 1.697297215)] vs [(7.550000000000001, 1.6972972999999998), (7.550000000000001, 2.8972973), (9.05, 1.6972972999999998), (9.05, 2.8972973)]",
+          "object_id": "PLC-ROBOT",
+          "reason": "corner_count",
+          "actual_corners": [
+            [
+              null,
+              null
+            ],
+            [
+              9.050000191,
+              1.697297215
+            ],
+            [
+              9.050000191,
+              2.897297382
+            ],
+            [
+              7.550000191,
+              2.897297382
+            ],
+            [
+              7.550000191,
+              1.697297215
+            ]
+          ],
+          "expected_corners": [
+            [
+              7.550000000000001,
+              1.6972972999999998
+            ],
+            [
+              7.550000000000001,
+              2.8972973
+            ],
+            [
+              9.05,
+              1.6972972999999998
+            ],
+            [
+              9.05,
+              2.8972973
+            ]
+          ],
+          "matched_corners": null,
+          "max_error_m": null,
+          "tolerance_m": 1e-05
+        }
+      ]
+    }
+  ]
+}

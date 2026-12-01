@@ -1,0 +1,1298 @@
+{
+  "at": "2026-12-01T19:46:10.324Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p1-06-drawing-set",
+  "steps": [
+    {
+      "type": "reload",
+      "elapsedMs": 209
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 321,
+      "value": 321
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver",
+      "elapsedMs": 7
+    },
+    {
+      "type": "click",
+      "selector": ".deliver-drawing > summary",
+      "elapsedMs": 3
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1,
+      "value": 1
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-ax",
+      "elapsedMs": 5
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-ay",
+      "elapsedMs": 4
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-bx",
+      "elapsedMs": 5
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-by",
+      "elapsedMs": 4
+    },
+    {
+      "type": "click",
+      "selector": "[data-drawing-set-run=\"svg\"]",
+      "elapsedMs": 4
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 317,
+      "value": 317
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "svgOnly": "생성 완료 · R1 · 시트 DS-GEN-02-a2d6e348bdfc · BLEND 제외\n같은 Spatial JSON SHA-256\nfec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117\n아래 3종 모두 이 JSON에서 파생됨 · 원본 Spatial JSON 받기\nRevision\nPJT-HYUNDAI-CES2027-PILOT R3 → 후보 GEN-02 R1 · 절단선 A(0, 15) → A′(40, 15) m\nBLEND\n선택에 따라 BLEND를 제외했습니다. 필요한 경우 같은 Revision에서 ‘도면 3종 + BLEND 생성’을 선택하세요.\n평면도 P01\n24.5 KB\nDS-GEN-02-a2d6e348bdfc_R1_plan_bfdce9af1b78.svg\nSHA-256\nbfdce9af1b7852f8c044c49b073594cefa73573a97c55931dc280e5b52a3cdf9\n다운로드\n입면도 E01\n11.6 KB\nDS-GEN-02-a2d6e348bdfc_R1_elevation_b5eb2dae13e7.svg\nSHA-256\nb5eb2dae13e7ea911ff010793219cf06ca83f3eea0d8d514204ceb8d692f5452\n다운로드\n단면도 S01 (A–A′)\n5.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_section_2654b0bfa2cc.svg\nSHA-256\n2654b0bfa2ccb59cb34da9865ee9963af0346efc8b1f590573c24ab292ae2c6c\n다운로드\n\n미승인 개념 설계 · 합성/예제 입력일 수 있음 · 시공용·법규·안전 승인 아님",
+        "error": null,
+        "blender": "Blender 사용 가능 · 생성한 모델을 다시 열어 원본과 대조한 뒤 내보냅니다."
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#drawingRenderToggle",
+      "elapsedMs": 2
+    },
+    {
+      "type": "select",
+      "selector": "#drawingRenderPreset",
+      "elapsedMs": 1,
+      "value": "draft"
+    },
+    {
+      "type": "click",
+      "selector": "[data-drawing-set-run=\"full\"]",
+      "elapsedMs": 3
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 6103,
+      "value": 6103
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "result": "생성 완료 · R1 · 시트 DS-GEN-02-a2d6e348bdfc\n같은 Spatial JSON SHA-256\nfec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117\n아래 9종 모두 이 JSON에서 파생됨 · 원본 Spatial JSON 받기\nRevision\nPJT-HYUNDAI-CES2027-PILOT R3 → 후보 GEN-02 R1 · 절단선 A(0, 15) → A′(40, 15) m\nBLEND 재오픈 검증\n5.2.5 LTS · 155/155 항목 일치 · 객체 22개 · 높이 미확인 값은 채우지 않음\n렌더\n초안 (Workbench · 1280×720) · 1280×720 · 시점 4종: 아이소 / ISO · 탑 / TOP · 정면 / FRONT · 입구 / ENTRANCE\n원본 객체 불변\n원본 객체 22개의 ID·위치·치수가 렌더 전후 같음 ✓ · 스타일 BLEND 재오픈 155/155 항목 일치 · 높이 미확정 객체는 평면 유지 · 사이트 높이 unconfirmed\n평면도 P01\n24.5 KB\nDS-GEN-02-a2d6e348bdfc_R1_plan_bfdce9af1b78.svg\nSHA-256\nbfdce9af1b7852f8c044c49b073594cefa73573a97c55931dc280e5b52a3cdf9\n다운로드\n입면도 E01\n11.6 KB\nDS-GEN-02-a2d6e348bdfc_R1_elevation_b5eb2dae13e7.svg\nSHA-256\nb5eb2dae13e7ea911ff010793219cf06ca83f3eea0d8d514204ceb8d692f5452\n다운로드\n단면도 S01 (A–A′)\n5.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_section_2654b0bfa2cc.svg\nSHA-256\n2654b0bfa2ccb59cb34da9865ee9963af0346efc8b1f590573c24ab292ae2c6c\n다운로드\nBlender 모델 (.blend)\n102.6 KB\nDS-GEN-02-a2d6e348bdfc_R1_blend_a8f0911559fc.blend\nSHA-256\na8f0911559fc4cbe90fab47f3d1f8e2fe48c31eebfdeb4159d4abc671996d684\n다운로드\n렌더 · 아이소\n875.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_iso_fdb0533cef2d.png\nSHA-256\nfdb0533cef2d022394637a24cd3a50731d79a2e344f8b1f96004a9c3843643a4\n다운로드\n렌더 · 탑\n844.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_top_3bc0a129493a.png\nSHA-256\n3bc0a129493a47d632a77616603201b7febb0fdaeac2bcfbe27a3b060e9c33bf\n다운로드\n렌더 · 정면\n816.9 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_front_30ba22064e05.png\nSHA-256\n30ba22064e051e315bf857d9497e401f2e90160e79bd78988587e42719bec0cf\n다운로드\n렌더 · 입구 시점\n822.7 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_entrance_c7ede7ba8b71.png\nSHA-256\nc7ede7ba8b71e542968ed01440db692da5405437706c6fb120603ba96bb7237a\n다운로드\nBlender 모델 · 재질·조명·카메라 포함 (.blend)\n124.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_blend_styled_c4e8d311eaf8.blend\nSHA-256\nc4e8d311eaf8ea26c96b7fbac762d1efff453fe7ec8947a228c30fca5f3f9cc4\n다운로드\n\n.blend 파일명의 해시는 실행마다 달라질 수 있으며 Revision 차이가 아닙니다. SVG·Spatial JSON·렌더 PNG 해시는 같은 입력이면 변하지 않습니다.\n\n렌더 이미지는 개념 시각화입니다. 객체 ID 라벨로 도면 P01·E01·S01과 대조하세요. 높이 미확정 객체는 평면(z=0)으로 그려지며 제안서·시공·법규·안전 승인이 아닙니다.\n\n미승인 개념 설계 · 합성/예제 입력일 수 있음 · 시공용·법규·안전 승인 아님",
+        "error": null,
+        "files": [
+          {
+            "name": "DS-GEN-02-a2d6e348bdfc_R1_plan_bfdce9af1b78.svg",
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/plan"
+          },
+          {
+            "name": "DS-GEN-02-a2d6e348bdfc_R1_elevation_b5eb2dae13e7.svg",
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/elevation"
+          },
+          {
+            "name": "DS-GEN-02-a2d6e348bdfc_R1_section_2654b0bfa2cc.svg",
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/section"
+          },
+          {
+            "name": "DS-GEN-02-a2d6e348bdfc_R1_blend_a8f0911559fc.blend",
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/blend"
+          },
+          {
+            "name": "DS-GEN-02-a2d6e348bdfc_R1_render_iso_fdb0533cef2d.png",
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/render_iso"
+          },
+          {
+            "name": "DS-GEN-02-a2d6e348bdfc_R1_render_top_3bc0a129493a.png",
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/render_top"
+          },
+          {
+            "name": "DS-GEN-02-a2d6e348bdfc_R1_render_front_30ba22064e05.png",
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/render_front"
+          },
+          {
+            "name": "DS-GEN-02-a2d6e348bdfc_R1_render_entrance_c7ede7ba8b71.png",
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/render_entrance"
+          },
+          {
+            "name": "DS-GEN-02-a2d6e348bdfc_R1_blend_styled_c4e8d311eaf8.blend",
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/blend_styled"
+          }
+        ],
+        "source": "/api/general/drawing-sets/a3b701e0d577636c/files/spatial_json",
+        "images": [
+          {
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/render_iso",
+            "complete": true,
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/render_top",
+            "complete": true,
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/render_front",
+            "complete": true,
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "url": "/api/general/drawing-sets/a3b701e0d577636c/files/render_entrance",
+            "complete": true,
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "snapshot": "fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117",
+        "selected": "GEN-02"
+      }
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 0,
+      "value": 0
+    },
+    {
+      "type": "capture",
+      "name": "p1-06-verified-blend-and-render-result",
+      "elapsedMs": 340,
+      "value": "p1-06-verified-blend-and-render-result.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 3,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n산출물\n미승인·개념용 · Rev 3\n현재 단계 2 컨셉\n컨셉 고르기\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n산출물\n\n선택한 후보의 문서와 모델을 같은 Revision으로 확인합니다.\n\nHTML 기획서\n전시 기획서\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\nRev 1 · 미승인\nGEN-02 · Rev 1\nHTML 발표자료\n발표자료\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\nRev 1 · 미승인\nGEN-02 · Rev 1\nSVG 배치도\nGEN-02 · Rev 1\n공간 모델 JSON\nGEN-02 · Rev 1\n검토용 DXF\nGEN-02 · Rev 1\nHTML 기획서\n미승인·개념용\n\nGEN-02 · 입력 Revision 3 · 후보 Revision 1\n\n프로젝트 원본\nRev 3\n후보 내부\nRev 1\n승인\n전문 승인 전\nHTML 기획서 열기 ↗\nHTML 발표자료 열기 ↗\nSVG 배치도 열기 ↗\n공간 모델 JSON 받기\n\n읽기 전용 · 전체 보기와 인쇄는 HTML을 새 탭에서 열어 이용하세요.\n\n기본설계 도면·3D 모델\n기본설계 시트\n\n평면·입면·단면을 한 시트에서 확인합니다.\n\nCandidate GEN-02 / revision 1 / draft\n\n절단선 A–A′\n\n평면의 로컬 좌표(미터)로 시작점 A와 끝점 A′를 입력하세요. 절단선은 현장 내부를 통과해야 합니다.\n\nA · X (m)\nA · Y (m)\nA′ · X (m)\nA′ · Y (m)\n기본설계 HTML 열기\n기본설계 SVG 열기\nRevision 산출물 세트 · 평면·입면·단면·BLEND\n\n위 절단선으로 같은 Revision에서 평면도·입면도·단면도 SVG와 편집 가능한 Blender(.blend) 모델을 한 번에 만듭니다. 생성한 파일은 모두 같은 Spatial JSON(SHA-256 표기)에서 파생됩니다. Blender가 없으면 BLEND만 빼고 도면 3종(SVG)을 만들 수 있습니다. 기본 생성에는 재질·조명·카메라·렌더가 들어가지 않으며, 아래 렌더 옵션을 켠 경우에만 추가로 만듭니다.\n\nBlender 사용 가능 · 생성한 모델을 다시 열어 원본과 대조한 뒤 내보냅니다.\n\n재질·조명·카메라 렌더 포함\n(시점 4종 PNG + 스타일 적용 BLEND)\n렌더 품질\n초안 (Workbench · 1280×720)\n표준 (EEVEE · 1920×1080 · 16샘플)\n\n아이소·탑·정면·입구 시점을 같은 Revision에서 렌더합니다. 높이를 모르는 객체는 평면 그대로이며 개념 시각화입니다(제안서·시공 승인 아님). 이 옵션은 BLEND가 있을 때만 적용됩니다.\n\n도면 3종 + BLEND 생성\n도면 3종만 생성 (BLEND 제외)\n\n생성 완료: 9개 파일 · 같은 Spatial JSON fec01a3da904…\n\n생성 완료 · R1 · 시트 DS-GEN-02-a2d6e348bdfc\n같은 Spatial JSON SHA-256\nfec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117\n아래 9종 모두 이 JSON에서 파생됨 · 원본 Spatial JSON 받기\nRevision\nPJT-HYUNDAI-CES2027-PILOT R3 → 후보 GEN-02 R1 · 절단선 A(0, 15) → A′(40, 15) m\nBLEND 재오픈 검증\n5.2.5 LTS · 155/155 항목 일치 · 객체 22개 · 높이 미확인 값은 채우지 않음\n렌더\n초안 (Workbench · 1280×720) · 1280×720 · 시점 4종: 아이소 / ISO · 탑 / TOP · 정면 / FRONT · 입구 / ENTRANCE\n원본 객체 불변\n원본 객체 22개의 ID·위치·치수가 렌더 전후 같음 ✓ · 스타일 BLEND 재오픈 155/155 항목 일치 · 높이 미확정 객체는 평면 유지 · 사이트 높이 unconfirmed\n평면도 P01\n24.5 KB\nDS-GEN-02-a2d6e348bdfc_R1_plan_bfdce9af1b78.svg\nSHA-256\nbfdce9af1b7852f8c044c49b073594cefa73573a97c55931dc280e5b52a3cdf9\n다운로드\n입면도 E01\n11.6 KB\nDS-GEN-02-a2d6e348bdfc_R1_elevation_b5eb2dae13e7.svg\nSHA-256\nb5eb2dae13e7ea911ff010793219cf06ca83f3eea0d8d514204ceb8d692f5452\n다운로드\n단면도 S01 (A–A′)\n5.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_section_2654b0bfa2cc.svg\nSHA-256\n2654b0bfa2ccb59cb34da9865ee9963af0346efc8b1f590573c24ab292ae2c6c\n다운로드\nBlender 모델 (.blend)\n102.6 KB\nDS-GEN-02-a2d6e348bdfc_R1_blend_a8f0911559fc.blend\nSHA-256\na8f0911559fc4cbe90fab47f3d1f8e2fe48c31eebfdeb4159d4abc671996d684\n다운로드\n렌더 · 아이소\n875.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_iso_fdb0533cef2d.png\nSHA-256\nfdb0533cef2d022394637a24cd3a50731d79a2e344f8b1f96004a9c3843643a4\n다운로드\n렌더 · 탑\n844.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_top_3bc0a129493a.png\nSHA-256\n3bc0a129493a47d632a77616603201b7febb0fdaeac2bcfbe27a3b060e9c33bf\n다운로드\n렌더 · 정면\n816.9 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_front_30ba22064e05.png\nSHA-256\n30ba22064e051e315bf857d9497e401f2e90160e79bd78988587e42719bec0cf\n다운로드\n렌더 · 입구 시점\n822.7 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_entrance_c7ede7ba8b71.png\nSHA-256\nc7ede7ba8b71e542968ed01440db692da5405437706c6fb120603ba96bb7237a\n다운로드\nBlender 모델 · 재질·조명·카메라 포함 (.blend)\n124.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_blend_styled_c4e8d311eaf8.blend\nSHA-256\nc4e8d311eaf8ea26c96b7fbac762d1efff453fe7ec8947a228c30fca5f3f9cc4\n다운로드\n\n.blend 파일명의 해시는 실행마다 달라질 수 있으며 Revision 차이가 아닙니다. SVG·Spatial JSON·렌더 PNG 해시는 같은 입력이면 변하지 않습니다.\n\n렌더 이미지는 개념 시각화입니다. 객체 ID 라벨로 도면 P01·E01·S01과 대조하세요. 높이 미확정 객체는 평면(z=0)으로 그려지며 제안서·시공·법규·안전 승인이 아닙니다.\n\n미승인 개념 설계 · 합성/예제 입력일 수 있음 · 시공용·법규·안전 승인 아님\n\nCADCraft에서 검토용 DXF 열기\n프로젝트 원본 · 후보와 별도 · 전문 승인 아님\n현재 원본 HTML 기획서 ↗\n현재 원본 HTML 발표자료 ↗\n\n기획서·발표자료는 HTML, 기술 자료는 SVG·JSON입니다. PowerPoint는 제공하지 않습니다.",
+        "headings": [
+          "산출물",
+          "HTML 기획서",
+          "기본설계 시트"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "컨셉 고르기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "HTML 기획서\n전시 기획서\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 ",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "proposal.html"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "HTML 발표자료\n발표자료\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "presentation.html"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "SVG 배치도\nGEN-02 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "plan.svg"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "공간 모델 JSON\nGEN-02 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "data.json"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "검토용 DXF\nGEN-02 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "dxf"
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "HTML 기획서 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-02/proposal.html?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "HTML 발표자료 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-02/presentation.html?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "SVG 배치도 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-02/plan.svg?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "공간 모델 JSON 받기",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-02/data.json?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+            "data": {}
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "기본설계 도면·3D 모델",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-ax",
+            "text": "",
+            "value": "0",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-ay",
+            "text": "",
+            "value": "15",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-bx",
+            "text": "",
+            "value": "40",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-by",
+            "text": "",
+            "value": "15",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "기본설계 HTML 열기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "기본설계 SVG 열기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawingRenderToggle",
+            "text": "",
+            "value": "on",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "renderToggle": ""
+            }
+          },
+          {
+            "tag": "SELECT",
+            "id": "drawingRenderPreset",
+            "text": "초안 (Workbench · 1280×720)\n표준 (EEVEE · 1920×1080 · 16샘플)",
+            "value": "draft",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "renderPreset": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면 3종 + BLEND 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "drawingSetRun": "full",
+              "blenderMissing": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면 3종만 생성 (BLEND 제외)",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "drawingSetRun": "svg"
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "원본 Spatial JSON 받기",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/spatial_json",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/plan",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/elevation",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/section",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/blend",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_iso",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_iso",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_top",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_top",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_front",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_front",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_entrance",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_entrance",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/blend_styled",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "cadcraftOpen",
+            "text": "CADCraft에서 검토용 DXF 열기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "현재 원본 HTML 기획서 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/api/proposal.html",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "현재 원본 HTML 발표자료 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/api/presentation.html",
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "type": "viewport",
+      "elapsedMs": 10
+    },
+    {
+      "type": "capture",
+      "name": "p1-06-export-result-mobile",
+      "elapsedMs": 389,
+      "value": "p1-06-export-result-mobile.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 3,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "현대자동차 CES 2027 · 제안·미승인\n산출물\n미승인·개념용 · Rev 3\n현재 단계 2 컨셉\n컨셉 고르기\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n산출물\n\n선택한 후보의 문서와 모델을 같은 Revision으로 확인합니다.\n\nHTML 기획서\nGEN-02 · Rev 1\nHTML 발표자료\nGEN-02 · Rev 1\nSVG 배치도\nGEN-02 · Rev 1\n공간 모델 JSON\nGEN-02 · Rev 1\n검토용 DXF\nGEN-02 · Rev 1\nHTML 기획서\n미승인·개념용\n\nGEN-02 · 입력 Revision 3 · 후보 Revision 1\n\n프로젝트 원본\nRev 3\n후보 내부\nRev 1\n승인\n전문 승인 전\nHTML 기획서 열기 ↗\nHTML 발표자료 열기 ↗\nSVG 배치도 열기 ↗\n공간 모델 JSON 받기\n\n읽기 전용 · 전체 보기와 인쇄는 HTML을 새 탭에서 열어 이용하세요.\n\n기본설계 도면·3D 모델\n기본설계 시트\n\n평면·입면·단면을 한 시트에서 확인합니다.\n\nCandidate GEN-02 / revision 1 / draft\n\n절단선 A–A′\n\n평면의 로컬 좌표(미터)로 시작점 A와 끝점 A′를 입력하세요. 절단선은 현장 내부를 통과해야 합니다.\n\nA · X (m)\nA · Y (m)\nA′ · X (m)\nA′ · Y (m)\n기본설계 HTML 열기\n기본설계 SVG 열기\nRevision 산출물 세트 · 평면·입면·단면·BLEND\n\n위 절단선으로 같은 Revision에서 평면도·입면도·단면도 SVG와 편집 가능한 Blender(.blend) 모델을 한 번에 만듭니다. 생성한 파일은 모두 같은 Spatial JSON(SHA-256 표기)에서 파생됩니다. Blender가 없으면 BLEND만 빼고 도면 3종(SVG)을 만들 수 있습니다. 기본 생성에는 재질·조명·카메라·렌더가 들어가지 않으며, 아래 렌더 옵션을 켠 경우에만 추가로 만듭니다.\n\nBlender 사용 가능 · 생성한 모델을 다시 열어 원본과 대조한 뒤 내보냅니다.\n\n재질·조명·카메라 렌더 포함\n(시점 4종 PNG + 스타일 적용 BLEND)\n렌더 품질\n초안 (Workbench · 1280×720)\n표준 (EEVEE · 1920×1080 · 16샘플)\n\n아이소·탑·정면·입구 시점을 같은 Revision에서 렌더합니다. 높이를 모르는 객체는 평면 그대로이며 개념 시각화입니다(제안서·시공 승인 아님). 이 옵션은 BLEND가 있을 때만 적용됩니다.\n\n도면 3종 + BLEND 생성\n도면 3종만 생성 (BLEND 제외)\n\n생성 완료: 9개 파일 · 같은 Spatial JSON fec01a3da904…\n\n생성 완료 · R1 · 시트 DS-GEN-02-a2d6e348bdfc\n같은 Spatial JSON SHA-256\nfec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117\n아래 9종 모두 이 JSON에서 파생됨 · 원본 Spatial JSON 받기\nRevision\nPJT-HYUNDAI-CES2027-PILOT R3 → 후보 GEN-02 R1 · 절단선 A(0, 15) → A′(40, 15) m\nBLEND 재오픈 검증\n5.2.5 LTS · 155/155 항목 일치 · 객체 22개 · 높이 미확인 값은 채우지 않음\n렌더\n초안 (Workbench · 1280×720) · 1280×720 · 시점 4종: 아이소 / ISO · 탑 / TOP · 정면 / FRONT · 입구 / ENTRANCE\n원본 객체 불변\n원본 객체 22개의 ID·위치·치수가 렌더 전후 같음 ✓ · 스타일 BLEND 재오픈 155/155 항목 일치 · 높이 미확정 객체는 평면 유지 · 사이트 높이 unconfirmed\n평면도 P01\n24.5 KB\nDS-GEN-02-a2d6e348bdfc_R1_plan_bfdce9af1b78.svg\nSHA-256\nbfdce9af1b7852f8c044c49b073594cefa73573a97c55931dc280e5b52a3cdf9\n다운로드\n입면도 E01\n11.6 KB\nDS-GEN-02-a2d6e348bdfc_R1_elevation_b5eb2dae13e7.svg\nSHA-256\nb5eb2dae13e7ea911ff010793219cf06ca83f3eea0d8d514204ceb8d692f5452\n다운로드\n단면도 S01 (A–A′)\n5.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_section_2654b0bfa2cc.svg\nSHA-256\n2654b0bfa2ccb59cb34da9865ee9963af0346efc8b1f590573c24ab292ae2c6c\n다운로드\nBlender 모델 (.blend)\n102.6 KB\nDS-GEN-02-a2d6e348bdfc_R1_blend_a8f0911559fc.blend\nSHA-256\na8f0911559fc4cbe90fab47f3d1f8e2fe48c31eebfdeb4159d4abc671996d684\n다운로드\n렌더 · 아이소\n875.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_iso_fdb0533cef2d.png\nSHA-256\nfdb0533cef2d022394637a24cd3a50731d79a2e344f8b1f96004a9c3843643a4\n다운로드\n렌더 · 탑\n844.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_top_3bc0a129493a.png\nSHA-256\n3bc0a129493a47d632a77616603201b7febb0fdaeac2bcfbe27a3b060e9c33bf\n다운로드\n렌더 · 정면\n816.9 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_front_30ba22064e05.png\nSHA-256\n30ba22064e051e315bf857d9497e401f2e90160e79bd78988587e42719bec0cf\n다운로드\n렌더 · 입구 시점\n822.7 KB\nDS-GEN-02-a2d6e348bdfc_R1_render_entrance_c7ede7ba8b71.png\nSHA-256\nc7ede7ba8b71e542968ed01440db692da5405437706c6fb120603ba96bb7237a\n다운로드\nBlender 모델 · 재질·조명·카메라 포함 (.blend)\n124.4 KB\nDS-GEN-02-a2d6e348bdfc_R1_blend_styled_c4e8d311eaf8.blend\nSHA-256\nc4e8d311eaf8ea26c96b7fbac762d1efff453fe7ec8947a228c30fca5f3f9cc4\n다운로드\n\n.blend 파일명의 해시는 실행마다 달라질 수 있으며 Revision 차이가 아닙니다. SVG·Spatial JSON·렌더 PNG 해시는 같은 입력이면 변하지 않습니다.\n\n렌더 이미지는 개념 시각화입니다. 객체 ID 라벨로 도면 P01·E01·S01과 대조하세요. 높이 미확정 객체는 평면(z=0)으로 그려지며 제안서·시공·법규·안전 승인이 아닙니다.\n\n미승인 개념 설계 · 합성/예제 입력일 수 있음 · 시공용·법규·안전 승인 아님\n\nCADCraft에서 검토용 DXF 열기\n프로젝트 원본 · 후보와 별도 · 전문 승인 아님\n현재 원본 HTML 기획서 ↗\n현재 원본 HTML 발표자료 ↗\n\n기획서·발표자료는 HTML, 기술 자료는 SVG·JSON입니다. PowerPoint는 제공하지 않습니다.",
+        "headings": [
+          "산출물",
+          "HTML 기획서",
+          "기본설계 시트"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "컨셉 고르기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "HTML 기획서\nGEN-02 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "proposal.html"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "HTML 발표자료\nGEN-02 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "presentation.html"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "SVG 배치도\nGEN-02 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "plan.svg"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "공간 모델 JSON\nGEN-02 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "data.json"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "검토용 DXF\nGEN-02 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "dxf"
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "HTML 기획서 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-02/proposal.html?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "HTML 발표자료 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-02/presentation.html?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "SVG 배치도 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-02/plan.svg?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "공간 모델 JSON 받기",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-02/data.json?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+            "data": {}
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "기본설계 도면·3D 모델",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-ax",
+            "text": "",
+            "value": "0",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-ay",
+            "text": "",
+            "value": "15",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-bx",
+            "text": "",
+            "value": "40",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-by",
+            "text": "",
+            "value": "15",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "기본설계 HTML 열기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "기본설계 SVG 열기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawingRenderToggle",
+            "text": "",
+            "value": "on",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "renderToggle": ""
+            }
+          },
+          {
+            "tag": "SELECT",
+            "id": "drawingRenderPreset",
+            "text": "초안 (Workbench · 1280×720)\n표준 (EEVEE · 1920×1080 · 16샘플)",
+            "value": "draft",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "renderPreset": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면 3종 + BLEND 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "drawingSetRun": "full",
+              "blenderMissing": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면 3종만 생성 (BLEND 제외)",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "drawingSetRun": "svg"
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "원본 Spatial JSON 받기",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/spatial_json",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/plan",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/elevation",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/section",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/blend",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_iso",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_iso",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_top",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_top",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_front",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_front",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_entrance",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/render_entrance",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "다운로드",
+            "value": "",
+            "disabled": false,
+            "href": "/api/general/drawing-sets/a3b701e0d577636c/files/blend_styled",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "cadcraftOpen",
+            "text": "CADCraft에서 검토용 DXF 열기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "현재 원본 HTML 기획서 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/api/proposal.html",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "현재 원본 HTML 발표자료 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/api/presentation.html",
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "97DABDEC1D9846A5DFDE7C6D8084E522",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 318647.259907,
+      "elapsedMs": 26
+    },
+    {
+      "requestId": "49008.602",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 318647.272002,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.603",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 318647.274191,
+      "elapsedMs": 8
+    },
+    {
+      "requestId": "49008.605",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 318647.27778,
+      "elapsedMs": 11
+    },
+    {
+      "requestId": "49008.604",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 318647.277903,
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "49008.611",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 318647.297137,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.610",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 318647.305416,
+      "elapsedMs": 19,
+      "bodyFile": "p1-06-drawing-set-response-6.json"
+    },
+    {
+      "requestId": "49008.612",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=true",
+      "status": 200,
+      "timestamp": 318647.492196,
+      "elapsedMs": 181
+    },
+    {
+      "requestId": "49008.613",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 318647.751319,
+      "elapsedMs": 74,
+      "bodyFile": "p1-06-drawing-set-response-8.json"
+    },
+    {
+      "requestId": "49008.614",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 318647.751478,
+      "elapsedMs": 74,
+      "bodyFile": "p1-06-drawing-set-response-9.json"
+    },
+    {
+      "requestId": "49008.615",
+      "url": "http://127.0.0.1:8766/general/output/GEN-02/data.json?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+      "status": 200,
+      "timestamp": 318647.751582,
+      "elapsedMs": 74
+    },
+    {
+      "requestId": "49008.616",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 318647.751949,
+      "elapsedMs": 18
+    },
+    {
+      "requestId": "5EBB342511FE7B63EFDD187DE2472E50",
+      "url": "http://127.0.0.1:8766/general/output/GEN-02/proposal.html?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f&preview=1",
+      "status": 200,
+      "timestamp": 318647.929902,
+      "elapsedMs": 195
+    },
+    {
+      "requestId": "49008.623",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 318647.934637,
+      "elapsedMs": 175
+    },
+    {
+      "requestId": "49008.624",
+      "url": "http://127.0.0.1:8766/api/general/candidates/GEN-02/drawing-set",
+      "status": 200,
+      "timestamp": 318647.945038,
+      "elapsedMs": 157,
+      "bodyFile": "p1-06-drawing-set-response-14.json"
+    },
+    {
+      "requestId": "49008.625",
+      "url": "http://127.0.0.1:8766/api/general/candidates/GEN-02/drawing-set",
+      "status": 200,
+      "timestamp": 318654.05781,
+      "elapsedMs": 5947,
+      "bodyFile": "p1-06-drawing-set-response-15.json"
+    },
+    {
+      "requestId": "49008.628",
+      "url": "http://127.0.0.1:8766/api/general/drawing-sets/a3b701e0d577636c/files/render_front",
+      "status": 200,
+      "timestamp": 318654.078172,
+      "elapsedMs": 11,
+      "bodyFile": "p1-06-drawing-set-response-16.json"
+    },
+    {
+      "requestId": "49008.626",
+      "url": "http://127.0.0.1:8766/api/general/drawing-sets/a3b701e0d577636c/files/render_iso",
+      "status": 200,
+      "timestamp": 318654.079571,
+      "elapsedMs": 13,
+      "bodyFile": "p1-06-drawing-set-response-17.json"
+    },
+    {
+      "requestId": "49008.627",
+      "url": "http://127.0.0.1:8766/api/general/drawing-sets/a3b701e0d577636c/files/render_top",
+      "status": 200,
+      "timestamp": 318654.080692,
+      "elapsedMs": 14,
+      "bodyFile": "p1-06-drawing-set-response-18.json"
+    },
+    {
+      "requestId": "49008.629",
+      "url": "http://127.0.0.1:8766/api/general/drawing-sets/a3b701e0d577636c/files/render_entrance",
+      "status": 200,
+      "timestamp": 318654.082545,
+      "elapsedMs": 15,
+      "bodyFile": "p1-06-drawing-set-response-19.json"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "phase": "P1-06 same-file verification",
+  "old_failed": 1,
+  "total": 155,
+  "failed": 0,
+  "editability": "checked",
+  "blender_version": "5.2.5 LTS",
+  "source_sha256": "597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+  "blend_sha256": "7987b04a8dc1bb136336313e9e18731d5446d9dc9e2ec8a7416b46c95382c30b",
+  "same_source_sha256": true,
+  "same_blend_sha256": true,
+  "ai_explainer_footprint": {
+    "check": "AI-EXPLAINER world footprint corners == source footprint (tol 1e-05)",
+    "ok": true,
+    "detail": "[(6.300000191, 23.5), (6.299999714, 26.5), (4.699999809, 26.5), (4.700000286, 23.5)] vs [(6.3, 23.5), (4.7, 23.5), (6.3, 26.5), (4.7, 26.5)]",
+    "object_id": "AI-EXPLAINER",
+    "reason": "matched",
+    "actual_corners": [
+      [
+        6.300000191,
+        23.5
+      ],
+      [
+        6.299999714,
+        26.5
+      ],
+      [
+        4.699999809,
+        26.5
+      ],
+      [
+        4.700000286,
+        23.5
+      ]
+    ],
+    "expected_corners": [
+      [
+        6.3,
+        23.5
+      ],
+      [
+        4.7,
+        23.5
+      ],
+      [
+        6.3,
+        26.5
+      ],
+      [
+        4.7,
+        26.5
+      ]
+    ],
+    "matched_corners": [
+      [
+        6.3,
+        23.5
+      ],
+      [
+        6.3,
+        26.5
+      ],
+      [
+        4.7,
+        26.5
+      ],
+      [
+        4.7,
+        23.5
+      ]
+    ],
+    "max_error_m": 2.859999996829288e-07,
+    "tolerance_m": 1e-05
+  },
+  "verifier_sha256": "6ad70ebebaa67684008548cfb37441b17cf3fbd77f045bdb88679e8818284549"
+}

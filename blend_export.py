@@ -137,6 +137,35 @@ def build_blend(spatial_json: bytes, out_blend, *, candidate_id, sheet_id):
     return json.loads(line.split(' ', 1)[1])
 
 
+def _read_verify_report(report_path, done, *, stage, label):
+    process = {'stage': stage, 'exit_code': done.returncode,
+               'stdout_tail': _tail(done.stdout), 'stderr_tail': _tail(done.stderr)}
+    if not report_path.is_file():
+        raise BlendVerifyFailed(f'{label}이 보고서를 만들지 못했습니다 (종료 코드 {done.returncode}).', **process)
+    try:
+        report = json.loads(report_path.read_text(encoding='utf-8'))
+        if (not isinstance(report, dict) or not isinstance(report.get('rows'), list)
+                or type(report.get('failed')) is not int or type(report.get('total')) is not int
+                or any(not isinstance(row, dict) or not isinstance(row.get('check'), str)
+                       or type(row.get('ok')) is not bool for row in report['rows'])):
+            raise ValueError('Invalid verification report structure')
+        if (report['total'] < 1 or report['total'] != len(report['rows'])
+                or report['failed'] != sum(not row['ok'] for row in report['rows'])):
+            raise ValueError('Verification report counts do not match rows')
+    except (ValueError, OSError) as exc:
+        raise BlendVerifyFailed(f'{label} 보고서를 읽을 수 없습니다.', **process) from exc
+    failed_rows = [row for row in report['rows'] if not row['ok']]
+    if done.returncode != 0 or report['failed'] or failed_rows:
+        message = (f'{label}에서 {len(failed_rows)}건이 일치하지 않습니다.' if failed_rows else
+                   f'{label} 프로세스가 정상 종료되지 않았습니다 (종료 코드 {done.returncode}).')
+        raise BlendVerifyFailed(message,
+            **process, failed_checks=[row['check'] for row in failed_rows][:8], failed_rows=failed_rows,
+            total=report['total'], failed=report['failed'],
+            data_json_sha256=report.get('data_json_sha256'), blend_sha256=report.get('blend_sha256'),
+            blender_version=report.get('blender_version'), editability=report.get('editability'))
+    return report
+
+
 def verify_blend(spatial_json: bytes, blend, *, candidate_id, sheet_id, workdir):
     """Re-open ``blend`` in a NEW Blender process and compare it with the Spatial JSON (ID, coordinates,
     dimensions, unit, Revision, SHA-256, unconfirmed heights). Returns the report; raises BlendVerifyFailed."""
@@ -145,19 +174,13 @@ def verify_blend(spatial_json: bytes, blend, *, candidate_id, sheet_id, workdir)
     json_path = workdir / 'verify.spatial.json'
     report_path = workdir / 'verify-report.json'
     json_path.write_bytes(spatial_json)
+    report_path.unlink(missing_ok=True)
     argv = [blender, '--background', '--factory-startup', '--python-exit-code', '1', str(blend),
             '--python', str(VERIFY_JOB), '--',
             '--json', str(json_path), '--candidate-id', candidate_id, '--sheet-id', sheet_id,
             '--report', str(report_path)]
     done = _run(argv, 'BLEND 재오픈 검증')
-    if not report_path.is_file():
-        raise BlendVerifyFailed(f'BLEND 재오픈 검증이 보고서를 만들지 못했습니다 (종료 코드 {done.returncode}).',
-                                exit_code=done.returncode, stdout_tail=_tail(done.stdout), stderr_tail=_tail(done.stderr))
-    report = json.loads(report_path.read_text(encoding='utf-8'))
-    if done.returncode != 0 or report['failed']:
-        failed = [r['check'] for r in report['rows'] if not r['ok']][:8]
-        raise BlendVerifyFailed(f'BLEND 재오픈 비교에서 {report["failed"]}건이 일치하지 않습니다.', failed_checks=failed)
-    return report
+    return _read_verify_report(report_path, done, stage='plain_verify', label='BLEND 재오픈 검증')
 
 
 def _check_summary(report, summary):
@@ -299,16 +322,10 @@ def _verify_styled(spatial_json, styled, *, candidate_id, sheet_id, workdir):
     json_path = Path(workdir) / 'verify.spatial.json'
     report_path = Path(workdir) / 'verify-report.json'
     json_path.write_bytes(spatial_json)
+    report_path.unlink(missing_ok=True)
     argv = [blender, '--background', '--factory-startup', '--python-exit-code', '1', str(styled),
             '--python', str(VERIFY_JOB), '--',
             '--json', str(json_path), '--candidate-id', candidate_id, '--sheet-id', sheet_id,
             '--report', str(report_path), '--ignore-prefix', 'RIG_']
     done = _run(argv, '스타일 BLEND 재오픈 검증')
-    if not report_path.is_file():
-        raise BlendVerifyFailed(f'스타일 BLEND 재오픈 검증이 보고서를 만들지 못했습니다 (종료 코드 {done.returncode}).',
-                                exit_code=done.returncode, stdout_tail=_tail(done.stdout), stderr_tail=_tail(done.stderr))
-    report = json.loads(report_path.read_text(encoding='utf-8'))
-    if done.returncode != 0 or report['failed']:
-        failed = [r['check'] for r in report['rows'] if not r['ok']][:8]
-        raise BlendVerifyFailed(f'스타일 BLEND 재오픈 비교에서 {report["failed"]}건이 일치하지 않습니다.', failed_checks=failed)
-    return report
+    return _read_verify_report(report_path, done, stage='styled_verify', label='스타일 BLEND 재오픈 검증')

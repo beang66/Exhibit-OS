@@ -1,0 +1,187 @@
+{
+  "at": "2026-12-01T19:37:17.122Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p1-06-prepare-ui",
+  "steps": [
+    {
+      "type": "reload",
+      "elapsedMs": 204
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 288,
+      "value": 288
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver",
+      "elapsedMs": 66
+    },
+    {
+      "type": "click",
+      "selector": ".deliver-drawing > summary",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 0,
+      "value": 0
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "fields": [
+          {
+            "name": "ax",
+            "value": ""
+          },
+          {
+            "name": "ay",
+            "value": ""
+          },
+          {
+            "name": "bx",
+            "value": ""
+          },
+          {
+            "name": "by",
+            "value": ""
+          }
+        ],
+        "presets": [
+          {
+            "id": "draft",
+            "label": "초안 (Workbench · 1280×720)"
+          },
+          {
+            "id": "standard",
+            "label": "표준 (EEVEE · 1920×1080 · 16샘플)"
+          }
+        ],
+        "blender": "Blender 사용 가능 · 생성한 모델을 다시 열어 원본과 대조한 뒤 내보냅니다.",
+        "selected": "GEN-02",
+        "snapshot": "fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117"
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p1-06-ready-to-export",
+      "elapsedMs": 371,
+      "value": "p1-06-ready-to-export.png"
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "70E539B00729A0751E1FD4CAA52CF1C4",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 318114.040845,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.577",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 318114.052087,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.580",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 318114.057261,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.578",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 318114.06245,
+      "elapsedMs": 15
+    },
+    {
+      "requestId": "49008.579",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 318114.088986,
+      "elapsedMs": 42
+    },
+    {
+      "requestId": "49008.585",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 318114.106844,
+      "elapsedMs": 7,
+      "bodyFile": "p1-06-prepare-ui-response-5.json"
+    },
+    {
+      "requestId": "49008.586",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 318114.113726,
+      "elapsedMs": 8
+    },
+    {
+      "requestId": "49008.587",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=true",
+      "status": 200,
+      "timestamp": 318114.316383,
+      "elapsedMs": 203
+    },
+    {
+      "requestId": "49008.588",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 318114.511727,
+      "elapsedMs": 18,
+      "bodyFile": "p1-06-prepare-ui-response-8.json"
+    },
+    {
+      "requestId": "49008.589",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 318114.51186,
+      "elapsedMs": 18,
+      "bodyFile": "p1-06-prepare-ui-response-9.json"
+    },
+    {
+      "requestId": "49008.590",
+      "url": "http://127.0.0.1:8766/general/output/GEN-02/data.json?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+      "status": 200,
+      "timestamp": 318114.511971,
+      "elapsedMs": 18
+    },
+    {
+      "requestId": "49008.591",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 318114.512256,
+      "elapsedMs": 14
+    },
+    {
+      "requestId": "49008.597",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 318114.65008,
+      "elapsedMs": 132
+    },
+    {
+      "requestId": "49008.599",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 318114.65032,
+      "elapsedMs": 74
+    },
+    {
+      "requestId": "00D0351B72095ECDF57F2C79C0A15928",
+      "url": "http://127.0.0.1:8766/general/output/GEN-02/proposal.html?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f&preview=1",
+      "status": 200,
+      "timestamp": 318114.75747,
+      "elapsedMs": 177
+    }
+  ]
+}

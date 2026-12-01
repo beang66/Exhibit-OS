@@ -11,9 +11,13 @@ import hashlib
 import json
 import math
 import sys
+from pathlib import Path
 
 import bmesh
 import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from footprint_check import compare_corners
 
 EPS = 1e-5  # Blender stores vertex/location floats as float32 (~1e-6 at 10 m)
 A = sys.argv[sys.argv.index("--") + 1:]
@@ -27,8 +31,8 @@ sheet_id = args.get("sheet-id", "")
 rows = []
 
 
-def check(name, ok, detail=""):
-    rows.append({"check": name, "ok": bool(ok), "detail": str(detail)})
+def check(name, ok, detail="", **evidence):
+    rows.append({"check": name, "ok": bool(ok), "detail": str(detail), **evidence})
 
 
 def close(a, b, eps=EPS):
@@ -66,7 +70,7 @@ derived = {site["id"] + "__HEIGHT_REF"} if site.get("height_m") is not None else
 ignore = args.get("ignore-prefix", "")  # a styled/rendered copy adds RIG_* objects (ground, lights, cameras, labels); sources must still match exactly
 names = {o.name for o in bpy.data.objects if not (ignore and o.name.startswith(ignore))}
 check("object set == source ids (+ derived height ref)", names == set(expected) | derived,
-      "missing=%s extra=%s" % (sorted(set(expected) - names), sorted(names - set(expected) - derived)))
+      "missing=%s extra=%s" % (sorted((set(expected) | derived) - names), sorted(names - set(expected) - derived)))
 
 
 def world_xy(obj):
@@ -76,7 +80,10 @@ def world_xy(obj):
 for sid, kind in expected.items():
     obj = bpy.data.objects.get(sid)
     if obj is None:
-        check("%s exists" % sid, False)
+        check("%s exists" % sid, False, "source object is missing", object_id=sid)
+        continue
+    if kind in ("site", "obstacle", "zone", "asset") and obj.type != "MESH":
+        check("%s is a mesh" % sid, False, obj.type, object_id=sid)
         continue
     p = {k: obj.get(k) for k in ("src_id", "src_kind", "src_revision", "src_unit", "src_data_sha256", "src_sheet_id")}
     check("%s provenance (id/kind/R%d/m/sha/sheet)" % (sid, doc["revision"]),
@@ -108,27 +115,36 @@ for sid, kind in expected.items():
         check("%s rotation_z_deg == rotation_deg" % sid, abs(math.degrees(obj.rotation_euler.z) - a["rotation_deg"]) < 1e-5,
               math.degrees(obj.rotation_euler.z))
         check("%s dimensions == dimensions_m" % sid, close(tuple(obj.dimensions), (w, d, h)), tuple(obj.dimensions))
-        zs = [v[2] for v in world_xy(obj)]
-        check("%s z span == [position.z, position.z+h]" % sid, abs(min(zs) - a["position"][2]) < EPS and abs(max(zs) - a["position"][2] - h) < EPS,
-              (min(zs), max(zs)))
+        vertices = world_xy(obj)
+        check("%s mesh vertex count == 8" % sid, len(vertices) == 8, len(vertices), object_id=sid)
+        check("%s finite world vertex coords" % sid,
+              all(math.isfinite(c) for vertex in vertices for c in vertex), object_id=sid)
+        zs = [v[2] for v in vertices]
+        check("%s z span == [position.z, position.z+h]" % sid,
+              bool(zs) and abs(min(zs) - a["position"][2]) < EPS and abs(max(zs) - a["position"][2] - h) < EPS,
+              (min(zs), max(zs)) if zs else "empty mesh", object_id=sid)
         r = math.radians(a["rotation_deg"])
-        corners = sorted((a["position"][0] + cx * math.cos(r) - cy * math.sin(r),
+        corners = [(a["position"][0] + cx * math.cos(r) - cy * math.sin(r),
                           a["position"][1] + cx * math.sin(r) + cy * math.cos(r))
-                         for cx in (-w / 2, w / 2) for cy in (-d / 2, d / 2))
-        got = sorted({(v[0], v[1]) for v in world_xy(obj)})
-        ok = len(got) == len(corners) and all(close(g, c) for g, c in zip(got, corners))
-        check("%s world footprint corners == source footprint (tol %g)" % (sid, EPS), ok, "%s vs %s" % (got, corners))
+                         for cx in (-w / 2, w / 2) for cy in (-d / 2, d / 2)]
+        got = list(dict.fromkeys((v[0], v[1]) for v in vertices))
+        comparison = compare_corners(got, corners, EPS)
+        ok = comparison.pop('ok')
+        check("%s world footprint corners == source footprint (tol %g)" % (sid, EPS),
+              ok, "%s vs %s" % (got, corners), object_id=sid, **comparison)
         check("%s src_dimensions_m / src_position props" % sid,
               json.loads(obj["src_dimensions_m"]) == [w, d, h] and json.loads(obj["src_position"]) == a["position"])
 
 if derived:
-    ref = bpy.data.objects[site["id"] + "__HEIGHT_REF"]
+    ref = bpy.data.objects.get(site["id"] + "__HEIGHT_REF")
     check("height ref wire spans z 0..site.height_m and is flagged derived",
-          ref.get("src_kind") == "derived_reference" and abs(ref.dimensions.z - site["height_m"]) < EPS and ref.get("src_height_status") == "declared_unverified",
-          "dim.z=%s" % ref.dimensions.z)
+          ref is not None and ref.get("src_kind") == "derived_reference" and abs(ref.dimensions.z - site["height_m"]) < EPS and ref.get("src_height_status") == "declared_unverified",
+          "dim.z=%s" % ref.dimensions.z if ref else "derived height reference is missing")
 
 # --- editability (in memory only; file is never saved) — needs at least one asset
-if doc["assets"]:
+editability = "not_required" if not doc["assets"] else "not_run_source_mismatch"
+if doc["assets"] and all(row['ok'] for row in rows):
+    editability = "checked"
     first = doc["assets"][0]
     a0 = bpy.data.objects[first["id"]]
     others = [a for a in doc["assets"][1:]]
@@ -157,8 +173,9 @@ if doc["assets"]:
 failed = [r for r in rows if not r["ok"]]
 report = {"blender_version": bpy.app.version_string, "blend_file": bpy.data.filepath,
           "blend_sha256": hashlib.sha256(open(bpy.data.filepath, "rb").read()).hexdigest(),
-          "data_json_sha256": sha, "total": len(rows), "failed": len(failed), "rows": rows}
-json.dump(report, open(args["report"], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          "data_json_sha256": sha, "total": len(rows), "failed": len(failed), "rows": rows,
+          "editability": editability}
+json.dump(report, open(args["report"], "w", encoding="utf-8"), ensure_ascii=False, indent=2, allow_nan=False)
 print("VERIFY total=%d failed=%d" % (len(rows), len(failed)))
 for r in failed:
     print("FAIL", r["check"], r["detail"])

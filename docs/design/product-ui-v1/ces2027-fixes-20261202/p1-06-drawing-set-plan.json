@@ -1,0 +1,103 @@
+{
+  "name": "p1-06-drawing-set",
+  "actions": [
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && Boolean(plan)"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver"
+    },
+    {
+      "type": "click",
+      "selector": ".deliver-drawing > summary"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"#drawing-ax\") && !document.querySelector(\"#drawing-ax\").closest(\"fieldset\").disabled && document.querySelector(\"#drawingRenderPreset\").value===\"draft\""
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-ax",
+      "text": "0"
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-ay",
+      "text": "15"
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-bx",
+      "text": "40"
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-by",
+      "text": "15"
+    },
+    {
+      "type": "click",
+      "selector": "[data-drawing-set-run=\"svg\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"#drawingSheetForm\").getAttribute(\"aria-busy\")!==\"true\" && (!document.querySelector(\"[data-drawing-set-result]\").hidden||!document.querySelector(\"[data-drawing-set-error]\").hidden)",
+      "timeout": 60000
+    },
+    {
+      "type": "read",
+      "expression": "({svgOnly:document.querySelector(\"[data-drawing-set-result]\").innerText,error:document.querySelector(\"[data-drawing-set-error]\").hidden?null:document.querySelector(\"[data-drawing-set-error]\").innerText,blender:document.querySelector(\"[data-blender-status]\").textContent})"
+    },
+    {
+      "type": "click",
+      "selector": "#drawingRenderToggle"
+    },
+    {
+      "type": "select",
+      "selector": "#drawingRenderPreset",
+      "value": "draft"
+    },
+    {
+      "type": "click",
+      "selector": "[data-drawing-set-run=\"full\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector(\"#drawingSheetForm\").getAttribute(\"aria-busy\")!==\"true\" && (!document.querySelector(\"[data-drawing-set-result]\").hidden||!document.querySelector(\"[data-drawing-set-error]\").hidden)",
+      "timeout": 240000
+    },
+    {
+      "type": "read",
+      "expression": "({result:document.querySelector(\"[data-drawing-set-result]\").hidden?null:document.querySelector(\"[data-drawing-set-result]\").innerText,error:document.querySelector(\"[data-drawing-set-error]\").hidden?null:document.querySelector(\"[data-drawing-set-error]\").innerText,files:[...document.querySelectorAll(\".drawing-set-files a[download]\")].map(a=>({name:a.download,url:a.getAttribute(\"href\")})),source:document.querySelector(\".drawing-set-meta a[download]\")?.getAttribute(\"href\"),images:[...document.querySelectorAll(\".drawing-set-thumb\")].map(i=>({url:i.getAttribute(\"src\"),complete:i.complete,width:i.naturalWidth,height:i.naturalHeight})),snapshot:outputSnapshot,selected:coverCandidate().id})"
+    },
+    {
+      "type": "wait",
+      "expression": "[...document.querySelectorAll(\".drawing-set-thumb\")].length===4 && [...document.querySelectorAll(\".drawing-set-thumb\")].every(i=>i.complete&&i.naturalWidth>0)",
+      "timeout": 30000
+    },
+    {
+      "type": "capture",
+      "name": "p1-06-verified-blend-and-render-result"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "capture",
+      "name": "p1-06-export-result-mobile"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

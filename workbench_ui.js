@@ -121,12 +121,13 @@ function showSubpane(button){
  for(const item of group.querySelectorAll('[data-pane]')){const on=item===button;item.setAttribute('aria-pressed',String(on));item.setAttribute('aria-controls',item.dataset.pane);$(item.dataset.pane).hidden=!on}
 }
 function workbenchClick(event){
- const b=event.target.closest('[data-overview-go],[data-cover-action],[data-go],[data-settings],[data-generation-input],[data-example],[data-close-dialog],[data-close-detail],[data-generate],[data-pane],[data-select],[data-asset-row],[data-workbench-concept],[data-finding],[data-ref-review],[data-format]');
+ const b=event.target.closest('[data-overview-go],[data-cover-action],[data-go],[data-settings],[data-generation-input],[data-inspect-failed-asset],[data-example],[data-close-dialog],[data-close-detail],[data-generate],[data-pane],[data-select],[data-asset-row],[data-workbench-concept],[data-finding],[data-ref-review],[data-format]');
  if(!b)return;const d=b.dataset;
  if('closeDialog'in d){b.closest('dialog').close();return}
  if('example'in d){const popup=$('exampleDialog');popup.returnFocus=b;popup.showModal();$('example').focus();return}
  if('settings'in d){openSettings(d.settings,b);return}
  if('generationInput'in d){focusGenerationInput(d.generationInput,d.entity||'',b);return}
+ if(d.inspectFailedAsset&&assetModel?.assets.some(a=>a.id===d.inspectFailedAsset)){showWorkbench('spatial');setCompare(false);selectWorkbenchAsset(d.inspectFailedAsset,b);return}
  if('closeDetail'in d){closeSelection(d.closeDetail);return}
  if('generate'in d){if(b.id!=='briefGenerate'||canGenerateFromBrief())generate();return}
  if(d.pane){showSubpane(b);return}
@@ -658,7 +659,7 @@ function drawingSheetForm(prefix){
   '<p class="minor" id="drawingRenderHint" data-render-hint>아이소·탑·정면·입구 시점을 같은 Revision에서 렌더합니다. 높이를 모르는 객체는 평면 그대로이며 개념 시각화입니다(제안서·시공 승인 아님). 이 옵션은 BLEND가 있을 때만 적용됩니다.</p></div>'+
   '<div class="actions"><button type="button" class="primary" data-drawing-set-run="full" aria-describedby="drawingBlenderNote">도면 3종 + BLEND 생성</button>'+
   '<button type="button" data-drawing-set-run="svg">도면 3종만 생성 (BLEND 제외)</button></div>'+
-  '<p role="status" aria-live="polite" data-drawing-set-status></p><p role="alert" class="drawing-set-error" data-drawing-set-error hidden></p>'+
+  '<p role="status" aria-live="polite" data-drawing-set-status></p><div role="alert" class="drawing-set-error" data-drawing-set-error hidden></div>'+
   '<div class="drawing-set-result" data-drawing-set-result hidden></div></div></fieldset>';
  links.prepend(form);
  form.querySelectorAll('[data-drawing-set-run]').forEach(b=>b.onclick=()=>{
@@ -698,7 +699,7 @@ async function checkBlender(form){
   if(!form.isConnected)return;
   setBlendButton(run,!s.available);
   note.classList.toggle('drawing-set-warning',!s.available);
-  note.innerHTML=s.available?'Blender 사용 가능 · '+esc(s.path):
+  note.innerHTML=s.available?'Blender 사용 가능 · 생성한 모델을 다시 열어 원본과 대조한 뒤 내보냅니다.':
    '<span class="drawing-set-icon" aria-hidden="true">⚠</span><span><b>BLEND 생성 불가.</b> '+esc(s.message)+' 아래 \'도면 3종만 생성\'은 사용할 수 있습니다.</span>';
  }catch(err){
   if(!form.isConnected)return;
@@ -709,7 +710,7 @@ function fmtBytes(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?(n/1
 function drawingSetError(out,status){
  const d=out&&out.detail;
  if(Array.isArray(d))return '입력값을 확인하세요: '+d.map(x=>(x.loc||[]).slice(-1)[0]+' — '+x.msg).join(', ');
- if(d&&typeof d==='object')return d.message+(d.code?' ['+d.code+']':'')+(d.exit_code!==undefined?' · 종료 코드 '+d.exit_code:'')+(d.stderr_tail?' · '+d.stderr_tail.slice(-300):'');
+ if(d&&typeof d==='object')return (d.failed_rows?.length?'3D 모델과 원본 데이터의 대조 검증을 통과하지 못했습니다.':d.message||'생성 요청을 완료하지 못했습니다.')+(d.code?' ['+d.code+']':'')+(d.stage?' · '+({plain_verify:'기본 모델 검증',styled_verify:'스타일 모델 검증'}[d.stage]||d.stage):'');
  return typeof d==='string'?d:'요청이 실패했습니다 (HTTP '+status+')';
 }
 function renderSummary(r){
@@ -728,7 +729,7 @@ function renderDrawingSet(box,m){
   '<dl class="drawing-set-meta"><dt>같은 Spatial JSON SHA-256</dt><dd><code class="sha">'+esc(m.spatial_json.sha256)+'</code><br>아래 '+n+'종 모두 이 JSON에서 파생됨 · <a href="'+esc(m.spatial_json.url)+'" download="'+esc(src.filename)+'">원본 Spatial JSON 받기</a></dd>'+
   '<dt>Revision</dt><dd>'+esc(m.source_project_id)+' R'+esc(m.source_revision)+' → 후보 '+esc(m.candidate_id)+' R'+esc(m.revision)+' · 절단선 A('+esc(m.cut.ax)+', '+esc(m.cut.ay)+') → A′('+esc(m.cut.bx)+', '+esc(m.cut.by)+') m</dd>'+
   (blend?'<dt>BLEND 재오픈 검증</dt><dd>'+esc(m.blend_check.blender_version)+' · '+esc(m.blend_check.total-m.blend_check.failed)+'/'+esc(m.blend_check.total)+' 항목 일치 · 객체 '+esc(m.blend_check.object_count)+'개 · 높이 미확인 값은 채우지 않음</dd>':
-   '<dt>BLEND</dt><dd>이 세트에는 BLEND가 없습니다(Blender 없이 생성). Blender를 설치한 뒤 같은 Revision에서 다시 생성하면 받을 수 있습니다.</dd>')+
+   '<dt>BLEND</dt><dd>선택에 따라 BLEND를 제외했습니다. 필요한 경우 같은 Revision에서 ‘도면 3종 + BLEND 생성’을 선택하세요.</dd>')+
   (m.render?renderSummary(m.render):'')+'</dl>'+
   '<ul class="drawing-set-files">'+rows.map(f=>'<li><div class="drawing-set-file"><b>'+esc(f.label)+'</b> <span class="minor">'+fmtBytes(f.bytes)+'</span>'+
    (f.role==='render'?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener" class="drawing-set-thumb-link"><img class="drawing-set-thumb" decoding="async" src="'+esc(f.url)+'" alt="'+esc(f.label)+' 미리보기 (새 탭에서 크게 보기)"></a>':'')+
@@ -750,18 +751,32 @@ async function createDrawingSet(form,prefix,withBlend=true){
  if(wantRender){body.include_render=true;body.render_preset=form.querySelector('[data-render-preset]').value}
  // aria-disabled (not disabled): the pressed button keeps keyboard focus while the request runs.
  runs.forEach(b=>b.setAttribute('aria-disabled','true'));box.hidden=true;fail.hidden=true;fail.textContent='';form.setAttribute('aria-busy','true');
- status.textContent=wantRender?'도면 3종·BLEND와 렌더 4장을 만드는 중입니다… 초안은 보통 10~20초, 표준(EEVEE)은 처음 한 번 30초 안팎 더 걸릴 수 있습니다.':withBlend?'도면 3종과 BLEND를 만드는 중입니다… Blender 재오픈 검증까지 보통 5~10초 걸립니다.':'도면 3종(SVG)을 만드는 중입니다… BLEND는 만들지 않습니다.';
+ status.textContent=wantRender?'도면 3종·BLEND·렌더 4종 생성과 원본 대조 검증을 진행하고 있습니다…':withBlend?'도면 3종과 BLEND를 생성하고, 모델을 다시 열어 원본과 대조하고 있습니다…':'도면 3종(SVG)을 생성하고 있습니다…';
  let landing=null;
  try{
   const r=await fetch(prefix+'/drawing-set',{method:'POST',headers:{'Content-Type':'application/json','X-Exhibit-Workspace':workspaceToken},body:JSON.stringify(body)});
   const out=await r.json().catch(()=>null);
-  if(!r.ok)throw Error(drawingSetError(out,r.status));
+  if(!r.ok)throw Object.assign(Error(drawingSetError(out,r.status)),{detail:out?.detail,status:r.status});
   if(!form.isConnected)return;
   renderDrawingSet(box,out);box.hidden=false;landing=box.querySelector('[data-drawing-set-heading]');
   status.textContent='생성 완료: '+out.files.filter(f=>f.role!=='source').length+'개 파일 · 같은 Spatial JSON '+out.spatial_json.sha256.slice(0,12)+'…';
  }catch(err){
   if(!form.isConnected)return;
-  status.textContent='';fail.textContent='생성하지 못했습니다. '+err.message;fail.hidden=false;landing=fail;
+  status.textContent='';fail.replaceChildren();
+  const summary=document.createElement('p');summary.textContent='생성하지 못했습니다. '+err.message;fail.append(summary);
+  if(err.detail&&typeof err.detail==='object'){
+   for(const row of err.detail.failed_rows||[]){
+    const data=typeof row.detail==='object'&&row.detail?{...row,...row.detail}:row,id=data.object_id;
+    if(!id)continue;
+    const entry=document.createElement('p'),difference=data.max_error_m??data.max_coordinate_error_m;
+    entry.textContent=id+(Number.isFinite(difference)?' · 최대 좌표 오차 '+difference.toExponential(3)+'m':'')+(Number.isFinite(data.tolerance_m)?' · 허용 '+data.tolerance_m.toExponential(3)+'m':'');
+    if(assetModel?.assets.some(a=>a.id===id)){const inspect=document.createElement('button');inspect.type='button';inspect.dataset.inspectFailedAsset=id;inspect.textContent='도면에서 전시품 확인';entry.append(' ',inspect)}
+    fail.append(entry);
+   }
+   const details=document.createElement('details'),title=document.createElement('summary'),raw=document.createElement('pre');
+   title.textContent='검증 상세 · 객체·좌표·허용 오차';raw.tabIndex=0;raw.textContent=JSON.stringify(err.detail,null,2);details.append(title,raw);fail.append(details);
+  }
+  fail.hidden=false;landing=fail;
  }finally{
   form.removeAttribute('aria-busy');
   if(form.isConnected){

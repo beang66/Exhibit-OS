@@ -1,0 +1,87 @@
+{
+  "phase": "P1-06 baseline reproduction",
+  "baseline_commit": "65864d4",
+  "old_verifier_sha256": "4fd7f0a16df7f043790a88ac2bb0365feb60ea0dc3df5624ae99e72b6630cf3c",
+  "source_file": "docs\\design\\product-ui-v1\\pilot-ces2027-hyundai-20261202\\hyundai-ces2027-drawing-source.json",
+  "source_sha256": "597a750aba9fe1bb945cab79d068ea019425c997d4b964084427e8adfc2c54bc",
+  "blend_file": "workspace\\p1-06-blend-verification-20261202\\ces2027-original.blend",
+  "blend_sha256_before_verify": "7987b04a8dc1bb136336313e9e18731d5446d9dc9e2ec8a7416b46c95382c30b",
+  "blend_sha256_after_verify": "7987b04a8dc1bb136336313e9e18731d5446d9dc9e2ec8a7416b46c95382c30b",
+  "blender_version": "5.2.5 LTS",
+  "total": 135,
+  "failed": 1,
+  "failed_rows": [
+    {
+      "check": "AI-EXPLAINER world footprint corners == source footprint (tol 1e-05)",
+      "ok": false,
+      "detail": "[(4.699999809, 26.5), (4.700000286, 23.5), (6.299999714, 26.5), (6.300000191, 23.5)] vs [(4.7, 23.5), (4.7, 26.5), (6.3, 23.5), (6.3, 26.5)]"
+    }
+  ],
+  "actual_corners": [
+    [
+      4.699999809,
+      26.5
+    ],
+    [
+      4.700000286,
+      23.5
+    ],
+    [
+      6.299999714,
+      26.5
+    ],
+    [
+      6.300000191,
+      23.5
+    ]
+  ],
+  "expected_corners": [
+    [
+      4.7,
+      23.5
+    ],
+    [
+      4.7,
+      26.5
+    ],
+    [
+      6.3,
+      23.5
+    ],
+    [
+      6.3,
+      26.5
+    ]
+  ],
+  "best_matched_expected_corners": [
+    [
+      4.7,
+      26.5
+    ],
+    [
+      4.7,
+      23.5
+    ],
+    [
+      6.3,
+      26.5
+    ],
+    [
+      6.3,
+      23.5
+    ]
+  ],
+  "old_sorted_zip_max_error_m": 3.0,
+  "one_to_one_max_error_m": 2.859999996829288e-07,
+  "tolerance_m": 1e-05,
+  "source_unchanged": true,
+  "same_blend_sha256": true,
+  "old_error_payload": {
+    "code": "BLEND_VERIFY_FAILED",
+    "message": "BLEND 재오픈 비교에서 1건이 일치하지 않습니다.",
+    "failed_checks": [
+      "AI-EXPLAINER world footprint corners == source footprint (tol 1e-05)"
+    ]
+  },
+  "converter_object_count": 22
+}
