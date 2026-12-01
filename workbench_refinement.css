@@ -442,8 +442,6 @@ body:not([data-stage="spatial"]):not([data-stage="critique"]) .sidebar.right>.se
   .preview,.canvas-frame,.spatial-drawing,#spatialComparison{width:100%;max-width:100%;min-width:0}
   .preview{min-height:260px!important}
   .canvas-frame,.canvas-frame .spatial-drawing{height:260px!important;min-height:260px!important}
-  .spatial-drawing .zone-label-id{font-size:var(--text-xl)!important}
-  .spatial-drawing .zone-label-detail{display:none}
   #spatialComparison .compare-scroll{overflow-x:auto}
   .comparison{padding:16px}
   .drawing-title-block{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -504,8 +502,9 @@ body:not([data-stage="spatial"]):not([data-stage="critique"]) .sidebar.right>.se
 .source-advanced-body label{display:block;margin-bottom:8px}
 .source-advanced-body textarea.input{min-height:220px;font-size:var(--text-xs)}
 
-/* The external drawing title block replaces viewport-clipped decorative SVG headers. */
-.spatial-drawing>text:nth-of-type(-n+2){display:none}
+/* Portal names stay on the drawing; project metadata lives in the title block. */
+.spatial-drawing .portal-label{font-size:16px}
+@media(max-width:760px){.spatial-drawing .portal-label{font-size:24px}}
 
 /* v0.9.4 P1 re-QA: mobile workflow discoverability, legible controls, safe scrolling. */
 .workflow-progress{display:none}

@@ -1,0 +1,532 @@
+{
+  "date": "2026-12-01",
+  "source": "scripts/workbench_e2e_cdp.mjs",
+  "exitCode": 0,
+  "runtimeSeconds": 74.91,
+  "environment": {
+    "app": "127.0.0.1:8766",
+    "temporaryDataStore": true,
+    "isolatedChromeProfile": true
+  },
+  "checks": {
+    "PROJECT_FIDELITY": {
+      "header": [
+        0,
+        0,
+        1425,
+        74
+      ],
+      "rail": [
+        0,
+        74,
+        260,
+        826
+      ],
+      "title": [
+        302,
+        137,
+        686,
+        53
+      ],
+      "cta": [
+        1205,
+        148,
+        184,
+        54
+      ],
+      "main": [
+        302,
+        252,
+        692,
+        294
+      ],
+      "flow": [
+        1018,
+        252,
+        371,
+        294
+      ],
+      "recent": [
+        302,
+        620,
+        349,
+        232
+      ],
+      "type": 44,
+      "paper": "rgb(250, 250, 250)",
+      "ctaInHeading": true
+    },
+    "APPROVED_LAYOUT": {
+      "desktop": true,
+      "workspaces": 6
+    },
+    "CRITIQUE_EDGE_FOCUS": {
+      "390": {
+        "start": {
+          "visible": true,
+          "top": 698.171875,
+          "bottom": 775.859375,
+          "scrollTop": 143,
+          "headerBottom": 92.984375,
+          "limit": 784,
+          "hit": "SMALL",
+          "focused": true,
+          "expanded": "false",
+          "ring": true
+        },
+        "open": {
+          "visible": true,
+          "top": 614.859375,
+          "bottom": 651.453125,
+          "scrollTop": 321,
+          "headerBottom": 92.984375,
+          "limit": 784,
+          "hit": "BUTTON",
+          "focused": true,
+          "expanded": null,
+          "ring": true
+        },
+        "escape": {
+          "visible": true,
+          "top": 673.171875,
+          "bottom": 750.859375,
+          "scrollTop": 168,
+          "headerBottom": 92.984375,
+          "limit": 784,
+          "hit": "SMALL",
+          "focused": true,
+          "expanded": "false",
+          "ring": true
+        },
+        "closed": {
+          "visible": true,
+          "top": 673.171875,
+          "bottom": 750.859375,
+          "scrollTop": 168,
+          "headerBottom": 92.984375,
+          "limit": 784,
+          "hit": "SMALL",
+          "focused": true,
+          "expanded": "false",
+          "ring": true
+        },
+        "repeat": {
+          "visible": true,
+          "top": 520.171875,
+          "bottom": 597.859375,
+          "scrollTop": 321,
+          "headerBottom": 92.984375,
+          "limit": 784,
+          "hit": "SMALL",
+          "focused": true,
+          "expanded": "true",
+          "ring": true
+        },
+        "collapsed": {
+          "visible": true,
+          "top": 673.171875,
+          "bottom": 750.859375,
+          "scrollTop": 168,
+          "headerBottom": 92.984375,
+          "limit": 784,
+          "hit": "SMALL",
+          "focused": true,
+          "expanded": "false",
+          "ring": true
+        }
+      },
+      "1024": {
+        "start": {
+          "visible": true,
+          "top": 694.609375,
+          "bottom": 759.859375,
+          "scrollTop": 45,
+          "headerBottom": 56,
+          "limit": 768,
+          "hit": "SPAN",
+          "focused": true,
+          "expanded": "false",
+          "ring": true
+        },
+        "open": {
+          "visible": true,
+          "top": 719.859375,
+          "bottom": 756.453125,
+          "scrollTop": 102,
+          "headerBottom": 56,
+          "limit": 768,
+          "hit": "BUTTON",
+          "focused": true,
+          "expanded": null,
+          "ring": true
+        },
+        "escape": {
+          "visible": true,
+          "top": 645.609375,
+          "bottom": 710.859375,
+          "scrollTop": 94,
+          "headerBottom": 56,
+          "limit": 768,
+          "hit": "SPAN",
+          "focused": true,
+          "expanded": "false",
+          "ring": true
+        },
+        "closed": {
+          "visible": true,
+          "top": 645.609375,
+          "bottom": 710.859375,
+          "scrollTop": 94,
+          "headerBottom": 56,
+          "limit": 768,
+          "hit": "SPAN",
+          "focused": true,
+          "expanded": "false",
+          "ring": true
+        },
+        "repeat": {
+          "visible": true,
+          "top": 637.609375,
+          "bottom": 702.859375,
+          "scrollTop": 102,
+          "headerBottom": 56,
+          "limit": 768,
+          "hit": "SPAN",
+          "focused": true,
+          "expanded": "true",
+          "ring": true
+        },
+        "collapsed": {
+          "visible": true,
+          "top": 645.609375,
+          "bottom": 710.859375,
+          "scrollTop": 94,
+          "headerBottom": 56,
+          "limit": 768,
+          "hit": "SPAN",
+          "focused": true,
+          "expanded": "false",
+          "ring": true
+        }
+      },
+      "critiqueHeader": {
+        "visible": true,
+        "scrollTop": 478,
+        "barBottom": 92.984375
+      },
+      "sourceSubmit": {
+        "visible": true,
+        "top": 358.59375,
+        "bottom": 396.390625,
+        "scrollTop": 637,
+        "headerBottom": 92.984375,
+        "limit": 784,
+        "hit": "recordReference",
+        "focused": true,
+        "expanded": null,
+        "ring": true
+      },
+      "briefHeader": {
+        "visible": true,
+        "scrollTop": 775,
+        "barBottom": 92.984375
+      }
+    },
+    "SPATIAL_SNAPSHOTS": {
+      "a": {
+        "revision": 1,
+        "hash": "8899eec8de8193cb814e9f35b191b123d8af7516e39613dcbbe39fb3c6677656",
+        "area": 72,
+        "zones": 3
+      },
+      "b": {
+        "revision": 1,
+        "hash": "4a8140a69b29fbfa1a63b6217b46587aac4ca48d7ae59ce753dc1184f5571548",
+        "area": 216,
+        "zones": 6
+      },
+      "oldExport": 409,
+      "blocked": true,
+      "recovered": true,
+      "sameInputCandidateChangeOnFocus": true
+    },
+    "CONCEPT_SNAPSHOTS": {
+      "changed": {
+        "a": {
+          "input": "8899eec8de8193cb814e9f35b191b123d8af7516e39613dcbbe39fb3c6677656",
+          "sourceRevision": 1,
+          "revision": 1,
+          "snapshot": "8be3ec13f6e733e8b1c0af12ec653718a651004153fe112c7d5a1662d931076e",
+          "concept": "CON-FLOW"
+        },
+        "b": {
+          "input": "8899eec8de8193cb814e9f35b191b123d8af7516e39613dcbbe39fb3c6677656",
+          "sourceRevision": 1,
+          "revision": 1,
+          "snapshot": "6402a1b7d18151f10241bf141872241a48bdcdec3f84c32b313b101a497f016f",
+          "concept": "CON-HERO"
+        }
+      },
+      "openBlocked": true,
+      "entryBlocked": true,
+      "returnBlocked": true,
+      "recovered": true,
+      "focusRestored": true,
+      "originalUnchanged": true
+    },
+    "BRIEF_DRAFT_RECOVERY": {
+      "oldHash": "8899eec8de8193cb814e9f35b191b123d8af7516e39613dcbbe39fb3c6677656",
+      "newHash": "a0b7e577fd3d78ba5b29e0dde123b5f1aab35bd9f8a900e3b70376c1f143f1b8",
+      "comparisonHash": "a0b7e577fd3d78ba5b29e0dde123b5f1aab35bd9f8a900e3b70376c1f143f1b8",
+      "briefAndFocusPreserved": true,
+      "noImplicitGenerateOrSave": true,
+      "settingsAndMobileRouteToApply": true,
+      "appliedConceptGoal": "검증용 미반영 브리프 · 관람객이 마지막 존에서 브랜드 약속을 설명합니다."
+    },
+    "PROJECT_SNAPSHOTS": {
+      "entry": {
+        "a": {
+          "input": "8899eec8de8193cb814e9f35b191b123d8af7516e39613dcbbe39fb3c6677656",
+          "sourceRevision": 1,
+          "revision": 1,
+          "snapshot": "8be3ec13f6e733e8b1c0af12ec653718a651004153fe112c7d5a1662d931076e",
+          "concept": "CON-FLOW"
+        },
+        "b": {
+          "input": "8899eec8de8193cb814e9f35b191b123d8af7516e39613dcbbe39fb3c6677656",
+          "sourceRevision": 1,
+          "revision": 1,
+          "snapshot": "6402a1b7d18151f10241bf141872241a48bdcdec3f84c32b313b101a497f016f",
+          "concept": "CON-HERO"
+        }
+      },
+      "projectEntry": true,
+      "projectReturn": true,
+      "briefReturn": true,
+      "deliverableReturn": true,
+      "sharedAndCoverActionsBlocked": true,
+      "inputPreserved": true,
+      "unsavedBriefAndFocusPreserved": true,
+      "recovered": true,
+      "mobileWarning": true,
+      "mobileToastCleared": true,
+      "briefToastCleared": true
+    },
+    "DESIGNER_REVIEW_REGRESSIONS": {
+      "compareFocus": true,
+      "compareNextTab": true,
+      "preview": {
+        "proposal": {
+          "heading": "메시지 흐름 중심",
+          "visible": true,
+          "revision": "1",
+          "visibleSlides": 0,
+          "visibleButtons": 0
+        },
+        "presentation": {
+          "heading": "메시지 흐름 중심",
+          "visible": true,
+          "revision": "1",
+          "visibleSlides": 1,
+          "visibleButtons": 0
+        }
+      },
+      "previewIsolation": true,
+      "standalone": {
+        "proposal": {
+          "printCalls": 1
+        },
+        "presentation": {
+          "before": "1/7",
+          "after": "2/7",
+          "printCalls": 1
+        }
+      },
+      "tablet": [
+        {
+          "width": 1024,
+          "labels": [
+            {
+              "text": "프로젝트",
+              "visible": true,
+              "progress": ""
+            },
+            {
+              "text": "브리프",
+              "visible": true,
+              "progress": "done"
+            },
+            {
+              "text": "컨셉",
+              "visible": true,
+              "progress": "done"
+            },
+            {
+              "text": "공간",
+              "visible": true,
+              "progress": "done"
+            },
+            {
+              "text": "검토",
+              "visible": true,
+              "progress": "done"
+            },
+            {
+              "text": "산출물",
+              "visible": true,
+              "progress": "current"
+            }
+          ],
+          "active": true,
+          "roving": 1,
+          "orientation": "vertical",
+          "names": [
+            "프로젝트",
+            "브리프 · 진행됨",
+            "컨셉 · 진행됨",
+            "공간 · 진행됨",
+            "검토 · 진행됨",
+            "산출물 · 현재 단계"
+          ],
+          "resources": true,
+          "touch": true
+        },
+        {
+          "width": 960,
+          "labels": [
+            {
+              "text": "프로젝트",
+              "visible": true,
+              "progress": ""
+            },
+            {
+              "text": "브리프",
+              "visible": true,
+              "progress": "done"
+            },
+            {
+              "text": "컨셉",
+              "visible": true,
+              "progress": "done"
+            },
+            {
+              "text": "공간",
+              "visible": true,
+              "progress": "done"
+            },
+            {
+              "text": "검토",
+              "visible": true,
+              "progress": "done"
+            },
+            {
+              "text": "산출물",
+              "visible": true,
+              "progress": "current"
+            }
+          ],
+          "active": true,
+          "roving": 1,
+          "orientation": "vertical",
+          "names": [
+            "프로젝트",
+            "브리프 · 진행됨",
+            "컨셉 · 진행됨",
+            "공간 · 진행됨",
+            "검토 · 진행됨",
+            "산출물 · 현재 단계"
+          ],
+          "resources": true,
+          "touch": true
+        }
+      ],
+      "mobileToast": {
+        "reduced": true,
+        "actions": [
+          true,
+          true
+        ],
+        "dismissed": true
+      },
+      "failures": []
+    },
+    "BROWSER_WORKBENCH_E2E": {
+      "browser": "Chrome headless",
+      "tabs": 6,
+      "brief_inputs": true,
+      "generated_candidates": 3,
+      "brief_recovery": {
+        "first": true,
+        "current_preserved": {
+          "status": 200,
+          "source": "1",
+          "input": "378e6f862a16dea9366a205e2d697454cfc4a7109fdd88293e083337b1c8a50a",
+          "snapshot": "b56dfc331bb8737454ab0b6078180a0ef31487dc65c583be3556dc462442f951",
+          "revision": 1,
+          "concept": "CON-FLOW",
+          "bx": 1,
+          "references": 1,
+          "stage": "brief",
+          "next": "산출물 확인"
+        },
+        "stale": true,
+        "different_input_reset": true
+      },
+      "concept_cards": 3,
+      "spatial_compare": true,
+      "vector_thumbnails": true,
+      "asset_pin": true,
+      "asset_move_revision": 2,
+      "asset_undo": true,
+      "mobile_next_action_visible": true,
+      "deliverable_links": 4,
+      "output": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "revision": 1,
+        "source": 1,
+        "bx": 1,
+        "case": "CASE-BRIEF-72",
+        "proposal": true,
+        "presentation": true,
+        "svg": true,
+        "preview": true,
+        "bound": true
+      },
+      "lshape": {
+        "area": 216,
+        "zones": 6
+      },
+      "dxf": {
+        "status": 200,
+        "size": 36622
+      },
+      "sheet": {
+        "bar": 47.25,
+        "pxPerM": 47.25,
+        "meters": 1,
+        "width": 1085,
+        "height": 504,
+        "main": 1087
+      },
+      "mobile_edit_above_dock": true,
+      "late_result_discarded": true,
+      "reduced_motion": true,
+      "expired_dxf_rejected": true,
+      "original_unchanged": true,
+      "uncaught_js_errors": 0
+    }
+  },
+  "mobileToolsKeyboard": {
+    "enter": true,
+    "tab": true,
+    "modal": true,
+    "returnFocus": true,
+    "escape": true,
+    "errors": []
+  }
+}

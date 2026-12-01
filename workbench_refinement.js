@@ -5,12 +5,14 @@
   const NS='http://www.w3.org/2000/svg';
   const preview=document.querySelector('#preview'),mobile=matchMedia('(max-width:760px)');
   let currentSvg=null, currentVB={x:0,y:0,w:1000,h:640}, fitBox={x:0,y:0,w:1000,h:640}, drag=null;
-  let resetFit;
-  mobile.addEventListener('change',()=>resetFit?.());
-  const palette=[
-    ['#d9e8e4','#306d65'],['#e4e5ef','#6979a1'],['#eee5d8','#9e7954'],
-    ['#dce9ef','#527c8d'],['#e6e7d8','#78855d'],['#eadfe8','#8c708d']
-  ];
+  let resetFit,refreshLabels;
+  mobile.addEventListener('change',()=>{
+    // Relabel in place: preserve selection/focus and never resurrect a cleared/stale drawing.
+    if(currentSvg?.isConnected){resetFit?.();refreshLabels?.();}
+  });
+  const drawingInk={route:'#377f75',obstacleFill:'#af7869',obstacleStroke:'#805a4c',
+    asset:'#273f46',boundary:'#294f51',entry:'#307f67',exit:'#de9060'};
+  const textMeasure=document.createElement('canvas').getContext('2d');
   const toNum=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
   const fmt=n=>Math.round(n*100)/100;
   const insidePolygon=(point,vertices)=>{
@@ -21,28 +23,33 @@
     }
     return inside;
   };
-  const zoneLabelPoint=(zone,assets,routeSegments)=>{
+  const segmentDistance=(p,a,b)=>{
+    const dx=b[0]-a[0],dy=b[1]-a[1];
+    const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));
+    return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);
+  };
+  const polygonDistance=(p,points)=>Math.min(...points.map((a,i)=>segmentDistance(p,a,points[(i+1)%points.length])));
+  const assetFootprint=asset=>{
+    const [x,y]=asset.position,[w,h]=asset.dimensions_m,angle=toNum(asset.rotation_deg)*Math.PI/180;
+    const c=Math.cos(angle),s=Math.sin(angle);
+    return [[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]].map(([dx,dy])=>[x+dx*c-dy*s,y+dx*s+dy*c]);
+  };
+  const zoneLabelPoint=(zone,assets,routeSegments,obstacles=[],pinRadius=0)=>{
     const points=zone.polygon,xs=points.map(p=>toNum(p[0])),ys=points.map(p=>toNum(p[1]));
     const left=Math.min(...xs),right=Math.max(...xs),bottom=Math.min(...ys),top=Math.max(...ys);
-    const edgeDistance=p=>Math.min(...points.map((a,i)=>{
-      const b=points[(i+1)%points.length],dx=b[0]-a[0],dy=b[1]-a[1];
-      const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));
-      return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);
-    }));
-    const routeDistance=p=>routeSegments.length?Math.min(...routeSegments.map(([a,b])=>{
-      const dx=b[0]-a[0],dy=b[1]-a[1];
-      const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));
-      return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);
-    })):Infinity;
-    let best={p:points[0],clearance:0,routeClearance:0,score:-Infinity};
-    // Approximate pole of inaccessibility while reserving room for route lines and text.
+    const occupied=[...assets.map(assetFootprint),...obstacles.map(o=>o.polygon)];
+    let best={p:points[0],clearance:0,score:-Infinity};
+    // Reserve a clear text area inside the actual polygon, away from routes and rotated footprints.
     for(let ix=0;ix<=24;ix++)for(let iy=0;iy<=24;iy++){
       const p=[left+(right-left)*(ix+.5)/25,bottom+(top-bottom)*(iy+.5)/25];
       if(!insidePolygon(p,points))continue;
-      const clearance=edgeDistance(p),routeClearance=routeDistance(p);
-      const nearAsset=assets.some(a=>a.zone_id===zone.id&&Math.hypot(a.position[0]-p[0],a.position[1]-p[1])<Math.max(.5,(a.dimensions_m[0]+a.dimensions_m[1])/2+.3));
-      const score=Math.min(clearance,Math.max(0,routeClearance-.75))-(nearAsset?Math.max(right-left,top-bottom):0);
-      if(score>best.score)best={p,clearance,routeClearance,score};
+      const edgeClearance=polygonDistance(p,points);
+      const routeClearance=routeSegments.length?Math.min(...routeSegments.map(([a,b])=>segmentDistance(p,a,b))):Infinity;
+      const objectClearance=occupied.length?Math.min(...occupied.map(poly=>insidePolygon(p,poly)?0:polygonDistance(p,poly))):Infinity;
+      const pinClearance=pinRadius&&assets.length?Math.min(...assets.map(a=>Math.hypot(a.position[0]-p[0],a.position[1]-p[1])-pinRadius)):Infinity;
+      const clearance=Math.max(0,Math.min(edgeClearance,routeClearance,objectClearance,pinClearance));
+      const score=clearance-Math.hypot(p[0]-(left+right)/2,p[1]-(bottom+top)/2)*.0001;
+      if(score>best.score)best={p,clearance,score};
     }
     return best;
   };
@@ -52,6 +59,61 @@
     if(text!==undefined)e.textContent=String(text);
     return e;
   };
+  function drawingTheme(){
+    const bodyStyle=getComputedStyle(document.body),token=name=>bodyStyle.getPropertyValue('--'+name).trim();
+    const theme={ink:token('color-ink'),muted:token('color-muted'),surface:token('color-surface'),sheet:token('color-sheet'),font:token('font-ui'),zones:{}};
+    // Resolve the existing CSS role palette before serializing an SVG image: document CSS
+    // does not cross the image boundary. No second color system is introduced here.
+    const probe=svgEl('svg',{class:'spatial-drawing',style:'display:none','aria-hidden':'true'});
+    for(const role of ['entry','core','closing','other'])probe.append(svgEl('polygon',{class:'sheet-zone','data-zone-role':role}));
+    document.body.append(probe);
+    for(const polygon of probe.children){
+      const style=getComputedStyle(polygon);
+      theme.zones[polygon.dataset.zoneRole]={fill:style.fill,stroke:style.stroke,dash:style.strokeDasharray};
+    }
+    probe.remove();
+    return theme;
+  }
+  function addZoneLabel(svg,zone,model,segments,project,theme,{fontSize=18,showMeta=true,pinRadius=0}={}){
+    const {X,Y,scale}=project,{p:[px,py],clearance}=zoneLabelPoint(zone,model.assets||[],segments,model.site.obstacles||[],pinRadius/scale);
+    const room=Math.max(0,clearance*scale-5),name=String(zone.name||zone.id),lineHeight=fontSize*1.2;
+    textMeasure.font='700 '+fontSize+'px '+theme.font;
+    const width=text=>textMeasure.measureText(text).width;
+    const lineWidth=halfHeight=>Math.max(fontSize,2*Math.sqrt(Math.max(0,room*room-halfHeight*halfHeight)));
+    let lines=[name];
+    if(width(name)>lineWidth(fontSize*.6)){
+      const limit=lineWidth(lineHeight),characters=Array.from(name),first=[];
+      while(characters.length&&width(first.join('')+characters[0])<=limit)first.push(characters.shift());
+      if(!first.length)first.push(characters.shift()||'');
+      // Prefer a word boundary when it preserves at least half the available first line.
+      const boundary=first.join('').lastIndexOf(' ');
+      if(boundary>first.length/2)characters.unshift(...first.splice(boundary));
+      const second=characters.join('').trim();
+      lines=[first.join('').trim(),second].filter(Boolean);
+      if(lines[1]&&width(lines[1])>limit){
+        const short=Array.from(lines[1]);
+        while(short.length>1&&width(short.join('')+'…')>limit)short.pop();
+        lines[1]=short.join('')+'…';
+      }
+    }
+    const area=Number(zone.intended_area_m2),hasArea=Number.isFinite(area)&&zone.intended_area_m2!=null;
+    const meta=[zone.name?zone.id:'',hasArea?fmt(area)+' m²':''].filter(Boolean).join(' · '),metaSize=fontSize*.68;
+    textMeasure.font='400 '+metaSize+'px '+theme.font;
+    const blockHeight=lines.length*lineHeight+(showMeta&&meta?metaSize+7:0);
+    const maxWidth=Math.max(...lines.map(line=>{textMeasure.font='700 '+fontSize+'px '+theme.font;return width(line)}));
+    textMeasure.font='400 '+metaSize+'px '+theme.font;
+    const withMeta=showMeta&&meta&&Math.hypot(Math.max(maxWidth,width(meta))/2,blockHeight/2)<room;
+    const totalHeight=lines.length*lineHeight+(withMeta?metaSize+7:0),cy=Y(py),x=fmt(X(px));
+    const label=svgEl('g',{class:'zone-label','data-zone-id':zone.id,'aria-label':zone.id+' '+name});
+    label.append(svgEl('title',{},zone.id+' · '+name+(hasArea?' · '+fmt(area)+' m²':'')));
+    const nameText=svgEl('text',{class:'zone-label-id zone-label-name',x,'text-anchor':'middle',fill:theme.ink,
+      'font-family':theme.font,'font-size':fontSize,'font-weight':700,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3,'stroke-linejoin':'round'});
+    lines.forEach((line,i)=>nameText.append(svgEl('tspan',{x,y:fmt(cy-totalHeight/2+fontSize+i*lineHeight)},line)));
+    label.append(nameText);
+    if(withMeta)label.append(svgEl('text',{class:'zone-label-detail',x,y:fmt(cy+totalHeight/2-2),'text-anchor':'middle',
+      fill:theme.muted,'font-family':theme.font,'font-size':metaSize,'paint-order':'stroke',stroke:theme.surface,'stroke-width':2},meta));
+    svg.append(label);
+  }
   function setVB(box){
     currentVB={...box};
     if(currentSvg)currentSvg.setAttribute('viewBox',[fmt(box.x),fmt(box.y),fmt(box.w),fmt(box.h)].join(' '));
@@ -68,6 +130,7 @@
   function render(model){
     const bounds=model.site.boundary;
     if(!bounds?.length)return;
+    const theme=drawingTheme();
     const xs=bounds.map(p=>toNum(p[0])),ys=bounds.map(p=>toNum(p[1]));
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
     const WORLD_W=1000,WORLD_H=640,fitW=850,fitH=480;
@@ -89,25 +152,26 @@
 
     // Paint all zone polygons first: later polygons must never cover an earlier label.
     for(let i=0;i<model.zones.length;i++){
-      const zone=model.zones[i],theme=palette[i%palette.length];
-      svg.append(svgEl('polygon',{points:path(zone.polygon),fill:theme[0],stroke:'#879e9f','stroke-width':1.6,'stroke-linejoin':'round'}));
+      const zone=model.zones[i],role=zoneRole(zone),colors=theme.zones[role];
+      svg.append(svgEl('polygon',{class:'sheet-zone','data-zone-role':role,'data-zone-id':zone.id,points:path(zone.polygon),
+        fill:colors.fill,stroke:colors.stroke,'stroke-dasharray':colors.dash,'stroke-width':2,'stroke-linejoin':'round'}));
     }
     // Routes stay geometrically faithful to the existing graph.
     const positions=new Map(model.circulation.nodes.map(n=>[n.id,n.point]));
     for(const edge of model.circulation.edges){
       const a=positions.get(edge.from),b=positions.get(edge.to);if(!a||!b)continue;
       svg.append(svgEl('line',{x1:fmt(X(a[0])),y1:fmt(Y(a[1])),x2:fmt(X(b[0])),y2:fmt(Y(b[1])),
-        stroke:'#377f75','stroke-width':3.2,'stroke-linecap':'round',opacity:.7}));
+        stroke:drawingInk.route,'stroke-width':3.2,'stroke-linecap':'round',opacity:.7}));
     }
     for(const obstacle of model.site.obstacles||[]){
-      svg.append(svgEl('polygon',{points:path(obstacle.polygon),fill:'#af7869',stroke:'#805a4c','stroke-width':1.5}));
+      svg.append(svgEl('polygon',{points:path(obstacle.polygon),fill:drawingInk.obstacleFill,stroke:drawingInk.obstacleStroke,'stroke-width':1.5}));
     }
     // Exhibit footprints are selectable; editing still goes through the server geometry validator.
     for(const [index,asset] of model.assets.entries()){
       const w=toNum(asset.dimensions_m[0]),h=toNum(asset.dimensions_m[1]);
       const ax=X(asset.position[0]),ay=Y(asset.position[1]);
       const rect=svgEl('rect',{x:fmt(ax-w*scale/2),y:fmt(ay-h*scale/2),
-        width:fmt(w*scale),height:fmt(h*scale),rx:3,fill:'#273f46',stroke:'#fff','stroke-width':2,
+        width:fmt(w*scale),height:fmt(h*scale),rx:3,fill:drawingInk.asset,stroke:'#fff','stroke-width':2,
         transform:'rotate('+(-toNum(asset.rotation_deg))+' '+fmt(ax)+' '+fmt(ay)+')'});
       svg.append(rect);
       const pin=svgEl('g',{class:'asset-pin',role:'button',tabindex:0,'aria-label':'전시품 '+asset.id+' 선택',
@@ -120,30 +184,26 @@
       pin.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pin.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
       svg.append(pin);
     }
-    svg.append(svgEl('polygon',{points:path(bounds),fill:'none',stroke:'#294f51','stroke-width':3.2,'stroke-linejoin':'round'}));
+    svg.append(svgEl('polygon',{points:path(bounds),fill:'none',stroke:drawingInk.boundary,'stroke-width':3.2,'stroke-linejoin':'round'}));
     for(const portal of model.site.entrances||[]){
-      svg.append(svgEl('circle',{cx:fmt(X(portal.point[0])),cy:fmt(Y(portal.point[1])),r:7,fill:'#307f67',stroke:'#fff','stroke-width':2.5}));
-      svg.append(svgEl('text',{x:fmt(X(portal.point[0])+12),y:fmt(Y(portal.point[1])-12),fill:'#336758','font-size':11},'IN'));
+      svg.append(svgEl('circle',{cx:fmt(X(portal.point[0])),cy:fmt(Y(portal.point[1])),r:7,fill:drawingInk.entry,stroke:'#fff','stroke-width':2.5}));
+      const left=portal.point[0]<cx;
+      svg.append(svgEl('text',{class:'portal-label',x:fmt(X(portal.point[0])+(left?12:-12)),y:fmt(Y(portal.point[1])-12),
+        'text-anchor':left?'start':'end','font-family':theme.font,fill:drawingInk.entry,'font-size':16,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},'입구'));
     }
     for(const portal of model.site.exits||[]){
-      svg.append(svgEl('circle',{cx:fmt(X(portal.point[0])),cy:fmt(Y(portal.point[1])),r:7,fill:'#de9060',stroke:'#fff','stroke-width':2.5}));
-      svg.append(svgEl('text',{x:fmt(X(portal.point[0])+12),y:fmt(Y(portal.point[1])-12),fill:'#9c613b','font-size':11},'OUT'));
+      svg.append(svgEl('circle',{cx:fmt(X(portal.point[0])),cy:fmt(Y(portal.point[1])),r:7,fill:drawingInk.exit,stroke:'#fff','stroke-width':2.5}));
+      const left=portal.point[0]<cx;
+      svg.append(svgEl('text',{class:'portal-label',x:fmt(X(portal.point[0])+(left?12:-12)),y:fmt(Y(portal.point[1])-12),
+        'text-anchor':left?'start':'end','font-family':theme.font,fill:drawingInk.exit,'font-size':16,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},'출구'));
     }
-    // Draw labels above routes and all polygon fills. Hide extra lines in narrow triangular zones.
+    // Names are the primary label; IDs and measured model values remain in the detail/title.
     const segments=model.circulation.edges.map(edge=>[positions.get(edge.from),positions.get(edge.to)]).filter(pair=>pair[0]&&pair[1]);
-    for(let i=0;i<model.zones.length;i++){
-      const zone=model.zones[i],theme=palette[i%palette.length];
-      const {p:[px,py],clearance,routeClearance}=zoneLabelPoint(zone,model.assets,segments);
-      const room=clearance*scale,routeRoom=routeClearance*scale;
-      const label=svgEl('g',{class:'zone-label','aria-label':zone.id+' '+(zone.name||'')});
-      label.append(svgEl('title',{},zone.id+' · '+(zone.name||'공간 존')+' · '+fmt(zone.intended_area_m2)+' m²'));
-      label.append(svgEl('text',{class:'zone-label-id',x:fmt(X(px)),y:fmt(Y(py)+5),'text-anchor':'middle',fill:theme[1],'font-size':15,'font-weight':800},zone.id));
-      if(room>34 && routeRoom>34 && (zone.name||'').length*3.1<room){
-        label.append(svgEl('text',{class:'zone-label-detail',x:fmt(X(px)),y:fmt(Y(py)+22),'text-anchor':'middle',fill:'#445b5e','font-size':11},zone.name));
-      }
-      if(room>47&&routeRoom>52)label.append(svgEl('text',{class:'zone-label-detail',x:fmt(X(px)),y:fmt(Y(py)+37),'text-anchor':'middle',fill:'#52686b','font-size':11},fmt(zone.intended_area_m2)+' m²'));
-      svg.append(label);
-    }
+    refreshLabels=()=>{
+      svg.querySelectorAll('.zone-label').forEach(label=>label.remove());
+      for(const zone of model.zones)addZoneLabel(svg,zone,model,segments,{X,Y,scale},theme,{fontSize:mobile.matches?28:18,showMeta:!mobile.matches,pinRadius:14});
+    };
+    refreshLabels();
     svg.dataset.unitsPerMeter=scale;
     svg.dataset.scaleMeters=Math.min(1,Math.max(x1-x0,y1-y0)/4);
     frame.append(svg);
@@ -175,36 +235,52 @@
   // Preserve all original model/UX contracts, replacing only preview drawing.
   refreshAssetOverlay=render;
   // Thumbnails interpret the same validated candidate JSON as the large spatial canvas.
-  function candidateThumbnail(model){
-    const boundary=model.site.boundary;
-    const xs=boundary.map(p=>p[0]),ys=boundary.map(p=>p[1]);
+  function candidateThumbnail(model,options={}){
+    const boundary=model.site.boundary,detail=Boolean(options.detail),theme=drawingTheme();
+    const width=Math.max(120,toNum(options.width)||320),height=Math.max(96,toNum(options.height)||190);
+    const xs=boundary.map(p=>toNum(p[0])),ys=boundary.map(p=>toNum(p[1]));
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    const scale=Math.min(276/Math.max(.01,x1-x0),140/Math.max(.01,y1-y0));
-    const X=x=>160+(x-(x0+x1)/2)*scale,Y=y=>95-(y-(y0+y1)/2)*scale;
+    const padding=detail?14:18;
+    const scale=Math.min((width-padding*2)/Math.max(.01,x1-x0),(height-padding*2)/Math.max(.01,y1-y0));
+    const X=x=>width/2+(toNum(x)-(x0+x1)/2)*scale,Y=y=>height/2-(toNum(y)-(y0+y1)/2)*scale;
     const points=vertices=>vertices.map(p=>fmt(X(p[0]))+','+fmt(Y(p[1]))).join(' ');
-    const svg=svgEl('svg',{xmlns:NS,viewBox:'0 0 320 190','aria-label':'배치 후보 공간 개요'});
+    const svg=svgEl('svg',{xmlns:NS,width,height,viewBox:'0 0 '+width+' '+height,preserveAspectRatio:'xMidYMid meet',role:'img','aria-label':'실제 후보 데이터의 전시 구역·동선·전시품 배치'});
     // Transparent paper: the hosting preview owns the neutral background.
-    model.zones.forEach((z,i)=>svg.append(svgEl('polygon',{
-      points:points(z.polygon),fill:palette[i%palette.length][0],stroke:'#859e9b','stroke-width':1.2
-    })));
-    const nodes=new Map((model.circulation?.nodes||[]).map(n=>[n.id,n.point]));
+    for(const zone of model.zones){
+      const role=zoneRole(zone),colors=theme.zones[role];
+      svg.append(svgEl('polygon',{'data-zone-id':zone.id,'data-zone-role':role,points:points(zone.polygon),
+        fill:colors.fill,stroke:colors.stroke,'stroke-dasharray':colors.dash,'stroke-width':detail?1.2:1,'stroke-linejoin':'round'}));
+    }
+    const nodes=new Map((model.circulation?.nodes||[]).map(n=>[n.id,n.point])),segments=[];
     for(const edge of model.circulation?.edges||[]){
       const a=nodes.get(edge.from),b=nodes.get(edge.to);
       if(!a||!b)continue;
-      svg.append(svgEl('line',{x1:fmt(X(a[0])),y1:fmt(Y(a[1])),
-        x2:fmt(X(b[0])),y2:fmt(Y(b[1])),stroke:'#8a642f','stroke-width':1.8,
-        'stroke-dasharray':'4 3','stroke-linecap':'round'}));
+      segments.push([a,b]);
+      svg.append(svgEl('line',{x1:fmt(X(a[0])),y1:fmt(Y(a[1])),x2:fmt(X(b[0])),y2:fmt(Y(b[1])),
+        stroke:drawingInk.route,'stroke-width':detail?2.2:1.8,'stroke-linecap':'round',opacity:.7}));
     }
     for(const obstacle of model.site.obstacles||[]){
-      svg.append(svgEl('polygon',{points:points(obstacle.polygon),fill:'#b18b7e',stroke:'#805a4c','stroke-width':1}));
+      svg.append(svgEl('polygon',{points:points(obstacle.polygon),fill:drawingInk.obstacleFill,stroke:drawingInk.obstacleStroke,'stroke-width':1}));
     }
     for(const asset of model.assets||[]){
-      svg.append(svgEl('rect',{x:fmt(X(asset.position[0])-Math.max(2,asset.dimensions_m[0]*scale/2)),
-        y:fmt(Y(asset.position[1])-Math.max(2,asset.dimensions_m[1]*scale/2)),
-        width:fmt(Math.max(4,asset.dimensions_m[0]*scale)),height:fmt(Math.max(4,asset.dimensions_m[1]*scale)),
-        fill:'#294b4f',rx:1}));
+      const w=toNum(asset.dimensions_m[0])*scale,h=toNum(asset.dimensions_m[1])*scale,ax=X(asset.position[0]),ay=Y(asset.position[1]);
+      svg.append(svgEl('rect',{'data-asset-id':asset.id,x:fmt(ax-w/2),y:fmt(ay-h/2),width:fmt(w),height:fmt(h),
+        transform:'rotate('+(-toNum(asset.rotation_deg))+' '+fmt(ax)+' '+fmt(ay)+')',fill:drawingInk.asset,stroke:theme.surface,'stroke-width':.6}));
     }
-    svg.append(svgEl('polygon',{points:points(boundary),fill:'none',stroke:'#315857','stroke-width':2}));
+    svg.append(svgEl('polygon',{points:points(boundary),fill:'none',stroke:drawingInk.boundary,'stroke-width':detail?2:1.6,'stroke-linejoin':'round'}));
+    for(const [key,label,color] of [['entrances','입구',drawingInk.entry],['exits','출구',drawingInk.exit]]){
+      for(const portal of model.site[key]||[]){
+        const x=X(portal.point[0]),y=Y(portal.point[1]);
+        const marker=svgEl('g',{'data-portal':key});
+        marker.append(svgEl('title',{},label+(portal.id?' · '+portal.id:'')));
+        marker.append(svgEl('circle',{cx:fmt(x),cy:fmt(y),r:detail?4.5:3.2,fill:color,stroke:theme.surface,'stroke-width':1.6}));
+        if(detail)marker.append(svgEl('text',{x:fmt(x+(x<width/2?8:-8)),y:fmt(y+(y<height/2?16:-8)),
+          'text-anchor':x<width/2?'start':'end','font-family':theme.font,'font-size':11,'font-weight':600,
+          fill:color,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},label));
+        svg.append(marker);
+      }
+    }
+    if(detail)for(const zone of model.zones)addZoneLabel(svg,zone,model,segments,{X,Y,scale},theme,{fontSize:13,showMeta:false});
     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
   }
   window.candidateThumbnail=candidateThumbnail;

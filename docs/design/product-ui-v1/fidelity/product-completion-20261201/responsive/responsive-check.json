@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "width": 1280,
+      "overflow": false,
+      "stage": "dashboard",
+      "heading": "가상 전시 브랜드 (미승인)",
+      "canvasTop": 0,
+      "toolsOpen": true
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "stage": "brief",
+      "heading": "브리프",
+      "canvasTop": 0,
+      "toolsOpen": true
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "stage": "concept",
+      "heading": "컨셉",
+      "canvasTop": 0,
+      "toolsOpen": true
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "stage": "spatial",
+      "heading": "공간",
+      "canvasTop": 303.6875,
+      "toolsOpen": true
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "stage": "critique",
+      "heading": "검토",
+      "canvasTop": 0,
+      "toolsOpen": true
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "stage": "deliver",
+      "heading": "산출물",
+      "canvasTop": 0,
+      "toolsOpen": true
+    },
+    {
+      "width": 960,
+      "overflow": false,
+      "stage": "dashboard",
+      "heading": "가상 전시 브랜드 (미승인)",
+      "canvasTop": 0,
+      "toolsOpen": true
+    },
+    {
+      "width": 960,
+      "overflow": false,
+      "stage": "brief",
+      "heading": "브리프",
+      "canvasTop": 0,
+      "toolsOpen": true
+    },
+    {
+      "width": 960,
+      "overflow": false,
+      "stage": "concept",
+      "heading": "컨셉",
+      "canvasTop": 0,
+      "toolsOpen": true
+    },
+    {
+      "width": 960,
+      "overflow": false,
+      "stage": "spatial",
+      "heading": "공간",
+      "canvasTop": 275.6875,
+      "toolsOpen": true
+    },
+    {
+      "width": 960,
+      "overflow": false,
+      "stage": "critique",
+      "heading": "검토",
+      "canvasTop": 0,
+      "toolsOpen": true
+    },
+    {
+      "width": 960,
+      "overflow": false,
+      "stage": "deliver",
+      "heading": "산출물",
+      "canvasTop": 0,
+      "toolsOpen": true
+    }
+  ],
+  "errors": []
+}

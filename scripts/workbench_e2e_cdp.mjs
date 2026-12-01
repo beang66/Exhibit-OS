@@ -112,7 +112,9 @@ async function edgeReviewFocus(){
  const issues=[],samples={};
  const check=(condition,label,data)=>{if(!condition)issues.push(`${label}: ${JSON.stringify(data)}`)};
  const close='#findingDetail [data-close-detail]';
- for(const [width,height,title] of [[390,844,'현장 실측'],[1024,768,'설치·운영 조건']]){
+ // The compact review summary now keeps the fourth row above the mobile edge.
+ // Use the last finding so this still exercises expansion at the visible lower boundary.
+ for(const [width,height,title] of [[390,844,'설치·운영 조건'],[1024,768,'설치·운영 조건']]){
   await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
   await go('critique');await click('[data-pane=critiqueIssues]');await wait('!candidateBusy','Critique snapshot ready');
   const row=await evaljs(`(()=>{
@@ -317,7 +319,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  await regenerate();await go('dashboard');await noToast();
  assert(await evaljs(current),'Current project must show CON-FLOW and BX as the next step');
  const input=await evaljs(candidateSummary);
- assert(await evaljs("!document.querySelector('#coverCandidateArt').hidden&&document.querySelector('#coverCandidateArt img').src===candidateThumbnail(assetModel)&&!document.querySelector('#coverInputOutline').open"),'Current Project artwork must use the checked candidate; the separate input outline must remain available');
+ assert(await evaljs("!document.querySelector('#coverCandidateArt').hidden&&document.querySelector('#coverCandidateArt img').src===candidateThumbnail(assetModel,{detail:true,width:360,height:244})&&!document.querySelector('#coverInputOutline').open"),'Current Project artwork must use the checked candidate; the separate input outline must remain available');
  await capture('project-current-cover-1440');
  await click('#coverNextAction');
  await wait(`(${status}).stage==='critique'&&!document.querySelector('#critiquePeople').hidden`,'Current cover next action opens BX review');
@@ -538,6 +540,28 @@ try{
  assert(await evaljs("document.querySelectorAll('#spatialComparison article').length===3&&[...document.querySelectorAll('#spatialComparison article')].every(x=>x.querySelector('img')&&x.querySelectorAll('dl dd').length===5&&/지배|미평가/.test(x.textContent))"),'Spatial must show all three plans with five metrics and Pareto status');
  assert(await evaljs("document.querySelectorAll('#comparisonPanel thead th').length===4&&[...document.querySelectorAll('#spatialComparison dd')].every(td=>!/\\d+\\.\\d{3,}/.test(td.textContent))"),'Critique table must retain four columns; comparison metrics display two decimals');
  await wait("[...document.querySelectorAll('#candidates img[data-select]')].length===3 && [...document.querySelectorAll('#candidates img[data-select]')].every(x=>x.src.startsWith('data:image/svg+xml'))",'light vector thumbnails');
+ const thumbnailRegression=await evaljs(`(()=>{
+  const original=JSON.stringify(assetModel),model=structuredClone(assetModel),asset=model.assets[0];
+  if(!asset)return {fixtureHasAsset:false};
+  asset.rotation_deg=37;
+  const fixture=JSON.stringify(model),uri=candidateThumbnail(model,{detail:true,width:360,height:244});
+  const svg=new DOMParser().parseFromString(decodeURIComponent(uri.slice(uri.indexOf(',')+1)),'image/svg+xml').documentElement;
+  const rect=[...svg.querySelectorAll('rect[data-asset-id]')].find(n=>n.dataset.assetId===asset.id);
+  const boundary=[...svg.children].filter(n=>n.localName==='polygon').at(-1);
+  if(!rect||!boundary)return {renderedFootprint:false};
+  const bounds=points=>({x:Math.min(...points.map(p=>p[0])),y:Math.min(...points.map(p=>p[1])),w:Math.max(...points.map(p=>p[0]))-Math.min(...points.map(p=>p[0])),h:Math.max(...points.map(p=>p[1]))-Math.min(...points.map(p=>p[1]))});
+  const drawn=Array.from({length:boundary.points.numberOfItems},(_,i)=>{const p=boundary.points.getItem(i);return [p.x,p.y]}),source=bounds(model.site.boundary),target=bounds(drawn);
+  const sx=target.w/source.w,sy=target.h/source.h,X=x=>target.x+(x-source.x)*sx,Y=y=>target.y+target.h-(y-source.y)*sy;
+  const near=(a,b,t=.02)=>Math.abs(a-b)<=t,x=Number(rect.getAttribute('x')),y=Number(rect.getAttribute('y')),w=Number(rect.getAttribute('width')),h=Number(rect.getAttribute('height'));
+  const matrix=rect.transform.baseVal.consolidate()?.matrix,angle=37*Math.PI/180,cx=x+w/2,cy=y+h/2;
+  return {
+   rotated:!!matrix&&near(matrix.a,Math.cos(angle),1e-6)&&near(matrix.b,-Math.sin(angle),1e-6)&&near(matrix.c,Math.sin(angle),1e-6)&&near(matrix.d,Math.cos(angle),1e-6)&&near(matrix.a*cx+matrix.c*cy+matrix.e,cx)&&near(matrix.b*cx+matrix.d*cy+matrix.f,cy),
+   geometry:near(sx,sy,.005)&&drawn.length===model.site.boundary.length&&drawn.every((p,i)=>near(p[0],X(model.site.boundary[i][0]))&&near(p[1],Y(model.site.boundary[i][1])))&&near(cx,X(asset.position[0]))&&near(cy,Y(asset.position[1]))&&near(w,asset.dimensions_m[0]*sx)&&near(h,asset.dimensions_m[1]*sy),
+   labels:svg.querySelectorAll('.zone-label').length===model.zones.length&&model.zones.every(z=>[...svg.querySelectorAll('.zone-label')].some(n=>n.dataset.zoneId===z.id&&n.getAttribute('aria-label')===z.id+' '+(z.name||z.id)&&n.querySelector('title').textContent.includes(z.name||z.id))),
+   unchanged:JSON.stringify(assetModel)===original&&JSON.stringify(model)===fixture
+  };
+ })()`);
+ assert(Object.values(thumbnailRegression).every(Boolean),'Thumbnail must rotate the cloned footprint by 37°, preserve source geometry/aspect and zone labels, and leave both models unchanged: '+JSON.stringify(thumbnailRegression));
  await evaljs("showWorkbench('spatial');true");
  assert(await evaljs("getComputedStyle(document.querySelector('#spatialComparison')).display==='none'"),'Canvas mode must not duplicate comparison table');
  await evaljs("document.querySelector('#toggleCompare').click();true");

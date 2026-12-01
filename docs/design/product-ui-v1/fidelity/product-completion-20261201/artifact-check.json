@@ -1,0 +1,117 @@
+{
+  "png_count": 15,
+  "sizes": [
+    {
+      "file": "brief-1440.png",
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "brief-390.png",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "concept-1440.png",
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "concept-390.png",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "critique-1440.png",
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "critique-390.png",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "deliverables-1440.png",
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "deliverables-390.png",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "first-load-1440.png",
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "project-1440.png",
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "project-390.png",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "spatial-1440.png",
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "spatial-390.png",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "spatial-settings-390.png",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "spatial-tools-390.png",
+      "size": [
+        390,
+        844
+      ]
+    }
+  ],
+  "live_8765_matches_source": {
+    "/general": true,
+    "/general/workbench.js": true,
+    "/general/workbench.css": true,
+    "/general/refinement.js": true,
+    "/general/refinement.css": true
+  }
+}
