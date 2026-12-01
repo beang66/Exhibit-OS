@@ -11,6 +11,8 @@ for name in sys.argv[1:]:
                 p=value.pop("program")
                 value["program_summary"]={k:p.get(k) for k in ["project_id","case_id","visitor_sequence","brief"]}
                 value["program_summary"].update(zones=len(p.get("zones",[])),assets=len(p.get("assets",[])))
+            if isinstance(value,dict) and isinstance(value.get("experience"),dict):
+                for key in ["route_edge_ids","repeated_edge_ids"]:value["experience"].pop(key,None)
             result["steps"].append({"type":"read","value":value})
         elif s["type"]=="inspect":result["steps"].append({"type":"inspect","overflow":s["value"]["overflow"],"viewport":s["value"]["viewport"],"headings":s["value"].get("headings"),"text":s["value"]["text"][:1200]})
     result["failed_requests"]=[{"status":r["status"],"url":r["url"]} for r in raw.get("network",[]) if r["status"]>=400]

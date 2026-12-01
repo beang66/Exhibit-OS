@@ -11,6 +11,7 @@ import os
 from typing import Any
 import httpx
 from proposal import critique as deterministic_critique
+from visitor_scope import visitor_zone_sequence, validate_concept_scope, zone_role
 
 SYSTEM = ("You are a professional exhibition BX proposal co-planner, not a certified "
           "architect or legal/safety reviewer. Distinguish verified model facts, assumptions "
@@ -26,7 +27,7 @@ def compact_model(model:dict)->dict:
       'site':{'area_m2':model['site']['nominal_area_m2'], 'status':model['site']['status'],
         'evidence':model['site'].get('evidence','')[:250]},
       'zones':[{'id':z['id'],'name':z['name'],'area_m2':z['intended_area_m2'],
-         'message':z['message'][:240]} for z in model['zones']],
+         'message':z['message'][:240], 'role':zone_role(z)} for z in model['zones']],
       'assets':[{'id':a['id'],'zone_id':a['zone_id'],'type':a['type'],
          'status':a['status']} for a in model['assets']],
       'open_risk_ids':[x['id'] for x in model['risk_register']],
@@ -75,12 +76,20 @@ def offline_concepts(model:dict)->list[dict]:
        'AI 의사결정·로봇·공장 네트워크를 하나의 공간적인 인과 관계로 묶는다',
        '실시간 공장 데이터는 연동 승인을 얻기 전 시뮬레이션이라고 명확히 표기',
        '연계 체험 완료율과 기술 활용 시나리오 이해도를 관찰한다.')]
-    return [{'id':id,'title':title,'tagline':tagline,'hero_zone_id':hero,
+    result=[{'id':id,'title':title,'tagline':tagline,'hero_zone_id':hero,
         'sequence':sequence,'spatial_thesis':thesis,'production_caveat':caveat,
         'impact_hypothesis':impact,'brand_context':b['brand'],'brief_goal':b['goal'],
         'status':'creative_option_unapproved','source_revision':model['revision'],
         'generator':'offline_rule_templates'}
       for id,title,tagline,hero,sequence,thesis,caveat,impact in options]
+    scope=visitor_zone_sequence(model['zones'],model.get('visitor_sequence'))
+    if not set(scope)<=set(result[0]['sequence']):
+        return offline_general_concepts(model,model.get('visitor_sequence'))
+    for option in result:
+        option['sequence']=[zone_id for zone_id in option['sequence'] if zone_id in scope]
+        if option['hero_zone_id'] not in option['sequence']:
+            option['hero_zone_id']=option['sequence'][len(option['sequence'])//2]
+    return result
 
 
 def call_openai_json(task:str,context:dict,image_bytes:bytes|None=None,image_type:str|None=None)->dict:
@@ -118,23 +127,23 @@ def call_openai_json(task:str,context:dict,image_bytes:bytes|None=None,image_typ
 
 def ai_concepts(model:dict)->list[dict]:
     ctx=compact_model(model)
+    try:ctx['visitor_zone_ids']=visitor_zone_sequence(model['zones'],model.get('visitor_sequence'))
+    except ValueError as exc:raise RuntimeError(str(exc)) from exc
     task=('Create exactly 3 DISTINCT exhibition planning CONCEPT alternatives with real spatial ID references. '
       'Return JSON {"concepts":[{"id":"AI-1","title":"...","tagline":"...",'
       '"hero_zone_id":"Z05","sequence":["Z01",...],"spatial_thesis":"...",'
       '"production_caveat":"...","impact_hypothesis":"..."}]}. '
-      'Every sequence contains existing experience zone IDs exactly once; do not include Z00 or BOH. '
+      'Every sequence contains exactly the IDs in visitor_zone_ids once, with no omitted or extra zones. '
+      'The hero must belong to that list. Operational spaces are not visitor stops. '
       'Be creative but avoid asserting unverified ROI, rights, robot demo, site geometry or codes. Korean prose.')
     obj=call_openai_json(task,ctx)
     out=obj.get('concepts',[])
     if not isinstance(out,list) or len(out)!=3:raise RuntimeError('AI concept result must contain 3 options')
-    permissible={z['id'] for z in model['zones'] if z['id'] not in ('Z00','BOH')}
     normalized=[]
     for i,c in enumerate(out):
         if not isinstance(c,dict):raise RuntimeError('Malformed AI concept item')
-        seq=c.get('sequence')
-        if not isinstance(seq,list) or set(seq)!=permissible or len(seq)!=len(permissible):
-            raise RuntimeError('AI concept includes invalid or duplicate zone IDs')
-        if c.get('hero_zone_id') not in permissible:raise RuntimeError('AI concept contains invalid hero zone')
+        try:seq=validate_concept_scope(model,c)
+        except ValueError as exc:raise RuntimeError('AI concept scope invalid: '+str(exc)) from exc
         norm={'id':f'AI-{i+1}','title':str(c.get('title',''))[:90],
           'tagline':str(c.get('tagline',''))[:120], 'hero_zone_id':c['hero_zone_id'],
           'sequence':seq,'spatial_thesis':str(c.get('spatial_thesis',''))[:1000],
@@ -185,10 +194,10 @@ def offline_general_concepts(model: dict, requested_sequence: list[str] | None =
     brief = model.get("brief") or {}
     if not brief.get("goal") or not brief.get("audience"):
         return []
-    zones = model["zones"]
-    ids = [z["id"] for z in zones]
-    base = [z for z in (requested_sequence or []) if z in ids]
-    base += [z for z in ids if z not in base]
+    if requested_sequence is None:
+        requested_sequence = model.get("visitor_sequence")
+    base = visitor_zone_sequence(model["zones"], requested_sequence)
+    zones = [z for z in model["zones"] if z["id"] in base]
     hero = max(zones, key=lambda z: z["intended_area_m2"])["id"]
     emphasis = [base[0], hero] + [z for z in base if z not in (base[0], hero)]
     finale = [base[0]] + list(reversed(base[1:]))

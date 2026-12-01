@@ -1,0 +1,38 @@
+{
+  "name": "p0-02-final-views",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelectorAll(\".toast\").length===0",
+      "timeout": 10000
+    },
+    {
+      "type": "capture",
+      "name": "p0-02-concept-overview-desktop"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "capture",
+      "name": "p0-02-concept-overview-mobile"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

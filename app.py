@@ -31,6 +31,7 @@ import blend_export
 import drawing_routes
 from engine import change_asset
 from planning_evidence import planning_review
+from visitor_scope import validate_concept_scope, sync_story_scenes
 from review_workflow import reference_review, expert_review, AXES
 import os
 import re
@@ -348,7 +349,8 @@ def generate_concepts(req:ConceptGenerate):
         snapshot=json.loads(json.dumps(model))
         rev=snapshot['revision']
     if req.mode=='offline':
-        options=offline_concepts(snapshot)
+        try:options=offline_concepts(snapshot)
+        except ValueError as exc:raise HTTPException(422,str(exc)) from exc
     else:
         if not os.environ.get('OPENAI_API_KEY'):
             raise HTTPException(503,'OpenAI API key not configured; use offline templates')
@@ -373,15 +375,24 @@ def select_concept(req:ConceptSelect):
         if not chosen:raise HTTPException(404,'Unknown concept ID')
         import copy
         proposed=copy.deepcopy(model)
+        try:
+            sequence=validate_concept_scope(proposed,chosen)
+            sync_story_scenes(proposed,sequence)
+        except ValueError as exc:raise HTTPException(422,str(exc)) from exc
         proposed['concept_options']=copy.deepcopy(_concept_cache['options'])
         proposed['selected_concept_id']=req.concept_id
         proposed['concept_review_required']=False
         proposed['revision']+=1
+        for option in proposed['concept_options']:
+            option['source_revision']=proposed['revision']
+        proposed['experience_review']=evaluate_itinerary(proposed,sequence)
+        proposed['planning_review']=planning_review(proposed)
         for d in proposed['deliverables']:
             if d['id']=='OUT-PROPOSAL':d['status']='stale'
         proposed['revisions'].append({'revision':proposed['revision'],'kind':'concept_direction_selected',
            'reason':req.reason,'concept_id':req.concept_id,'approval':'unapproved',
            'impacted_outputs':['OUT-PROPOSAL']})
+        chosen=next(option for option in proposed['concept_options'] if option['id']==req.concept_id)
         model=proposed
         return {'accepted':True,'selected_concept':chosen,'model':model,
             'report':validate(model),'critique':critique(model)}
@@ -997,14 +1008,19 @@ def general_concept_select(candidate_id:str,req:GeneralConceptPick):
                      if o['id']==req.concept_id),None)
         if option is None:
             raise HTTPException(404,'Unknown concept option for this program')
-        c['model']['selected_concept_id']=option['id']
-        sequence_index={zone_id:i+1 for i,zone_id in enumerate(option['sequence'])}
-        for scene in c['model']['scenes']:
-            scene['order']=sequence_index[scene['zone_id']]
-        journey=evaluate_itinerary(c['model'],option['sequence'])
-        c['model']['experience_review']=journey
+        proposed=copy.deepcopy(c['model'])
+        proposed['visitor_sequence']=copy.deepcopy(_general_cache['program'].get('visitor_sequence'))
+        try:
+            sequence=validate_concept_scope(proposed,option)
+            sync_story_scenes(proposed,sequence)
+        except ValueError as exc:
+            raise HTTPException(422,{'code':'CONCEPT_VISITOR_SCOPE','message':str(exc)}) from exc
+        proposed['selected_concept_id']=option['id']
+        journey=evaluate_itinerary(proposed,sequence)
+        proposed['experience_review']=journey
+        proposed['planning_review']=planning_review(proposed)
+        c['model']=proposed
         c['experience']=journey
-        c['model']['planning_review']=planning_review(c['model'])
         return {'selected_concept_id':option['id'],'experience':journey,
                 'candidate_snapshot':_general_snapshot(_general_model_json(c['model'])),
                 'planning_review':c['model']['planning_review'],

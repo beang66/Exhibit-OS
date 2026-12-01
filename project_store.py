@@ -143,12 +143,17 @@ def program_from_model(saved: dict) -> dict:
         program["zones"].append({"id": zone["id"], "name": zone.get("name", zone["id"]),
             "code": zone.get("code", "ZN-EXP"), "message": zone.get("message", ""),
             "target_area_m2": Polygon(zone["polygon"]).area, "min_area_m2": 0})
-    sequence = (saved.get("experience_review") or {}).get("sequence")
-    if not sequence:
-        sequence = [s["zone_id"] for s in sorted(saved.get("scenes", []), key=lambda s: s.get("order", 0))]
-    sequence = list(dict.fromkeys(sequence or []))
-    if len(sequence) >= 2:
-        program["visitor_sequence"] = sequence
+        if "role" in zone:
+            program["zones"][-1]["role"] = zone["role"]
+    if "visitor_sequence" in saved:
+        program["visitor_sequence"] = copy.deepcopy(saved["visitor_sequence"])
+    else:
+        sequence = (saved.get("experience_review") or {}).get("sequence")
+        if not sequence:
+            sequence = [s["zone_id"] for s in sorted(saved.get("scenes", []), key=lambda s: s.get("order", 0))]
+        sequence = list(dict.fromkeys(sequence or []))
+        if len(sequence) >= 2:
+            program["visitor_sequence"] = sequence
     widths = [e["width_m"] for e in saved.get("circulation", {}).get("edges", []) if "width_m" in e]
     if widths:
         program["route_width_m"] = min(widths)

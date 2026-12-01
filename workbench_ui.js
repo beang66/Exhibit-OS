@@ -420,13 +420,18 @@ function conceptStory(option,zones){
   return `<li class="${hero?'hero-zone':''}" data-zone-role="${zoneRole(zone||{id})}"><span class="story-step" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="story-scene"><b>${esc(zone?.name||id)}</b><small>${hero?'대표 경험':esc(zone?.message||'관람 순서 '+(i+1))}</small></span></li>`;
  }).join('')}</ol>`;
 }
+const zoneAccessLabels={public:'공개 관람',partner:'파트너 상담',operational:'운영 전용'};
+function zoneAccessLabel(zone){return zoneAccessLabels[zone.role]||'역할 미지정'}
 function renderEvidence(p,c){
  const refs=p.references,site=p.site,brief=p.brief||{},opts=c?.concepts||[];
  const canGenerate=brief.goal&&brief.audience,generateLabel=stalePlan?'배치안 다시 생성':'배치안 생성';
  $('briefRefs').innerHTML=`<section class="brief-evidence"><h2>현장 조건</h2><p>${esc(coverSiteStatus[site.status]||'현장 미검증')} · ${p.zones.length}개 존 · ${p.assets.length}개 전시품</p><p>${esc(site.evidence||'현장 근거가 입력되지 않았습니다.')}</p><button type="button" data-settings="dxf">공간 고급 설정 열기</button></section>
- <section class="brief-evidence"><h2>존 요구 사항</h2>${p.zones.length?`<div class="brief-zone-table"><table><thead><tr><th scope="col">존</th><th scope="col">목표 면적</th><th scope="col">최소 가용</th></tr></thead><tbody>${p.zones.map(z=>`<tr><th scope="row">${esc(z.name||z.id||'미정')}</th><td>${z.target_area_m2==null?'—':esc(z.target_area_m2)+' ㎡'}</td><td>${z.min_area_m2==null?'—':esc(z.min_area_m2)+' ㎡'}</td></tr>`).join('')}</tbody></table></div>`:'<p>입력된 존이 없습니다.</p>'}<button type="button" data-settings="json">JSON에서 조건 편집</button></section>
+ <section class="brief-evidence"><h2>존 요구 사항</h2>${p.zones.length?`<div class="brief-zone-table"><table><thead><tr><th scope="col">존</th><th scope="col">대상</th><th scope="col">목표 면적</th><th scope="col">최소 가용</th></tr></thead><tbody>${p.zones.map(z=>`<tr><th scope="row">${esc(z.name||z.id||'미정')}</th><td>${esc(zoneAccessLabel(z))}</td><td>${z.target_area_m2==null?'—':esc(z.target_area_m2)+' ㎡'}</td><td>${z.min_area_m2==null?'—':esc(z.min_area_m2)+' ㎡'}</td></tr>`).join('')}</tbody></table></div>`:'<p>입력된 존이 없습니다.</p>'}<button type="button" data-settings="json">JSON에서 조건 편집</button></section>
  <section class="brief-evidence"><h2>레퍼런스 <small>${refs.length}건</small></h2>${refs.map(ref=>`<p class="ref-row"><code>${esc(ref.id||'ID 미정')}</code><b>${esc(ref.title||'제목 미정')}</b><span class="tag">사용자 제공 · 미검증</span></p>`).join('')||'<p>제공된 레퍼런스가 없습니다.</p>'}</section>`;
  $('conceptBrief').innerHTML=`<span class="minor">브리프 요약 · ${esc(brief.brand||'브랜드 미정')}</span><b>${esc(brief.goal||'경험 목표 미입력')}</b><span class="minor">관람객 · ${esc(brief.audience||'미정')}</span>`;
+ let scope=$('conceptScope');if(!scope){scope=document.createElement('p');scope.id='conceptScope';scope.className='minor';$('conceptBrief').after(scope)}
+ const operational=p.zones.filter(zone=>zone.role==='operational');scope.hidden=!operational.length;
+ scope.textContent=operational.length?'관람 대상에서 제외: '+operational.map(zone=>zone.name||zone.id).join(', ')+' · 운영 공간과 전시품은 도면에 유지됩니다. 공개·운영 동선의 물리적 분리는 아직 평가하지 않습니다.':'';
  const chosenConcept=opts.find(opt=>opt.id===c?.selected_concept_id);
  $('conceptSelection').textContent=chosenConcept?'선택한 컨셉 · '+chosenConcept.title:opts.length?opts.length+'개 초안 · 아직 선택하지 않았습니다.':'';
  $('conceptSelection').hidden=!opts.length;
@@ -971,7 +976,7 @@ function renderCover(program){
  $('coverPlanTitle').textContent=thumbnail?'배치안 '+candidateLetter(plan.candidates.indexOf(cand))+' · '+(cand.label||'후보'):'현장 평면 · 가정 도면';
  art.innerHTML=thumbnail?`<div class="cover-hero-layout"><img src="${candidateThumbnail(assetModel,{detail:true,width:360,height:244})}" alt="${esc(cand.id)}의 실제 존·전시품·출입구·동선" width="360" height="244"><div class="cover-plan-meta"><p class="cover-area"><b>${trimNumber(area)}</b><span>㎡</span></p><p class="cover-size">${esc(size)} · ${assetModel.zones.length}개 존</p><ul>${assetModel.zones.map(z=>`<li data-zone-role="${zoneRole(z)}"><i aria-hidden="true"></i><span>${esc(z.name||z.id)}</span><b>${trimNumber(polygonArea(z.polygon))}<small>㎡</small></b></li>`).join('')}</ul><p class="cover-plan-key"><span></span>계산한 동선 · 현장 미검증</p></div></div><figcaption>후보 Rev ${esc(assetModel.revision)} · 축척 없음 · 미승인</figcaption>`:'';
  const target=zones.reduce((sum,z)=>sum+(Number(z.target_area_m2)||0),0);
- $('coverZones').innerHTML=zones.length?zones.map(z=>'<li><span class="cover-zone-id" data-zone-role="'+zoneRole(z)+'">'+esc(z.id)+'</span><span class="cover-zone-name">'+esc(z.name||'')+'</span>'+
+ $('coverZones').innerHTML=zones.length?zones.map(z=>'<li><span class="cover-zone-id" data-zone-role="'+zoneRole(z)+'">'+esc(z.id)+'</span><span class="cover-zone-name">'+esc(z.name||'')+(z.role?'<small class="zone-access-role">'+esc(zoneAccessLabel(z))+'</small>':'')+'</span>'+
   '<span class="cover-zone-area">'+(Number.isFinite(Number(z.target_area_m2))?trimNumber(z.target_area_m2)+' ㎡':'—')+'</span></li>').join(''):
   '<li class="cover-zone-empty">입력된 존이 없습니다.</li>';
  $('coverZoneSum').textContent='목표 합계 '+trimNumber(target)+' ㎡'+(Number.isFinite(area)?' / 외곽 '+trimNumber(area)+' ㎡':'')+' · 전시품 '+assets.length+'개';
@@ -1021,6 +1026,10 @@ function rememberWorkspaceResponse(out){
  if(out?.workspace_token)workspaceToken=out.workspace_token;
  const version=out?.workspace_version??out?.version;
  if(Number.isInteger(version))workspaceVersion=version;
+}
+function registerWorkspaceConflict(){
+ projectConflict=true;projectSaveError='다른 창에서 프로젝트 또는 후보가 변경되었습니다. 프로젝트 화면에서 입력을 백업하거나 서버 저장본을 다시 열어 주세요.';
+ message(projectSaveError,true);updateActions();
 }
 function resetProjectReviewForms(){
  for(const panel of ['sourceReviewPanel','expertReviewPanel']){

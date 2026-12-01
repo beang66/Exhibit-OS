@@ -92,6 +92,11 @@
         "findings": {"type":"array"}
       }
     },
+    "visitor_sequence": {
+      "type": ["array", "null"], "minItems": 2, "uniqueItems": true,
+      "items": {"type": "string"},
+      "description": "Declared visitor stops from the space program. Null means unspecified; excluded zones must not be appended by concepts."
+    },
     "experience_review": {
       "type": "object",
       "description": "Unapproved itinerary proxy tied to this model revision; never a safety or aesthetic score",
@@ -244,6 +249,10 @@
           },
           "code": {
             "type": "string"
+          },
+          "role": {
+            "enum": ["public", "partner", "operational"],
+            "description": "Narrative access role, not proof of physical route separation. Missing legacy roles default to public except the explicit ZN-BOH code."
           },
           "intended_area_m2": {
             "type": "number",

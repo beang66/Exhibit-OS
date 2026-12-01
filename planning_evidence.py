@@ -4,6 +4,7 @@ No network research is performed: a supplied source is an attribution, not proof
 """
 from __future__ import annotations
 from urllib.parse import urlsplit
+from visitor_scope import validate_concept_scope
 
 
 def normalize_references(raw, zone_ids: set[str]) -> list[dict]:
@@ -59,19 +60,20 @@ def planning_review(model: dict) -> dict:
         finding("CONCEPT_NOT_SELECTED", "experience", "review",
                 "No concept is selected", "Compare concepts and choose one before submission")
     else:
-        zone_ids = {z["id"] for z in model["zones"]}
-        seq = selected["sequence"]
-        if len(seq) != len(zone_ids) or set(seq) != zone_ids:
+        seq = selected.get("sequence", [])
+        try:
+            validate_concept_scope(model, selected)
+        except ValueError as exc:
             finding("STORY_SEQUENCE_INVALID", "experience", "blocker",
-                    "Selected storyline does not cover every zone exactly once",
-                    "Correct the concept sequence before exporting")
+                    str(exc),
+                    "Use the declared visitor scope and a hero within it; keep operational spaces outside the story")
         ordered_scenes = [s["zone_id"] for s in sorted(model["scenes"], key=lambda x: x["order"])]
         if ordered_scenes != seq:
             finding("STORY_SCENE_MISMATCH", "experience", "blocker",
                     "Spatial scenes are not ordered according to the selected storyline",
                     "Synchronize scene order before exporting the proposal")
 
-        hero = selected["hero_zone_id"]
+        hero = selected.get("hero_zone_id")
         contextual = [r["id"] for r in refs if r["zone_id"] in ("", hero)]
         if not contextual:
             finding("HERO_REFERENCE_MISSING", "evidence", "review",

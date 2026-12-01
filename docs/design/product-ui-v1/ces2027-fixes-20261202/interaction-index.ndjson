@@ -6,3 +6,5 @@
 {"at":"2026-12-01T18:32:37.159Z","scenario":"p0-01-raw-draft","ok":true,"log":"p0-01-raw-draft.json","steps":25}
 {"at":"2026-12-01T18:36:03.323Z","scenario":"p0-01-edit-apply","ok":false,"log":"p0-01-edit-apply.json","steps":4,"error":"Error: Control unavailable\n    at <anonymous>:1:273\n    at <anonymous>:1:345"}
 {"at":"2026-12-01T18:36:41.777Z","scenario":"p0-01-edit-apply-v2","ok":true,"log":"p0-01-edit-apply-v2.json","steps":22}
+{"at":"2026-12-01T18:51:15.897Z","scenario":"p0-02-concepts","ok":true,"log":"p0-02-concepts.json","steps":27}
+{"at":"2026-12-01T18:56:15.186Z","scenario":"p0-02-final-views","ok":true,"log":"p0-02-final-views.json","steps":8}

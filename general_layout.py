@@ -23,6 +23,7 @@ from engine import asset_shape, render_svg, validate
 from experience_review import evaluate_itinerary
 from ai_engine import basic_brief, normalize_brief, offline_general_concepts
 from planning_evidence import normalize_references, planning_review
+from visitor_scope import visitor_zone_sequence, zone_role
 
 MAX_ZONES=25
 MAX_AREA=10000
@@ -91,6 +92,8 @@ def _normalize_program(program: dict):
     ids=[x.get('id') for x in zones]
     if len(ids)!=len(set(ids)) or not all(isinstance(x,str) and x for x in ids):
         raise FeasibilityError('ZONE_IDS','Zone IDs must be nonempty and unique')
+    try: visitor_zone_sequence(zones)
+    except ValueError as exc:raise FeasibilityError('ZONE_ROLE_INPUT',str(exc)) from exc
     net=site.area-unary_union(obs).area if obs else site.area
     minima=[];targets=[]
     for z in zones:
@@ -109,6 +112,8 @@ def _normalize_program(program: dict):
             or len(seq)!=len(set(seq))):
             raise FeasibilityError('VISITOR_SEQUENCE',
                 'visitor_sequence requires 2 or more distinct zone IDs known to this program')
+        try: visitor_zone_sequence(zones,seq)
+        except ValueError as exc:raise FeasibilityError('VISITOR_SEQUENCE',str(exc)) from exc
     for z in zones:
         required=z.get('adjacent_to',[])
         if not isinstance(required,list) or any(not isinstance(ref,str) for ref in required):
@@ -392,16 +397,19 @@ def _model_from_parts(program,shapes,assets,circulation,anchors,variant:int):
             a.setdefault('id',f'{kind.upper()}-{idx+1}')
             a.setdefault('status','input_not_professionally_verified')
     zs=[];ss=[]
+    sequence=visitor_zone_sequence(program['zones'],program.get('visitor_sequence'))
+    sequence_index={zone_id:index+1 for index,zone_id in enumerate(sequence)}
     for idx,z in enumerate(program['zones']):
         pid=z['id'];shp=shapes[pid]
         scid=f'SC-{pid}'
-        zs.append({'id':pid,'name':z.get('name',pid),'code':z.get('code','ZN-EXP'),
+        zs.append({'id':pid,'name':z.get('name',pid),'code':z.get('code','ZN-EXP'),'role':zone_role(z),
           'intended_area_m2':round(shp.area,8),'polygon':_coords(shp),
           'message':z.get('message',f'Unspecified exhibit purpose for {pid}'),
           'evidence_status':'concept_computed_not_approved','access_node_id':f'A-{pid}',
-          'scene_ids':[scid]})
-        ss.append({'id':scid,'zone_id':pid,'order':idx+1,'purpose':z.get('message',f'Unspecified {pid}'),
-            'asset_ids':[a['id'] for a in assets if a['zone_id']==pid]})
+          'scene_ids':[scid] if pid in sequence_index else []})
+        if pid in sequence_index:
+            ss.append({'id':scid,'zone_id':pid,'order':sequence_index[pid],'purpose':z.get('message',f'Unspecified {pid}'),
+                'asset_ids':[a['id'] for a in assets if a['zone_id']==pid]})
     names=[x['id'] for x in zs]
     did='OUT-PROPOSAL'
     ds=[{'id':'OUT-PLAN','label':'concept_plan.svg','depends_on':[site['id']]+names+[a['id'] for a in assets],
@@ -414,6 +422,7 @@ def _model_from_parts(program,shapes,assets,circulation,anchors,variant:int):
       'source_data':{'notion_db':'','record_count':len(zs),'verified_fields':[],
                       'source_date':'unverified_input'},
       'site':site,'zones':zs,'scenes':ss,'assets':assets,'circulation':circulation,
+      'visitor_sequence':copy.deepcopy(program.get('visitor_sequence')),
       'rules':[{'id':'GEN-AREA','kind':'area_conservation','level':'error','source':'planar partition'},
                {'id':'GEN-PATH','kind':'route_obstruction','level':'error','source':'geometry path search'}],
       'deliverables':ds,'revisions':[{'revision':1,'kind':'algorithm_generated_concept',

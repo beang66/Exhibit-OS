@@ -74,7 +74,7 @@ async function call(url,opt){
  if(workspaceToken)headers.set('X-Exhibit-Workspace',workspaceToken);
  const r=await fetch(url,{cache:'no-store',...opt,headers});
  const obj=await r.json().catch(()=>({detail:'응답을 읽지 못했습니다. 다시 시도하세요.'}));
- if(!r.ok){const d=obj.detail||obj;throw Object.assign(Error(typeof d==='object'?`${d.code||'REQUEST_FAILED'}: ${d.message||JSON.stringify(d)}`:d),{status:r.status,detail:d})}
+ if(!r.ok){const d=obj.detail||obj;if(r.status===409&&['WORKSPACE_CHANGED','WORKSPACE_VERSION_CONFLICT','WORKSPACE_TOKEN_REQUIRED'].includes(d.code))registerWorkspaceConflict();throw Object.assign(Error(typeof d==='object'?`${d.code||'REQUEST_FAILED'}: ${d.message||JSON.stringify(d)}`:d),{status:r.status,detail:d})}
  if(url!=='/api/model'&&typeof rememberWorkspaceResponse==='function')rememberWorkspaceResponse(obj);
  return obj;
 }

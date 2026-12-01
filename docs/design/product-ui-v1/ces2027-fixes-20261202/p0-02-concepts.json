@@ -1,0 +1,2204 @@
+{
+  "at": "2026-12-01T18:51:15.897Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p0-02-concepts",
+  "steps": [
+    {
+      "type": "reload",
+      "elapsedMs": 16
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 639,
+      "value": 639
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial",
+      "elapsedMs": 6
+    },
+    {
+      "type": "click",
+      "selector": "#spatialSettings",
+      "elapsedMs": 9
+    },
+    {
+      "type": "click",
+      "selector": "#programSourceDetails summary",
+      "elapsedMs": 34
+    },
+    {
+      "type": "fill",
+      "selector": "#program",
+      "elapsedMs": 1432
+    },
+    {
+      "type": "click",
+      "selector": "#generate",
+      "elapsedMs": 13
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 46407,
+      "value": 46407
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept",
+      "elapsedMs": 38
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "programSequence": [
+          "Z1",
+          "Z2",
+          "Z3",
+          "Z4",
+          "Z5",
+          "Z6"
+        ],
+        "concepts": [
+          {
+            "id": "CON-FLOW",
+            "sequence": [
+              "Z1",
+              "Z2",
+              "Z3",
+              "Z4",
+              "Z5",
+              "Z6"
+            ],
+            "hero": "Z4"
+          },
+          {
+            "id": "CON-HERO",
+            "sequence": [
+              "Z1",
+              "Z2",
+              "Z3",
+              "Z4",
+              "Z5",
+              "Z6"
+            ],
+            "hero": "Z2"
+          },
+          {
+            "id": "CON-RECALL",
+            "sequence": [
+              "Z1",
+              "Z6",
+              "Z5",
+              "Z4",
+              "Z3",
+              "Z2"
+            ],
+            "hero": "Z2"
+          }
+        ],
+        "roles": [
+          {
+            "id": "Z1",
+            "role": "public"
+          },
+          {
+            "id": "Z2",
+            "role": "public"
+          },
+          {
+            "id": "Z3",
+            "role": "public"
+          },
+          {
+            "id": "Z4",
+            "role": "public"
+          },
+          {
+            "id": "Z5",
+            "role": "public"
+          },
+          {
+            "id": "Z6",
+            "role": "partner"
+          },
+          {
+            "id": "Z7",
+            "role": "operational"
+          }
+        ],
+        "operationalAssets": [
+          "OPS-STORE"
+        ],
+        "scopeNote": "관람 대상에서 제외: 운영·지원 · 운영 공간과 전시품은 도면에 유지됩니다. 공개·운영 동선의 물리적 분리는 아직 평가하지 않습니다."
+      }
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-FLOW\"]",
+      "elapsedMs": 5
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 598,
+      "value": 598
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "selectedConcept": "CON-FLOW",
+        "declaredSequence": [
+          "Z1",
+          "Z2",
+          "Z3",
+          "Z4",
+          "Z5",
+          "Z6"
+        ],
+        "experience": {
+          "status": "computed_proxy",
+          "sequence": [
+            "Z1",
+            "Z2",
+            "Z3",
+            "Z4",
+            "Z5",
+            "Z6"
+          ],
+          "itinerary_length_m": 136.05,
+          "straight_line_lower_bound_m": 104.63,
+          "detour_ratio": 1.3,
+          "repeated_segment_length_m": 62,
+          "route_edge_ids": [
+            "PATH-0001",
+            "PATH-0002",
+            "PATH-0003",
+            "PATH-0004",
+            "PATH-0005",
+            "PATH-0006",
+            "PATH-0007",
+            "PATH-0008",
+            "PATH-0009",
+            "PATH-0010",
+            "PATH-0011",
+            "PATH-0012",
+            "PATH-0013",
+            "PATH-0014",
+            "PATH-0015",
+            "PATH-0016",
+            "PATH-0017",
+            "PATH-0018",
+            "PATH-0019",
+            "PATH-0020",
+            "PATH-0021",
+            "PATH-0022",
+            "PATH-0023",
+            "PATH-0024",
+            "PATH-0025",
+            "PATH-0026",
+            "PATH-0027",
+            "PATH-0028",
+            "PATH-0029",
+            "PATH-0030",
+            "PATH-0031",
+            "PATH-0032",
+            "PATH-0033",
+            "PATH-0034",
+            "PATH-0035",
+            "PATH-0036",
+            "PATH-0037",
+            "PATH-0038",
+            "PATH-0039",
+            "PATH-0040",
+            "PATH-0041",
+            "PATH-0042",
+            "PATH-0043",
+            "PATH-0044",
+            "PATH-0045",
+            "PATH-0046",
+            "PATH-0048",
+            "PATH-0050",
+            "PATH-0051",
+            "PATH-0053",
+            "PATH-0054",
+            "PATH-0055",
+            "PATH-0056",
+            "PATH-0057",
+            "PATH-0058",
+            "PATH-0059",
+            "PATH-0061",
+            "PATH-0062",
+            "PATH-0064",
+            "PATH-0066",
+            "PATH-0068",
+            "PATH-0070",
+            "PATH-0072",
+            "PATH-0074",
+            "PATH-0076",
+            "PATH-0078",
+            "PATH-0080",
+            "PATH-0082",
+            "PATH-0084",
+            "PATH-0086",
+            "PATH-0088",
+            "PATH-0090",
+            "PATH-0092",
+            "PATH-0094",
+            "PATH-0096",
+            "PATH-0098",
+            "PATH-0100",
+            "PATH-0102",
+            "PATH-0103",
+            "PATH-0104",
+            "PATH-0105",
+            "PATH-0106",
+            "PATH-0107",
+            "PATH-0108",
+            "PATH-0109",
+            "PATH-0110",
+            "PATH-0111",
+            "PATH-0112",
+            "PATH-0113",
+            "PATH-0114",
+            "PATH-0115",
+            "PATH-0116",
+            "PATH-0117",
+            "PATH-0118",
+            "PATH-0119",
+            "PATH-0120",
+            "PATH-0121",
+            "PATH-0122",
+            "PATH-0123",
+            "PATH-0124",
+            "PATH-0125",
+            "PATH-0126",
+            "PATH-0127",
+            "PATH-0128",
+            "PATH-0129",
+            "PATH-0130",
+            "PATH-0131",
+            "PATH-0132",
+            "PATH-0133",
+            "PATH-0134",
+            "PATH-0135",
+            "PATH-0136",
+            "PATH-0137",
+            "PATH-0138",
+            "PATH-0139",
+            "PATH-0140",
+            "PATH-0141",
+            "PATH-0142",
+            "PATH-0143",
+            "PATH-0144",
+            "PATH-0145",
+            "PATH-0146",
+            "PATH-0147",
+            "PATH-0148",
+            "PATH-0149",
+            "PATH-0150",
+            "PATH-0151",
+            "PATH-0152",
+            "PATH-0153",
+            "PATH-0154",
+            "PATH-0155",
+            "PATH-0156",
+            "PATH-0158",
+            "PATH-0182",
+            "PATH-0183",
+            "PATH-0184",
+            "PATH-0185",
+            "PATH-0186",
+            "PATH-0187",
+            "PATH-0188",
+            "PATH-0189",
+            "PATH-0190",
+            "PATH-0191",
+            "PATH-0192",
+            "PATH-0193"
+          ],
+          "repeated_edge_ids": [
+            "PATH-0021",
+            "PATH-0022",
+            "PATH-0023",
+            "PATH-0024",
+            "PATH-0025",
+            "PATH-0026",
+            "PATH-0027",
+            "PATH-0028",
+            "PATH-0029",
+            "PATH-0030",
+            "PATH-0031",
+            "PATH-0032",
+            "PATH-0033",
+            "PATH-0034",
+            "PATH-0035",
+            "PATH-0036",
+            "PATH-0037",
+            "PATH-0038",
+            "PATH-0039",
+            "PATH-0040",
+            "PATH-0041",
+            "PATH-0042",
+            "PATH-0043",
+            "PATH-0044",
+            "PATH-0045",
+            "PATH-0046",
+            "PATH-0048",
+            "PATH-0050",
+            "PATH-0051",
+            "PATH-0102",
+            "PATH-0103",
+            "PATH-0104",
+            "PATH-0105",
+            "PATH-0106",
+            "PATH-0107",
+            "PATH-0108",
+            "PATH-0109",
+            "PATH-0110",
+            "PATH-0111",
+            "PATH-0112",
+            "PATH-0113",
+            "PATH-0114",
+            "PATH-0115",
+            "PATH-0116",
+            "PATH-0117",
+            "PATH-0118",
+            "PATH-0119",
+            "PATH-0120",
+            "PATH-0121",
+            "PATH-0122",
+            "PATH-0123",
+            "PATH-0124",
+            "PATH-0125",
+            "PATH-0126",
+            "PATH-0127",
+            "PATH-0128",
+            "PATH-0129",
+            "PATH-0130",
+            "PATH-0131",
+            "PATH-0132",
+            "PATH-0133",
+            "PATH-0134",
+            "PATH-0135",
+            "PATH-0136",
+            "PATH-0137",
+            "PATH-0138",
+            "PATH-0139",
+            "PATH-0140",
+            "PATH-0141",
+            "PATH-0142",
+            "PATH-0143",
+            "PATH-0144",
+            "PATH-0145",
+            "PATH-0146",
+            "PATH-0147",
+            "PATH-0148",
+            "PATH-0149",
+            "PATH-0150",
+            "PATH-0151",
+            "PATH-0152",
+            "PATH-0153",
+            "PATH-0154",
+            "PATH-0155",
+            "PATH-0156",
+            "PATH-0158",
+            "PATH-0182",
+            "PATH-0183",
+            "PATH-0184",
+            "PATH-0185",
+            "PATH-0186",
+            "PATH-0187"
+          ],
+          "unique_route_segment_length_m": 74.05,
+          "repeated_travel_pct": 45.6,
+          "legs": [
+            {
+              "from": "ENT",
+              "to": "A-Z1",
+              "distance_m": 3.27
+            },
+            {
+              "from": "A-Z1",
+              "to": "A-Z2",
+              "distance_m": 9
+            },
+            {
+              "from": "A-Z2",
+              "to": "A-Z3",
+              "distance_m": 14.5
+            },
+            {
+              "from": "A-Z3",
+              "to": "A-Z4",
+              "distance_m": 34
+            },
+            {
+              "from": "A-Z4",
+              "to": "A-Z5",
+              "distance_m": 9
+            },
+            {
+              "from": "A-Z5",
+              "to": "A-Z6",
+              "distance_m": 31
+            },
+            {
+              "from": "A-Z6",
+              "to": "EXIT",
+              "distance_m": 35.27
+            }
+          ],
+          "interpretation": "Geometric itinerary proxy only. Shorter is not inherently better for exhibition storytelling.",
+          "not_assessed": [
+            "whether a visitor actually follows this order",
+            "visibility, emotion, dwell times, crowd flow, accessible passage, legal egress"
+          ]
+        },
+        "scenes": [
+          {
+            "zone": "Z1",
+            "order": 1
+          },
+          {
+            "zone": "Z2",
+            "order": 2
+          },
+          {
+            "zone": "Z3",
+            "order": 3
+          },
+          {
+            "zone": "Z4",
+            "order": 4
+          },
+          {
+            "zone": "Z5",
+            "order": 5
+          },
+          {
+            "zone": "Z6",
+            "order": 6
+          }
+        ],
+        "zoneScenes": [
+          {
+            "id": "Z1",
+            "role": "public",
+            "scenes": [
+              "SC-Z1"
+            ]
+          },
+          {
+            "id": "Z2",
+            "role": "public",
+            "scenes": [
+              "SC-Z2"
+            ]
+          },
+          {
+            "id": "Z3",
+            "role": "public",
+            "scenes": [
+              "SC-Z3"
+            ]
+          },
+          {
+            "id": "Z4",
+            "role": "public",
+            "scenes": [
+              "SC-Z4"
+            ]
+          },
+          {
+            "id": "Z5",
+            "role": "public",
+            "scenes": [
+              "SC-Z5"
+            ]
+          },
+          {
+            "id": "Z6",
+            "role": "partner",
+            "scenes": [
+              "SC-Z6"
+            ]
+          },
+          {
+            "id": "Z7",
+            "role": "operational",
+            "scenes": []
+          }
+        ],
+        "blockers": [],
+        "snapshot": "a7f98192e2364dbfbe0e639a133014351321180475561a829559d8d14119da31"
+      }
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-HERO\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 546,
+      "value": 546
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "selectedConcept": "CON-HERO",
+        "declaredSequence": [
+          "Z1",
+          "Z2",
+          "Z3",
+          "Z4",
+          "Z5",
+          "Z6"
+        ],
+        "experience": {
+          "status": "computed_proxy",
+          "sequence": [
+            "Z1",
+            "Z2",
+            "Z3",
+            "Z4",
+            "Z5",
+            "Z6"
+          ],
+          "itinerary_length_m": 136.05,
+          "straight_line_lower_bound_m": 104.63,
+          "detour_ratio": 1.3,
+          "repeated_segment_length_m": 62,
+          "route_edge_ids": [
+            "PATH-0001",
+            "PATH-0002",
+            "PATH-0003",
+            "PATH-0004",
+            "PATH-0005",
+            "PATH-0006",
+            "PATH-0007",
+            "PATH-0008",
+            "PATH-0009",
+            "PATH-0010",
+            "PATH-0011",
+            "PATH-0012",
+            "PATH-0013",
+            "PATH-0014",
+            "PATH-0015",
+            "PATH-0016",
+            "PATH-0017",
+            "PATH-0018",
+            "PATH-0019",
+            "PATH-0020",
+            "PATH-0021",
+            "PATH-0022",
+            "PATH-0023",
+            "PATH-0024",
+            "PATH-0025",
+            "PATH-0026",
+            "PATH-0027",
+            "PATH-0028",
+            "PATH-0029",
+            "PATH-0030",
+            "PATH-0031",
+            "PATH-0032",
+            "PATH-0033",
+            "PATH-0034",
+            "PATH-0035",
+            "PATH-0036",
+            "PATH-0037",
+            "PATH-0038",
+            "PATH-0039",
+            "PATH-0040",
+            "PATH-0041",
+            "PATH-0042",
+            "PATH-0043",
+            "PATH-0044",
+            "PATH-0045",
+            "PATH-0046",
+            "PATH-0048",
+            "PATH-0050",
+            "PATH-0051",
+            "PATH-0053",
+            "PATH-0054",
+            "PATH-0055",
+            "PATH-0056",
+            "PATH-0057",
+            "PATH-0058",
+            "PATH-0059",
+            "PATH-0061",
+            "PATH-0062",
+            "PATH-0064",
+            "PATH-0066",
+            "PATH-0068",
+            "PATH-0070",
+            "PATH-0072",
+            "PATH-0074",
+            "PATH-0076",
+            "PATH-0078",
+            "PATH-0080",
+            "PATH-0082",
+            "PATH-0084",
+            "PATH-0086",
+            "PATH-0088",
+            "PATH-0090",
+            "PATH-0092",
+            "PATH-0094",
+            "PATH-0096",
+            "PATH-0098",
+            "PATH-0100",
+            "PATH-0102",
+            "PATH-0103",
+            "PATH-0104",
+            "PATH-0105",
+            "PATH-0106",
+            "PATH-0107",
+            "PATH-0108",
+            "PATH-0109",
+            "PATH-0110",
+            "PATH-0111",
+            "PATH-0112",
+            "PATH-0113",
+            "PATH-0114",
+            "PATH-0115",
+            "PATH-0116",
+            "PATH-0117",
+            "PATH-0118",
+            "PATH-0119",
+            "PATH-0120",
+            "PATH-0121",
+            "PATH-0122",
+            "PATH-0123",
+            "PATH-0124",
+            "PATH-0125",
+            "PATH-0126",
+            "PATH-0127",
+            "PATH-0128",
+            "PATH-0129",
+            "PATH-0130",
+            "PATH-0131",
+            "PATH-0132",
+            "PATH-0133",
+            "PATH-0134",
+            "PATH-0135",
+            "PATH-0136",
+            "PATH-0137",
+            "PATH-0138",
+            "PATH-0139",
+            "PATH-0140",
+            "PATH-0141",
+            "PATH-0142",
+            "PATH-0143",
+            "PATH-0144",
+            "PATH-0145",
+            "PATH-0146",
+            "PATH-0147",
+            "PATH-0148",
+            "PATH-0149",
+            "PATH-0150",
+            "PATH-0151",
+            "PATH-0152",
+            "PATH-0153",
+            "PATH-0154",
+            "PATH-0155",
+            "PATH-0156",
+            "PATH-0158",
+            "PATH-0182",
+            "PATH-0183",
+            "PATH-0184",
+            "PATH-0185",
+            "PATH-0186",
+            "PATH-0187",
+            "PATH-0188",
+            "PATH-0189",
+            "PATH-0190",
+            "PATH-0191",
+            "PATH-0192",
+            "PATH-0193"
+          ],
+          "repeated_edge_ids": [
+            "PATH-0021",
+            "PATH-0022",
+            "PATH-0023",
+            "PATH-0024",
+            "PATH-0025",
+            "PATH-0026",
+            "PATH-0027",
+            "PATH-0028",
+            "PATH-0029",
+            "PATH-0030",
+            "PATH-0031",
+            "PATH-0032",
+            "PATH-0033",
+            "PATH-0034",
+            "PATH-0035",
+            "PATH-0036",
+            "PATH-0037",
+            "PATH-0038",
+            "PATH-0039",
+            "PATH-0040",
+            "PATH-0041",
+            "PATH-0042",
+            "PATH-0043",
+            "PATH-0044",
+            "PATH-0045",
+            "PATH-0046",
+            "PATH-0048",
+            "PATH-0050",
+            "PATH-0051",
+            "PATH-0102",
+            "PATH-0103",
+            "PATH-0104",
+            "PATH-0105",
+            "PATH-0106",
+            "PATH-0107",
+            "PATH-0108",
+            "PATH-0109",
+            "PATH-0110",
+            "PATH-0111",
+            "PATH-0112",
+            "PATH-0113",
+            "PATH-0114",
+            "PATH-0115",
+            "PATH-0116",
+            "PATH-0117",
+            "PATH-0118",
+            "PATH-0119",
+            "PATH-0120",
+            "PATH-0121",
+            "PATH-0122",
+            "PATH-0123",
+            "PATH-0124",
+            "PATH-0125",
+            "PATH-0126",
+            "PATH-0127",
+            "PATH-0128",
+            "PATH-0129",
+            "PATH-0130",
+            "PATH-0131",
+            "PATH-0132",
+            "PATH-0133",
+            "PATH-0134",
+            "PATH-0135",
+            "PATH-0136",
+            "PATH-0137",
+            "PATH-0138",
+            "PATH-0139",
+            "PATH-0140",
+            "PATH-0141",
+            "PATH-0142",
+            "PATH-0143",
+            "PATH-0144",
+            "PATH-0145",
+            "PATH-0146",
+            "PATH-0147",
+            "PATH-0148",
+            "PATH-0149",
+            "PATH-0150",
+            "PATH-0151",
+            "PATH-0152",
+            "PATH-0153",
+            "PATH-0154",
+            "PATH-0155",
+            "PATH-0156",
+            "PATH-0158",
+            "PATH-0182",
+            "PATH-0183",
+            "PATH-0184",
+            "PATH-0185",
+            "PATH-0186",
+            "PATH-0187"
+          ],
+          "unique_route_segment_length_m": 74.05,
+          "repeated_travel_pct": 45.6,
+          "legs": [
+            {
+              "from": "ENT",
+              "to": "A-Z1",
+              "distance_m": 3.27
+            },
+            {
+              "from": "A-Z1",
+              "to": "A-Z2",
+              "distance_m": 9
+            },
+            {
+              "from": "A-Z2",
+              "to": "A-Z3",
+              "distance_m": 14.5
+            },
+            {
+              "from": "A-Z3",
+              "to": "A-Z4",
+              "distance_m": 34
+            },
+            {
+              "from": "A-Z4",
+              "to": "A-Z5",
+              "distance_m": 9
+            },
+            {
+              "from": "A-Z5",
+              "to": "A-Z6",
+              "distance_m": 31
+            },
+            {
+              "from": "A-Z6",
+              "to": "EXIT",
+              "distance_m": 35.27
+            }
+          ],
+          "interpretation": "Geometric itinerary proxy only. Shorter is not inherently better for exhibition storytelling.",
+          "not_assessed": [
+            "whether a visitor actually follows this order",
+            "visibility, emotion, dwell times, crowd flow, accessible passage, legal egress"
+          ]
+        },
+        "scenes": [
+          {
+            "zone": "Z1",
+            "order": 1
+          },
+          {
+            "zone": "Z2",
+            "order": 2
+          },
+          {
+            "zone": "Z3",
+            "order": 3
+          },
+          {
+            "zone": "Z4",
+            "order": 4
+          },
+          {
+            "zone": "Z5",
+            "order": 5
+          },
+          {
+            "zone": "Z6",
+            "order": 6
+          }
+        ],
+        "zoneScenes": [
+          {
+            "id": "Z1",
+            "role": "public",
+            "scenes": [
+              "SC-Z1"
+            ]
+          },
+          {
+            "id": "Z2",
+            "role": "public",
+            "scenes": [
+              "SC-Z2"
+            ]
+          },
+          {
+            "id": "Z3",
+            "role": "public",
+            "scenes": [
+              "SC-Z3"
+            ]
+          },
+          {
+            "id": "Z4",
+            "role": "public",
+            "scenes": [
+              "SC-Z4"
+            ]
+          },
+          {
+            "id": "Z5",
+            "role": "public",
+            "scenes": [
+              "SC-Z5"
+            ]
+          },
+          {
+            "id": "Z6",
+            "role": "partner",
+            "scenes": [
+              "SC-Z6"
+            ]
+          },
+          {
+            "id": "Z7",
+            "role": "operational",
+            "scenes": []
+          }
+        ],
+        "blockers": [],
+        "snapshot": "efd1629cdfb41ddd42904aabf4d072d2715eeefb355fb8a3b0f165f622443348"
+      }
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-RECALL\"]",
+      "elapsedMs": 5
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 518,
+      "value": 518
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "selectedConcept": "CON-RECALL",
+        "declaredSequence": [
+          "Z1",
+          "Z2",
+          "Z3",
+          "Z4",
+          "Z5",
+          "Z6"
+        ],
+        "experience": {
+          "status": "computed_proxy",
+          "sequence": [
+            "Z1",
+            "Z6",
+            "Z5",
+            "Z4",
+            "Z3",
+            "Z2"
+          ],
+          "itinerary_length_m": 156.05,
+          "straight_line_lower_bound_m": 122.67,
+          "detour_ratio": 1.272,
+          "repeated_segment_length_m": 70,
+          "route_edge_ids": [
+            "PATH-0001",
+            "PATH-0002",
+            "PATH-0003",
+            "PATH-0004",
+            "PATH-0005",
+            "PATH-0006",
+            "PATH-0007",
+            "PATH-0008",
+            "PATH-0009",
+            "PATH-0010",
+            "PATH-0011",
+            "PATH-0012",
+            "PATH-0013",
+            "PATH-0014",
+            "PATH-0015",
+            "PATH-0016",
+            "PATH-0017",
+            "PATH-0018",
+            "PATH-0019",
+            "PATH-0020",
+            "PATH-0021",
+            "PATH-0022",
+            "PATH-0023",
+            "PATH-0024",
+            "PATH-0025",
+            "PATH-0026",
+            "PATH-0027",
+            "PATH-0028",
+            "PATH-0029",
+            "PATH-0030",
+            "PATH-0031",
+            "PATH-0032",
+            "PATH-0033",
+            "PATH-0034",
+            "PATH-0035",
+            "PATH-0036",
+            "PATH-0037",
+            "PATH-0038",
+            "PATH-0039",
+            "PATH-0040",
+            "PATH-0041",
+            "PATH-0042",
+            "PATH-0043",
+            "PATH-0044",
+            "PATH-0045",
+            "PATH-0046",
+            "PATH-0047",
+            "PATH-0048",
+            "PATH-0049",
+            "PATH-0050",
+            "PATH-0051",
+            "PATH-0052",
+            "PATH-0053",
+            "PATH-0054",
+            "PATH-0055",
+            "PATH-0056",
+            "PATH-0057",
+            "PATH-0058",
+            "PATH-0059",
+            "PATH-0060",
+            "PATH-0061",
+            "PATH-0062",
+            "PATH-0063",
+            "PATH-0064",
+            "PATH-0065",
+            "PATH-0066",
+            "PATH-0067",
+            "PATH-0068",
+            "PATH-0069",
+            "PATH-0070",
+            "PATH-0071",
+            "PATH-0072",
+            "PATH-0073",
+            "PATH-0074",
+            "PATH-0075",
+            "PATH-0076",
+            "PATH-0077",
+            "PATH-0078",
+            "PATH-0079",
+            "PATH-0080",
+            "PATH-0081",
+            "PATH-0082",
+            "PATH-0083",
+            "PATH-0084",
+            "PATH-0085",
+            "PATH-0086",
+            "PATH-0087",
+            "PATH-0088",
+            "PATH-0089",
+            "PATH-0090",
+            "PATH-0091",
+            "PATH-0092",
+            "PATH-0093",
+            "PATH-0094",
+            "PATH-0095",
+            "PATH-0096",
+            "PATH-0097",
+            "PATH-0098",
+            "PATH-0099",
+            "PATH-0100",
+            "PATH-0101",
+            "PATH-0102",
+            "PATH-0103",
+            "PATH-0104",
+            "PATH-0105",
+            "PATH-0106",
+            "PATH-0107",
+            "PATH-0108",
+            "PATH-0109",
+            "PATH-0110",
+            "PATH-0111",
+            "PATH-0112",
+            "PATH-0113",
+            "PATH-0114",
+            "PATH-0115",
+            "PATH-0116",
+            "PATH-0117",
+            "PATH-0118",
+            "PATH-0119",
+            "PATH-0120",
+            "PATH-0121",
+            "PATH-0122",
+            "PATH-0123",
+            "PATH-0124",
+            "PATH-0125",
+            "PATH-0126",
+            "PATH-0127",
+            "PATH-0128",
+            "PATH-0129",
+            "PATH-0130",
+            "PATH-0131",
+            "PATH-0132",
+            "PATH-0133",
+            "PATH-0134",
+            "PATH-0135",
+            "PATH-0136",
+            "PATH-0137",
+            "PATH-0138",
+            "PATH-0139",
+            "PATH-0140",
+            "PATH-0141",
+            "PATH-0142",
+            "PATH-0143",
+            "PATH-0144",
+            "PATH-0145",
+            "PATH-0146",
+            "PATH-0147",
+            "PATH-0148",
+            "PATH-0149",
+            "PATH-0150",
+            "PATH-0151",
+            "PATH-0152",
+            "PATH-0153",
+            "PATH-0154",
+            "PATH-0155",
+            "PATH-0156",
+            "PATH-0158",
+            "PATH-0182",
+            "PATH-0183",
+            "PATH-0184",
+            "PATH-0185",
+            "PATH-0186",
+            "PATH-0187",
+            "PATH-0188",
+            "PATH-0189",
+            "PATH-0190",
+            "PATH-0191",
+            "PATH-0192",
+            "PATH-0193"
+          ],
+          "repeated_edge_ids": [
+            "PATH-0021",
+            "PATH-0022",
+            "PATH-0023",
+            "PATH-0024",
+            "PATH-0025",
+            "PATH-0026",
+            "PATH-0027",
+            "PATH-0028",
+            "PATH-0029",
+            "PATH-0030",
+            "PATH-0031",
+            "PATH-0032",
+            "PATH-0033",
+            "PATH-0034",
+            "PATH-0035",
+            "PATH-0036",
+            "PATH-0037",
+            "PATH-0038",
+            "PATH-0039",
+            "PATH-0040",
+            "PATH-0041",
+            "PATH-0042",
+            "PATH-0043",
+            "PATH-0044",
+            "PATH-0045",
+            "PATH-0046",
+            "PATH-0048",
+            "PATH-0050",
+            "PATH-0051",
+            "PATH-0053",
+            "PATH-0054",
+            "PATH-0055",
+            "PATH-0056",
+            "PATH-0057",
+            "PATH-0058",
+            "PATH-0059",
+            "PATH-0061",
+            "PATH-0062",
+            "PATH-0064",
+            "PATH-0066",
+            "PATH-0068",
+            "PATH-0070",
+            "PATH-0072",
+            "PATH-0074",
+            "PATH-0076",
+            "PATH-0078",
+            "PATH-0080",
+            "PATH-0082",
+            "PATH-0084",
+            "PATH-0086",
+            "PATH-0088",
+            "PATH-0090",
+            "PATH-0092",
+            "PATH-0094",
+            "PATH-0096",
+            "PATH-0098",
+            "PATH-0100",
+            "PATH-0103",
+            "PATH-0136",
+            "PATH-0137",
+            "PATH-0138",
+            "PATH-0139",
+            "PATH-0140",
+            "PATH-0141",
+            "PATH-0142",
+            "PATH-0143",
+            "PATH-0144",
+            "PATH-0145",
+            "PATH-0146",
+            "PATH-0147",
+            "PATH-0148",
+            "PATH-0149",
+            "PATH-0150",
+            "PATH-0151",
+            "PATH-0152",
+            "PATH-0153",
+            "PATH-0154",
+            "PATH-0155",
+            "PATH-0156",
+            "PATH-0158",
+            "PATH-0182",
+            "PATH-0183",
+            "PATH-0184",
+            "PATH-0185",
+            "PATH-0186",
+            "PATH-0187"
+          ],
+          "unique_route_segment_length_m": 86.05,
+          "repeated_travel_pct": 44.9,
+          "legs": [
+            {
+              "from": "ENT",
+              "to": "A-Z1",
+              "distance_m": 3.27
+            },
+            {
+              "from": "A-Z1",
+              "to": "A-Z6",
+              "distance_m": 31.5
+            },
+            {
+              "from": "A-Z6",
+              "to": "A-Z5",
+              "distance_m": 31
+            },
+            {
+              "from": "A-Z5",
+              "to": "A-Z4",
+              "distance_m": 9
+            },
+            {
+              "from": "A-Z4",
+              "to": "A-Z3",
+              "distance_m": 34
+            },
+            {
+              "from": "A-Z3",
+              "to": "A-Z2",
+              "distance_m": 14.5
+            },
+            {
+              "from": "A-Z2",
+              "to": "EXIT",
+              "distance_m": 32.77
+            }
+          ],
+          "interpretation": "Geometric itinerary proxy only. Shorter is not inherently better for exhibition storytelling.",
+          "not_assessed": [
+            "whether a visitor actually follows this order",
+            "visibility, emotion, dwell times, crowd flow, accessible passage, legal egress"
+          ]
+        },
+        "scenes": [
+          {
+            "zone": "Z1",
+            "order": 1
+          },
+          {
+            "zone": "Z6",
+            "order": 2
+          },
+          {
+            "zone": "Z5",
+            "order": 3
+          },
+          {
+            "zone": "Z4",
+            "order": 4
+          },
+          {
+            "zone": "Z3",
+            "order": 5
+          },
+          {
+            "zone": "Z2",
+            "order": 6
+          }
+        ],
+        "zoneScenes": [
+          {
+            "id": "Z1",
+            "role": "public",
+            "scenes": [
+              "SC-Z1"
+            ]
+          },
+          {
+            "id": "Z2",
+            "role": "public",
+            "scenes": [
+              "SC-Z2"
+            ]
+          },
+          {
+            "id": "Z3",
+            "role": "public",
+            "scenes": [
+              "SC-Z3"
+            ]
+          },
+          {
+            "id": "Z4",
+            "role": "public",
+            "scenes": [
+              "SC-Z4"
+            ]
+          },
+          {
+            "id": "Z5",
+            "role": "public",
+            "scenes": [
+              "SC-Z5"
+            ]
+          },
+          {
+            "id": "Z6",
+            "role": "partner",
+            "scenes": [
+              "SC-Z6"
+            ]
+          },
+          {
+            "id": "Z7",
+            "role": "operational",
+            "scenes": []
+          }
+        ],
+        "blockers": [],
+        "snapshot": "00b58732c7aeb4c96ab8214e86c4639d45978f9778fb056c8d847e58c57add95"
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p0-02-concepts-without-operational-zone",
+      "elapsedMs": 734,
+      "value": "p0-02-concepts-without-operational-zone.png"
+    },
+    {
+      "type": "reload",
+      "elapsedMs": 184
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 354,
+      "value": 354
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "reopenedConcept": "CON-RECALL",
+        "declaredSequence": [
+          "Z1",
+          "Z2",
+          "Z3",
+          "Z4",
+          "Z5",
+          "Z6"
+        ],
+        "experienceSequence": [
+          "Z1",
+          "Z6",
+          "Z5",
+          "Z4",
+          "Z3",
+          "Z2"
+        ],
+        "zoneCount": 7,
+        "assetCount": 10,
+        "operational": {
+          "id": "Z7",
+          "name": "운영·지원",
+          "code": "ZN-EXP",
+          "role": "operational",
+          "intended_area_m2": 100,
+          "polygon": [
+            [
+              33.07692308,
+              15.55555555
+            ],
+            [
+              33.07692308,
+              30
+            ],
+            [
+              40,
+              30
+            ],
+            [
+              40,
+              15.55555555
+            ]
+          ],
+          "message": "운영 인력·물품·설비를 위한 비공개 지원 공간의 면적 가정. 관람 순서에서 제외.",
+          "evidence_status": "concept_computed_not_approved",
+          "access_node_id": "A-Z7",
+          "scene_ids": []
+        }
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver",
+      "elapsedMs": 89
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 32,
+      "value": 32
+    },
+    {
+      "type": "capture",
+      "name": "p0-02-output-operational-space-preserved",
+      "elapsedMs": 390,
+      "value": "p0-02-output-operational-space-preserved.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 4,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n산출물\n미승인·개념용 · Rev 3\n현재 단계 4 검토\nBX 평가 기록\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n산출물\n\n선택한 후보의 문서와 모델을 같은 Revision으로 확인합니다.\n\nHTML 기획서\n전시 기획서\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\nRev 1 · 미승인\nGEN-01 · Rev 1\nHTML 발표자료\n발표자료\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\nRev 1 · 미승인\nGEN-01 · Rev 1\nSVG 배치도\nGEN-01 · Rev 1\n공간 모델 JSON\nGEN-01 · Rev 1\n검토용 DXF\nGEN-01 · Rev 1\nHTML 기획서\n미승인·개념용\n\nGEN-01 · 입력 Revision 3 · 후보 Revision 1\n\n프로젝트 원본\nRev 3\n후보 내부\nRev 1\n승인\n전문 승인 전\nHTML 기획서 열기 ↗\nHTML 발표자료 열기 ↗\nSVG 배치도 열기 ↗\n공간 모델 JSON 받기\n\n읽기 전용 · 전체 보기와 인쇄는 HTML을 새 탭에서 열어 이용하세요.\n\n기본설계 도면·3D 모델\n프로젝트 원본 · 후보와 별도 · 전문 승인 아님\n현재 원본 HTML 기획서 ↗\n현재 원본 HTML 발표자료 ↗\n\n기획서·발표자료는 HTML, 기술 자료는 SVG·JSON입니다. PowerPoint는 제공하지 않습니다.",
+        "headings": [
+          "산출물",
+          "HTML 기획서",
+          ""
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "BX 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "HTML 기획서\n전시 기획서\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 ",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "proposal.html"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "HTML 발표자료\n발표자료\n현대자동차 CES 2027 · 제안·미승인\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "presentation.html"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "SVG 배치도\nGEN-01 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "plan.svg"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "공간 모델 JSON\nGEN-01 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "data.json"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "검토용 DXF\nGEN-01 · Rev 1",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "format": "dxf"
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "HTML 기획서 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-01/proposal.html?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&snapshot=00b58732c7aeb4c96ab8214e86c4639d45978f9778fb056c8d847e58c57add95&workspace_token=46e8c1da-9419-4ee6-861f-b186528cb96b",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "HTML 발표자료 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-01/presentation.html?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&snapshot=00b58732c7aeb4c96ab8214e86c4639d45978f9778fb056c8d847e58c57add95&workspace_token=46e8c1da-9419-4ee6-861f-b186528cb96b",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "SVG 배치도 열기 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-01/plan.svg?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&snapshot=00b58732c7aeb4c96ab8214e86c4639d45978f9778fb056c8d847e58c57add95&workspace_token=46e8c1da-9419-4ee6-861f-b186528cb96b",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "공간 모델 JSON 받기",
+            "value": "",
+            "disabled": false,
+            "href": "/general/output/GEN-01/data.json?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&snapshot=00b58732c7aeb4c96ab8214e86c4639d45978f9778fb056c8d847e58c57add95&workspace_token=46e8c1da-9419-4ee6-861f-b186528cb96b",
+            "data": {}
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "기본설계 도면·3D 모델",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-ax",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-ay",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-bx",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawing-by",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "INPUT",
+            "id": "drawingRenderToggle",
+            "text": "",
+            "value": "on",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "renderToggle": ""
+            }
+          },
+          {
+            "tag": "SELECT",
+            "id": "drawingRenderPreset",
+            "text": "",
+            "value": "draft",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "renderPreset": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "drawingSetRun": "full",
+              "blenderMissing": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "drawingSetRun": "svg"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "cadcraftOpen",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "현재 원본 HTML 기획서 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/api/proposal.html",
+            "data": {}
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "현재 원본 HTML 발표자료 ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/api/presentation.html",
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "5B95AD1E688B7D394DB15171318BD906",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 315352.842013,
+      "elapsedMs": 30
+    },
+    {
+      "requestId": "49008.275",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 315352.858082,
+      "elapsedMs": 8
+    },
+    {
+      "requestId": "49008.273",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 315352.861835,
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "49008.274",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 315352.862648,
+      "elapsedMs": 13
+    },
+    {
+      "requestId": "49008.276",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 315352.883487,
+      "elapsedMs": 34
+    },
+    {
+      "requestId": "49008.282",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 315352.897027,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.281",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 315352.937322,
+      "elapsedMs": 52
+    },
+    {
+      "requestId": "49008.283",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 315353.155157,
+      "elapsedMs": 211
+    },
+    {
+      "requestId": "49008.284",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 315353.448569,
+      "elapsedMs": 23
+    },
+    {
+      "requestId": "49008.286",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=3&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=4e0990a00747fd6ea7e70418b976a9339609e6e15faa2ca49423fb2d13192a64&workspace_token=50cb1335-362c-45ba-a8d3-e5bebc2d4294",
+      "status": 200,
+      "timestamp": 315353.449292,
+      "elapsedMs": 23
+    },
+    {
+      "requestId": "49008.287",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 315353.449602,
+      "elapsedMs": 17
+    },
+    {
+      "requestId": "49008.285",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 315353.449947,
+      "elapsedMs": 24
+    },
+    {
+      "requestId": "49008.293",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 315354.933887,
+      "elapsedMs": 1478
+    },
+    {
+      "requestId": "49008.294",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 315355.000985,
+      "elapsedMs": 54
+    },
+    {
+      "requestId": "49008.295",
+      "url": "http://127.0.0.1:8766/api/general/generate",
+      "status": 200,
+      "timestamp": 315400.865252,
+      "elapsedMs": 45849
+    },
+    {
+      "requestId": "49008.296",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=true",
+      "status": 200,
+      "timestamp": 315401.110591,
+      "elapsedMs": 244
+    },
+    {
+      "requestId": "49008.303",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 315401.354585,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.302",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 315401.355887,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.304",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&snapshot=4f15e2196b85f20bf56724a112b7351a62439f7d9857c0de1361685a77fee7f4&workspace_token=6fe0816d-1129-4871-a3c0-ca109425e5bd",
+      "status": 200,
+      "timestamp": 315401.451265,
+      "elapsedMs": 102
+    },
+    {
+      "requestId": "49008.305",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=false",
+      "status": 200,
+      "timestamp": 315401.451597,
+      "elapsedMs": 60
+    },
+    {
+      "requestId": "49008.306",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 315401.451754,
+      "elapsedMs": 53
+    },
+    {
+      "requestId": "49008.307",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=false",
+      "status": 200,
+      "timestamp": 315401.45761,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.308",
+      "url": "http://127.0.0.1:8766/api/general/candidates/GEN-01/concepts/select",
+      "status": 200,
+      "timestamp": 315401.484882,
+      "elapsedMs": 27
+    },
+    {
+      "requestId": "49008.309",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=true",
+      "status": 200,
+      "timestamp": 315401.719742,
+      "elapsedMs": 234
+    },
+    {
+      "requestId": "49008.315",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 315401.998374,
+      "elapsedMs": 17
+    },
+    {
+      "requestId": "49008.316",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 315401.99852,
+      "elapsedMs": 17
+    },
+    {
+      "requestId": "49008.317",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&snapshot=a7f98192e2364dbfbe0e639a133014351321180475561a829559d8d14119da31&workspace_token=4016f913-aeab-43ae-9e5f-62ed1e4d72f7",
+      "status": 200,
+      "timestamp": 315401.998632,
+      "elapsedMs": 17
+    },
+    {
+      "requestId": "49008.318",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=false",
+      "status": 200,
+      "timestamp": 315402.057558,
+      "elapsedMs": 53
+    },
+    {
+      "requestId": "49008.319",
+      "url": "http://127.0.0.1:8766/api/general/candidates/GEN-01/concepts/select",
+      "status": 200,
+      "timestamp": 315402.087563,
+      "elapsedMs": 29
+    },
+    {
+      "requestId": "49008.320",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=true",
+      "status": 200,
+      "timestamp": 315402.332121,
+      "elapsedMs": 244
+    },
+    {
+      "requestId": "49008.326",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 315402.552413,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.327",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 315402.552566,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.328",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&snapshot=efd1629cdfb41ddd42904aabf4d072d2715eeefb355fb8a3b0f165f622443348&workspace_token=073ef394-d341-4990-9c49-aa320429ac53",
+      "status": 200,
+      "timestamp": 315402.552733,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.329",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=false",
+      "status": 200,
+      "timestamp": 315402.619732,
+      "elapsedMs": 62
+    },
+    {
+      "requestId": "49008.330",
+      "url": "http://127.0.0.1:8766/api/general/candidates/GEN-01/concepts/select",
+      "status": 200,
+      "timestamp": 315402.646141,
+      "elapsedMs": 26
+    },
+    {
+      "requestId": "49008.331",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=true",
+      "status": 200,
+      "timestamp": 315402.872,
+      "elapsedMs": 225
+    },
+    {
+      "requestId": "49008.337",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 315403.076709,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.338",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 315403.076842,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.339",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&snapshot=00b58732c7aeb4c96ab8214e86c4639d45978f9778fb056c8d847e58c57add95&workspace_token=46e8c1da-9419-4ee6-861f-b186528cb96b",
+      "status": 200,
+      "timestamp": 315403.076986,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "FF834A7D6B09A2C0B0F3EBE8A0A29EE8",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 315403.823701,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.342",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 315403.836023,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.341",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 315403.837029,
+      "elapsedMs": 8
+    },
+    {
+      "requestId": "49008.343",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 315403.838943,
+      "elapsedMs": 9
+    },
+    {
+      "requestId": "49008.344",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 315403.84435,
+      "elapsedMs": 14
+    },
+    {
+      "requestId": "49008.349",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 315403.854006,
+      "elapsedMs": 7,
+      "bodyFile": "p0-02-concepts-response-44.json"
+    },
+    {
+      "requestId": "49008.350",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 315403.858405,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.351",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=true",
+      "status": 200,
+      "timestamp": 315404.09543,
+      "elapsedMs": 237
+    },
+    {
+      "requestId": "49008.357",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 315404.345275,
+      "elapsedMs": 10,
+      "bodyFile": "p0-02-concepts-response-47.json"
+    },
+    {
+      "requestId": "49008.358",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 315404.34543,
+      "elapsedMs": 10,
+      "bodyFile": "p0-02-concepts-response-48.json"
+    },
+    {
+      "requestId": "49008.359",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&snapshot=00b58732c7aeb4c96ab8214e86c4639d45978f9778fb056c8d847e58c57add95&workspace_token=46e8c1da-9419-4ee6-861f-b186528cb96b",
+      "status": 200,
+      "timestamp": 315404.346241,
+      "elapsedMs": 11
+    },
+    {
+      "requestId": "49008.360",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=false",
+      "status": 200,
+      "timestamp": 315404.348877,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.361",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=false",
+      "status": 200,
+      "timestamp": 315404.494692,
+      "elapsedMs": 141
+    },
+    {
+      "requestId": "49008.363",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&details=false",
+      "status": 200,
+      "timestamp": 315404.495251,
+      "elapsedMs": 61
+    },
+    {
+      "requestId": "5700122A34CE91B7ED56D9DA4F738443",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/proposal.html?source_revision=3&source_sha256=35601fa703c6c3875322d26237eb9dd518911038b620b44046e1f78d0c6cd178&snapshot=00b58732c7aeb4c96ab8214e86c4639d45978f9778fb056c8d847e58c57add95&workspace_token=46e8c1da-9419-4ee6-861f-b186528cb96b&preview=1",
+      "status": 200,
+      "timestamp": 315404.717425,
+      "elapsedMs": 278
+    }
+  ]
+}

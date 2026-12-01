@@ -1,0 +1,112 @@
+{
+  "name": "p0-02-concepts",
+  "actions": [
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "click",
+      "selector": "#spatialSettings"
+    },
+    {
+      "type": "click",
+      "selector": "#programSourceDetails summary"
+    },
+    {
+      "type": "fill",
+      "selector": "#program",
+      "file": "p0-02-visitor-program.json"
+    },
+    {
+      "type": "click",
+      "selector": "#generate"
+    },
+    {
+      "type": "wait",
+      "expression": "!loading && Boolean(plan?.candidates.length)",
+      "timeout": 180000
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "read",
+      "expression": "({programSequence:JSON.parse(document.querySelector(\"#program\").value).visitor_sequence,concepts:coverCandidate().concepts.map(c=>({id:c.id,sequence:c.sequence,hero:c.hero_zone_id})),roles:assetModel.zones.map(z=>({id:z.id,role:z.role})),operationalAssets:assetModel.assets.filter(a=>a.zone_id===\"Z7\").map(a=>a.id),scopeNote:document.querySelector(\"#conceptScope\").textContent})"
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-FLOW\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!candidateBusy && coverCandidate().selected_concept_id===\"CON-FLOW\" && !assetModel.experience_review.sequence.includes(\"Z7\") && JSON.stringify([...assetModel.scenes].sort((a,b)=>a.order-b.order).map(s=>s.zone_id))===JSON.stringify(assetModel.experience_review.sequence)"
+    },
+    {
+      "type": "read",
+      "expression": "({selectedConcept:assetModel.selected_concept_id,declaredSequence:assetModel.visitor_sequence,experience:assetModel.experience_review,scenes:[...assetModel.scenes].sort((a,b)=>a.order-b.order).map(s=>({zone:s.zone_id,order:s.order})),zoneScenes:assetModel.zones.map(z=>({id:z.id,role:z.role,scenes:z.scene_ids})),blockers:assetModel.planning_review.findings?.filter(f=>f.severity===\"blocker\"),snapshot:outputSnapshot})"
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-HERO\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!candidateBusy && coverCandidate().selected_concept_id===\"CON-HERO\" && !assetModel.experience_review.sequence.includes(\"Z7\") && JSON.stringify([...assetModel.scenes].sort((a,b)=>a.order-b.order).map(s=>s.zone_id))===JSON.stringify(assetModel.experience_review.sequence)"
+    },
+    {
+      "type": "read",
+      "expression": "({selectedConcept:assetModel.selected_concept_id,declaredSequence:assetModel.visitor_sequence,experience:assetModel.experience_review,scenes:[...assetModel.scenes].sort((a,b)=>a.order-b.order).map(s=>({zone:s.zone_id,order:s.order})),zoneScenes:assetModel.zones.map(z=>({id:z.id,role:z.role,scenes:z.scene_ids})),blockers:assetModel.planning_review.findings?.filter(f=>f.severity===\"blocker\"),snapshot:outputSnapshot})"
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-RECALL\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!candidateBusy && coverCandidate().selected_concept_id===\"CON-RECALL\" && !assetModel.experience_review.sequence.includes(\"Z7\") && JSON.stringify([...assetModel.scenes].sort((a,b)=>a.order-b.order).map(s=>s.zone_id))===JSON.stringify(assetModel.experience_review.sequence)"
+    },
+    {
+      "type": "read",
+      "expression": "({selectedConcept:assetModel.selected_concept_id,declaredSequence:assetModel.visitor_sequence,experience:assetModel.experience_review,scenes:[...assetModel.scenes].sort((a,b)=>a.order-b.order).map(s=>({zone:s.zone_id,order:s.order})),zoneScenes:assetModel.zones.map(z=>({id:z.id,role:z.role,scenes:z.scene_ids})),blockers:assetModel.planning_review.findings?.filter(f=>f.severity===\"blocker\"),snapshot:outputSnapshot})"
+    },
+    {
+      "type": "capture",
+      "name": "p0-02-concepts-without-operational-zone"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && coverCandidate()?.selected_concept_id===\"CON-RECALL\""
+    },
+    {
+      "type": "read",
+      "expression": "({reopenedConcept:assetModel.selected_concept_id,declaredSequence:assetModel.visitor_sequence,experienceSequence:assetModel.experience_review.sequence,zoneCount:assetModel.zones.length,assetCount:assetModel.assets.length,operational:assetModel.zones.find(z=>z.id===\"Z7\")})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver"
+    },
+    {
+      "type": "wait",
+      "expression": "Boolean(document.querySelector(\"#deliverPreview iframe\"))"
+    },
+    {
+      "type": "capture",
+      "name": "p0-02-output-operational-space-preserved"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}
