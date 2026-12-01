@@ -1,6 +1,7 @@
 {
   "project_id": "PJT-BRIEF-DEMO",
   "case_id": "CASE-BRIEF-72",
+  "geometry_unit": "m",
   "route_width_m": 0.7,
   "visitor_sequence": [
     "Z1",
@@ -27,6 +28,7 @@
       ]
     ],
     "height_m": 3.4,
+    "source_kind": "synthetic_fixture",
     "status": "assumed_not_surveyed",
     "evidence": "Fictional small showroom 72m²",
     "obstacles": [

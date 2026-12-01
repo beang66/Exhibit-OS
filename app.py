@@ -1,6 +1,7 @@
 """Local single-user Exhibit OS v0.3 web workspace, with Shapely truth in backend."""
 from __future__ import annotations
 import json
+import sys
 from pathlib import Path
 from threading import Lock
 from io import BytesIO
@@ -23,6 +24,8 @@ from html_export import report_html, presentation_html
 from general_layout import generate_layouts, apply_generated_layout, FeasibilityError
 from experience_review import evaluate_itinerary
 from candidate_comparison import canonical_sha, compare_candidates
+import blend_export
+import drawing_routes
 from engine import change_asset
 from planning_evidence import planning_review
 from review_workflow import reference_review, expert_review, AXES
@@ -448,6 +451,10 @@ def workbench_output(candidate_id: str, artifact: Literal['proposal.html','prese
         headers = {'Cache-Control':'no-store','X-Exhibit-Source-Revision':str(source_revision),
                    'X-Exhibit-Candidate-Revision':str(current['revision']),'X-Exhibit-Snapshot':snapshot}
         if artifact == 'data.json':
+            version = _drawing_version(candidate)
+            if version is not None:
+                headers['X-Drawing-Version'] = version
+                headers['X-Drawing-Unit-Status'] = 'confirmed' if _general_cache.get('drawing_unit_source') else 'unconfirmed'
             headers['Content-Disposition'] = 'attachment; filename="exhibit-os-general-concept.json"'
             return Response(data, media_type='application/json', headers=headers)
         if artifact == 'plan.svg':
@@ -503,18 +510,34 @@ def review_general_dxf(req:CadDoorReview):
             raise HTTPException(409,'CAD preview is stale; inspect the DXF again')
         try: reviewed=finalize_cad_semantics(_cad_cache['candidate'],req.accepted_door_ids)
         except DXFImportError as exc:raise HTTPException(422,{'code':'CAD_REVIEW','message':str(exc)}) from exc
+        _cad_cache['reviewed']=reviewed
     return {'candidate':reviewed,'approved':False,'project_modified':False,
        'guidance':'Geometry review complete. Inspect and manually save the draft program JSON before generating alternatives.'}
+
+def _drawing_unit_source(program):
+    # Use the reviewed, normalized coordinates, not a CAD claim in the editable JSON.
+    site=program['site']
+    reviewed=_cad_cache.get('reviewed') if _cad_cache else None
+    if (reviewed and site.get('source_format')=='dxf'
+            and all(site.get(key)==reviewed[key] for key in ('boundary','obstacles','entrances','exits','cad_review'))):
+        return reviewed['source_units']
+    return 'geometry_unit=m' if program.get('geometry_unit')=='m' else None
 
 @app.post('/api/general/generate')
 def general_generate(req:GeneralGenerate):
     global _general_cache
-    with LOCK:base_revision=model['revision']
+    with LOCK:
+        source_model=model
+        base_revision=model['revision']
     try:result=generate_layouts(req.program,req.count,req.resolution)
     except FeasibilityError as exc:raise HTTPException(422,exc.as_dict()) from exc
     with LOCK:
-        if model['revision']!=base_revision:raise HTTPException(409,'Source project changed while generating layouts; retry')
-        _general_cache={'source_revision':base_revision,'program':json.loads(json.dumps(req.program)),'result':result}
+        if model is not source_model or model['revision']!=base_revision:
+            raise HTTPException(409,'Source project changed while generating layouts; retry')
+        _general_cache={'source_revision':base_revision,'program':json.loads(json.dumps(req.program)),
+                        'source_model':source_model,'source_model_sha':canonical_sha(source_model),
+                        'program_sha':canonical_sha(req.program),'drawing_unit_source':_drawing_unit_source(req.program),
+                        'result':result}
         cands=result['candidates']
         return {'source_revision':base_revision,'source_sha256':canonical_sha(req.program),
           'snapshots':_general_snapshot_map(cands),'valid_count':len(cands),'requested_count':req.count,
@@ -719,9 +742,43 @@ def general_candidate_presentation(candidate_id:str):
 
 @app.get('/api/general/candidates/{candidate_id}/data.json')
 def general_candidate_json(candidate_id:str):
-    with LOCK:c=_general_candidate(candidate_id)
-    return Response(_general_model_json(c['model']),media_type='application/json',
-        headers={'Content-Disposition':'attachment; filename="exhibit-os-general-concept.json"'})
+    with LOCK:
+        c=_general_candidate(candidate_id)
+        version=_drawing_version(c)
+        unit_source=_general_cache.get('drawing_unit_source') if _general_cache else None
+        payload=_candidate_json_bytes(c)
+    headers={'Content-Disposition':'attachment; filename="exhibit-os-general-concept.json"',
+             'Cache-Control':'no-store'}
+    if version is not None:
+        headers['X-Drawing-Version']=version
+        headers['X-Drawing-Unit-Status']='confirmed' if unit_source else 'unconfirmed'
+    return Response(payload,media_type='application/json',headers=headers)
+
+
+def _candidate_json_bytes(candidate):
+    """The exact Spatial JSON bytes of data.json; the drawing set hashes and converts these same bytes."""
+    return _general_model_json(candidate['model']).encode('utf-8')
+
+
+def _drawing_version(candidate):
+    cache=_general_cache
+    if (cache is None or cache.get('source_model') is not model
+            or cache['source_revision']!=model['revision']):
+        return None
+    return canonical_sha([cache['source_model_sha'],cache['program_sha'],cache['drawing_unit_source'],
+                          candidate['id'],candidate['model']])
+
+
+_drawing_sets:dict={}
+_DRAWING_SET_LIMIT=8
+
+@app.get('/api/general/blender/status')
+def general_blender_status():
+    return blend_export.blender_status()
+
+# drawing-set / render routes live in drawing_routes.py (APIRouter); shared state stays here and is read live via bind()
+drawing_routes.bind(sys.modules[__name__])
+app.include_router(drawing_routes.router)
 
 @app.post('/api/general/apply')
 def general_apply(req:GeneralApply):

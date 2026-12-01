@@ -59,7 +59,7 @@ function setupWorkbench(){
  views.deliver.innerHTML=`${sectionHead('산출물','선택한 후보의 문서와 모델을 같은 Revision으로 확인합니다.')}${staleNotice('deliverStale')}
   <section class="deliver-list" aria-label="형식"><div id="deliverFormats" role="group" aria-label="산출물 형식"></div></section>
   <section class="workbench-panel deliver-document" aria-labelledby="deliverTitle"><div class="detail-head"><h2 id="deliverTitle">미리보기</h2><span class="tag">미승인·개념용</span></div><p id="deliverSummary"></p>
-  <div class="deliver-version"><h3>버전·내보내기</h3><div id="revisionInspector"></div><div id="exportLinks" class="actions"></div><button type="button" id="cadcraftOpen">CADCraft에서 검토용 DXF 열기</button></div><div id="deliverPreview"></div></section>
+  <div class="deliver-version"><h3>버전·내보내기</h3><div id="revisionInspector"></div><div id="exportLinks" class="actions"></div><div id="drawingSheetHost"></div><button type="button" id="cadcraftOpen">CADCraft에서 검토용 DXF 열기</button></div><div id="deliverPreview"></div></section>
   <div class="deliver-original"><span class="minor">프로젝트 원본 · 후보와 별도 · 전문 승인 아님</span> <a href="/api/proposal.html" target="_blank" rel="noopener">현재 원본 HTML 기획서 ↗</a> <a href="/api/presentation.html" target="_blank" rel="noopener">현재 원본 HTML 발표자료 ↗</a></div>
   <p class="minor">기획서·발표자료는 HTML, 기술 자료는 SVG·JSON입니다. PowerPoint는 제공하지 않습니다.</p>`;
  $('workspaceParts').remove();
@@ -458,6 +458,176 @@ function closeSelection(id){
  }
  restore?.focus({preventScroll:true});
 }
+function drawingSheetForm(prefix){
+ const links=$('drawingSheetHost');
+ if(!links)return null;
+ const current=$('drawingSheetForm');
+ if(current)return current;
+ const form=document.createElement('form');
+ form.id='drawingSheetForm';form.className='workbench-panel';form.method='get';
+ form.action=prefix+'/drawing-sheet.html';form.target='_blank';form.rel='noopener';
+ form.innerHTML='<h3>기본설계 시트</h3><p>평면·입면·단면을 한 시트에서 확인합니다.</p>'+
+  '<input type="hidden" name="version"><p role="status" data-drawing-status>후보 리비전과 도면 단위 확인 중…</p>'+
+  '<fieldset hidden disabled aria-describedby="drawingCutHelp"><legend>절단선 A–A′</legend>'+
+  '<p id="drawingCutHelp">평면의 로컬 좌표(미터)로 시작점 A와 끝점 A′를 입력하세요. 절단선은 현장 내부를 통과해야 합니다.</p><div class="drawing-cut-fields">'+
+  [['ax','A · X'],['ay','A · Y'],['bx','A′ · X'],['by','A′ · Y']].map(([name,label])=>
+   '<div class="workbench-field"><label for="drawing-'+name+'">'+label+' (m)</label>'+
+   '<input class="input" type="number" step="any" min="-10000000" max="10000000" id="drawing-'+name+'" name="'+name+'" autocomplete="off" required></div>').join('')+
+  '</div><div class="actions"><button type="submit" class="primary">기본설계 HTML 열기</button>'+
+  '<button type="submit" formaction="'+prefix+'/drawing-sheet.svg">기본설계 SVG 열기</button></div>'+
+  '<div class="drawing-set" role="group" aria-labelledby="drawingSetTitle"><h4 id="drawingSetTitle">Revision 산출물 세트 · 평면·입면·단면·BLEND</h4>'+
+  '<p>위 절단선으로 같은 Revision에서 평면도·입면도·단면도 SVG와 편집 가능한 Blender(.blend) 모델을 한 번에 만듭니다. 생성한 파일은 모두 같은 Spatial JSON(SHA-256 표기)에서 파생됩니다. Blender가 없으면 BLEND만 빼고 도면 3종(SVG)을 만들 수 있습니다. 기본 생성에는 재질·조명·카메라·렌더가 들어가지 않으며, 아래 렌더 옵션을 켠 경우에만 추가로 만듭니다.</p>'+
+  '<p class="minor drawing-set-note" id="drawingBlenderNote" role="status" data-blender-status>Blender 확인 중…</p>'+
+  '<div class="drawing-set-render" data-render-options><label class="drawing-set-check" for="drawingRenderToggle"><input type="checkbox" id="drawingRenderToggle" data-render-toggle aria-describedby="drawingRenderHint"> 재질·조명·카메라 렌더 포함 <span class="minor">(시점 4종 PNG + 스타일 적용 BLEND)</span></label>'+
+  '<div class="workbench-field"><label for="drawingRenderPreset">렌더 품질</label><select class="input" id="drawingRenderPreset" data-render-preset disabled><option>불러오는 중…</option></select></div>'+
+  '<p class="minor" id="drawingRenderHint" data-render-hint>아이소·탑·정면·입구 시점을 같은 Revision에서 렌더합니다. 높이를 모르는 객체는 평면 그대로이며 개념 시각화입니다(제안서·시공 승인 아님). 이 옵션은 BLEND가 있을 때만 적용됩니다.</p></div>'+
+  '<div class="actions"><button type="button" class="primary" data-drawing-set-run="full" aria-describedby="drawingBlenderNote">도면 3종 + BLEND 생성</button>'+
+  '<button type="button" data-drawing-set-run="svg">도면 3종만 생성 (BLEND 제외)</button></div>'+
+  '<p role="status" aria-live="polite" data-drawing-set-status></p><p role="alert" class="drawing-set-error" data-drawing-set-error hidden></p>'+
+  '<div class="drawing-set-result" data-drawing-set-result hidden></div></div></fieldset>';
+ links.prepend(form);
+ form.querySelectorAll('[data-drawing-set-run]').forEach(b=>b.onclick=()=>{
+  if(b.getAttribute('aria-disabled')==='true')return;
+  createDrawingSet(form,prefix,b.dataset.drawingSetRun==='full');
+ });
+ checkBlender(form);
+ loadRenderPresets(form);
+ return form;
+}
+async function loadRenderPresets(form){
+ const sel=form.querySelector('[data-render-preset]'),hint=form.querySelector('[data-render-hint]');
+ try{
+  const r=await fetch('/api/general/render/presets');
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const d=await r.json();
+  sel.innerHTML=d.presets.map(p=>'<option value=\"'+esc(p.id)+'\"'+(p.default?' selected':'')+'>'+esc(p.label)+'</option>').join('');
+  sel.disabled=false;
+ }catch(err){
+  sel.innerHTML='<option value=\"\">렌더 프리셋을 불러오지 못했습니다</option>';
+  form.querySelector('[data-render-toggle]').disabled=true;
+  hint.textContent='렌더 옵션을 사용할 수 없습니다: '+err.message+'. 도면·BLEND 생성은 그대로 사용할 수 있습니다.';
+ }
+}
+const BLEND_LABEL='도면 3종 + BLEND 생성';
+function setBlendButton(run,missing){
+ run.dataset.blenderMissing=missing?'1':'';
+ run.setAttribute('aria-disabled',missing?'true':'false');
+ run.textContent=missing?BLEND_LABEL+' (Blender 없음 · 사용 불가)':BLEND_LABEL;
+}
+async function checkBlender(form){
+ const note=form.querySelector('[data-blender-status]'),run=form.querySelector('[data-drawing-set-run=full]');
+ try{
+  const r=await fetch('/api/general/blender/status');
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const s=await r.json();
+  if(!form.isConnected)return;
+  setBlendButton(run,!s.available);
+  note.classList.toggle('drawing-set-warning',!s.available);
+  note.innerHTML=s.available?'Blender 사용 가능 · '+esc(s.path):
+   '<span class="drawing-set-icon" aria-hidden="true">⚠</span><span><b>BLEND 생성 불가.</b> '+esc(s.message)+' 아래 \'도면 3종만 생성\'은 사용할 수 있습니다.</span>';
+ }catch(err){
+  if(!form.isConnected)return;
+  note.textContent='Blender 상태를 확인하지 못했습니다: '+err.message+' · 생성 요청 시 서버가 다시 확인합니다.';
+ }
+}
+function fmtBytes(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?(n/1024).toFixed(1)+' KB':n+' B'}
+function drawingSetError(out,status){
+ const d=out&&out.detail;
+ if(Array.isArray(d))return '입력값을 확인하세요: '+d.map(x=>(x.loc||[]).slice(-1)[0]+' — '+x.msg).join(', ');
+ if(d&&typeof d==='object')return d.message+(d.code?' ['+d.code+']':'')+(d.exit_code!==undefined?' · 종료 코드 '+d.exit_code:'')+(d.stderr_tail?' · '+d.stderr_tail.slice(-300):'');
+ return typeof d==='string'?d:'요청이 실패했습니다 (HTTP '+status+')';
+}
+function renderSummary(r){
+ const made=r.views.map(v=>v.label).join(' · '),skipped=Object.entries(r.views_skipped||{});
+ return '<dt>렌더</dt><dd>'+esc(r.preset_label)+' · '+esc(r.resolution[0])+'×'+esc(r.resolution[1])+' · 시점 '+esc(r.views.length)+'종: '+esc(made)+
+  (skipped.length?'<br><b>건너뜀:</b> '+skipped.map(([k,why])=>esc(k)+' — '+esc(why)).join(', '):'')+'</dd>'+
+  '<dt>원본 객체 불변</dt><dd>원본 객체 '+esc(r.source_objects_checked)+'개의 ID·위치·치수가 렌더 전후 같음'+(r.source_unchanged?' ✓':' ✗')+' · 스타일 BLEND 재오픈 '+esc(r.styled_check.total-r.styled_check.failed)+'/'+esc(r.styled_check.total)+
+  ' 항목 일치 · 높이 미확정 객체는 평면 유지 · 사이트 높이 '+esc(r.height_note)+'</dd>';
+}
+function renderDrawingSet(box,m){
+ const rows=m.files.filter(f=>f.role!=='source'),src=m.files.find(f=>f.role==='source');
+ box.dataset.version=m.drawing_version;
+ const blend=m.includes_blend!==false&&m.blend_check,n=rows.length;
+ box.innerHTML='<h4 tabindex="-1" data-drawing-set-heading>생성 완료 · R'+esc(m.revision)+' · 시트 '+esc(m.sheet_id)+(blend?'':' · BLEND 제외')+'</h4>'+
+  '<p class="drawing-set-stale" data-drawing-set-stale hidden>후보 또는 리비전이 바뀌었습니다. 아래 파일은 이전 Revision의 사본이며 자동 갱신되지 않습니다. 다시 생성하세요.</p>'+
+  '<dl class="drawing-set-meta"><dt>같은 Spatial JSON SHA-256</dt><dd><code class="sha">'+esc(m.spatial_json.sha256)+'</code><br>아래 '+n+'종 모두 이 JSON에서 파생됨 · <a href="'+esc(m.spatial_json.url)+'" download="'+esc(src.filename)+'">원본 Spatial JSON 받기</a></dd>'+
+  '<dt>Revision</dt><dd>'+esc(m.source_project_id)+' R'+esc(m.source_revision)+' → 후보 '+esc(m.candidate_id)+' R'+esc(m.revision)+' · 절단선 A('+esc(m.cut.ax)+', '+esc(m.cut.ay)+') → A′('+esc(m.cut.bx)+', '+esc(m.cut.by)+') m</dd>'+
+  (blend?'<dt>BLEND 재오픈 검증</dt><dd>'+esc(m.blend_check.blender_version)+' · '+esc(m.blend_check.total-m.blend_check.failed)+'/'+esc(m.blend_check.total)+' 항목 일치 · 객체 '+esc(m.blend_check.object_count)+'개 · 높이 미확인 값은 채우지 않음</dd>':
+   '<dt>BLEND</dt><dd>이 세트에는 BLEND가 없습니다(Blender 없이 생성). Blender를 설치한 뒤 같은 Revision에서 다시 생성하면 받을 수 있습니다.</dd>')+
+  (m.render?renderSummary(m.render):'')+'</dl>'+
+  '<ul class="drawing-set-files">'+rows.map(f=>'<li><div class="drawing-set-file"><b>'+esc(f.label)+'</b> <span class="minor">'+fmtBytes(f.bytes)+'</span>'+
+   (f.role==='render'?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener" class="drawing-set-thumb-link"><img class="drawing-set-thumb" decoding="async" src="'+esc(f.url)+'" alt="'+esc(f.label)+' 미리보기 (새 탭에서 크게 보기)"></a>':'')+
+   '<code class="filename">'+esc(f.filename)+'</code><span class="minor">SHA-256</span> <code class="sha">'+esc(f.sha256)+'</code></div>'+
+   '<a class="btn" href="'+esc(f.url)+'" download="'+esc(f.filename)+'" aria-label="'+esc(f.label)+' 다운로드: '+esc(f.filename)+'">다운로드</a></li>').join('')+'</ul>'+
+  (blend?'<p class="minor">.blend 파일명의 해시는 실행마다 달라질 수 있으며 Revision 차이가 아닙니다. SVG·Spatial JSON'+(m.render?'·렌더 PNG':'')+' 해시는 같은 입력이면 변하지 않습니다.</p>':'')+
+  (m.render?'<p class="minor">렌더 이미지는 개념 시각화입니다. 객체 ID 라벨로 도면 P01·E01·S01과 대조하세요. 높이 미확정 객체는 평면(z=0)으로 그려지며 제안서·시공·법규·안전 승인이 아닙니다.</p>':'')+
+  '<p class="minor">'+esc(m.notice)+'</p>';
+}
+async function createDrawingSet(form,prefix,withBlend=true){
+ const box=form.querySelector('[data-drawing-set-result]'),runs=[...form.querySelectorAll('[data-drawing-set-run]')],
+  full=form.querySelector('[data-drawing-set-run=full]'),
+  status=form.querySelector('[data-drawing-set-status]'),fail=form.querySelector('[data-drawing-set-error]');
+ if(!form.reportValidity())return;
+ if(form.getAttribute('aria-busy')==='true')return;
+ const body={version:form.elements.namedItem('version').value,include_blend:withBlend};
+ ['ax','ay','bx','by'].forEach(n=>body[n]=Number(form.elements.namedItem(n).value));
+ const wantRender=withBlend&&form.querySelector('[data-render-toggle]').checked&&!!form.querySelector('[data-render-preset]').value;
+ if(wantRender){body.include_render=true;body.render_preset=form.querySelector('[data-render-preset]').value}
+ // aria-disabled (not disabled): the pressed button keeps keyboard focus while the request runs.
+ runs.forEach(b=>b.setAttribute('aria-disabled','true'));box.hidden=true;fail.hidden=true;fail.textContent='';form.setAttribute('aria-busy','true');
+ status.textContent=wantRender?'도면 3종·BLEND와 렌더 4장을 만드는 중입니다… 초안은 보통 10~20초, 표준(EEVEE)은 처음 한 번 30초 안팎 더 걸릴 수 있습니다.':withBlend?'도면 3종과 BLEND를 만드는 중입니다… Blender 재오픈 검증까지 보통 5~10초 걸립니다.':'도면 3종(SVG)을 만드는 중입니다… BLEND는 만들지 않습니다.';
+ let landing=null;
+ try{
+  const r=await fetch(prefix+'/drawing-set',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const out=await r.json().catch(()=>null);
+  if(!r.ok)throw Error(drawingSetError(out,r.status));
+  if(!form.isConnected)return;
+  renderDrawingSet(box,out);box.hidden=false;landing=box.querySelector('[data-drawing-set-heading]');
+  status.textContent='생성 완료: '+out.files.filter(f=>f.role!=='source').length+'개 파일 · 같은 Spatial JSON '+out.spatial_json.sha256.slice(0,12)+'…';
+ }catch(err){
+  if(!form.isConnected)return;
+  status.textContent='';fail.textContent='생성하지 못했습니다. '+err.message;fail.hidden=false;landing=fail;
+ }finally{
+  form.removeAttribute('aria-busy');
+  if(form.isConnected){
+   runs.forEach(b=>b.setAttribute('aria-disabled','false'));
+   if(full.dataset.blenderMissing==='1')full.setAttribute('aria-disabled','true');
+   // Done: move keyboard/screen-reader focus to the result title (or the error) instead of losing it to <body>.
+   const a=document.activeElement;
+   if(landing&&(!a||a===document.body||form.contains(a))){landing.tabIndex=-1;landing.focus();}
+  }
+ }
+}
+
+let drawingSheetKey='';
+function updateDrawingSheet(c,ready){
+ const host=$('drawingSheetHost');
+ if(!host)return;
+ const key=ready?[plan.source_sha256,c.id,outputSnapshot].join('/'):'';
+ if(key===drawingSheetKey)return;
+ drawingSheetKey=key;
+ host.replaceChildren();
+ if(!ready)return;
+ const prefix='/api/general/candidates/'+encodeURIComponent(c.id);
+ const form=drawingSheetForm(prefix);
+ if(!form)return;
+ fetch(exportUrl(c,'data.json'),{cache:'no-store'}).then(response=>{
+  if(!form.isConnected||key!==drawingSheetKey)return;
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const version=response.headers.get('X-Drawing-Version');
+  const unitConfirmed=response.headers.get('X-Drawing-Unit-Status')==='confirmed';
+  form.elements.namedItem('version').value=version||'';
+  const controls=form.querySelector('fieldset');
+  controls.disabled=controls.hidden=!version||!unitConfirmed;
+  form.querySelector('[data-drawing-status]').textContent=!version?
+   'Source changed. Regenerate the candidate.':!unitConfirmed?
+   'Drawing unit not confirmed. Confirm meter units before generating drawings.':
+   'Candidate '+c.id+' / revision '+assetModel.revision+' / draft';
+ }).catch(err=>{
+  if(form.isConnected&&key===drawingSheetKey)form.querySelector('[data-drawing-status]').textContent='Drawing version unavailable: '+err.message;
+ });
+}
+
 const formats={'proposal.html':'HTML 기획서','presentation.html':'HTML 발표자료','plan.svg':'SVG 배치도','data.json':'공간 모델 JSON','dxf':'검토용 DXF'};
 let previewKey='';
 function renderDeliverables(){
@@ -474,6 +644,7 @@ function renderDeliverables(){
  $('deliverSummary').textContent=ready?`${c.id} · 입력 Revision ${plan.source_revision} · 후보 Revision ${revision}`:'현재 내보낼 수 있는 후보가 없습니다.';
  $('revisionInspector').innerHTML=`<dl><dt>프로젝트 원본</dt><dd>Rev ${esc(sourceRev??'—')}</dd><dt>후보 내부</dt><dd>${ready?'Rev '+esc(revision):'—'}</dd><dt>승인</dt><dd>전문 승인 전</dd></dl>`;
  $('exportLinks').innerHTML=ready?Object.entries(formats).filter(([k])=>k!=='dxf').map(([key,label])=>`<a class="btn ${key===deliverFormat?'primary':''}" target="_blank" rel="noopener" href="${exportUrl(c,key)}">${label} ${key==='data.json'?'받기':'열기 ↗'}</a>`).join(''):'';
+ updateDrawingSheet(c,ready);
  const key=ready?[plan.source_sha256,c.id,outputSnapshot,deliverFormat].join('/'):'empty';
  if(workbenchStage!=='deliver'||key===previewKey)return;
  previewKey=key;

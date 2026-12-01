@@ -1,6 +1,6 @@
 # Exhibit OS · Development instructions
 
-Use the repository-local Ponytail development skill at `.agents/skills/ponytail/SKILL.md` for coding, reviewing and dependency choices. Source: https://github.com/DietrichGebert/ponytail (MIT). Work at its **full** level: read touched callers/tests, reuse existing code, make the smallest complete change, retain validation, test changed logic, report skipped checks and risks.
+For substantial coding, reviews or dependency decisions, consult the repository-local Ponytail skill at `.agents/skills/ponytail/SKILL.md` only as needed (source: https://github.com/DietrichGebert/ponytail, MIT). Read relevant callers/tests, reuse the existing implementation, make the smallest complete change and verify affected behavior; do not scan unrelated files or force heavyweight reviews for trivial edits.
 
 ## Exhibit OS non-negotiables
 
@@ -10,4 +10,4 @@ Use the repository-local Ponytail development skill at `.agents/skills/ponytail/
 - Publish proposals and presentations as **HTML**, not PPT/PPTX. SVG and JSON are permitted technical outputs.
 - Keep fictional sample briefs, site dimensions, assets and KPIs visibly unverified. Do not invent safety or regulatory certification or real AI results.
 - Do not send unpublished CAD, credentials or portfolio material to an external provider without explicit consent.
-- Run `.venv\Scripts\python.exe -m pytest -q` and UI syntax checks after changes, then commit to local Git only unless publication is explicitly requested.
+- Validate in proportion to change risk: run targeted `pytest` tests for routine logic changes, and `python scripts/check_ui_syntax.py` when UI scripts change. Run the full `.venv\Scripts\python.exe -m pytest -q` for integration, release or changes affecting geometry, revision integrity, trust boundaries or CAD data. Avoid duplicate runs on unchanged code; only commit to local Git unless publication is explicitly requested.
