@@ -174,13 +174,13 @@ function renderComparison(){
  const pareto='<tr><th scope="row">파레토 비교</th>'+
   entries.map(x=>'<td>'+esc(para[x.pareto_status]||x.pareto_status)+
   (x.dominated_by.length?'<br><small>우세 후보: '+esc(x.dominated_by.join(', '))+'</small>':'')+'</td>').join('')+'</tr>';
- $('comparisonPanel').innerHTML='<h3>대안 비교 · 공통 공간 프로그램</h3>'+
- '<p class="minor">비교 관람 순서: '+esc((comparison.scenario.visitor_sequence||[]).join(' → ')||'미지정 · 거리 미평가')+
+ $('comparisonPanel').innerHTML='<h3>대안 비교 · 입력 공통 방문 순서 기준</h3>'+
+ '<p class="minor">공통 방문 순서: '+esc((comparison.scenario.visitor_sequence||[]).join(' → ')||'미지정 · 거리 미평가')+
  ' · 원본 Revision '+comparison.source_revision+' · 임의 종합점수 없음</p>'+
  '<div class="compare-scroll"><table class="compare-table"><thead><tr><th scope="col">측정 항목</th>'+
  entries.map(x=>'<th scope="col">'+esc(x.label)+'<br>'+esc(x.candidate_id)+'</th>').join('')+
  '</tr></thead><tbody>'+flags+rows+pareto+'</tbody></table></div>'+
- '<p class="minor">관람 거리와 동선망 총길이는 다른 지표입니다. 파레토는 공통 방문 순서의 이동·반복 이동·면적 편차에만 적용합니다. '+
+ '<p class="minor">각 후보에서 선택한 컨셉과 관계없이 위 순서를 고정해 비교합니다. 선택한 컨셉의 거리는 배치 대안 카드와 동선 분석에서 확인합니다. 파레토는 공통 순서의 이동·반복 이동·면적 편차에만 적용합니다. '+
  '통과는 기하 계산에 한정하며 피난·시야·실측·브랜드 경험을 보증하지 않습니다.</p>'+
  '<details><summary>지표 계산 근거와 객체 ID</summary>'+
  entries.map(x=>'<p><b>'+esc(x.candidate_id)+'</b> · '+esc(x.explanation.statements.join(' / '))+
@@ -199,10 +199,12 @@ function renderComparison(){
  for(const item of entries){
   const card=[...document.querySelectorAll('#candidates .candidate')].find(el=>el.querySelector('[data-select]')?.dataset.select===item.candidate_id);
   if(!card)continue;
-  const dist=item.metrics.itinerary_length_m,area=item.metrics.zone_target_abs_deviation_m2;
+  const current=plan.candidates.find(c=>c.id===item.candidate_id),journey=current?.experience,area=item.metrics.zone_target_abs_deviation_m2;
   const value=(m,unit)=>m?.status==='computed'?Number(m.value).toFixed(2)+unit:'미평가';
+  const distance=journey?.status==='computed_proxy'?Number(journey.itinerary_length_m).toFixed(2)+'m':'미평가';
+  const basis=current?.selected_concept_id?'선택한 컨셉':'입력 관람 순서';
   const summary=card.querySelector('.inside p');
-  if(summary)summary.textContent='관람 이동 '+value(dist,'m')+' · 면적 편차 '+value(area,'㎡')+' · 기하 오류 '+item.validation.errors+'건';
+  if(summary){summary.textContent=basis+' 기준 이동 '+distance+' · 면적 편차 '+value(area,'㎡')+' · 기하 오류 '+item.validation.errors+'건';summary.dataset.metricBasis='current-scenario';summary.dataset.candidateId=item.candidate_id;}
  }
 }
 function render(){if(!plan)return;const c=coverCandidate();
@@ -219,8 +221,8 @@ function render(){if(!plan)return;const c=coverCandidate();
  '아직 사람 평가 기록이 없습니다.';
 
  $('experienceReview').innerHTML=c.experience?.status==='computed_proxy'?
- `<b>요청된 관람 순서</b>: ${esc(c.experience.sequence.join(' → '))}<br><b>예상 이동 거리</b>: ${c.experience.itinerary_length_m}m · 직선거리 하한 ${c.experience.straight_line_lower_bound_m}m · 되돌아가는 구간 ${c.experience.repeated_segment_length_m}m (${c.experience.repeated_travel_pct}%)<br><span class='minor'>존별 출입지점 기준 격자 경로 계산치입니다. 체류·감성·시야·피난·접근성 품질은 검증하지 않습니다.</span>`:
- '방문 순서가 지정되지 않아 경험 기반 거리 비교는 수행하지 않았습니다. JSON에 visitor_sequence를 명시하세요.';
+ `<b>${c.selected_concept_id?'선택한 컨셉 기준':'입력 관람 순서 기준'}</b>: ${esc(c.experience.sequence.join(' → '))}<br><b>예상 이동 거리</b>: ${Number(c.experience.itinerary_length_m).toFixed(2)}m · 직선거리 하한 ${Number(c.experience.straight_line_lower_bound_m).toFixed(2)}m · 반복 이동 ${Number(c.experience.repeated_segment_length_m).toFixed(2)}m (${c.experience.repeated_travel_pct}%)<br><span class='minor'>존별 출입지점 기준 격자 경로 계산치입니다. 대안 비교는 입력의 공통 방문 순서를 별도로 사용합니다. 체류·감성·시야·피난·접근성 품질은 검증하지 않습니다.</span>`:
+ '현재 관람 순서의 이동거리는 미평가입니다. 방문 순서와 해당 순서를 연결할 수 있는 동선이 필요합니다.';
  $('zoneList').innerHTML=`<div class="note ok">총면적 ${c.metrics.site_area_m2}㎡, 실제 가용면적 ${c.metrics.net_site_area_m2}㎡, 장애물 면적 ${c.metrics.obstacle_area_m2}㎡, 경로 총길이 ${c.metrics.route_length_m}m</div>`+
  Object.entries(c.metrics).filter(([key,value])=>value&&typeof value==='object'&&value.gross_area_m2!==undefined).map(([key,value])=>`<div class="zrow"><b>${esc(key)}</b><span>총 ${value.gross_area_m2}㎡ / 가용 ${value.net_area_m2}㎡<br><span class="tiny">최소 가용 ${value.minimum_net_m2==null?'미입력':value.minimum_net_m2+'㎡'}</span></span><span>✓</span></div>`).join('');
  renderComparison();

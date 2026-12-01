@@ -100,7 +100,7 @@ def report_html(model):
     if journey.get("status")=="computed_proxy":
         route_label=_h(" → ".join(journey["sequence"]))
         journey_html=(f'<div class="panel" style="margin-top:18px"><h3>관람 시퀀스 · 이동거리 계산</h3>'
-          f'<p>요청 순서: {route_label}</p><p>예상 이동거리 <b>{journey["itinerary_length_m"]}m</b> · '
+          f'<p>{"선택한 컨셉 기준" if chosen else "입력 관람 순서 기준"}: {route_label}</p><p>예상 이동거리 <b>{journey["itinerary_length_m"]}m</b> · '
           f'반복 이동 구간 <b>{journey["repeated_segment_length_m"]}m</b> ({journey["repeated_travel_pct"]}%)</p>'
           f'<p class="small">존 접근 지점 간 최단 경로를 기준으로 계산한 개념 지표입니다. 실제 방문 순서·시야·체류·혼잡·피난·접근성은 검증되지 않았습니다.</p></div>')
     overview=f'<div class="cards"><div class="panel"><div class="kicker">Site area</div><div class="big">{site["nominal_area_m2"]:,.1f}㎡</div><div class="small">도면·자료 상태: {_h(site["status"])}</div></div><div class="panel"><div class="kicker">Zones</div><div class="big">{len(zs)}</div><div class="small">제안 배치, 미승인</div></div><div class="panel"><div class="kicker">Geometry</div><div class="big">{r["errors"]} 오류</div><div class="small">추가 검토 {r.get("review_items",0)}건 · 구현된 규칙에 한함</div></div></div>'

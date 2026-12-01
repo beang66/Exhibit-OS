@@ -1,0 +1,102 @@
+{
+  "name": "p0-03-metric-basis",
+  "actions": [
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && Boolean(plan)"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-FLOW\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!candidateBusy && coverCandidate().selected_concept_id===\"CON-FLOW\" && document.querySelector(\"#candidates .candidate.selected .inside p\").textContent.includes(Number(coverCandidate().experience.itinerary_length_m).toFixed(2))"
+    },
+    {
+      "type": "read",
+      "expression": "({candidate:coverCandidate().id,concept:coverCandidate().selected_concept_id,sequence:coverCandidate().experience.sequence,currentDistance:coverCandidate().experience.itinerary_length_m,modelDistance:assetModel.experience_review.itinerary_length_m,commonSequence:comparison.scenario.visitor_sequence,commonDistance:comparison.candidates.find(c=>c.candidate_id===selected).metrics.itinerary_length_m,card:document.querySelector(\"#candidates .candidate.selected .inside p\").textContent,analysis:document.querySelector(\"#experienceReview\").textContent,comparisonLabel:document.querySelector(\"#comparisonPanel h3\").textContent,snapshot:outputSnapshot,sourceRevision:sourceRev})"
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-RECALL\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!candidateBusy && coverCandidate().selected_concept_id===\"CON-RECALL\" && document.querySelector(\"#candidates .candidate.selected .inside p\").textContent.includes(\"156.05\")"
+    },
+    {
+      "type": "read",
+      "expression": "({candidate:coverCandidate().id,concept:coverCandidate().selected_concept_id,sequence:coverCandidate().experience.sequence,currentDistance:coverCandidate().experience.itinerary_length_m,modelDistance:assetModel.experience_review.itinerary_length_m,commonSequence:comparison.scenario.visitor_sequence,commonDistance:comparison.candidates.find(c=>c.candidate_id===selected).metrics.itinerary_length_m,card:document.querySelector(\"#candidates .candidate.selected .inside p\").textContent,analysis:document.querySelector(\"#experienceReview\").textContent,comparisonLabel:document.querySelector(\"#comparisonPanel h3\").textContent,snapshot:outputSnapshot,sourceRevision:sourceRev})"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && coverCandidate()?.selected_concept_id===\"CON-RECALL\""
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "click",
+      "selector": "[data-pane=\"spatialAlternatives\"]"
+    },
+    {
+      "type": "capture",
+      "name": "p0-03-current-concept-card"
+    },
+    {
+      "type": "click",
+      "selector": "[data-pane=\"spatialAnalysis\"]"
+    },
+    {
+      "type": "capture",
+      "name": "p0-03-current-concept-analysis"
+    },
+    {
+      "type": "read",
+      "expression": "({candidate:coverCandidate().id,concept:coverCandidate().selected_concept_id,sequence:coverCandidate().experience.sequence,currentDistance:coverCandidate().experience.itinerary_length_m,modelDistance:assetModel.experience_review.itinerary_length_m,commonSequence:comparison.scenario.visitor_sequence,commonDistance:comparison.candidates.find(c=>c.candidate_id===selected).metrics.itinerary_length_m,card:document.querySelector(\"#candidates .candidate.selected .inside p\").textContent,analysis:document.querySelector(\"#experienceReview\").textContent,comparisonLabel:document.querySelector(\"#comparisonPanel h3\").textContent,snapshot:outputSnapshot,sourceRevision:sourceRev})"
+    },
+    {
+      "type": "click",
+      "selector": "#toggleCompare"
+    },
+    {
+      "type": "capture",
+      "name": "p0-03-common-comparison"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "click",
+      "selector": "#tab-critique"
+    },
+    {
+      "type": "click",
+      "selector": "[data-pane=\"critiqueCompare\"]"
+    },
+    {
+      "type": "capture",
+      "name": "p0-03-common-comparison-mobile"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

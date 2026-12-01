@@ -8,3 +8,4 @@
 {"at":"2026-12-01T18:36:41.777Z","scenario":"p0-01-edit-apply-v2","ok":true,"log":"p0-01-edit-apply-v2.json","steps":22}
 {"at":"2026-12-01T18:51:15.897Z","scenario":"p0-02-concepts","ok":true,"log":"p0-02-concepts.json","steps":27}
 {"at":"2026-12-01T18:56:15.186Z","scenario":"p0-02-final-views","ok":true,"log":"p0-02-final-views.json","steps":8}
+{"at":"2026-12-01T19:05:43.166Z","scenario":"p0-03-metric-basis","ok":true,"log":"p0-03-metric-basis.json","steps":25}

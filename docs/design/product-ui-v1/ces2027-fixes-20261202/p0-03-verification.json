@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "ui_flow_passed": true,
+    "current_ui_api_json_match": true,
+    "current_card_and_analysis_match": true,
+    "selection_recalculates_current_only": true,
+    "common_sequence_distinct": true,
+    "basis_labels_explicit": true,
+    "proposal_current_metric_and_order": true,
+    "same_snapshot": true,
+    "no_horizontal_overflow": true
+  },
+  "files": {
+    "data.json": {
+      "bytes": 85486,
+      "sha256": "00b58732c7aeb4c96ab8214e86c4639d45978f9778fb056c8d847e58c57add95"
+    },
+    "proposal.html": {
+      "bytes": 48199,
+      "sha256": "46870e03f71099231f24e379c587592d1d2bd20844328647ae9fdbedaa137c1f"
+    }
+  },
+  "current_sequence": [
+    "Z1",
+    "Z6",
+    "Z5",
+    "Z4",
+    "Z3",
+    "Z2"
+  ],
+  "current_distance_m": 156.05,
+  "common_sequence": [
+    "Z1",
+    "Z2",
+    "Z3",
+    "Z4",
+    "Z5",
+    "Z6"
+  ],
+  "common_distance_m": 136.05,
+  "snapshot": "00b58732c7aeb4c96ab8214e86c4639d45978f9778fb056c8d847e58c57add95"
+}
