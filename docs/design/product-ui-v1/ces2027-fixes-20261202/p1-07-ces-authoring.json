@@ -1,0 +1,1575 @@
+{
+  "at": "2026-12-01T20:27:50.616Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p1-07-ces-authoring",
+  "steps": [
+    {
+      "type": "reload",
+      "elapsedMs": 219
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 0,
+      "value": 0
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard",
+      "elapsedMs": 13
+    },
+    {
+      "type": "click",
+      "selector": "#openProject",
+      "elapsedMs": 5
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 153,
+      "value": 153
+    },
+    {
+      "type": "click",
+      "selector": "[data-project-id=\"2524d5a6-2d90-40b0-9413-6fa8a47a8404\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 503,
+      "value": 503
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "phase": "baseline",
+        "program": {
+          "project_id": "PJT-HYUNDAI-CES2027-PILOT",
+          "case_id": "HYUNDAI-CES2027-CONCEPT-01",
+          "geometry_unit": "m",
+          "route_width_m": 2.4,
+          "visitor_sequence": [
+            "Z1",
+            "Z2",
+            "Z3",
+            "Z4",
+            "Z5",
+            "Z6"
+          ],
+          "site": {
+            "boundary": [
+              [
+                0,
+                0
+              ],
+              [
+                40,
+                0
+              ],
+              [
+                40,
+                30
+              ],
+              [
+                0,
+                30
+              ]
+            ],
+            "source_kind": "planning_assumption",
+            "status": "assumed_not_surveyed",
+            "evidence": "앱 실무 검증용 가상 부스 40×30m=1,200㎡. 현대자동차의 2027 CES 참가·부스 위치·면적·도면은 미확인. 기둥·천장·리깅·설비 정보 없음. 출입점은 제안 관람 방향이며 법정 출구가 아님. [검증 3차] 자동 배치된 근거 보드가 첫 출구를 막아, 미확정 출구 가정을 (40,8)에서 (40,3)으로 이동했다. 실제 현장 가능 여부 미검증.",
+            "obstacles": [],
+            "entrances": [
+              {
+                "id": "ENTRY-MAIN",
+                "point": [
+                  0,
+                  8
+                ],
+                "status": "assumed"
+              },
+              {
+                "id": "ENTRY-PARTNER",
+                "point": [
+                  0,
+                  22
+                ],
+                "status": "assumed"
+              }
+            ],
+            "exits": [
+              {
+                "id": "EXIT-PUBLIC",
+                "point": [
+                  40,
+                  3
+                ],
+                "status": "assumed"
+              },
+              {
+                "id": "EXIT-PARTNER",
+                "point": [
+                  40,
+                  22
+                ],
+                "status": "assumed"
+              }
+            ]
+          },
+          "zones": [
+            {
+              "id": "Z1",
+              "name": "질문의 광장",
+              "target_area_m2": 140,
+              "min_area_m2": 100,
+              "message": "어떤 움직임이 당신의 하루를 바꾸나요? 관람객의 문제와 관심사를 선택한다.",
+              "role": "public"
+            },
+            {
+              "id": "Z2",
+              "name": "나의 이동",
+              "target_area_m2": 300,
+              "min_area_m2": 220,
+              "message": "소프트웨어와 AI가 이동 경험을 어떻게 바꾸는지 차량 모형·상호작용 화면으로 체험한다.",
+              "adjacent_to": [
+                "Z3"
+              ],
+              "min_shared_boundary_m": 3,
+              "role": "public"
+            },
+            {
+              "id": "Z3",
+              "name": "보이지 않는 지능",
+              "target_area_m2": 220,
+              "min_area_m2": 160,
+              "message": "체험의 뒤에 있는 인식·판단·작동 원리를 영상과 모형으로 해설한다. 실물 로봇 확보 전.",
+              "role": "public"
+            },
+            {
+              "id": "Z4",
+              "name": "에너지의 순환",
+              "target_area_m2": 180,
+              "min_area_m2": 120,
+              "message": "이동의 에너지 가치사슬을 모형과 디지털 콘텐츠로 연결한다. 실제 수소 사용 없음.",
+              "role": "public"
+            },
+            {
+              "id": "Z5",
+              "name": "근거와 다음 단계",
+              "target_area_m2": 100,
+              "min_area_m2": 70,
+              "message": "현재 공개된 사실·계획·제안·미검증을 구분하고 후속 질문을 남긴다.",
+              "role": "public"
+            },
+            {
+              "id": "Z6",
+              "name": "파트너 라운지",
+              "target_area_m2": 160,
+              "min_area_m2": 100,
+              "message": "관심 분야를 실제 협업 대화와 다음 미팅으로 연결한다. 자동 수집·전송 없음.",
+              "adjacent_to": [
+                "Z7"
+              ],
+              "min_shared_boundary_m": 2,
+              "role": "partner"
+            },
+            {
+              "id": "Z7",
+              "name": "운영·지원",
+              "target_area_m2": 100,
+              "min_area_m2": 80,
+              "message": "운영 인력·물품·설비를 위한 비공개 지원 공간의 면적 가정. 관람 순서에서 제외.",
+              "role": "operational"
+            }
+          ],
+          "assets": [
+            {
+              "id": "WELCOME",
+              "zone_id": "Z1",
+              "name": "관심사 선택 키오스크 · 규격 가정",
+              "dimensions_m": [
+                2.4,
+                1.2,
+                2.2
+              ],
+              "service_clearance_m": 0.8
+            },
+            {
+              "id": "MOBILITY-MOCKUP",
+              "zone_id": "Z2",
+              "name": "이동 경험 모형 · 실제 차종 미확정",
+              "dimensions_m": [
+                5.2,
+                2.2,
+                1.8
+              ],
+              "service_clearance_m": 1.5
+            },
+            {
+              "id": "SDV-CONSOLE",
+              "zone_id": "Z2",
+              "name": "SDV 체험 콘솔 · 콘텐츠 제안",
+              "dimensions_m": [
+                2,
+                1.2,
+                1.5
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "ROBOT-MEDIA",
+              "zone_id": "Z3",
+              "name": "로보틱스 영상 무대 · 실물 시연 아님",
+              "dimensions_m": [
+                4,
+                2,
+                2.5
+              ],
+              "service_clearance_m": 1.2
+            },
+            {
+              "id": "AI-EXPLAINER",
+              "zone_id": "Z3",
+              "name": "AI 작동 원리 테이블 · 제안",
+              "dimensions_m": [
+                3,
+                1.6,
+                1.1
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "ENERGY-MODEL",
+              "zone_id": "Z4",
+              "name": "에너지 가치사슬 모형 · 가스 사용 없음",
+              "dimensions_m": [
+                3,
+                2,
+                1.8
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "EVIDENCE-WALL",
+              "zone_id": "Z5",
+              "name": "근거·개발 단계 보드 · 미승인",
+              "dimensions_m": [
+                4,
+                0.6,
+                2.4
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "MEETING-A",
+              "zone_id": "Z6",
+              "name": "파트너 상담 테이블 A",
+              "dimensions_m": [
+                3,
+                2,
+                1.1
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "MEETING-B",
+              "zone_id": "Z6",
+              "name": "파트너 상담 테이블 B",
+              "dimensions_m": [
+                3,
+                2,
+                1.1
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "OPS-STORE",
+              "zone_id": "Z7",
+              "name": "운영·보관 모듈 · 설비 검토 전",
+              "dimensions_m": [
+                5,
+                3,
+                2.4
+              ],
+              "service_clearance_m": 0.8
+            }
+          ],
+          "brief": {
+            "brand": "현대자동차 CES 2027 · 제안·미승인",
+            "goal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.",
+            "audience": "모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.",
+            "experience": "기획 제안: 움직임을 증명하다. 사람의 질문에서 시작해 체험과 기술 근거를 연결하는 6단계 관람 흐름. 로봇은 권리·확보·안전 검증 전이므로 영상/모형을 기본안으로 둔다.",
+            "constraints": "공식 2027 현대자동차 부스 계획 미확인. 40×30m·1,200㎡, 존 면적·물품 치수·여유 공간은 앱 검증용 가정. 실제 도면·천장·기둥·하중·전원·소음·대기열·인력·권리·안전 검토 전. 2.4m 동선은 개념 가정이며 피난·접근성 적합 판정 아님. [검증 3차] 인접·동선 폭·전시품 여유 조건은 원안대로 유지. 자동배치와 출구 충돌을 피하려고 가정 출구 위치만 변경했으며 실측 승인 전이다.",
+            "budget": "미정 — 전시품·미디어·구조·설치·운영 견적 미실시",
+            "schedule": "CES 공식 행사: 2027-01-06~2027-01-09, Las Vegas 현지. 현대자동차 참가·부스 계획, 설치·철수·콘텐츠 제작 일정은 미확인."
+          },
+          "references": [
+            {
+              "id": "REF-CES2027",
+              "title": "CES 2027 일정·모빌리티 공식 안내",
+              "source": "CTA / CES 공식 발표, 2026-11-02",
+              "observation": "CES 2027은 1월 6–9일 라스베이거스. 참가사 목록의 Kia를 현대자동차 독립 부스 확정으로 해석하지 않는다.",
+              "zone_id": "Z1",
+              "source_url": "https://www.ces.tech/press-releases/largest-mobility-footprint-ever-at-ces-2027"
+            },
+            {
+              "id": "REF-HMC-STRATEGY",
+              "title": "현대자동차 2026 CEO Investor Day",
+              "source": "Hyundai Motor Company 공식 발표, 2026-08-26",
+              "observation": "Progress for Humanity, 소프트웨어·AI·모빌리티의 방향을 기획 근거로 참조. 발표된 계획은 달성 사실이나 CES 2027 출품 확정이 아니다.",
+              "zone_id": "Z2",
+              "source_url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001260?category=corporate&topic=cp-corporate-information"
+            },
+            {
+              "id": "REF-HMG-CES2026",
+              "title": "현대자동차그룹 CES 2026 AI 로보틱스 전시",
+              "source": "Hyundai Worldwide 공식 브랜드 저널, 2026-01-07",
+              "observation": "6개 존과 실험·시연 중심 전시 사례. 그룹/보스턴다이내믹스 자산의 과거 사례이며 2027 현대자동차 부스의 확정 테마·전시품이 아니다.",
+              "zone_id": "Z3",
+              "source_url": "https://www.hyundai.com/worldwide/en/brand-journal/mobility-solution/ces-2026-robotics-exhibition"
+            },
+            {
+              "id": "REF-HMC-CES2024",
+              "title": "현대자동차 CES 2024 수소·소프트웨어 비전",
+              "source": "Hyundai Motor Company 공식 발표, 2024-01-08",
+              "observation": "수소 가치사슬과 소프트웨어·AI를 일상 경험에 연결한 과거 메시지를 참조한다. 이번 에너지 모형은 별도 기획 제안이다.",
+              "zone_id": "Z4",
+              "source_url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000000394"
+            }
+          ],
+          "route_selection": {
+            "entrance_id": "ENTRY-PARTNER",
+            "exit_id": "EXIT-PARTNER"
+          },
+          "concept_drafts": {
+            "input_fingerprint": "860128ba38148f5cdde7e47b3615bfd04a3e3b29a0e2f946285ed7468e92ba34",
+            "options": [
+              {
+                "id": "CON-FLOW",
+                "title": "메시지 흐름 중심",
+                "tagline": "규칙 기반 기획 가설 · 기획자 검토 필요",
+                "spatial_thesis": "입력한 관람 흐름에 따라 설명과 경험을 순서대로 제시하는 초안",
+                "production_caveat": "현장·브랜드 권리·시야·체류·피난 기준은 별도 검증",
+                "impact_hypothesis": "관람객의 이해 및 행동 변화를 실제 테스트로 검증해야 함",
+                "sequence": [
+                  "Z1",
+                  "Z2",
+                  "Z3",
+                  "Z4",
+                  "Z5",
+                  "Z6"
+                ],
+                "hero_zone_id": "Z4",
+                "reference_ids": [
+                  "REF-HMC-CES2024"
+                ],
+                "generator": "user_authored_unapproved",
+                "status": "creative_option_unapproved",
+                "brand_context": "현대자동차 CES 2027 · 제안·미승인",
+                "brief_goal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.",
+                "audience": "모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다."
+              },
+              {
+                "id": "CON-HERO",
+                "title": "대표 체험 중심",
+                "tagline": "규칙 기반 기획 가설 · 기획자 검토 필요",
+                "spatial_thesis": "Z2의 핵심 장면을 초반에 배치하는 전시 경험 가설",
+                "production_caveat": "현장·브랜드 권리·시야·체류·피난 기준은 별도 검증",
+                "impact_hypothesis": "관람객의 이해 및 행동 변화를 실제 테스트로 검증해야 함",
+                "sequence": [
+                  "Z1",
+                  "Z2",
+                  "Z3",
+                  "Z4",
+                  "Z5",
+                  "Z6"
+                ],
+                "hero_zone_id": "Z2",
+                "reference_ids": [
+                  "REF-HMC-STRATEGY"
+                ],
+                "generator": "user_authored_unapproved",
+                "status": "creative_option_unapproved",
+                "brand_context": "현대자동차 CES 2027 · 제안·미승인",
+                "brief_goal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.",
+                "audience": "모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다."
+              },
+              {
+                "id": "CON-RECALL",
+                "title": "기억에 남는 결말 중심",
+                "tagline": "규칙 기반 기획 가설 · 기획자 검토 필요",
+                "spatial_thesis": "입장 후 경험을 연결하고 마지막 존에서 핵심 메시지를 재확인하는 초안",
+                "production_caveat": "현장·브랜드 권리·시야·체류·피난 기준은 별도 검증",
+                "impact_hypothesis": "관람객의 이해 및 행동 변화를 실제 테스트로 검증해야 함",
+                "sequence": [
+                  "Z1",
+                  "Z6",
+                  "Z5",
+                  "Z4",
+                  "Z3",
+                  "Z2"
+                ],
+                "hero_zone_id": "Z2",
+                "reference_ids": [
+                  "REF-HMC-STRATEGY"
+                ],
+                "generator": "user_authored_unapproved",
+                "status": "creative_option_unapproved",
+                "brand_context": "현대자동차 CES 2027 · 제안·미승인",
+                "brief_goal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.",
+                "audience": "모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다."
+              }
+            ],
+            "selected_id": "CON-FLOW"
+          }
+        },
+        "snapshot": "7f5be7f2e1c984b65aa670aede71384c2a8de3b73fb73d5e280eff33f3785987"
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief",
+      "elapsedMs": 15
+    },
+    {
+      "type": "fill",
+      "selector": "#briefTitle",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "#briefBrand",
+      "elapsedMs": 5
+    },
+    {
+      "type": "fill",
+      "selector": "#briefTone",
+      "elapsedMs": 4
+    },
+    {
+      "type": "click",
+      "selector": "#saveBrief",
+      "elapsedMs": 10
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1658,
+      "value": 1658
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept",
+      "elapsedMs": 10
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-preview-concepts]",
+      "elapsedMs": 4
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 3,
+      "value": 3
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-authoring=\"concepts\"]",
+      "elapsedMs": 13
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1,
+      "value": 1
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/title\"]",
+      "elapsedMs": 10
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/tagline\"]",
+      "elapsedMs": 7
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/spatial_thesis\"]",
+      "elapsedMs": 8
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/impact_hypothesis\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/production_caveat\"]",
+      "elapsedMs": 8
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/portal_note\"]",
+      "elapsedMs": 7
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"site\"]",
+      "elapsedMs": 9
+    },
+    {
+      "type": "select",
+      "selector": "[data-authoring-path=\"/route_selection/entrance_id\"]",
+      "elapsedMs": 6,
+      "value": "ENTRY-MAIN"
+    },
+    {
+      "type": "select",
+      "selector": "[data-authoring-path=\"/route_selection/exit_id\"]",
+      "elapsedMs": 8,
+      "value": "EXIT-PUBLIC"
+    },
+    {
+      "type": "read",
+      "elapsedMs": 4,
+      "value": {
+        "phase": "site-form",
+        "fields": [
+          {
+            "path": "/@rectangle/x",
+            "value": "0"
+          },
+          {
+            "path": "/@rectangle/y",
+            "value": "0"
+          },
+          {
+            "path": "/@rectangle/width",
+            "value": "40"
+          },
+          {
+            "path": "/@rectangle/depth",
+            "value": "30"
+          },
+          {
+            "path": "/site/height_m",
+            "value": ""
+          },
+          {
+            "path": "/site/evidence",
+            "value": "앱 실무 검증용 가상 부스 40×30m=1,200㎡. 현대자동차의 2027 CES 참가·부스 위치·면적·도면은 미확인. 기둥·천장·리깅·설비 정보 없음. 출입점은 제안 관람 방향이며 법정 출구가 아님. [검증 3차] 자동 배치된 근거 보드가 첫 출구를 막아, 미확정 출구 가정을 (40,8)에서 (40,3)으로 이동했다. 실제 현장 가능 여부 미검증."
+          },
+          {
+            "path": "/site/entrances/0/name",
+            "value": ""
+          },
+          {
+            "path": "/site/entrances/0/point/0",
+            "value": "0"
+          },
+          {
+            "path": "/site/entrances/0/point/1",
+            "value": "8"
+          },
+          {
+            "path": "/site/entrances/1/name",
+            "value": ""
+          },
+          {
+            "path": "/site/entrances/1/point/0",
+            "value": "0"
+          },
+          {
+            "path": "/site/entrances/1/point/1",
+            "value": "22"
+          },
+          {
+            "path": "/site/exits/0/name",
+            "value": ""
+          },
+          {
+            "path": "/site/exits/0/point/0",
+            "value": "40"
+          },
+          {
+            "path": "/site/exits/0/point/1",
+            "value": "3"
+          },
+          {
+            "path": "/site/exits/1/name",
+            "value": ""
+          },
+          {
+            "path": "/site/exits/1/point/0",
+            "value": "40"
+          },
+          {
+            "path": "/site/exits/1/point/1",
+            "value": "22"
+          },
+          {
+            "path": "/route_selection/entrance_id",
+            "value": "ENTRY-MAIN"
+          },
+          {
+            "path": "/route_selection/exit_id",
+            "value": "EXIT-PUBLIC"
+          },
+          {
+            "path": "/route_width_m",
+            "value": "2.4"
+          }
+        ]
+      }
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"assets\"]",
+      "elapsedMs": 9
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-pick=\"4\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "phase": "assets-form",
+        "rows": 10,
+        "fields": [
+          {
+            "path": "/assets/4/name",
+            "value": "AI 작동 원리 테이블 · 제안"
+          },
+          {
+            "path": "/assets/4/zone_id",
+            "value": "Z3"
+          },
+          {
+            "path": "/assets/4/type",
+            "value": ""
+          },
+          {
+            "path": "/assets/4/dimensions_m/0",
+            "value": "3"
+          },
+          {
+            "path": "/assets/4/dimensions_m/1",
+            "value": "1.6"
+          },
+          {
+            "path": "/assets/4/dimensions_m/2",
+            "value": "1.1"
+          },
+          {
+            "path": "/assets/4/z_m",
+            "value": ""
+          },
+          {
+            "path": "/assets/4/service_clearance_m",
+            "value": "1"
+          },
+          {
+            "path": "/assets/4/evidence",
+            "value": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-ces-assets-editor-1440",
+      "elapsedMs": 359,
+      "value": "p1-07-ces-assets-editor-1440.png"
+    },
+    {
+      "type": "viewport",
+      "elapsedMs": 8
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-ces-assets-editor-960",
+      "elapsedMs": 351,
+      "value": "p1-07-ces-assets-editor-960.png"
+    },
+    {
+      "type": "read",
+      "elapsedMs": 0,
+      "value": {
+        "phase": "tablet",
+        "overflow": false,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "type": "viewport",
+      "elapsedMs": 10
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-ces-assets-editor-390",
+      "elapsedMs": 323,
+      "value": "p1-07-ces-assets-editor-390.png"
+    },
+    {
+      "type": "read",
+      "elapsedMs": 0,
+      "value": {
+        "phase": "mobile",
+        "overflow": false,
+        "dialogOverflow": false
+      }
+    },
+    {
+      "type": "viewport",
+      "elapsedMs": 8
+    },
+    {
+      "type": "click",
+      "selector": "#authoringApply",
+      "elapsedMs": 11
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 158,
+      "value": 158
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "phase": "edited",
+        "program": {
+          "project_id": "PJT-HYUNDAI-CES2027-PILOT",
+          "case_id": "HYUNDAI-CES2027-CONCEPT-01",
+          "geometry_unit": "m",
+          "route_width_m": 2.4,
+          "visitor_sequence": [
+            "Z1",
+            "Z2",
+            "Z3",
+            "Z4",
+            "Z5",
+            "Z6"
+          ],
+          "site": {
+            "boundary": [
+              [
+                0,
+                0
+              ],
+              [
+                40,
+                0
+              ],
+              [
+                40,
+                30
+              ],
+              [
+                0,
+                30
+              ]
+            ],
+            "source_kind": "planning_assumption",
+            "status": "assumed_not_surveyed",
+            "evidence": "앱 실무 검증용 가상 부스 40×30m=1,200㎡. 현대자동차의 2027 CES 참가·부스 위치·면적·도면은 미확인. 기둥·천장·리깅·설비 정보 없음. 출입점은 제안 관람 방향이며 법정 출구가 아님. [검증 3차] 자동 배치된 근거 보드가 첫 출구를 막아, 미확정 출구 가정을 (40,8)에서 (40,3)으로 이동했다. 실제 현장 가능 여부 미검증.",
+            "obstacles": [],
+            "entrances": [
+              {
+                "id": "ENTRY-MAIN",
+                "point": [
+                  0,
+                  8
+                ],
+                "status": "assumed"
+              },
+              {
+                "id": "ENTRY-PARTNER",
+                "point": [
+                  0,
+                  22
+                ],
+                "status": "assumed"
+              }
+            ],
+            "exits": [
+              {
+                "id": "EXIT-PUBLIC",
+                "point": [
+                  40,
+                  3
+                ],
+                "status": "assumed"
+              },
+              {
+                "id": "EXIT-PARTNER",
+                "point": [
+                  40,
+                  22
+                ],
+                "status": "assumed"
+              }
+            ]
+          },
+          "zones": [
+            {
+              "id": "Z1",
+              "name": "질문의 광장",
+              "target_area_m2": 140,
+              "min_area_m2": 100,
+              "message": "어떤 움직임이 당신의 하루를 바꾸나요? 관람객의 문제와 관심사를 선택한다.",
+              "role": "public"
+            },
+            {
+              "id": "Z2",
+              "name": "나의 이동",
+              "target_area_m2": 300,
+              "min_area_m2": 220,
+              "message": "소프트웨어와 AI가 이동 경험을 어떻게 바꾸는지 차량 모형·상호작용 화면으로 체험한다.",
+              "adjacent_to": [
+                "Z3"
+              ],
+              "min_shared_boundary_m": 3,
+              "role": "public"
+            },
+            {
+              "id": "Z3",
+              "name": "보이지 않는 지능",
+              "target_area_m2": 220,
+              "min_area_m2": 160,
+              "message": "체험의 뒤에 있는 인식·판단·작동 원리를 영상과 모형으로 해설한다. 실물 로봇 확보 전.",
+              "role": "public"
+            },
+            {
+              "id": "Z4",
+              "name": "에너지의 순환",
+              "target_area_m2": 180,
+              "min_area_m2": 120,
+              "message": "이동의 에너지 가치사슬을 모형과 디지털 콘텐츠로 연결한다. 실제 수소 사용 없음.",
+              "role": "public"
+            },
+            {
+              "id": "Z5",
+              "name": "근거와 다음 단계",
+              "target_area_m2": 100,
+              "min_area_m2": 70,
+              "message": "현재 공개된 사실·계획·제안·미검증을 구분하고 후속 질문을 남긴다.",
+              "role": "public"
+            },
+            {
+              "id": "Z6",
+              "name": "파트너 라운지",
+              "target_area_m2": 160,
+              "min_area_m2": 100,
+              "message": "관심 분야를 실제 협업 대화와 다음 미팅으로 연결한다. 자동 수집·전송 없음.",
+              "adjacent_to": [
+                "Z7"
+              ],
+              "min_shared_boundary_m": 2,
+              "role": "partner"
+            },
+            {
+              "id": "Z7",
+              "name": "운영·지원",
+              "target_area_m2": 100,
+              "min_area_m2": 80,
+              "message": "운영 인력·물품·설비를 위한 비공개 지원 공간의 면적 가정. 관람 순서에서 제외.",
+              "role": "operational"
+            }
+          ],
+          "assets": [
+            {
+              "id": "WELCOME",
+              "zone_id": "Z1",
+              "name": "관심사 선택 키오스크 · 규격 가정",
+              "dimensions_m": [
+                2.4,
+                1.2,
+                2.2
+              ],
+              "service_clearance_m": 0.8
+            },
+            {
+              "id": "MOBILITY-MOCKUP",
+              "zone_id": "Z2",
+              "name": "이동 경험 모형 · 실제 차종 미확정",
+              "dimensions_m": [
+                5.2,
+                2.2,
+                1.8
+              ],
+              "service_clearance_m": 1.5
+            },
+            {
+              "id": "SDV-CONSOLE",
+              "zone_id": "Z2",
+              "name": "SDV 체험 콘솔 · 콘텐츠 제안",
+              "dimensions_m": [
+                2,
+                1.2,
+                1.5
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "ROBOT-MEDIA",
+              "zone_id": "Z3",
+              "name": "로보틱스 영상 무대 · 실물 시연 아님",
+              "dimensions_m": [
+                4,
+                2,
+                2.5
+              ],
+              "service_clearance_m": 1.2
+            },
+            {
+              "id": "AI-EXPLAINER",
+              "zone_id": "Z3",
+              "name": "AI 작동 원리 테이블 · 제안",
+              "dimensions_m": [
+                3,
+                1.6,
+                1.1
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "ENERGY-MODEL",
+              "zone_id": "Z4",
+              "name": "에너지 가치사슬 모형 · 가스 사용 없음",
+              "dimensions_m": [
+                3,
+                2,
+                1.8
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "EVIDENCE-WALL",
+              "zone_id": "Z5",
+              "name": "근거·개발 단계 보드 · 미승인",
+              "dimensions_m": [
+                4,
+                0.6,
+                2.4
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "MEETING-A",
+              "zone_id": "Z6",
+              "name": "파트너 상담 테이블 A",
+              "dimensions_m": [
+                3,
+                2,
+                1.1
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "MEETING-B",
+              "zone_id": "Z6",
+              "name": "파트너 상담 테이블 B",
+              "dimensions_m": [
+                3,
+                2,
+                1.1
+              ],
+              "service_clearance_m": 1
+            },
+            {
+              "id": "OPS-STORE",
+              "zone_id": "Z7",
+              "name": "운영·보관 모듈 · 설비 검토 전",
+              "dimensions_m": [
+                5,
+                3,
+                2.4
+              ],
+              "service_clearance_m": 0.8
+            }
+          ],
+          "brief": {
+            "brand": "현대자동차",
+            "goal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.",
+            "audience": "모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.",
+            "experience": "기획 제안: 움직임을 증명하다. 사람의 질문에서 시작해 체험과 기술 근거를 연결하는 6단계 관람 흐름. 로봇은 권리·확보·안전 검증 전이므로 영상/모형을 기본안으로 둔다.",
+            "constraints": "공식 2027 현대자동차 부스 계획 미확인. 40×30m·1,200㎡, 존 면적·물품 치수·여유 공간은 앱 검증용 가정. 실제 도면·천장·기둥·하중·전원·소음·대기열·인력·권리·안전 검토 전. 2.4m 동선은 개념 가정이며 피난·접근성 적합 판정 아님. [검증 3차] 인접·동선 폭·전시품 여유 조건은 원안대로 유지. 자동배치와 출구 충돌을 피하려고 가정 출구 위치만 변경했으며 실측 승인 전이다.",
+            "budget": "미정 — 전시품·미디어·구조·설치·운영 견적 미실시",
+            "schedule": "CES 공식 행사: 2027-01-06~2027-01-09, Las Vegas 현지. 현대자동차 참가·부스 계획, 설치·철수·콘텐츠 제작 일정은 미확인.",
+            "title": "움직임을 증명하다",
+            "tone": "사람의 질문에서 출발한다. 작동하는 경험과 구체적인 근거를 나란히 제시하고, 현재·계획·제안·미검증을 구분한다."
+          },
+          "references": [
+            {
+              "id": "REF-CES2027",
+              "title": "CES 2027 일정·모빌리티 공식 안내",
+              "source": "CTA / CES 공식 발표, 2026-11-02",
+              "observation": "CES 2027은 1월 6–9일 라스베이거스. 참가사 목록의 Kia를 현대자동차 독립 부스 확정으로 해석하지 않는다.",
+              "zone_id": "Z1",
+              "source_url": "https://www.ces.tech/press-releases/largest-mobility-footprint-ever-at-ces-2027"
+            },
+            {
+              "id": "REF-HMC-STRATEGY",
+              "title": "현대자동차 2026 CEO Investor Day",
+              "source": "Hyundai Motor Company 공식 발표, 2026-08-26",
+              "observation": "Progress for Humanity, 소프트웨어·AI·모빌리티의 방향을 기획 근거로 참조. 발표된 계획은 달성 사실이나 CES 2027 출품 확정이 아니다.",
+              "zone_id": "Z2",
+              "source_url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001260?category=corporate&topic=cp-corporate-information"
+            },
+            {
+              "id": "REF-HMG-CES2026",
+              "title": "현대자동차그룹 CES 2026 AI 로보틱스 전시",
+              "source": "Hyundai Worldwide 공식 브랜드 저널, 2026-01-07",
+              "observation": "6개 존과 실험·시연 중심 전시 사례. 그룹/보스턴다이내믹스 자산의 과거 사례이며 2027 현대자동차 부스의 확정 테마·전시품이 아니다.",
+              "zone_id": "Z3",
+              "source_url": "https://www.hyundai.com/worldwide/en/brand-journal/mobility-solution/ces-2026-robotics-exhibition"
+            },
+            {
+              "id": "REF-HMC-CES2024",
+              "title": "현대자동차 CES 2024 수소·소프트웨어 비전",
+              "source": "Hyundai Motor Company 공식 발표, 2024-01-08",
+              "observation": "수소 가치사슬과 소프트웨어·AI를 일상 경험에 연결한 과거 메시지를 참조한다. 이번 에너지 모형은 별도 기획 제안이다.",
+              "zone_id": "Z4",
+              "source_url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000000394"
+            }
+          ],
+          "route_selection": {
+            "entrance_id": "ENTRY-MAIN",
+            "exit_id": "EXIT-PUBLIC"
+          },
+          "concept_drafts": {
+            "input_fingerprint": "c8115c6b793d690f771b9634df5f3bf725a9c34b1e849f35f37431587a1b3257",
+            "options": [
+              {
+                "id": "CON-FLOW",
+                "title": "질문에서 경험과 근거로",
+                "tagline": "일상의 질문을 따라 움직임의 가치를 확인한다.",
+                "spatial_thesis": "관람객의 질문을 출발점으로 이동 경험, 보이지 않는 지능, 에너지의 연결을 순서대로 체험한다. 각 체험 뒤에 실제로 공개된 근거와 아직 확인하지 못한 가정을 구분한다. 마지막에는 산업 관계자의 질문을 파트너 상담과 후속 대화로 연결한다.",
+                "production_caveat": "실제 차량·로봇 확보, 콘텐츠 권리, 다국어 안내, 대기열과 운영 인력을 별도로 확인한다. 로봇은 실물 시연이 확정되기 전까지 영상과 모형을 기본안으로 두며 실제 수소를 사용하지 않는다.",
+                "impact_hypothesis": "체험 후 기술이 해결하려는 일상 문제와 현재 개발 단계를 관람객이 자신의 말로 설명할 수 있다는 가설이다. 회상·이해·상담 전환은 현장 사용자 조사 전이며 목표 수치는 미정이다.",
+                "portal_note": "ENTRY-MAIN에서 출발해 EXIT-PUBLIC로 나가는 한 쌍의 동선을 계산한다. 파트너 출입점은 도면에 보존하지만 이번 경로 계산에는 포함하지 않는다. 출입점은 현장 승인 전의 기획 가정이다.",
+                "sequence": [
+                  "Z1",
+                  "Z2",
+                  "Z3",
+                  "Z4",
+                  "Z5",
+                  "Z6"
+                ],
+                "hero_zone_id": "Z4",
+                "reference_ids": [
+                  "REF-HMC-CES2024"
+                ],
+                "generator": "user_authored_unapproved",
+                "status": "creative_option_unapproved",
+                "brand_context": "현대자동차",
+                "brief_goal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.",
+                "audience": "모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다."
+              },
+              {
+                "id": "CON-HERO",
+                "title": "대표 체험 중심",
+                "tagline": "규칙 기반 기획 가설 · 기획자 검토 필요",
+                "spatial_thesis": "Z2의 핵심 장면을 초반에 배치하는 전시 경험 가설",
+                "production_caveat": "현장·브랜드 권리·시야·체류·피난 기준은 별도 검증",
+                "impact_hypothesis": "관람객의 이해 및 행동 변화를 실제 테스트로 검증해야 함",
+                "sequence": [
+                  "Z1",
+                  "Z2",
+                  "Z3",
+                  "Z4",
+                  "Z5",
+                  "Z6"
+                ],
+                "hero_zone_id": "Z2",
+                "reference_ids": [
+                  "REF-HMC-STRATEGY"
+                ],
+                "generator": "user_authored_unapproved",
+                "status": "creative_option_unapproved",
+                "brand_context": "현대자동차",
+                "brief_goal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.",
+                "audience": "모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다."
+              },
+              {
+                "id": "CON-RECALL",
+                "title": "기억에 남는 결말 중심",
+                "tagline": "규칙 기반 기획 가설 · 기획자 검토 필요",
+                "spatial_thesis": "입장 후 경험을 연결하고 마지막 존에서 핵심 메시지를 재확인하는 초안",
+                "production_caveat": "현장·브랜드 권리·시야·체류·피난 기준은 별도 검증",
+                "impact_hypothesis": "관람객의 이해 및 행동 변화를 실제 테스트로 검증해야 함",
+                "sequence": [
+                  "Z1",
+                  "Z6",
+                  "Z5",
+                  "Z4",
+                  "Z3",
+                  "Z2"
+                ],
+                "hero_zone_id": "Z2",
+                "reference_ids": [
+                  "REF-HMC-STRATEGY"
+                ],
+                "generator": "user_authored_unapproved",
+                "status": "creative_option_unapproved",
+                "brand_context": "현대자동차",
+                "brief_goal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.",
+                "audience": "모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다."
+              }
+            ],
+            "selected_id": "CON-FLOW"
+          }
+        },
+        "pending": false,
+        "plan": null
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial",
+      "elapsedMs": 6
+    },
+    {
+      "type": "click",
+      "selector": "#spatialGenerate",
+      "elapsedMs": 2
+    }
+  ],
+  "ok": false,
+  "error": "UI wait timed out: !loading && !!plan && !!assetModel",
+  "failureState": {
+    "url": "http://127.0.0.1:8766/general",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "title": "Exhibit OS — Experience Design Workbench",
+    "text": "EXHIBIT.\n현대자동차\n›\n공간\n미승인·개념용 · Rev 3\n현재 단계 3 공간\n배치안 생성\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n공간\n\n배치와 동선을 비교하고, 전시품을 선택해 위치를 조정합니다.\n\n대안 비교\n공간 조건 편집\n배치안 생성\n고급 설정\n되돌리기\n프로젝트에 반영\n배치 검토도 · 미승인\n−\n＋\n화면 맞춤\n이전 배치안은 사용할 수 없습니다\n\n공간 조건을 바탕으로 미승인 배치안을 계산합니다.\n\n배치안 생성\n현장 면적\n—\n존 수\n—\n생성된 대안\n—\n기하 오류\n—\n배치 대안\n동선 분석",
+    "headings": [
+      "공간",
+      "이전 배치안은 사용할 수 없습니다"
+    ],
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "id": "quickGenerate",
+        "text": "배치안 생성",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "primaryCta": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-dashboard",
+        "text": "프로젝트",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "dashboard",
+          "progress": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-brief",
+        "text": "브리프",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "brief",
+          "progress": "done"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-concept",
+        "text": "컨셉",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "concept",
+          "progress": "done"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-spatial",
+        "text": "공간",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "spatial",
+          "progress": "current"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-critique",
+        "text": "검토",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "critique",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-deliver",
+        "text": "산출물",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "deliver",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "참고 자료",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "go": "concept",
+          "focus": "refs"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "현장 도면",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "settings": "dxf"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "시연 데이터",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "example": ""
+        }
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "기존 Studio",
+        "value": "",
+        "disabled": false,
+        "href": "/",
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toggleCompare",
+        "text": "대안 비교",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "공간 조건 편집",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "site"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "spatialGenerate",
+        "text": "배치안 생성",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "generate": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "spatialSettings",
+        "text": "고급 설정",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "settings": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toolbarUndo",
+        "text": "되돌리기",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "applyChoice",
+        "text": "프로젝트에 반영",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "canvasZoomOut",
+        "text": "−",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "canvasZoomIn",
+        "text": "＋",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "canvasFit",
+        "text": "화면 맞춤",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "배치안 생성",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "generate": "배치안 생성"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "배치 대안",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "pane": "spatialAlternatives"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "동선 분석",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "pane": "spatialAnalysis"
+        }
+      }
+    ],
+    "overflow": false
+  },
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "D25A14AEB1C9F68428596A79AD2D6669",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 321147.554281,
+      "elapsedMs": 26
+    },
+    {
+      "requestId": "49008.765",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 321147.565185,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.766",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 321147.566134,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.767",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 321147.571777,
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "49008.768",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 321147.578651,
+      "elapsedMs": 18
+    },
+    {
+      "requestId": "49008.769",
+      "url": "http://127.0.0.1:8766/general/authoring.js",
+      "status": 200,
+      "timestamp": 321147.590475,
+      "elapsedMs": 30
+    },
+    {
+      "requestId": "49008.776",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 321147.604867,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.775",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 321147.612293,
+      "elapsedMs": 20,
+      "bodyFile": "p1-07-ces-authoring-response-7.json"
+    },
+    {
+      "requestId": "49008.777",
+      "url": "http://127.0.0.1:8766/api/general/projects",
+      "status": 200,
+      "timestamp": 321147.813834,
+      "elapsedMs": 60,
+      "bodyFile": "p1-07-ces-authoring-response-8.json"
+    },
+    {
+      "requestId": "49008.778",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 321147.968672,
+      "elapsedMs": 56,
+      "bodyFile": "p1-07-ces-authoring-response-9.json"
+    },
+    {
+      "requestId": "49008.779",
+      "url": "http://127.0.0.1:8766/api/general/projects/2524d5a6-2d90-40b0-9413-6fa8a47a8404/open",
+      "status": 200,
+      "timestamp": 321147.987474,
+      "elapsedMs": 17,
+      "bodyFile": "p1-07-ces-authoring-response-10.json"
+    },
+    {
+      "requestId": "49008.780",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415&details=true",
+      "status": 200,
+      "timestamp": 321148.208543,
+      "elapsedMs": 217
+    },
+    {
+      "requestId": "49008.781",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 321148.413135,
+      "elapsedMs": 19,
+      "bodyFile": "p1-07-ces-authoring-response-12.json"
+    },
+    {
+      "requestId": "49008.782",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 321148.413305,
+      "elapsedMs": 19,
+      "bodyFile": "p1-07-ces-authoring-response-13.json"
+    },
+    {
+      "requestId": "49008.783",
+      "url": "http://127.0.0.1:8766/general/output/GEN-02/data.json?source_revision=3&source_sha256=4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415&snapshot=7f5be7f2e1c984b65aa670aede71384c2a8de3b73fb73d5e280eff33f3785987&workspace_token=aa2a4777-40ff-4a31-97da-999cdb186c50",
+      "status": 200,
+      "timestamp": 321148.413471,
+      "elapsedMs": 19
+    },
+    {
+      "requestId": "49008.789",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415&details=false",
+      "status": 200,
+      "timestamp": 321148.512914,
+      "elapsedMs": 82
+    },
+    {
+      "requestId": "49008.790",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 321150.025904,
+      "elapsedMs": 21,
+      "bodyFile": "p1-07-ces-authoring-response-16.json"
+    },
+    {
+      "requestId": "49008.791",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 321150.299641,
+      "elapsedMs": 172,
+      "bodyFile": "p1-07-ces-authoring-response-17.json"
+    },
+    {
+      "requestId": "49008.792",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 321150.32427,
+      "elapsedMs": 21,
+      "bodyFile": "p1-07-ces-authoring-response-18.json"
+    },
+    {
+      "requestId": "49008.793",
+      "url": "http://127.0.0.1:8766/api/general/concepts/preview",
+      "status": 200,
+      "timestamp": 321151.368944,
+      "elapsedMs": 68,
+      "bodyFile": "p1-07-ces-authoring-response-19.json"
+    },
+    {
+      "requestId": "49008.794",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 321151.391811,
+      "elapsedMs": 21,
+      "bodyFile": "p1-07-ces-authoring-response-20.json"
+    },
+    {
+      "requestId": "49008.795",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 321153.029856,
+      "elapsedMs": 19,
+      "bodyFile": "p1-07-ces-authoring-response-21.json"
+    }
+  ]
+}

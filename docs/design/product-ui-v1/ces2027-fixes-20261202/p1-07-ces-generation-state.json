@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-01T20:33:40.641Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p1-07-ces-generation-state",
+  "steps": [
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "loading": false,
+        "sampleLoading": false,
+        "candidateBusy": false,
+        "cadPending": false,
+        "conceptPreviewBusy": false,
+        "authoringBusy": false,
+        "pending": false,
+        "workspaceReady": true,
+        "projectBusy": false,
+        "projectHydrating": false,
+        "projectConflict": false,
+        "workspaceVersion": 46,
+        "projectDirty": false,
+        "projectSavePromise": false,
+        "projectSaveError": "",
+        "button": "<button id=\"spatialGenerate\" type=\"button\" data-generate=\"\">배치안 생성</button>",
+        "plan": null,
+        "assetModel": false,
+        "briefDraft": false,
+        "programTitle": "움직임을 증명하다",
+        "point": {
+          "box": {
+            "x": 1031.34375,
+            "y": 193.6875,
+            "w": 90.21875,
+            "h": 40
+          },
+          "top": "<button id=\"spatialGenerate\" type=\"button\" data-generate=\"\">배치안 생성</button>"
+        }
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [],
+  "network": []
+}

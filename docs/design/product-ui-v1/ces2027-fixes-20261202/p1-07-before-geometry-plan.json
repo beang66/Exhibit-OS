@@ -1,0 +1,278 @@
+{
+  "name": "p1-07-before-geometry",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "click",
+      "selector": "#newProject"
+    },
+    {
+      "type": "fill",
+      "selector": "#newProjectTitle",
+      "text": "저작 흐름 검증 · 배치 전 컨셉"
+    },
+    {
+      "type": "click",
+      "selector": "#projectCreate button[type=\"submit\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !sampleLoading && activeProject.title==='저작 흐름 검증 · 배치 전 컨셉'"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefTitle",
+      "text": "브리프에서 경험으로"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefBrand",
+      "text": "제품 기능 검증"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "text": "도면 입력 없이 브리프와 존에서 컨셉을 작성하고, 선택한 서술이 저장·재열기 후에도 유지되는지 확인한다."
+    },
+    {
+      "type": "fill",
+      "selector": "#briefAudience",
+      "text": "Exhibit OS 사용성 검증 담당"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefExperience",
+      "text": "질문을 이해하고 두 존을 순서대로 살펴본다."
+    },
+    {
+      "type": "fill",
+      "selector": "#briefTone",
+      "text": "검증용 초안 · 실제 전시 아님"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefConstraints",
+      "text": "현장 도면·높이·출입점 미입력. 본 프로젝트는 제품 기능 검증용이다."
+    },
+    {
+      "type": "fill",
+      "selector": "#briefBudget",
+      "text": "미정 · 기능 검증"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefSchedule",
+      "text": "2026-12-02 기능 검증"
+    },
+    {
+      "type": "click",
+      "selector": "#saveBrief"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise"
+    },
+    {
+      "type": "click",
+      "selector": ".brief-program-nav [data-authoring=\"zones\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector('#programEditor').open"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-action=\"add\"][data-collection=\"zones\"]"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/name\"]",
+      "text": "질문 발견"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/target_area_m2\"]",
+      "text": "20"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/min_area_m2\"]",
+      "text": "0"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/message\"]",
+      "text": "관람객의 질문을 모은다."
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-action=\"add\"][data-collection=\"zones\"]"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/1/name\"]",
+      "text": "경험 확인"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/1/target_area_m2\"]",
+      "text": "30"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/1/min_area_m2\"]",
+      "text": "0"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/1/message\"]",
+      "text": "체험 결과를 확인한다."
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"references\"]"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-action=\"add\"][data-collection=\"references\"]"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/references/0/title\"]",
+      "text": "기능 검증 메모"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/references/0/source\"]",
+      "text": "이 프로젝트의 내부 기능 검증 시나리오"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/references/0/observation\"]",
+      "text": "도면 없이 컨셉을 작성하는 제품 동작을 검증하기 위한 입력이다."
+    },
+    {
+      "type": "click",
+      "selector": "#authoringApply"
+    },
+    {
+      "type": "wait",
+      "expression": "!document.querySelector('#programEditor').open && workspaceReady && !isAuthoringBusy()"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-preview-concepts]"
+    },
+    {
+      "type": "wait",
+      "expression": "!conceptPreviewBusy && conceptContext().options.length===3 && !projectSavePromise"
+    },
+    {
+      "type": "read",
+      "expression": "({plan:plan,sourceRevision:sourceRev,boundary:parseInput().site.boundary,entrances:parseInput().site.entrances,zones:parseInput().zones.length,refs:parseInput().references.length,options:conceptContext().options.map(o=>({id:o.id,title:o.title,source_revision:o.source_revision,sequence:o.sequence})),brief:parseInput().brief})"
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-concepts-before-geometry"
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-FLOW\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!conceptPreviewBusy && parseInput().concept_drafts?.selected_id==='CON-FLOW'"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !sampleLoading"
+    },
+    {
+      "type": "read",
+      "expression": "({project:activeProject.id,selected:parseInput().concept_drafts?.selected_id,plan:plan,boundary:parseInput().site.boundary})"
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-authoring=\"concepts\"]"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"zones\"]"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-pick=\"0\"]"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/target_area_m2\"]",
+      "text": "2."
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise"
+    },
+    {
+      "type": "click",
+      "selector": ".authoring-header [data-authoring-action=\"close\"]"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !sampleLoading"
+    },
+    {
+      "type": "read",
+      "expression": "({pending:hasAuthoringDraft(),canonical:parseInput().zones[0].target_area_m2,draftValue:getAuthoringDraft()?.program.zones[0].target_area_m2,selected:parseInput().concept_drafts?.selected_id})"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-resume]"
+    },
+    {
+      "type": "click",
+      "selector": "#authoringApply"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector('[data-authoring-path=\"/zones/0/target_area_m2\"]')?.getAttribute('aria-invalid')==='true'"
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-incomplete-draft-recovery"
+    },
+    {
+      "type": "read",
+      "expression": "({canonical:parseInput().zones[0].target_area_m2,draftValue:getAuthoringDraft()?.program.zones[0].target_area_m2,error:document.querySelector('#authoringError').innerText})"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/target_area_m2\"]",
+      "text": "20"
+    },
+    {
+      "type": "click",
+      "selector": ".authoring-header [data-authoring-action=\"close\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise"
+    },
+    {
+      "type": "read",
+      "expression": "({pending:hasAuthoringDraft(),canonical:parseInput().zones[0].target_area_m2})"
+    }
+  ]
+}

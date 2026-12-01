@@ -1,0 +1,373 @@
+{
+  "at": "2026-12-01T20:20:23.138Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p1-07-authoring-open-v2",
+  "steps": [
+    {
+      "type": "reload",
+      "elapsedMs": 215
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 403,
+      "value": 403
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept",
+      "elapsedMs": 6
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "project": "PJT-HYUNDAI-CES2027-PILOT",
+        "selected": null,
+        "concepts": [
+          "CON-FLOW",
+          "CON-HERO",
+          "CON-RECALL"
+        ],
+        "draft": false,
+        "zones": 7,
+        "assets": 10
+      }
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-authoring=\"concepts\"]",
+      "elapsedMs": 16
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1,
+      "value": 1
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "draft": false,
+        "section": "concept",
+        "options": 3,
+        "title": "메시지 흐름 중심",
+        "applyDisabled": true,
+        "overflow": false
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-concept-editor-desktop-v2",
+      "elapsedMs": 366,
+      "value": "p1-07-concept-editor-desktop-v2.png"
+    },
+    {
+      "type": "viewport",
+      "elapsedMs": 11
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-concept-editor-mobile-v2",
+      "elapsedMs": 601,
+      "value": "p1-07-concept-editor-mobile-v2.png"
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "viewport": 390,
+        "dialogWidth": 374,
+        "overflow": false,
+        "bodyOverflow": false
+      }
+    },
+    {
+      "type": "click",
+      "selector": ".authoring-header [data-authoring-action=\"close\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "viewport",
+      "elapsedMs": 8
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-FLOW\"]",
+      "elapsedMs": 7
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 569,
+      "value": 569
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "selected": "CON-FLOW",
+        "persisted": "CON-FLOW",
+        "source": "4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415",
+        "stale": false,
+        "error": ""
+      }
+    },
+    {
+      "type": "reload",
+      "elapsedMs": 178
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 203,
+      "value": 203
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "selected": "CON-FLOW",
+        "persisted": "CON-FLOW",
+        "source": "4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415",
+        "stale": false
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "808825D04A39F101E26BE1F057D7C0C4",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 320700.080217,
+      "elapsedMs": 29
+    },
+    {
+      "requestId": "49008.660",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 320700.092396,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.662",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 320700.09826,
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "49008.663",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 320700.098957,
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "49008.661",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 320700.102889,
+      "elapsedMs": 16
+    },
+    {
+      "requestId": "49008.664",
+      "url": "http://127.0.0.1:8766/general/authoring.js",
+      "status": 200,
+      "timestamp": 320700.124462,
+      "elapsedMs": 38
+    },
+    {
+      "requestId": "49008.671",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 320700.142929,
+      "elapsedMs": 8
+    },
+    {
+      "requestId": "49008.670",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 320700.166373,
+      "elapsedMs": 39
+    },
+    {
+      "requestId": "49008.672",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=true",
+      "status": 200,
+      "timestamp": 320700.433752,
+      "elapsedMs": 258
+    },
+    {
+      "requestId": "49008.673",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 320700.653648,
+      "elapsedMs": 22
+    },
+    {
+      "requestId": "49008.674",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 320700.653787,
+      "elapsedMs": 22
+    },
+    {
+      "requestId": "49008.675",
+      "url": "http://127.0.0.1:8766/general/output/GEN-02/data.json?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=cfe589fb-f88e-4f4a-b0a9-5d8b565f9000",
+      "status": 200,
+      "timestamp": 320700.653931,
+      "elapsedMs": 22
+    },
+    {
+      "requestId": "49008.676",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 320700.654259,
+      "elapsedMs": 14
+    },
+    {
+      "requestId": "49008.682",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 320700.734912,
+      "elapsedMs": 75
+    },
+    {
+      "requestId": "49008.683",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 320701.744687,
+      "elapsedMs": 63
+    },
+    {
+      "requestId": "49008.684",
+      "url": "http://127.0.0.1:8766/api/general/candidates/GEN-02/concepts/select",
+      "status": 200,
+      "timestamp": 320701.773637,
+      "elapsedMs": 27
+    },
+    {
+      "requestId": "49008.685",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415&details=true",
+      "status": 200,
+      "timestamp": 320701.98376,
+      "elapsedMs": 206
+    },
+    {
+      "requestId": "49008.691",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 320702.252636,
+      "elapsedMs": 163
+    },
+    {
+      "requestId": "49008.692",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 320702.252756,
+      "elapsedMs": 163
+    },
+    {
+      "requestId": "49008.693",
+      "url": "http://127.0.0.1:8766/general/output/GEN-02/data.json?source_revision=3&source_sha256=4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415&snapshot=7f5be7f2e1c984b65aa670aede71384c2a8de3b73fb73d5e280eff33f3785987&workspace_token=90284ff2-3051-43eb-861b-6562ae8c9846",
+      "status": 200,
+      "timestamp": 320702.252886,
+      "elapsedMs": 163
+    },
+    {
+      "requestId": "033FDE9F7A2AF5B7501B91B0582E20E9",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 320702.267175,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.701",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 320702.277188,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.700",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 320702.27827,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.702",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 320702.280232,
+      "elapsedMs": 9
+    },
+    {
+      "requestId": "49008.703",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 320702.285807,
+      "elapsedMs": 14
+    },
+    {
+      "requestId": "49008.704",
+      "url": "http://127.0.0.1:8766/general/authoring.js",
+      "status": 200,
+      "timestamp": 320702.28591,
+      "elapsedMs": 14
+    },
+    {
+      "requestId": "49008.710",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 320702.292361,
+      "elapsedMs": 5,
+      "bodyFile": "p1-07-authoring-open-v2-response-26.json"
+    },
+    {
+      "requestId": "49008.712",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 320702.299459,
+      "elapsedMs": 2
+    },
+    {
+      "requestId": "49008.711",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415&details=true",
+      "status": 200,
+      "timestamp": 320702.508772,
+      "elapsedMs": 212
+    },
+    {
+      "requestId": "49008.718",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 320702.631896,
+      "elapsedMs": 10,
+      "bodyFile": "p1-07-authoring-open-v2-response-29.json"
+    },
+    {
+      "requestId": "49008.719",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 320702.632019,
+      "elapsedMs": 10,
+      "bodyFile": "p1-07-authoring-open-v2-response-30.json"
+    },
+    {
+      "requestId": "49008.720",
+      "url": "http://127.0.0.1:8766/general/output/GEN-02/data.json?source_revision=3&source_sha256=4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415&snapshot=7f5be7f2e1c984b65aa670aede71384c2a8de3b73fb73d5e280eff33f3785987&workspace_token=90284ff2-3051-43eb-861b-6562ae8c9846",
+      "status": 200,
+      "timestamp": 320702.632691,
+      "elapsedMs": 11
+    },
+    {
+      "requestId": "49008.721",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415&details=false",
+      "status": 200,
+      "timestamp": 320702.634446,
+      "elapsedMs": 5
+    }
+  ]
+}

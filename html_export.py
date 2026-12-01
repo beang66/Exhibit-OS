@@ -35,7 +35,7 @@ def _data(model):
 def report_html(model):
     """HTML is the source; printable PDF is an optional browser-derived artifact."""
     r,zs,assets,site,scenes,brief,chosen=_data(model)
-    title=_h(chosen['title'] if chosen else brief.get('goal','전시 공간 기획 제안'))
+    title=_h(brief.get('title') or (chosen['title'] if chosen else brief.get('goal','전시 공간 기획 제안')))
     zrows=''.join(f'<tr><td>{_h(z["id"])} — {_h(z["name"])}</td><td>{_h(z["message"])}</td><td>{z["intended_area_m2"]:.1f}㎡</td><td>{_h(z["code"])}</td></tr>' for z in zs)
     arows=''.join(f'<tr><td>{_h(a["id"])}</td><td>{_h(a["zone_id"])}</td><td>{_h(" × ".join(map(str,a["dimensions_m"])))}</td><td>{_h(a["status"])}</td></tr>' for a in assets)
     issues=''.join(f'<tr><td>{_h(i["severity"])}</td><td>{_h(i["entity"])}</td><td>{_h(i["code"])}</td><td>{_h(i["message"])}</td></tr>' for i in r['issues'][:30])
@@ -119,7 +119,7 @@ def report_html(model):
 
 def presentation_html(model):
     r,zs,assets,site,_,brief,chosen=_data(model)
-    name=_h(chosen['title'] if chosen else brief.get('goal','Exhibition Experience'))
+    name=_h(brief.get('title') or (chosen['title'] if chosen else brief.get('goal','Exhibition Experience')))
     svg=render_svg(model,r)
     scope_html='<small data-route-scope>'+'<br>'.join(_h(note) for note in route_notes(model))+'</small>'
     tiles=''.join(f'<article><b>{_h(z["id"])}</b><span>{_h(z["name"])}</span><small>{z["intended_area_m2"]:.1f}㎡</small></article>' for z in zs[:15])
@@ -138,7 +138,7 @@ def presentation_html(model):
      f'<section class="slide"><div class="kicker">05 / CRITIQUE</div><h2>검증된 것과 아직 확인할 것</h2><div class="bigp">기하 오류 {r["errors"]}건 · 검토 {r.get("review_items",0)}건</div><p>기획 점검: {review_summary}</p><p>{reviewer_summary}</p><p>도면 실측·피난·접근성·전기·안전·저작권·실기기 확보는 별도 승인 항목</p><small>기하 검사 통과 ≠ 시공·법규 적합</small></section>',
      f'<section class="slide"><div class="kicker">06 / NEXT STEP</div><h2>전문가 검증과 승인 후 확정</h2><p class="bigp">관람 경험의 논리 · 공간의 실제 제약 · 제작·권리 조건을 함께 확인합니다.</p><small>NOT FOR CONSTRUCTION · Revision {model["revision"]}</small></section>'
     ]
-    return '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exhibit OS · HTML Presentation</title><style>'''+CSS+'''
+    return '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'''+name+''' · Exhibit OS</title><style>'''+CSS+'''
 body{background:#091621;color:#eaf0f2}.slide{display:none;aspect-ratio:16/9;width:min(100vw,160vh);max-height:100vh;overflow:hidden;margin:auto;padding:5.4%;background:linear-gradient(120deg,#111f2c,#1f3a42);flex-direction:column;justify-content:center}
 .slide.active{display:flex}.slide h1{font:600 clamp(38px,5vw,77px)/1.13 var(--serif);max-width:1000px}.slide h2{font:600 clamp(29px,4vw,58px)/1.13 var(--serif)}.slide p{font-size:clamp(16px,1.7vw,26px);color:#c3d1d4}.slide small{color:#9cbfc6}.slide .kicker{color:#d6ae7a}.slide .bigp{font-size:clamp(22px,3vw,46px)}.slideplan{width:100%;max-height:67vh;overflow:hidden}.slideplan svg{height:auto;width:100%;max-height:60vh}.tilegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tilegrid article{padding:15px;background:#ffffff16;border:1px solid #ffffff24;border-radius:8px;display:flex;flex-direction:column}.tilegrid article small{margin-top:5px}#controls{position:fixed;right:22px;bottom:16px;background:#07111acc;border-radius:10px;padding:6px 10px;display:flex;gap:6px;align-items:center;color:white;z-index:10}#controls button{background:#326360}#controls span{font:12px sans-serif;min-width:35px;text-align:center}
 @media print{.slide,.slide.active{display:flex;page-break-after:always;width:100%;height:100vh;max-height:none}#controls{display:none}@page{size:landscape;margin:0}}

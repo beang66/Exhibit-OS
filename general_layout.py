@@ -22,10 +22,11 @@ from shapely.prepared import prep
 from engine import (asset_shape, render_svg, validate, service_envelope,
                     covered_with_tolerance, overlaps_above_tolerance)
 from experience_review import evaluate_itinerary
-from ai_engine import basic_brief, normalize_brief, offline_general_concepts
+from ai_engine import BRIEF_FIELDS, normalize_brief, offline_general_concepts
 from planning_evidence import normalize_references, planning_review
-from visitor_scope import visitor_zone_sequence, zone_role
+from visitor_scope import visitor_zone_sequence, zone_role, sync_story_scenes
 from route_selection import normalized_portals, resolve_route_selection, RouteSelectionError
+from program_authoring import AuthoringError, concept_drafts_for_program, require_confirmed_minimums
 
 MAX_ZONES=25
 MAX_AREA=10000
@@ -72,6 +73,11 @@ def _bounds_site(site):
 
 def _normalize_program(program: dict):
     if not isinstance(program,dict):raise FeasibilityError('INVALID_PROGRAM','Expected JSON object')
+    try:
+        require_confirmed_minimums(program)
+        concept_drafts_for_program(program)
+    except AuthoringError as exc:
+        raise FeasibilityError(exc.code,str(exc),{'issues':exc.issues}) from exc
     if not isinstance(program.get('site'),dict):raise FeasibilityError('INVALID_SITE','Missing site JSON')
     if program.get('geometry_unit','m')!='m':
         raise FeasibilityError('GEOMETRY_UNIT','Program JSON uses metres. Resolve the source unit before generating layouts.')
@@ -81,7 +87,7 @@ def _normalize_program(program: dict):
     if 'brief' in program:
         if not isinstance(program['brief'],dict):
             raise FeasibilityError('BRIEF','Brief must be an object')
-        unknown=set(program['brief'])-set(basic_brief({'site':program['site']}))
+        unknown=set(program['brief'])-set(BRIEF_FIELDS)
         if unknown:raise FeasibilityError('BRIEF','Unknown brief fields: '+', '.join(sorted(unknown)))
         try: normalize_brief(program['brief'],{'site':program['site']})
         except ValueError as exc: raise FeasibilityError('BRIEF',str(exc)) from exc
@@ -101,8 +107,12 @@ def _normalize_program(program: dict):
     net=site.area-unary_union(obs).area if obs else site.area
     minima=[];targets=[]
     for z in zones:
-        a=float(z.get('target_area_m2',0));m=float(z.get('min_area_m2',0))
-        if not 0<a<=MAX_AREA or not 0<=m<=a:
+        try:
+            a=float(z.get('target_area_m2',0));m=float(z.get('min_area_m2',0))
+        except (TypeError,ValueError,OverflowError):
+            raise FeasibilityError('ZONE_AREA_INPUT',f'{z["id"]}: target and minimum must be finite numbers')
+        if (type(z.get('target_area_m2')) is bool or type(z.get('min_area_m2')) is bool
+                or not math.isfinite(a) or not math.isfinite(m) or not 0<a<=MAX_AREA or not 0<=m<=a):
             raise FeasibilityError('ZONE_AREA_INPUT',f'{z["id"]}: target area must be positive and ≥ minimum')
         minima.append(m);targets.append(a)
     # Explicit must-touch constraints: absence or invalid references must not be ignored.
@@ -478,8 +488,16 @@ def generate_layout(program:dict,variant:int=0,resolution:float=.5):
     if 'brief' in program:
         doc['brief']=normalize_brief(program['brief'],doc)
         doc['reference_evidence']=normalize_references(program.get('references'),{z['id'] for z in doc['zones']})
-        doc['concept_options']=offline_general_concepts(doc,program.get('visitor_sequence'))
-        doc['selected_concept_id']=None
+        drafts=concept_drafts_for_program(program)
+        if drafts is None:
+            doc['concept_options']=offline_general_concepts(doc,program.get('visitor_sequence'))
+            doc['selected_concept_id']=None
+        else:
+            doc['concept_options']=[dict(option,source_revision=doc['revision']) for option in drafts['options']]
+            doc['selected_concept_id']=drafts['selected_id']
+            if drafts['selected_id']:
+                option=next(option for option in doc['concept_options'] if option['id']==drafts['selected_id'])
+                sync_story_scenes(doc,option['sequence'])
     report=validate(doc)
     if report['errors']:
         raise FeasibilityError('MODEL_INVALID','Generated concept failed hard geometry validation',
@@ -508,7 +526,9 @@ def generate_layouts(program:dict,count:int=3,resolution:float=.5):
             signature=tuple((z['id'],tuple(map(tuple,z['polygon']))) for z in r['model']['zones'])
             if signature in signatures:continue
             signatures.add(signature)
-            r['experience']=evaluate_itinerary(r['model'],program.get('visitor_sequence'))
+            selected=next((option for option in r['model'].get('concept_options',[])
+                           if option['id']==r['model'].get('selected_concept_id')),None)
+            r['experience']=evaluate_itinerary(r['model'],selected['sequence'] if selected else program.get('visitor_sequence'))
             r['model']['experience_review']=copy.deepcopy(r['experience'])
             if 'brief' in r['model']:
                 r['model']['planning_review']=planning_review(r['model'])

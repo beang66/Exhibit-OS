@@ -16,6 +16,7 @@ from uuid import UUID, uuid4
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 from route_selection import route_usage
+from program_authoring import AuthoringError, empty_provenance, planning_context, restoration_notice
 
 
 def now() -> str:
@@ -109,7 +110,7 @@ def read_catalog(path: Path) -> dict:
 def blank_program() -> dict:
     return {"project_id": "", "case_id": "", "site": {
         "boundary": [], "obstacles": [], "entrances": [], "exits": []},
-        "zones": [], "assets": [], "visitor_sequence": [], "brief": {}}
+        "zones": [], "assets": [], "visitor_sequence": None, "brief": {}}
 
 
 def blank_model(program: dict) -> dict:
@@ -166,7 +167,75 @@ def program_from_model(saved: dict) -> dict:
         fields = {"id", "title", "source", "observation", "zone_id", "source_url"}
         program["references"] = [{k: v for k, v in r.items() if k in fields}
                                   for r in saved.get("reference_evidence", [])]
+    program['input_provenance'] = {
+        'version': 1, 'origin': 'restored_model', 'target_area_source': 'saved_geometry',
+        'unknown_min_area_zone_ids': [zone['id'] for zone in program['zones']],
+        'min_area_confirmations': {}}
+    _recover_concept_drafts(program, saved)
     return program
+
+
+def _recover_concept_drafts(program, saved):
+    if 'concept_drafts' in program or not saved.get('concept_options'):
+        return
+    try:
+        _, fingerprint = planning_context(program)
+    except AuthoringError:
+        fingerprint = ''
+    program['concept_drafts'] = {'input_fingerprint': fingerprint,
+        'options': copy.deepcopy(saved['concept_options']),
+        'selected_id': saved.get('selected_concept_id')}
+
+
+def migrate_restored_inputs(catalog, program_digest):
+    """Annotate only evidenced legacy restores; leave every model snapshot untouched."""
+    state = copy.deepcopy(catalog)
+    changed = False
+    for record in state['projects'].values():
+        program = record['program']
+        original = copy.deepcopy(program)
+        cache = record.get('cache')
+        record_changed = False
+        for target in ([program, cache['program']] if cache else [program]):
+            if 'input_provenance' in target and empty_provenance(target['input_provenance']):
+                target.pop('input_provenance')
+                record_changed = True
+        provenance = program.get('input_provenance')
+        annotated = isinstance(provenance, dict) and provenance.get('origin') == 'restored_model' and provenance.get('version') == 1
+        candidates = (cache or {}).get('result', {}).get('candidates', [])
+        restored = [candidate for candidate in candidates if candidate.get('generator') == 'restored_saved_model']
+        missing = {zone['id'] for candidate in restored for zone in candidate['model'].get('zones', [])
+                   if zone['id'] in candidate.get('metrics', {})
+                   and candidate['metrics'][zone['id']].get('minimum_net_m2', 'absent') is None}
+        if missing and not annotated:
+            same_input = same_program(program, cache['program'])
+            recovered = next((candidate for candidate in restored if candidate['id'] == record.get('selected')), restored[0])
+            for target in (program, cache['program']):
+                target['input_provenance'] = {
+                    'version': 1, 'origin': 'restored_model', 'target_area_source': 'saved_geometry',
+                    'unknown_min_area_zone_ids': sorted(missing), 'min_area_confirmations': {}}
+            if same_input:
+                _recover_concept_drafts(program, recovered['model'])
+                _recover_concept_drafts(cache['program'], recovered['model'])
+            record['restoration_notice'] = restoration_notice(program)
+            record_changed = True
+        if not record_changed:
+            continue
+        if cache:
+            cache['program_sha'] = program_digest(cache['program'])
+        draft = record.setdefault('draft', {})
+        try:
+            matches = same_program(json.loads(draft.get('program_text', '')), original)
+        except (ValueError, TypeError):
+            matches = False
+        if matches:
+            draft['program_text'] = json.dumps(program, ensure_ascii=False, indent=2)
+        record['version'] += 1
+        record['saved_at'] = now()
+        changed = True
+    if changed:
+        state['workspace_token'] = project_id()
+    return state, changed
 
 
 def restored_result(saved: dict, checked: dict, program: dict) -> dict:

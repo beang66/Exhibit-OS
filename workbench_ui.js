@@ -3,8 +3,10 @@ let workbenchStage='',assetModel=null,assetSelected=null,assetInvalid=false,outp
 let activeProject=null,workspaceVersion=null,workspaceReady=false,projectHydrating=false,projectBusy=false;
 let projectDirty=false,projectConflict=false,projectSaveError='',projectSaveTimer=null,projectSavePromise=null,projectEditSerial=0,lastPersistedProgram=null;
 let assetTrigger=null,conceptOpen=false,findingIndex=null,deliverFormat='proposal.html';
-let briefSavedInput=null;
-const briefFields={brand:'briefBrand',goal:'briefGoal',audience:'briefAudience'};
+let briefSavedInput=null,conceptPreviewBusy=false,conceptPreviewError='';
+const briefFields={title:'briefTitle',brand:'briefBrand',goal:'briefGoal',audience:'briefAudience',experience:'briefExperience',tone:'briefTone',constraints:'briefConstraints',budget:'briefBudget',schedule:'briefSchedule'};
+const pendingAuthoring=()=>typeof hasAuthoringDraft==='function'&&hasAuthoringDraft();
+const authoringBusy=()=>typeof isAuthoringBusy==='function'&&isAuthoringBusy();
 const briefApplyLabel='브리프 반영으로 이동';
 const undoCandidates=new Map(),views={};
 const stageLabels={dashboard:'프로젝트',brief:'브리프',concept:'컨셉',spatial:'공간',critique:'검토',deliver:'산출물'};
@@ -31,18 +33,22 @@ function setupWorkbench(){
   tabs[n].click();tabs[n].focus({preventScroll:true});
  });
  views.dashboard.innerHTML=coverMarkup();
- views.brief.innerHTML=`${staleNotice('briefStale')}<div class="brief-layout"><form class="workbench-panel brief-document" id="briefForm" novalidate>${sectionHead('브리프','브랜드와 관람객에게 어떤 경험을 남길지 정의합니다.')}
-  <div class="workbench-field"><label for="briefBrand">브랜드</label><input class="input" id="briefBrand" maxlength="100" placeholder="브랜드 또는 프로젝트 이름"></div>
+ views.brief.innerHTML=`${staleNotice('briefStale')}<div class="brief-layout"><form class="workbench-panel brief-document" id="briefForm" novalidate>${sectionHead('브리프','브랜드와 관람객에게 어떤 경험을 남길지 정의합니다.')}<nav class="brief-program-nav" aria-label="공간 프로그램 편집"><button type="button" data-authoring="site">현장</button><button type="button" data-authoring="zones">존·관람 순서</button><button type="button" data-authoring="assets">전시품</button><button type="button" data-authoring="references">참고 자료</button></nav>
+  <div class="brief-field-pair"><div class="workbench-field"><label for="briefTitle">전시 제안 제목</label><input class="input" id="briefTitle" maxlength="160" placeholder="제안서와 컨셉 보드에 사용할 제목"></div>
+  <div class="workbench-field"><label for="briefBrand">브랜드</label><input class="input" id="briefBrand" maxlength="100" placeholder="브랜드 이름"></div></div>
   <div class="workbench-field"><label for="briefGoal">브랜드 경험 목표</label><textarea class="input" rows="3" id="briefGoal" required aria-describedby="briefFormError"></textarea></div>
   <div class="workbench-field"><label for="briefAudience">관람객·타깃</label><textarea class="input" rows="3" id="briefAudience" required aria-describedby="briefFormError"></textarea></div>
-  <p class="error" id="briefFormError" role="alert" hidden></p><p id="briefDraftNotice" class="note" role="status" hidden>아직 입력에 반영하지 않은 변경이 있습니다. 이 내용으로 배치안을 만들려면 먼저 ‘브리프 변경사항 반영’을 누르세요.</p><p id="briefSaved" class="note" hidden><span id="briefSavedText">브리프를 입력에 반영했습니다. </span><button type="button" id="briefGenerate" data-generate>반영한 입력으로 배치안 생성</button></p>
+  <div class="workbench-field"><label for="briefExperience">핵심 경험·관람 후 행동</label><textarea class="input" rows="3" id="briefExperience" placeholder="관람객이 무엇을 하고, 이해하고, 기억해야 하나요?"></textarea></div>
+  <div class="brief-field-pair"><div class="workbench-field"><label for="briefTone">톤과 표현 원칙</label><textarea class="input" rows="2" id="briefTone"></textarea></div><div class="workbench-field"><label for="briefConstraints">제약·확인할 조건</label><textarea class="input" rows="2" id="briefConstraints"></textarea></div></div>
+  <div class="brief-field-pair"><div class="workbench-field"><label for="briefBudget">예산 조건</label><textarea class="input" rows="2" id="briefBudget" placeholder="미정이면 미정으로 기록하세요."></textarea></div><div class="workbench-field"><label for="briefSchedule">일정 조건</label><textarea class="input" rows="2" id="briefSchedule" placeholder="확정 일정과 가정을 구분해 기록하세요."></textarea></div></div>
+  <p class="error" id="briefFormError" role="alert" hidden></p><p id="briefDraftNotice" class="note" role="status" hidden>아직 입력에 반영하지 않은 변경이 있습니다. 컨셉과 배치에 사용하려면 ‘브리프 변경사항 반영’을 누르세요.</p><p id="briefSaved" class="note" hidden><span id="briefSavedText">브리프를 입력에 반영했습니다. </span><button type="button" id="briefGenerate" data-go="concept">컨셉 작성으로 이동</button></p>
   <footer class="group"><button id="saveBrief" type="submit" class="primary">브리프 변경사항 반영</button></footer>
   <p class="minor">입력에 반영하면 이전 후보는 무효화됩니다. 현장 승인 또는 외부 업로드는 하지 않습니다.</p>
   <div id="briefRefs"></div></form></div>`;
- views.concept.innerHTML=`<div class="page-heading concept-heading"><div><h1 tabindex="-1" data-page-title>컨셉</h1><span class="badge badge--template">AI 생성 아님</span></div><p id="conceptSelection" class="concept-selection" role="status"></p></div>${staleNotice('conceptStale')}<div id="conceptLayout" class="detail-layout"><div><h2 class="sr-only" id="conceptOptionsTitle">컨셉 초안 비교·선택</h2><div class="concept-board"><div class="brief-strip" id="conceptBrief"></div><section class="concept-options" aria-labelledby="conceptOptionsTitle"><div id="conceptGallery" class="concept-gallery"></div></section><section id="refs" class="ref-board" tabindex="-1"></section></div></div><aside id="conceptDetail" class="workbench-panel selection-detail" aria-label="선택한 컨셉 상세" hidden></aside></div>`;
+ views.concept.innerHTML=`<div class="page-heading concept-heading"><div><h1 tabindex="-1" data-page-title>컨셉</h1><span class="badge badge--template">규칙 기반 초안 · 직접 편집</span></div><p id="conceptSelection" class="concept-selection" role="status"></p></div>${staleNotice('conceptStale')}<div id="conceptFeedback" class="error" role="alert" hidden></div><div id="conceptLayout" class="detail-layout"><div><h2 class="sr-only" id="conceptOptionsTitle">컨셉 초안 비교·선택</h2><div class="concept-board"><div class="brief-strip" id="conceptBrief"></div><section class="concept-options" aria-labelledby="conceptOptionsTitle"><div class="concept-author-actions"><button type="button" data-authoring="concepts">컨셉 내용 편집</button><button type="button" data-preview-concepts>현재 입력으로 초안 확인</button></div><div id="conceptGallery" class="concept-gallery"></div></section><section id="refs" class="ref-board" tabindex="-1"></section></div></div><aside id="conceptDetail" class="workbench-panel selection-detail" aria-label="선택한 컨셉 상세" hidden></aside></div>`;
  views.spatial.innerHTML=`<div class="spatial-heading">${sectionHead('공간','배치와 동선을 비교하고, 전시품을 선택해 위치를 조정합니다.')}</div>
   <div class="canvas-toolbar"><div id="candidateSwitch" class="segments" aria-label="배치 대안"></div><div class="canvas-actions">
-   <details id="spatialMore" class="spatial-more" open><summary>도구</summary><div class="spatial-secondary"><button id="toggleCompare" type="button" aria-pressed="false" aria-controls="spatialComparison">대안 비교</button><button id="spatialGenerate" type="button" data-generate>배치안 생성</button><button type="button" id="spatialSettings" data-settings="" aria-haspopup="dialog">고급 설정</button><button type="button" id="toolbarUndo">되돌리기</button></div></details><button class="primary" id="applyChoice" type="button" title="선택안을 프로젝트의 새 Revision으로 반영">프로젝트에 반영</button>
+   <details id="spatialMore" class="spatial-more" open><summary>도구</summary><div class="spatial-secondary"><button id="toggleCompare" type="button" aria-pressed="false" aria-controls="spatialComparison">대안 비교</button><button type="button" data-authoring="site">공간 조건 편집</button><button id="spatialGenerate" type="button" data-generate>배치안 생성</button><button type="button" id="spatialSettings" data-settings="" aria-haspopup="dialog">고급 설정</button><button type="button" id="toolbarUndo">되돌리기</button></div></details><button class="primary" id="applyChoice" type="button" title="선택안을 프로젝트의 새 Revision으로 반영">프로젝트에 반영</button>
   </div></div>${staleNotice('spatialStale')}
   <section id="generationRecovery" class="generation-recovery" role="alert" tabindex="-1" hidden></section>
   <div id="spatialLayout" class="detail-layout"><div class="canvas-column"><div class="drawing-tools"><span>배치 검토도 · 미승인</span><div class="segments" title="Ctrl/⌘+휠 확대 · 드래그 또는 이동 버튼으로 보기 위치 조정"><button id="canvasZoomOut" aria-label="축소" type="button">−</button><button id="canvasZoomIn" aria-label="확대" type="button">＋</button><button id="canvasFit" type="button">화면 맞춤</button><details id="canvasPan" class="canvas-pan"><summary>이동</summary><div class="canvas-pan-buttons" role="group" aria-label="도면 보기 위치 이동"><button type="button" data-canvas-pan="0,-1" aria-label="도면의 위쪽 보기">↑</button><button type="button" data-canvas-pan="-1,0" aria-label="도면의 왼쪽 보기">←</button><button type="button" data-canvas-pan="1,0" aria-label="도면의 오른쪽 보기">→</button><button type="button" data-canvas-pan="0,1" aria-label="도면의 아래쪽 보기">↓</button></div></details></div></div><div id="drawingSlot"></div><section id="spatialComparison" aria-label="공간 대안 비교"></section></div>
@@ -67,6 +73,8 @@ function setupWorkbench(){
   <div class="deliver-original"><span class="minor">프로젝트 원본 · 후보와 별도 · 전문 승인 아님</span> <a href="/api/proposal.html" target="_blank" rel="noopener">현재 원본 HTML 기획서 ↗</a> <a href="/api/presentation.html" target="_blank" rel="noopener">현재 원본 HTML 발표자료 ↗</a></div>
   <p class="minor">기획서·발표자료는 HTML, 기술 자료는 SVG·JSON입니다. PowerPoint는 제공하지 않습니다.</p>`;
  $('workspaceParts').remove();
+ const authoringNotice=document.createElement('div');authoringNotice.id='authoringPending';authoringNotice.className='authoring-pending';authoringNotice.hidden=true;authoringNotice.setAttribute('role','status');
+ authoringNotice.innerHTML='<span>공간 프로그램 편집 초안이 있습니다. 아직 계산 입력에 반영하지 않았습니다.</span><button type="button" data-authoring-resume>초안 이어서 편집</button>';$('workspace').prepend(authoringNotice);
  const spatialTools=()=>{$('spatialMore').open=!orientation.matches};
  spatialTools();orientation.addEventListener('change',spatialTools);
  $('briefForm').onsubmit=e=>{e.preventDefault();saveWorkbenchBrief()};
@@ -121,11 +129,14 @@ function showSubpane(button){
  for(const item of group.querySelectorAll('[data-pane]')){const on=item===button;item.setAttribute('aria-pressed',String(on));item.setAttribute('aria-controls',item.dataset.pane);$(item.dataset.pane).hidden=!on}
 }
 function workbenchClick(event){
- const b=event.target.closest('[data-overview-go],[data-cover-action],[data-go],[data-settings],[data-generation-input],[data-inspect-failed-asset],[data-example],[data-close-dialog],[data-close-detail],[data-generate],[data-pane],[data-select],[data-asset-row],[data-workbench-concept],[data-finding],[data-ref-review],[data-format]');
+ const b=event.target.closest('[data-overview-go],[data-cover-action],[data-go],[data-settings],[data-authoring],[data-authoring-resume],[data-preview-concepts],[data-generation-input],[data-inspect-failed-asset],[data-example],[data-close-dialog],[data-close-detail],[data-generate],[data-pane],[data-select],[data-asset-row],[data-workbench-concept],[data-finding],[data-ref-review],[data-format]');
  if(!b)return;const d=b.dataset;
  if('closeDialog'in d){b.closest('dialog').close();return}
  if('example'in d){const popup=$('exampleDialog');popup.returnFocus=b;popup.showModal();$('example').focus();return}
  if('settings'in d){openSettings(d.settings,b);return}
+ if('authoring'in d){openProgramEditor(d.authoring,d.entity||'',b);return}
+ if('authoringResume'in d){focusAuthoringApply();return}
+ if('previewConcepts'in d){createConceptPreview();return}
  if('generationInput'in d){focusGenerationInput(d.generationInput,d.entity||'',b);return}
  if(d.inspectFailedAsset&&assetModel?.assets.some(a=>a.id===d.inspectFailedAsset)){showWorkbench('spatial');setCompare(false);selectWorkbenchAsset(d.inspectFailedAsset,b);return}
  if('closeDetail'in d){closeSelection(d.closeDetail);return}
@@ -133,7 +144,7 @@ function workbenchClick(event){
  if(d.pane){showSubpane(b);return}
  if(d.select){pickCandidate(d.select,b);return}
  if(d.assetRow){selectWorkbenchAsset(d.assetRow,b);return}
- if(d.workbenchConcept){selectConcept(d.workbenchConcept);return}
+ if(d.workbenchConcept){selectWorkbenchConcept(d.workbenchConcept);return}
  if('finding'in d){if(b.getAttribute('aria-expanded')==='true')closeSelection('findingDetail');else openFinding(Number(d.finding));return}
  if('refReview'in d){showWorkbench('critique');showSubpane(document.querySelector('[data-pane=critiqueIssues]'));if(b.getAttribute('aria-expanded')==='true')closeSelection('findingDetail');else openFinding(null,d.refReview);return}
  if(d.format){deliverFormat=d.format;renderDeliverables();document.querySelector(`[data-format="${d.format}"]`)?.focus();return}
@@ -180,6 +191,7 @@ function focusBriefSave(){
  showWorkbench('brief');focusInWorkbench($('saveBrief'));
 }
 function saveWorkbenchBrief(){
+ if(pendingAuthoring()){focusAuthoringApply();return}
  if(!validateFields({briefGoal:1,briefAudience:1},'briefFormError'))return;
  try{
   const program=parseInput();
@@ -310,6 +322,10 @@ async function undoCandidateEdit(){
 
 function programForDisplay(){try{return parseInput()}catch{return null}}
 const generationGuidance={
+ MIN_AREA_UNCONFIRMED:['복원된 최소 가용 면적을 확인해야 합니다.','존 편집에서 실제 요구 면적을 입력하세요. 최소 요구가 없으면 0을 직접 입력해 확인할 수 있습니다.','zones'],
+ CONCEPT_DRAFTS_STALE:['컨셉 작성 이후 브리프 또는 관람 조건이 바뀌었습니다.','컨셉 내용과 관람 순서를 현재 입력으로 다시 확인해 반영하세요.','concepts'],
+ INPUT_CONFIRMATION_REQUIRED:['복원된 최소 가용 면적을 확인해야 합니다.','존 편집에서 실제 요구 면적을 입력하세요. 최소 요구가 없으면 0을 직접 입력해 확인할 수 있습니다.','zones'],
+ CONCEPT_INPUT_CHANGED:['컨셉 작성 이후 브리프 또는 관람 조건이 바뀌었습니다.','컨셉 내용과 관람 순서를 현재 입력으로 다시 확인해 반영하세요.','concepts'],
  PORTAL_BLOCKED:['출입점에 동선을 연결하지 못했습니다.','출입점 위치·인근 전시품·동선 폭을 함께 확인하세요.','site'],
  PATH_DISCONNECTED:['입구와 출구 사이의 동선이 끊겨 있습니다.','벽·장애물·전시품과 동선 폭을 확인하세요.','site'],
  ASSET_NOT_FIT:['전시품을 배정된 존 안에 배치하지 못했습니다.','전시품 치수·서비스 여유·존 배분을 확인하세요.','assets'],
@@ -353,7 +369,7 @@ function renderGenerationFailure(error,{partial=false}={}){
  panel.hidden=false;if(!partial){panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'})}
 }
 function focusGenerationInput(kind,entity,trigger){
- if(typeof openProgramEditor==='function'&&['site','zones','assets','program'].includes(kind)){openProgramEditor(kind==='program'?'zones':kind,entity,trigger);return}
+ if(typeof openProgramEditor==='function'&&['site','zones','assets','references','concepts','program'].includes(kind)){openProgramEditor(kind==='program'?'zones':kind,entity,trigger);return}
  openSettings(kind==='resolution'?'':'json',trigger);
  if(kind==='resolution'){$('resolution').focus();return}
  const field=$('program'),key=entity?JSON.stringify(entity):JSON.stringify(kind==='site'?'site':kind==='assets'?'assets':'zones');
@@ -396,8 +412,9 @@ async function pickCandidate(id,trigger){
  restore?.focus({preventScroll:true});
 }
 function updateActions(){
- const waiting=!workspaceReady||projectBusy||projectConflict||loading||sampleLoading||cadPending||candidateBusy,cand=coverCandidate(),ready=Boolean(cand&&assetModel&&plan?.source_sha256);
- const program=programForDisplay(),draft=!!program&&hasBriefDraft(program.brief),next=coverNextStep(program);
+ const waiting=!workspaceReady||projectBusy||projectConflict||loading||sampleLoading||cadPending||candidateBusy||conceptPreviewBusy||authoringBusy(),cand=coverCandidate(),ready=Boolean(cand&&assetModel&&plan?.source_sha256);
+ const program=programForDisplay(),draft=!!program&&hasBriefDraft(program.brief),authoring=pendingAuthoring(),next=coverNextStep(program);
+ if($('authoringPending'))$('authoringPending').hidden=!authoring;
  $('quickGenerate').textContent=loading?'계산 중…':sampleLoading?'불러오는 중…':next.label;
  $('quickGenerate').disabled=waiting;
  $('workspaceState').textContent='미승인·개념용'+(sourceRev!=null?' · Rev '+sourceRev:'');
@@ -413,19 +430,24 @@ function updateActions(){
   $('coverNextAction').textContent=next.label;$('coverNextStep').innerHTML=next.step;$('coverNextWhy').innerHTML=next.why;
  }
  for(const id of ['generate','spatialGenerate','saveBrief'])$(id).disabled=waiting;
+ for(const id of ['loadExample','formatJSON','spatialSettings'])$(id).disabled=waiting;
+ for(const b of document.querySelectorAll('[data-example],[data-settings]'))b.disabled=waiting;
+ for(const id of ['program',...Object.values(briefFields)])$(id).disabled=!workspaceReady||projectHydrating||projectBusy||loading||sampleLoading||cadPending||candidateBusy||conceptPreviewBusy||authoringBusy();
+ for(const b of document.querySelectorAll('[data-authoring],[data-authoring-resume],[data-preview-concepts]'))b.disabled=waiting;
+ for(const b of document.querySelectorAll('[data-preview-concepts]')){b.hidden=!!cand;b.textContent=conceptPreviewBusy?'컨셉을 확인하는 중…':program?.concept_drafts?.options?.length?'현재 입력으로 컨셉 확인':'컨셉 초안 만들기'}
  for(const id of ['routeEntrance','routeExit'])$(id).disabled=waiting||!$(id).options.length;
- $('generate').textContent=loading?'공간 제약·동선을 계산하는 중…':draft?briefApplyLabel:'공간 배치 대안 생성';
- $('spatialGenerate').textContent=loading?'계산 중…':draft?briefApplyLabel:plan?'배치안 다시 생성':'배치안 생성';
+ $('generate').textContent=loading?'공간 제약·동선을 계산하는 중…':authoring?'공간 프로그램 초안 반영':draft?briefApplyLabel:'공간 배치 대안 생성';
+ $('spatialGenerate').textContent=loading?'계산 중…':authoring?'입력 초안 반영':draft?briefApplyLabel:plan?'배치안 다시 생성':'배치안 생성';
  $('toggleCompare').disabled=waiting||!comparison||!ready;$('applyChoice').disabled=waiting||!ready;
  $('toolbarUndo').disabled=waiting||!ready||!undoCandidates.get(selected)||currentInspectorState()==='denied';
  $('cadcraftOpen').disabled=waiting||!ready;$('recordReference').disabled=waiting||!ready||!cand?.reference_evidence?.length;
  $('recordBXReview').disabled=waiting||!ready||!cand?.selected_concept_id;
  $('inspectDXF').disabled=waiting;if($('acceptCadReview'))$('acceptCadReview').disabled=waiting||!pendingCad;
  for(const b of document.querySelectorAll('button[data-select],button[data-workbench-concept],button[data-generate]')){
-  b.disabled=waiting||('workbenchConcept'in b.dataset&&!ready);
+  b.disabled=waiting||('workbenchConcept'in b.dataset&&!ready&&!program?.concept_drafts?.options?.length);
   if(b.dataset.generate)b.textContent=draft?briefApplyLabel:b.dataset.generate;
  }
- const briefSaved=!draft&&briefSavedInput===$('program').value,briefRecovery=canGenerateFromBrief(program);
+ const briefSaved=!draft&&briefSavedInput===$('program').value,briefRecovery=!draft&&!!(program?.brief?.goal&&program.brief.audience);
  $('briefDraftNotice').hidden=!draft;
  $('briefSaved').hidden=!briefSaved&&!briefRecovery;$('briefSavedText').hidden=!briefSaved;
  $('briefGenerate').hidden=!briefRecovery;$('briefGenerate').disabled=waiting||!briefRecovery;
@@ -534,31 +556,90 @@ function conceptStory(option,zones){
 }
 const zoneAccessLabels={public:'공개 관람',partner:'파트너 상담',operational:'운영 전용'};
 function zoneAccessLabel(zone){return zoneAccessLabels[zone.role]||'역할 미지정'}
+function conceptContext(program=displayProgram(),candidate=coverCandidate()){
+ const draft=program.concept_drafts||{};
+ const options=displayList(candidate?.concepts||draft.options).filter(option=>Array.isArray(option.sequence)&&Array.isArray(option.reference_ids));
+ return {options,selectedId:candidate?candidate.selected_concept_id:draft.selected_id,spatial:!!candidate};
+}
+function conceptEditableFields(option){
+ return Object.fromEntries(['id','title','tagline','spatial_thesis','hero_zone_id','sequence','impact_hypothesis','production_caveat','reference_ids','portal_note','assumptions'].filter(key=>key in option).map(key=>[key,option[key]]));
+}
+async function persistConceptPreview({preview,program,baseText,selectedId,projectId,token,serial}){
+ if(activeProject?.id!==projectId||workspaceToken!==token||$('program').value!==baseText||projectEditSerial!==serial)throw Error('확인 중 입력이 바뀌었습니다. 현재 입력을 유지했으니 다시 확인해 주세요.');
+ if(!Array.isArray(preview.options)||typeof preview.input_fingerprint!=='string'||preview.geometry_evaluated!==false||preview.approved!==false)throw Error('컨셉 확인 응답이 올바르지 않습니다. 입력은 유지했습니다.');
+ const chosen=preview.options.some(option=>option.id===selectedId)?selectedId:null;
+ const next={...program,concept_drafts:{input_fingerprint:preview.input_fingerprint,options:preview.options,selected_id:chosen}};
+ const text=JSON.stringify(next,null,2),draft={...workspaceDraft(),program_text:text,stage:'concept',authoring:null};
+ const out=await post('/api/general/workspace/save',{program:next,draft,expected_version:workspaceVersion,authoring_base_program_text:baseText});
+ await hydrateProjectWorkspace(out);showWorkbench('concept');
+}
+async function createConceptPreview(selectedId){
+ if(conceptPreviewBusy||authoringBusy()||loading||sampleLoading||candidateBusy||projectBusy||projectConflict)return;
+ if(pendingAuthoring()){focusAuthoringApply();return}
+ let program;try{program=parseInput()}catch(error){message(error.message,true);openSettings('json');return}
+ if(hasBriefDraft(program.brief)){focusBriefSave();return}
+ if(!program.brief?.goal||!program.brief?.audience){showWorkbench('brief',true);return}
+ if(!program.zones?.length){openProgramEditor('zones');return}
+ if(coverCandidate()){openProgramEditor('concepts');return}
+ showWorkbench('concept');
+ if(!await flushWorkspaceSave())return;
+ if(conceptPreviewBusy||authoringBusy()||loading||sampleLoading||candidateBusy||projectBusy||projectConflict)return;
+ try{program=parseInput()}catch(error){message(error.message,true);return}
+ if(pendingAuthoring()){focusAuthoringApply();return}
+ if(hasBriefDraft(program.brief)){focusBriefSave();return}
+ const baseText=$('program').value,projectId=activeProject.id,token=workspaceToken,serial=projectEditSerial;
+ const previous=program.concept_drafts,request={program};
+ if(previous&&Array.isArray(previous.options))request.options=previous.options.map(conceptEditableFields);
+ conceptPreviewBusy=true;conceptPreviewError='';renderEvidence(displayProgram(),null);updateActions();
+ try{
+  const preview=await post('/api/general/concepts/preview',request);
+  await persistConceptPreview({preview,program,baseText,projectId,token,serial,selectedId:selectedId??previous?.selected_id});
+  exhibitToast(selectedId?'컨셉을 선택해 입력에 저장했습니다. 공간 계산은 아직 수행하지 않았습니다.':'컨셉 초안을 저장했습니다. 내러티브와 관람 순서를 편집할 수 있습니다.');
+  if(selectedId)openConceptDetail();
+ }catch(error){
+  const issues=error.detail?.issues||[];
+  conceptPreviewError=error.status===409?'저장된 입력과 편집 기준이 달라 반영하지 못했습니다. 현재 초안은 유지했습니다.':error.message;
+  if(issues.length)conceptPreviewError+=' '+issues.map(issue=>issue.message).filter(Boolean).join(' ');
+ }finally{
+  conceptPreviewBusy=false;renderEvidence(displayProgram(),coverCandidate());updateActions();
+  if(conceptPreviewError){$('conceptFeedback').focus({preventScroll:true});$('conceptFeedback').scrollIntoView({block:'nearest'})}
+ }
+}
+async function selectWorkbenchConcept(id){
+ if(pendingAuthoring()){focusAuthoringApply();return}
+ if(coverCandidate())return selectConcept(id);
+ const context=conceptContext();
+ if(context.selectedId===id){openConceptDetail();return}
+ if(context.options.some(option=>option.id===id))await createConceptPreview(id);
+}
 function renderEvidence(p,c){
- const refs=p.references,site=p.site,brief=p.brief||{},opts=c?.concepts||[];
- const canGenerate=brief.goal&&brief.audience,generateLabel=stalePlan?'배치안 다시 생성':'배치안 생성';
- $('briefRefs').innerHTML=`<section class="brief-evidence"><h2>현장 조건</h2><p>${esc(coverSiteStatus[site.status]||'현장 미검증')} · ${p.zones.length}개 존 · ${p.assets.length}개 전시품</p><p>${esc(site.evidence||'현장 근거가 입력되지 않았습니다.')}</p><button type="button" data-settings="dxf">공간 고급 설정 열기</button></section>
- <section class="brief-evidence"><h2>존 요구 사항</h2>${p.zones.length?`<div class="brief-zone-table"><table><thead><tr><th scope="col">존</th><th scope="col">대상</th><th scope="col">목표 면적</th><th scope="col">최소 가용</th></tr></thead><tbody>${p.zones.map(z=>`<tr><th scope="row">${esc(z.name||z.id||'미정')}</th><td>${esc(zoneAccessLabel(z))}</td><td>${z.target_area_m2==null?'—':esc(z.target_area_m2)+' ㎡'}</td><td>${z.min_area_m2==null?'—':esc(z.min_area_m2)+' ㎡'}</td></tr>`).join('')}</tbody></table></div>`:'<p>입력된 존이 없습니다.</p>'}<button type="button" data-settings="json">JSON에서 조건 편집</button></section>
- <section class="brief-evidence"><h2>레퍼런스 <small>${refs.length}건</small></h2>${refs.map(ref=>`<p class="ref-row"><code>${esc(ref.id||'ID 미정')}</code><b>${esc(ref.title||'제목 미정')}</b><span class="tag">사용자 제공 · 미검증</span></p>`).join('')||'<p>제공된 레퍼런스가 없습니다.</p>'}</section>`;
- $('conceptBrief').innerHTML=`<span class="minor">브리프 요약 · ${esc(brief.brand||'브랜드 미정')}</span><b>${esc(brief.goal||'경험 목표 미입력')}</b><span class="minor">관람객 · ${esc(brief.audience||'미정')}</span>`;
+ const refs=p.references,site=p.site,brief=p.brief||{},context=conceptContext(p,c),opts=context.options;
+ const canPreview=brief.goal&&brief.audience,unknownMinimum=new Set(p.input_provenance?.unknown_min_area_zone_ids||[]),restoredTargets=p.input_provenance?.target_area_source==='saved_geometry';
+ $('briefRefs').innerHTML=`<section class="brief-evidence"><div class="detail-head"><h2>현장 조건</h2><button type="button" data-authoring="site">현장 편집</button></div><p>${esc(coverSiteStatus[site.status]||'현장 미검증')} · 입구 ${site.entrances.length}개 · 출구 ${site.exits.length}개</p><p>${esc(site.evidence||'현장 근거가 입력되지 않았습니다.')}</p><button type="button" data-settings="dxf">현장 도면 가져오기</button></section>
+ <section class="brief-evidence"><div class="detail-head"><h2>존 요구 사항</h2><button type="button" data-authoring="zones">존·관람 순서 편집</button></div><p class="minor">${restoredTargets?'면적은 복원 도면 기준입니다. 원래 요구 면적을 확인하세요.':'목표 면적은 비율 배분의 기준입니다. 최소 가용 면적과 실제 배치 면적은 별도로 검증합니다.'}</p>${p.zones.length?`<div class="brief-zone-table"><table><thead><tr><th scope="col">존</th><th scope="col">대상</th><th scope="col">${restoredTargets?'복원 면적':'목표 면적'}</th><th scope="col">최소 가용</th></tr></thead><tbody>${p.zones.map(z=>`<tr><th scope="row">${esc(z.name||z.id||'미정')}</th><td>${esc(zoneAccessLabel(z))}</td><td>${z.target_area_m2==null?'—':esc(trimNumber(z.target_area_m2))+' ㎡'}</td><td${unknownMinimum.has(z.id)?' class="minimum-unconfirmed"':''}>${unknownMinimum.has(z.id)?'미확인':z.min_area_m2==null?'—':esc(trimNumber(z.min_area_m2))+' ㎡'}</td></tr>`).join('')}</tbody></table></div>`:'<p>입력된 존이 없습니다.</p>'}</section>
+ <section class="brief-evidence"><div class="detail-head"><h2>전시품 <small>${p.assets.length}개</small></h2><button type="button" data-authoring="assets">전시품 편집</button></div><p>배정 존, 폭·깊이·높이, 서비스 여유와 치수 근거를 작성합니다.</p><p class="minor">${p.assets.slice(0,5).map(asset=>esc(asset.name||asset.id)).join(' · ')}${p.assets.length>5?' 외 '+(p.assets.length-5)+'개':''}</p></section>
+ <section class="brief-evidence"><div class="detail-head"><h2>레퍼런스 <small>${refs.length}건</small></h2><button type="button" data-authoring="references">레퍼런스 편집</button></div>${refs.map(ref=>`<p class="ref-row"><code>${esc(ref.id||'ID 미정')}</code><b>${esc(ref.title||'제목 미정')}</b><span class="tag">사용자 제공 · 미검증</span></p>`).join('')||'<p>제공된 레퍼런스가 없습니다.</p>'}</section>`;
+ $('conceptBrief').innerHTML=`<span class="minor">${esc(brief.brand||'브랜드 미정')} · 브리프</span><h2>${esc(brief.title||'브랜드 경험 방향')}</h2><p>${esc(brief.goal||'경험 목표 미입력')}</p><span class="minor">관람객 · ${esc(brief.audience||'미정')}</span>`;
  let scope=$('conceptScope');if(!scope){scope=document.createElement('p');scope.id='conceptScope';scope.className='minor';$('conceptBrief').after(scope)}
  const operational=p.zones.filter(zone=>zone.role==='operational');scope.hidden=!operational.length;
  scope.textContent=operational.length?'관람 대상에서 제외: '+operational.map(zone=>zone.name||zone.id).join(', ')+' · 운영 공간과 전시품은 도면에 유지됩니다. 공개·운영 동선의 물리적 분리는 아직 평가하지 않습니다.':'';
- const chosenConcept=opts.find(opt=>opt.id===c?.selected_concept_id);
+ const chosenConcept=opts.find(opt=>opt.id===context.selectedId);
  $('conceptSelection').textContent=chosenConcept?'선택한 컨셉 · '+chosenConcept.title:opts.length?opts.length+'개 초안 · 아직 선택하지 않았습니다.':'';
  $('conceptSelection').hidden=!opts.length;
- $('conceptGallery').innerHTML=opts.map((opt,i)=>{
-  const active=opt.id===c.selected_concept_id;
+ $('conceptFeedback').hidden=!conceptPreviewError;$('conceptFeedback').textContent=conceptPreviewError;$('conceptFeedback').tabIndex=-1;
+ $('conceptGallery').innerHTML=conceptPreviewBusy?coverSkeleton([80,60,90],'컨셉 입력과 관람 순서를 확인하는 중…',true):opts.map((opt,i)=>{
+  const active=opt.id===context.selectedId;
   return `<article class="concept-tile ${active?'is-selected':''}"><div class="concept-eyebrow"><small>컨셉 ${String(i+1).padStart(2,'0')}</small>${active?'<span class="concept-selected"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>선택됨</span>':''}</div><h3>${esc(opt.title)}</h3><p>${esc(opt.spatial_thesis)}</p>${conceptStory(opt,p.zones)}<div class="concept-foot"><small>연결 근거 ${opt.reference_ids.length}건</small><button type="button" data-workbench-concept="${esc(opt.id)}" aria-pressed="${active}"${active?' aria-controls="conceptDetail"':''}>${active?'선택한 컨셉 · 상세 보기':'이 컨셉 선택'}</button></div></article>`;
- }).join('')||`<div class="workbench-panel task-empty"><p>${canGenerate?'배치안을 생성하면 컨셉 초안을 비교할 수 있습니다.':'경험 목표와 관람객이 있어야 규칙 기반 초안이 만들어집니다.'}</p><button type="button" class="primary" ${canGenerate?`data-generate="${generateLabel}"`:'data-go="brief"'}>${canGenerate?generateLabel:'브리프 작성하기'}</button></div>`;
- $('refs').innerHTML=`<h2 class="subheading">레퍼런스 보드 <small>${refs.length}건 · 독립 검증 전</small></h2><div class="ref-grid">${refs.map(r=>`<article class="workbench-panel ref-note"><code>${esc(r.id||'ID 미정')}${r.zone_id?' · '+esc(r.zone_id):''}</code><h3>${esc(r.title||'제목 미정')}</h3><p>${esc(r.observation||'관찰 내용 미기재')}</p><p class="minor">출처: ${esc(r.source||'미기재')}</p><span class="tag">사용자 제공 · 미검증</span> ${c&&r.id?`<button type="button" data-ref-review="${esc(r.id)}">출처 검토 기록</button>`:''}</article>`).join('')||'<p>제공된 레퍼런스가 없습니다.</p>'}</div>`;
+ }).join('')||`<div class="workbench-panel task-empty"><h2>관람 경험부터 구성하세요</h2><p>${canPreview?p.zones.length?'브리프와 존을 바탕으로 내러티브·대표 경험·관람 순서를 비교합니다. 현장 도면이나 배치 계산은 아직 필요하지 않습니다.':'경험을 담을 존을 먼저 작성하세요. 면적과 동선 검증은 공간 단계에서 진행합니다.':'경험 목표와 관람객을 적으면 배치 생성 전에도 컨셉 초안을 작성할 수 있습니다.'}</p><button type="button" class="primary" ${canPreview?p.zones.length?'data-preview-concepts':'data-authoring="zones"':'data-go="brief"'}>${canPreview?p.zones.length?'컨셉 초안 만들기':'존 작성하기':'브리프 작성하기'}</button></div>`;
+ $('conceptSelection').textContent+=(opts.length&&!context.spatial?' · 공간 기하·동선 미평가':'');
+ $('refs').innerHTML=`<div class="detail-head"><h2 class="subheading">레퍼런스 보드 <small>${refs.length}건 · 독립 검증 전</small></h2><button type="button" data-authoring="references">자료 편집</button></div><div class="ref-grid">${refs.map(r=>`<article class="workbench-panel ref-note"><code>${esc(r.id||'ID 미정')}${r.zone_id?' · '+esc(r.zone_id):''}</code><h3>${esc(r.title||'제목 미정')}</h3><p>${esc(r.observation||'관찰 내용 미기재')}</p><p class="minor">출처: ${esc(r.source||'미기재')}</p><span class="tag">사용자 제공 · 미검증</span> ${c&&r.id?`<button type="button" data-ref-review="${esc(r.id)}">출처 검토 기록</button>`:''}</article>`).join('')||'<p>제공된 레퍼런스가 없습니다.</p>'}</div>`;
  renderConceptDetail();
 }
 function renderConceptDetail(){
- const c=coverCandidate(),opt=c?.concepts?.find(x=>x.id===c.selected_concept_id),detail=$('conceptDetail');
+ const context=conceptContext(),opt=context.options.find(x=>x.id===context.selectedId),detail=$('conceptDetail');
  detail.hidden=!(opt&&conceptOpen);$('conceptLayout').classList.toggle('has-detail',!detail.hidden);
  if(detail.hidden)detail.replaceChildren();
- if(!detail.hidden)detail.innerHTML=`<div class="detail-head"><h2>선택한 컨셉</h2>${closeDetail(detail.id)}</div><span class="tag">규칙 템플릿 · AI 생성 아님</span><h3>${esc(opt.title)}</h3><p>${esc(opt.spatial_thesis)}</p><h3>영향 가설</h3><p>${esc(opt.impact_hypothesis)}</p><h3>제작 시 확인</h3><p>${esc(opt.production_caveat)}</p><p>근거 ${esc(opt.reference_ids.join(', ')||'미등록')}</p><button type="button" data-go="critique" data-focus="planningReview">검토 항목 보기</button>`;
+ if(!detail.hidden)detail.innerHTML=`<div class="detail-head"><h2>선택한 컨셉</h2>${closeDetail(detail.id)}</div><span class="tag">미승인 기획 초안${context.spatial?'':' · 공간 미평가'}</span><h3>${esc(opt.title)}</h3><p>${esc(opt.spatial_thesis)}</p><h3>영향 가설</h3><p>${esc(opt.impact_hypothesis)}</p><h3>제작 시 확인</h3><p>${esc(opt.production_caveat)}</p><p>근거 ${esc(opt.reference_ids.join(', ')||'미등록')}</p><div class="group"><button type="button" data-authoring="concepts" data-entity="${esc(opt.id)}">컨셉 편집</button>${context.spatial?'<button type="button" data-go="critique" data-focus="planningReview">검토 항목 보기</button>':'<button type="button" data-authoring="site">공간 조건 작성</button>'}</div>`;
 }
 function openConceptDetail(){conceptOpen=true;renderConceptDetail();$('conceptDetail').querySelector('button')?.focus({preventScroll:true})}
 const reviewTitles={CONCEPT_NOT_SELECTED:'컨셉 선택 필요',STORY_SEQUENCE_INVALID:'관람 순서 확인',STORY_SCENE_MISMATCH:'컨셉과 장면 순서 불일치',HERO_REFERENCE_MISSING:'대표 존 근거 부족',JOURNEY_NOT_RECALCULATED:'동선 미평가',JOURNEY_DISTANCE_PROXY:'동선 계산 결과',SOURCE_REVIEW_PENDING:'출처 검토 대기',SOURCE_CONFLICT:'출처 내용 불일치',REFERENCE_RIGHTS_UNCLEAR:'이용 권리 확인 필요',HUMAN_SOURCE_REVIEW_ONLY:'사람이 남긴 출처 검토',REFERENCES_UNVERIFIED:'레퍼런스 독립 검증 전',NO_REFERENCE_SOURCES:'제공된 출처 없음',BX_REVIEW_PENDING:'BX 평가 대기',HUMAN_BX_ASSESSMENT_ONLY:'사람이 남긴 BX 평가',BUDGET_NOT_ESTIMATED:'예산 미산정'};
@@ -1014,7 +1095,7 @@ function coverMarkup(){
 function coverCandidate(){return plan?(plan.candidates.find(c=>c.id===selected)||plan.candidates[0]||null):null}
 async function runNextStep(button){
  const next=coverNextStep();
- if(!plan)return next.run();
+ if(!plan||pendingAuthoring()||hasBriefDraft(programForDisplay()?.brief))return next.run();
  const stage=workbenchStage,focused=document.activeElement===button;
  await candidateAction(()=>{if(workbenchStage===stage)next.run()});
  if(focused&&workbenchStage===stage&&document.activeElement===document.body)button.focus({preventScroll:true});
@@ -1023,19 +1104,22 @@ function coverNextStep(program){
  if(!program){try{program=parseInput()}catch{program=null}}
  if(!program)return {stage:'spatial',label:$('program').value?'입력 JSON 고치기':'시연 데이터 불러오기',step:'공간 프로그램 입력을 확인하세요.',
   why:'유효한 입력이 있어야 배치안을 만들 수 있습니다.',run:()=>$('program').value?openSettings('json'):document.querySelector('.project-utilities [data-example]').click()};
- const brief=program.brief||{},cand=coverCandidate();
- if(!cand&&hasBriefDraft(brief))return {stage:brief.goal&&brief.audience?'spatial':'brief',label:briefApplyLabel,
-  step:'배치안을 만들기 전에 브리프 변경사항을 반영하세요.',why:'화면에서 편집한 내용은 아직 배치 입력에 포함되지 않습니다.',run:focusBriefSave};
+ const brief=program.brief||{},cand=coverCandidate(),context=conceptContext(program,cand),concepts=context.options;
+ if(pendingAuthoring())return {stage:'brief',label:'입력 초안 반영',step:'편집 중인 공간 프로그램을 확인해 입력에 반영하세요.',why:'미완성 값은 초안으로 보존됩니다. 명시적으로 반영하기 전에는 기존 계산 입력을 바꾸지 않습니다.',run:()=>focusAuthoringApply()};
+ if(hasBriefDraft(brief))return {stage:'brief',label:briefApplyLabel,
+  step:'컨셉과 배치에 사용할 브리프 변경사항을 반영하세요.',why:'화면에서 편집한 내용은 아직 계산 입력에 포함되지 않습니다.',run:focusBriefSave};
  if(!brief.goal||!brief.audience)return {stage:'brief',label:'브리프 작성',step:'브랜드 경험 목표와 관람객을 적으세요.',
   why:'목표와 관람객이 있어야 규칙 기반 컨셉 초안이 만들어집니다.',
   run:()=>showWorkbench('brief',true)};
- if(!plan||!cand)return {stage:'spatial',label:'배치안 생성',step:'현재 입력으로 공간 배치 대안을 계산하세요.',
+ if(!cand&&(program.zones||[]).length<2)return {stage:'brief',label:'존 구성하기',step:'전시 경험을 담을 존과 관람 대상을 작성하세요.',why:'현장 외곽을 계산하기 전에도 존과 레퍼런스로 컨셉을 구성할 수 있습니다.',run:()=>openProgramEditor('zones')};
+ if(!cand&&!concepts.length)return {stage:'concept',label:'컨셉 작성',step:'브리프와 존을 바탕으로 컨셉 초안을 구성하세요.',why:'내러티브·대표 경험·관람 순서를 먼저 정합니다. 공간 기하와 이동 거리는 아직 평가하지 않습니다.',run:()=>showWorkbench('concept',true)};
+ if(concepts.length&&!context.selectedId)return {stage:'concept',label:'컨셉 고르기',step:concepts.length+'개 컨셉 초안 중 하나를 고르세요.',
+  why:context.spatial?'선택한 컨셉의 관람 순서로 이동 거리와 기획 근거 검토를 다시 계산합니다.':'컨셉을 편집하고 선택한 뒤 공간 조건을 작성합니다. 규칙 기반 초안이며 공간 기하는 아직 평가하지 않습니다.',run:()=>showWorkbench('concept',true)};
+ if(!cand&&(!program.site?.boundary?.length||!program.site?.entrances?.length||!program.site?.exits?.length))return {stage:'spatial',label:'현장 조건 작성',step:'현장 외곽과 출입점을 입력하세요.',why:'확정 도면과 기획 가정을 구분해 기록합니다. 모르는 높이는 비워 두세요.',run:()=>openProgramEditor('site')};
+ if(!cand&&program.input_provenance?.unknown_min_area_zone_ids?.length)return {stage:'spatial',label:'최소 면적 확인',step:'복원된 도면의 존별 최소 가용 면적을 확인하세요.',why:'복원 도면에는 원래 최소 면적이 없어 0㎡로 확정할 수 없습니다.',run:()=>openProgramEditor('zones')};
+ if(!plan||!cand)return {stage:'spatial',label:'배치안 생성',step:'선택한 컨셉과 공간 조건으로 배치 대안을 계산하세요.',
   why:'같은 입력 Revision에서 존 다각형·전시품 위치·동선을 '+esc($('optionCount')?.value||3)+'안 생성합니다. 생성만으로 프로젝트 원본은 바뀌지 않습니다.',
   run:()=>generate()};
- const concepts=cand.concepts||[];
- if(concepts.length&&!cand.selected_concept_id)return {stage:'concept',label:'컨셉 고르기',step:concepts.length+'개 컨셉 초안 중 하나를 고르세요.',
-  why:'선택한 컨셉의 관람 순서로 이동 거리와 기획 근거 검토를 다시 계산합니다. 규칙 기반 초안이며 AI 생성 결과가 아닙니다.',
-  run:()=>showWorkbench('concept',true)};
  if(concepts.length&&!(cand.expert_reviews||[]).some(r=>r.concept_id===cand.selected_concept_id&&r.source_revision===assetModel?.revision))return {stage:'critique',label:'BX 평가 기록',step:'선택한 컨셉을 사람이 평가하세요.',
   why:'기하 검증 통과는 브랜드 경험 품질을 뜻하지 않습니다. 네 축 점수와 판단 근거를 남겨야 산출물에 검토 이력이 표시됩니다.',
   run:()=>{showWorkbench('critique');const tab=document.querySelector('[data-pane=critiquePeople]');showSubpane(tab);tab.focus()}};
@@ -1110,15 +1194,14 @@ function renderCover(program){
   ['입력 Revision',plan?esc(shortRevision(plan.source_revision)):'생성 전'],['검토 상태','UNAPPROVED · CONCEPT ONLY']];
  $('coverTitleBlock').innerHTML=cells.map(([k,v],i)=>'<div'+(i===cells.length-1?' class="cover-tb-status"':'')+'><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
 
- const concepts=cand?.concepts||[],picked=concepts.find(c=>c.id===cand?.selected_concept_id);
+ const conceptState=conceptContext(program,cand),concepts=conceptState.options,picked=concepts.find(c=>c.id===conceptState.selectedId);
  const reviews=(cand?.expert_reviews||[]).filter(r=>r.concept_id===cand.selected_concept_id&&r.source_revision===assetModel?.revision).length;
  const reviewedRefs=new Set((cand?.human_source_reviews||[]).filter(r=>r.source_revision===assetModel?.revision).map(r=>r.reference_id));
  const briefDone=!!(brief.goal&&brief.audience);
  const rows=[
   ['brief',briefDone?'done':'todo',briefDone?'목표·관람객 입력 · 레퍼런스 '+refs.length+'건':'목표 또는 관람객 미입력',briefDone?'입력됨':'입력 필요'],
-  ['concept',!plan?'todo':!concepts.length?'skipped':picked?'done':'todo',
-   !plan?'배치안 생성 후 규칙 기반 초안':!concepts.length?'브리프가 없어 초안 생략':picked?esc(picked.title):concepts.length+'안 · 아직 선택 안 함',
-   !plan?'생성 전':!concepts.length?'브리프 필요':picked?'선택됨':'선택 필요'],
+  ['concept',picked?'done':'todo',!concepts.length?'브리프·존으로 초안 작성':picked?esc(picked.title):concepts.length+'안 · 아직 선택 안 함',
+   picked?'선택됨':concepts.length?'선택 필요':'작성 전'],
   ['spatial',plan?'done':'todo',plan?esc(plan.valid_count)+'/'+esc(plan.requested_count)+'안 기하 통과 · '+esc(cand?.id||'')+' 보는 중':'배치안 생성 전',plan?plan.candidates.length+'안 생성':'생성 전'],
   ['critique',reviews?'done':'todo','사람 BX 평가 '+reviews+'건 · 출처 검토 '+reviewedRefs.size+'건',reviews?'평가 '+reviews+'건':'평가 대기'],
   ['deliver','todo',plan?'HTML 기획서·발표자료·SVG·JSON · 미승인':'배치안 생성 후 열람',cand?'미승인 출력':'생성 전']
@@ -1144,7 +1227,7 @@ function renderCover(program){
   '<span class="sr-only">'+esc(why)+'</span></li>').join('');
   const conceptPreview=concepts.length?`<span class="work-concepts">${concepts.map((c,i)=>`<span data-number="${String(i+1).padStart(2,'0')}">${esc(c.title)}</span>`).join("")}</span>`:`<span class="work-brief-preview"><span><small>경험 목표</small><b>${brief.goal?"입력됨":"미입력"}</b></span><span><small>관람객</small><b>${brief.audience?"입력됨":"미입력"}</b></span><span><small>공간 프로그램</small><b>${zones.length}개 존</b></span></span>`;
  const reviewPreview=`<span class="work-review">${open.slice(0,4).map(([title,,tone])=>`<span data-tone="${tone}">${esc(title)}</span>`).join('')}</span>`;
- $('projectWork').innerHTML=[['concept','컨셉 보드',picked?esc(picked.title):concepts.length?concepts.length+'개 규칙 기반 초안':'배치안 생성 후 제공',conceptPreview],['spatial','공간 배치',plan?plan.valid_count+'안 · '+esc(cand.id):'생성 전',thumbnail?`<img src="${thumbnail}" alt="" width="320" height="190">`:`<span class="work-outline">${coverPlanSvg(site).replaceAll("coverClip","coverThumbClip")}</span>`],['critique','검토 체크리스트',open.length+'개 확인 항목 · '+reviews+'건 평가 · '+reviewedRefs.size+'건 출처',reviewPreview]].map(([stage,label,state,visual])=>`<button type="button" data-overview-go="${stage}"><span class="work-visual" aria-hidden="true">${visual}</span><b>${label}</b><small>${state}</small></button>`).join('');
+ $('projectWork').innerHTML=[['concept','컨셉 보드',picked?esc(picked.title):concepts.length?concepts.length+'개 규칙 기반 초안':'브리프·존으로 작성',conceptPreview],['spatial','공간 배치',plan?plan.valid_count+'안 · '+esc(cand.id):'생성 전',thumbnail?`<img src="${thumbnail}" alt="" width="320" height="190">`:`<span class="work-outline">${coverPlanSvg(site).replaceAll("coverClip","coverThumbClip")}</span>`],['critique','검토 체크리스트',open.length+'개 확인 항목 · '+reviews+'건 평가 · '+reviewedRefs.size+'건 출처',reviewPreview]].map(([stage,label,state,visual])=>`<button type="button" data-overview-go="${stage}"><span class="work-visual" aria-hidden="true">${visual}</span><b>${label}</b><small>${state}</small></button>`).join('');
 }
 window.exhibitNextStep=()=>coverNextStep();
 
@@ -1171,11 +1254,12 @@ function resetProjectReviewForms(){
 }
 function workspaceDraft(){
  return {program_text:$('program').value,brief:briefFormValues(),stage:workbenchStage,
-  option_count:Number($('optionCount').value),resolution:Number($('resolution').value)};
+  option_count:Number($('optionCount').value),resolution:Number($('resolution').value),
+  authoring:typeof getAuthoringDraft==='function'?getAuthoringDraft():null};
 }
 function updateProjectSaveState(){
  const label=$('projectSaveState');if(!label)return;
- const waiting=projectBusy||sampleLoading||loading||candidateBusy||cadPending;
+ const waiting=projectBusy||sampleLoading||loading||candidateBusy||cadPending||conceptPreviewBusy||authoringBusy();
  label.textContent=projectBusy?'프로젝트를 여는 중…':!workspaceReady?'저장본 확인 중…':projectConflict?'다른 창의 변경 확인 필요':projectSaveError?'저장하지 못함':projectSavePromise?'저장 중…':projectDirty?'변경 사항 저장 대기':'저장됨';
  label.dataset.state=projectConflict||projectSaveError?'error':projectDirty?'pending':'saved';
  $('saveProject').disabled=!workspaceReady||waiting||!!projectSavePromise||projectConflict;
@@ -1205,7 +1289,7 @@ async function flushWorkspaceSave(force=false){
  if(projectConflict)return false;
  if(projectSavePromise){await projectSavePromise;return projectDirty?flushWorkspaceSave(force):!projectSaveError}
  if(!projectDirty&&!force)return true;
- if(loading||candidateBusy||cadPending||sampleLoading||projectBusy){projectSaveTimer=setTimeout(()=>flushWorkspaceSave(),700);return false}
+ if(loading||candidateBusy||cadPending||sampleLoading||projectBusy||conceptPreviewBusy){projectSaveTimer=setTimeout(()=>flushWorkspaceSave(),700);return false}
  const serial=projectEditSerial,draft=workspaceDraft();
  let program=lastPersistedProgram;
  try{program=parseInput()}catch{/* The raw, incomplete JSON is saved separately from the last valid input. */}
@@ -1241,6 +1325,8 @@ async function hydrateProjectWorkspace(out){
   sourceRev=out.source_revision;lastPersistedProgram=out.program;
   const draft=out.draft||{};
   $('program').value=draft.program_text??JSON.stringify(out.program,null,2);
+  if(typeof restoreAuthoringDraft==='function')restoreAuthoringDraft(draft.authoring??null);
+  conceptPreviewError='';
   $('program').removeAttribute('aria-invalid');pendingCad=null;$('cadReview').classList.add('hide');
   refreshWorkbench(true);
   for(const [key,id] of Object.entries(briefFields))if(typeof draft.brief?.[key]==='string')$(id).value=draft.brief[key];

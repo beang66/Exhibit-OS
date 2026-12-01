@@ -1,0 +1,226 @@
+{
+  "name": "p1-07-ces-authoring",
+  "actions": [
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !sampleLoading"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "click",
+      "selector": "#openProject"
+    },
+    {
+      "type": "wait",
+      "expression": "!!document.querySelector('[data-project-id=\"2524d5a6-2d90-40b0-9413-6fa8a47a8404\"]')"
+    },
+    {
+      "type": "click",
+      "selector": "[data-project-id=\"2524d5a6-2d90-40b0-9413-6fa8a47a8404\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !sampleLoading && activeProject.id==='2524d5a6-2d90-40b0-9413-6fa8a47a8404'"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'baseline',program:parseInput(),snapshot:outputSnapshot})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefTitle",
+      "text": "움직임을 증명하다"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefBrand",
+      "text": "현대자동차"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefTone",
+      "text": "사람의 질문에서 출발한다. 작동하는 경험과 구체적인 근거를 나란히 제시하고, 현재·계획·제안·미검증을 구분한다."
+    },
+    {
+      "type": "click",
+      "selector": "#saveBrief"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-preview-concepts]"
+    },
+    {
+      "type": "wait",
+      "expression": "!conceptPreviewBusy && !conceptPreviewError && conceptContext().selectedId==='CON-FLOW'"
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-authoring=\"concepts\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector('#programEditor').open"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/title\"]",
+      "text": "질문에서 경험과 근거로"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/tagline\"]",
+      "text": "일상의 질문을 따라 움직임의 가치를 확인한다."
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/spatial_thesis\"]",
+      "text": "관람객의 질문을 출발점으로 이동 경험, 보이지 않는 지능, 에너지의 연결을 순서대로 체험한다. 각 체험 뒤에 실제로 공개된 근거와 아직 확인하지 못한 가정을 구분한다. 마지막에는 산업 관계자의 질문을 파트너 상담과 후속 대화로 연결한다."
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/impact_hypothesis\"]",
+      "text": "체험 후 기술이 해결하려는 일상 문제와 현재 개발 단계를 관람객이 자신의 말로 설명할 수 있다는 가설이다. 회상·이해·상담 전환은 현장 사용자 조사 전이며 목표 수치는 미정이다."
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/production_caveat\"]",
+      "text": "실제 차량·로봇 확보, 콘텐츠 권리, 다국어 안내, 대기열과 운영 인력을 별도로 확인한다. 로봇은 실물 시연이 확정되기 전까지 영상과 모형을 기본안으로 두며 실제 수소를 사용하지 않는다."
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/concept_drafts/options/0/portal_note\"]",
+      "text": "ENTRY-MAIN에서 출발해 EXIT-PUBLIC로 나가는 한 쌍의 동선을 계산한다. 파트너 출입점은 도면에 보존하지만 이번 경로 계산에는 포함하지 않는다. 출입점은 현장 승인 전의 기획 가정이다."
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"site\"]"
+    },
+    {
+      "type": "select",
+      "selector": "[data-authoring-path=\"/route_selection/entrance_id\"]",
+      "value": "ENTRY-MAIN"
+    },
+    {
+      "type": "select",
+      "selector": "[data-authoring-path=\"/route_selection/exit_id\"]",
+      "value": "EXIT-PUBLIC"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'site-form',fields:[...document.querySelectorAll('#authoringEditor [data-authoring-path]')].map(e=>({path:e.dataset.authoringPath,value:e.value}))})"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"assets\"]"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-pick=\"4\"]"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'assets-form',rows:document.querySelectorAll('[data-authoring-pick]').length,fields:[...document.querySelectorAll('#authoringEditor [data-authoring-path]')].map(e=>({path:e.dataset.authoringPath,value:e.value}))})"
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-ces-assets-editor-1440"
+    },
+    {
+      "type": "viewport",
+      "width": 960,
+      "height": 900
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-ces-assets-editor-960"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'tablet',overflow:document.documentElement.scrollWidth>innerWidth,dialogOverflow:document.querySelector('#programEditor').scrollWidth>document.querySelector('#programEditor').clientWidth})"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-ces-assets-editor-390"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'mobile',overflow:document.documentElement.scrollWidth>innerWidth,dialogOverflow:document.querySelector('#programEditor').scrollWidth>document.querySelector('#programEditor').clientWidth})"
+    },
+    {
+      "type": "viewport",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "type": "click",
+      "selector": "#authoringApply"
+    },
+    {
+      "type": "wait",
+      "expression": "!document.querySelector('#programEditor').open && workspaceReady && !isAuthoringBusy()"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'edited',program:parseInput(),pending:hasAuthoringDraft(),plan:plan})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "click",
+      "selector": "#spatialGenerate"
+    },
+    {
+      "type": "wait",
+      "expression": "!loading && !!plan && !!assetModel",
+      "timeout": 60000
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'generated',program:parseInput(),candidate:coverCandidate().id,selected:coverCandidate().selected_concept_id,concept:conceptContext().options.find(o=>o.id===conceptContext().selectedId),route:calculatedRoutePair(assetModel),snapshot:outputSnapshot,experience:assetModel.experience_review,geometry:coverCandidate().report})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-ces-authored-concept-1440"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !sampleLoading && !!assetModel"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'reopened',title:parseInput().brief.title,selected:coverCandidate().selected_concept_id,concept:conceptContext().options.find(o=>o.id===conceptContext().selectedId),route:calculatedRoutePair(assetModel),snapshot:outputSnapshot,pending:hasAuthoringDraft()})"
+    }
+  ]
+}

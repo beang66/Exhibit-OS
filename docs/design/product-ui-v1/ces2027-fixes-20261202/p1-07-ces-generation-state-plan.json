@@ -1,0 +1,9 @@
+{
+  "name": "p1-07-ces-generation-state",
+  "actions": [
+    {
+      "type": "read",
+      "expression": "({loading,sampleLoading,candidateBusy,cadPending,conceptPreviewBusy,authoringBusy:authoringBusy(),pending:pendingAuthoring(),workspaceReady,projectBusy,projectHydrating,projectConflict,workspaceVersion,projectDirty,projectSavePromise:!!projectSavePromise,projectSaveError,button:document.querySelector('#spatialGenerate')?.outerHTML,plan:plan?{keys:Object.keys(plan),candidates:plan.candidates?.length}:null,assetModel:!!assetModel,briefDraft:hasBriefDraft(programForDisplay()?.brief),programTitle:programForDisplay()?.brief?.title,point:(()=>{const r=document.querySelector('#spatialGenerate').getBoundingClientRect();return {box:{x:r.x,y:r.y,w:r.width,h:r.height},top:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML}})()})"
+    }
+  ]
+}

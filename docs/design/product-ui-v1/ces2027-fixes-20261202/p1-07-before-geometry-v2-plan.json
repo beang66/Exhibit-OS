@@ -1,0 +1,133 @@
+{
+  "name": "p1-07-before-geometry-v2",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"zones\"]"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-explicit]"
+    },
+    {
+      "type": "click",
+      "selector": "#authoringApply"
+    },
+    {
+      "type": "wait",
+      "expression": "!document.querySelector('#programEditor').open && workspaceReady && !isAuthoringBusy()"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-preview-concepts]"
+    },
+    {
+      "type": "wait",
+      "expression": "!conceptPreviewBusy && conceptContext().options.length===3 && !projectSavePromise"
+    },
+    {
+      "type": "read",
+      "expression": "({plan:plan,sourceRevision:sourceRev,boundary:parseInput().site.boundary,entrances:parseInput().site.entrances,zones:parseInput().zones.length,refs:parseInput().references.length,options:conceptContext().options.map(o=>({id:o.id,title:o.title,source_revision:o.source_revision,sequence:o.sequence})),brief:parseInput().brief})"
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-concepts-before-geometry-v2"
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-FLOW\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!conceptPreviewBusy && parseInput().concept_drafts?.selected_id==='CON-FLOW'"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !sampleLoading"
+    },
+    {
+      "type": "read",
+      "expression": "({project:activeProject.id,selected:parseInput().concept_drafts?.selected_id,plan:plan,boundary:parseInput().site.boundary})"
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-authoring=\"concepts\"]"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"zones\"]"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-pick=\"0\"]"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/target_area_m2\"]",
+      "text": "2."
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise"
+    },
+    {
+      "type": "click",
+      "selector": ".authoring-header [data-authoring-action=\"close\"]"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !sampleLoading"
+    },
+    {
+      "type": "read",
+      "expression": "({pending:hasAuthoringDraft(),canonical:parseInput().zones[0].target_area_m2,draftValue:getAuthoringDraft()?.program.zones[0].target_area_m2,selected:parseInput().concept_drafts?.selected_id})"
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-resume]"
+    },
+    {
+      "type": "click",
+      "selector": "#authoringApply"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector('[data-authoring-path=\"/zones/0/target_area_m2\"]')?.getAttribute('aria-invalid')==='true'"
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-incomplete-draft-recovery-v2"
+    },
+    {
+      "type": "read",
+      "expression": "({canonical:parseInput().zones[0].target_area_m2,draftValue:getAuthoringDraft()?.program.zones[0].target_area_m2,error:document.querySelector('#authoringError').innerText})"
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/target_area_m2\"]",
+      "text": "20"
+    },
+    {
+      "type": "click",
+      "selector": ".authoring-header [data-authoring-action=\"close\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise"
+    },
+    {
+      "type": "read",
+      "expression": "({pending:hasAuthoringDraft(),canonical:parseInput().zones[0].target_area_m2})"
+    }
+  ]
+}

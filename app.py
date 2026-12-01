@@ -36,6 +36,8 @@ from review_workflow import reference_review, expert_review, AXES
 import os
 import re
 import project_store
+from program_authoring import (AuthoringError, preview_concepts, validate_authored_program,
+    protect_minimum_provenance, require_confirmed_minimums, restoration_notice)
 
 BASE=Path(__file__).resolve().parent
 STORE=BASE/'workspace'
@@ -486,12 +488,20 @@ class GeneralApply(BaseModel):
     source_revision:int
     reason:str='User accepted a generic layout as unapproved concept'
 
+class AuthoringDraft(BaseModel):
+    base_program_text:str=Field(max_length=2_000_000)
+    program:dict
+    section:str=Field(default='site',max_length=40)
+    min_area_confirmations:dict=Field(default_factory=dict)
+    form_state:dict=Field(default_factory=dict)
+
 class WorkspaceDraft(BaseModel):
     program_text:str|None=Field(default=None,max_length=2_000_000)
     brief:dict|None=None
     stage:str|None=Field(default=None,max_length=40)
     option_count:int|None=Field(default=None,ge=1,le=4)
     resolution:float|None=Field(default=None,ge=.3,le=1.5,allow_inf_nan=False)
+    authoring:AuthoringDraft|None=None
 
 class WorkspaceSave(BaseModel):
     program:dict|None=None
@@ -499,6 +509,12 @@ class WorkspaceSave(BaseModel):
     selected:str|None=None
     title:str|None=Field(default=None,min_length=1,max_length=200)
     expected_version:int|None=Field(default=None,ge=1)
+    authoring_base_program_text:str|None=Field(default=None,max_length=2_000_000)
+    min_area_confirmations:dict|None=None
+
+class ConceptsPreview(BaseModel):
+    program:dict
+    options:list|None=None
 
 class WorkspaceNew(BaseModel):
     title:str=Field(default='새 프로젝트',min_length=1,max_length=200)
@@ -575,11 +591,14 @@ def _initialize_workspace():
     if _workspace_active():return
     path=_project_store_path()
     if path.exists():
-        try:state=project_store.read_catalog(path)
+        try:
+            state=project_store.read_catalog(path)
+            state,migrated=project_store.migrate_restored_inputs(state,canonical_sha)
         except (OSError,ValueError,TypeError,KeyError) as exc:
             raise HTTPException(500,{'code':'WORKSPACE_RECOVERY_FAILED',
                 'message':'프로젝트 저장본을 읽지 못했습니다. 저장 파일을 보존한 채 복구가 필요합니다.'}) from exc
-        _workspace_state=state;_workspace_path=path
+        if migrated:_write_workspace(state)
+        else:_workspace_state=state;_workspace_path=path
         _restore_workspace_runtime(_workspace_record())
         return
     key=project_store.project_id()
@@ -595,7 +614,7 @@ def _initialize_workspace():
             'program':copy.deepcopy(program),'program_sha':canonical_sha(program),
             'drawing_unit_source':'geometry_unit=m' if model.get('geometry_unit')=='m' else None,
             'result':project_store.restored_result(model,checked,program)}
-        notice='저장된 배치·브리프·검토 기록을 복구했습니다. 원래 목표·최소면적 조건은 저장 모델에 없어 목표면적은 현재 배치에서 가져왔으며 최소면적은 미입력 상태입니다.'
+        notice=restoration_notice(program)
     else:
         program=project_store.blank_program()
         notice='저장된 모델은 보존했지만 유효한 후보로 열 수 없습니다. 공간 입력을 확인해 주세요.'
@@ -609,7 +628,7 @@ def _initialize_workspace():
     _restore_workspace_runtime(record)
 
 
-def _persist_workspace(program=None,selected=None,rotate_token=False,source_changed=False):
+def _persist_workspace(program=None,selected=None,rotate_token=False,source_changed=False,preserve_draft=False):
     """Commit complete runtime state; callers hold LOCK and restore memory on failure."""
     if not _workspace_active():return
     state=copy.deepcopy(_workspace_state)
@@ -617,10 +636,15 @@ def _persist_workspace(program=None,selected=None,rotate_token=False,source_chan
     record.update(model=copy.deepcopy(model),cache=_serializable_cache(_general_cache),
                   cad_cache=copy.deepcopy(_cad_cache),saved_at=project_store.now(),version=record['version']+1)
     if program is not None:
+        previous=record['program']
         record['program']=copy.deepcopy(program)
-        record['draft'].update(program_text=json.dumps(program,ensure_ascii=False,indent=2),
-                               brief=copy.deepcopy(program.get('brief',{})))
-        record['restoration_notice']=None
+        try:raw_matches=project_store.same_program(json.loads(record['draft'].get('program_text','')),previous)
+        except (ValueError,TypeError):raw_matches=False
+        if not preserve_draft or raw_matches:
+            record['draft']['program_text']=json.dumps(program,ensure_ascii=False,indent=2)
+        if not preserve_draft or project_store.same_program(record['draft'].get('brief'),previous.get('brief',{})):
+            record['draft']['brief']=copy.deepcopy(program.get('brief',{}))
+        record['restoration_notice']=restoration_notice(program)
         record['source_changed']=False
     if program is not None or selected is not None:record['selected']=selected
     if rotate_token:state['workspace_token']=project_store.project_id()
@@ -660,11 +684,17 @@ def _workspace_mutation(fn):
             before_cad=copy.deepcopy(_cad_cache)
             try:
                 response=fn(*args,**kwargs)
-                _persist_workspace(rotate_token=True)
+                changed_program=(_general_cache['program'] if _general_cache and before_cache
+                    and not project_store.same_program(_general_cache['program'],before_cache['program']) else None)
+                _persist_workspace(program=changed_program,
+                    selected=_workspace_record().get('selected') if _workspace_active() else None,
+                    rotate_token=True,preserve_draft=True)
             except Exception:
                 _general_cache=before_cache;_cad_cache=before_cad
                 raise
-            if isinstance(response,dict):response.update(_workspace_version_fields())
+            if isinstance(response,dict):
+                response.update(_workspace_version_fields())
+                if changed_program is not None and _workspace_active():response['workspace']=_workspace_payload()
             return response
     return durable
 
@@ -672,6 +702,7 @@ def _workspace_mutation(fn):
 def _has_unapplied_input(record):
     if record.get('source_changed'):return True
     draft=record.get('draft',{})
+    if draft.get('authoring') is not None:return True
     raw=draft.get('program_text')
     if raw is not None:
         try:
@@ -727,12 +758,37 @@ def general_workspace_save(req:WorkspaceSave):
         _initialize_workspace();_check_workspace_token();_check_workspace_version(req.expected_version)
         state=copy.deepcopy(_workspace_state)
         record=state['projects'][state['active_id']]
+        if req.authoring_base_program_text is not None:
+            try:base=json.loads(req.authoring_base_program_text)
+            except (ValueError,TypeError):base=None
+            if req.program is None or req.expected_version is None:
+                raise HTTPException(422,{'code':'AUTHORING_APPLY_INPUT','message':'반영할 입력과 저장 버전을 함께 보내 주세요.'})
+            if not project_store.same_program(base,record['program']):
+                raise HTTPException(409,{'code':'AUTHORING_BASE_CHANGED',
+                    'message':'편집을 시작한 이후 공간 입력이 바뀌었습니다. 작성한 초안을 보존한 채 최신 입력을 확인해 주세요.'})
+        if req.min_area_confirmations is not None and (req.program is None or req.expected_version is None):
+            raise HTTPException(422,{'code':'MIN_AREA_CONFIRMATION','message':'확인한 입력과 저장 버전을 함께 보내 주세요.'})
         if req.program is not None:
-            record['program']=copy.deepcopy(req.program)
-            record['draft'].update(program_text=json.dumps(req.program,ensure_ascii=False,indent=2),
-                                   brief=copy.deepcopy(req.program.get('brief',{})))
+            try:
+                program=protect_minimum_provenance(req.program,record['program'],req.min_area_confirmations)
+                if req.authoring_base_program_text is not None:validate_authored_program(program)
+            except AuthoringError as exc:raise HTTPException(422,exc.as_dict()) from exc
+            record['program']=program
+            record['restoration_notice']=restoration_notice(program)
+            record['draft'].update(program_text=json.dumps(program,ensure_ascii=False,indent=2),
+                                   brief=copy.deepcopy(program.get('brief',{})))
         if req.draft is not None:
             record['draft'].update(req.draft.model_dump(exclude_unset=True,exclude_none=True))
+            if 'authoring' in req.draft.model_fields_set and req.draft.authoring is None:
+                record['draft'].pop('authoring',None)
+        if req.program is not None:
+            try:raw_matches=project_store.same_program(json.loads(record['draft'].get('program_text','')),req.program)
+            except (ValueError,TypeError):raw_matches=False
+            if (req.authoring_base_program_text is not None or raw_matches
+                    and not project_store.same_program(req.program,record['program'])):
+                # The submitted raw JSON predates server-owned recovery confirmations.
+                # Preserve separate unfinished text, but never reintroduce resolved metadata.
+                record['draft']['program_text']=json.dumps(record['program'],ensure_ascii=False,indent=2)
         if req.title is not None:
             if not req.title.strip():raise HTTPException(422,'프로젝트 이름을 입력해 주세요.')
             record['title']=req.title.strip()
@@ -789,6 +845,17 @@ def workbench_stylesheet():
 def workbench_javascript():
     return Response((BASE/'workbench_ui.js').read_text(encoding='utf-8'),
                     media_type='application/javascript',headers={'Cache-Control':'no-store'})
+
+@app.get('/general/authoring.js')
+def authoring_javascript():
+    return Response((BASE/'workbench_authoring.js').read_text(encoding='utf-8'),
+                    media_type='text/javascript',headers={'Cache-Control':'no-store'})
+
+@app.post('/api/general/concepts/preview')
+def general_concepts_preview(req:ConceptsPreview):
+    # Intentionally no workspace lookup: a pre-geometry draft is a pure input operation.
+    try:return preview_concepts(req.program,req.options,options_supplied='options' in req.model_fields_set)
+    except AuthoringError as exc:raise HTTPException(422,exc.as_dict()) from exc
 
 @app.get('/general/refinement.css')
 def refinement_stylesheet():
@@ -955,7 +1022,11 @@ def general_generate(req:GeneralGenerate):
         source_model=model
         base_revision=model['revision']
         starting_version=_workspace_record()['version'] if _workspace_active() else None
-    try:result=generate_layouts(req.program,req.count,req.resolution)
+        try:
+            program=protect_minimum_provenance(req.program,_workspace_record()['program'] if _workspace_active() else None)
+            require_confirmed_minimums(program)
+        except AuthoringError as exc:raise HTTPException(422,exc.as_dict()) from exc
+    try:result=generate_layouts(program,req.count,req.resolution)
     except FeasibilityError as exc:raise HTTPException(422,exc.as_dict()) from exc
     with LOCK:
         _check_workspace_token()
@@ -963,12 +1034,12 @@ def general_generate(req:GeneralGenerate):
             raise HTTPException(409,'Source project changed while generating layouts; retry')
         if starting_version is not None:_check_workspace_version(starting_version)
         previous_cache=_general_cache
-        _general_cache={'source_revision':base_revision,'program':json.loads(json.dumps(req.program)),
+        _general_cache={'source_revision':base_revision,'program':json.loads(json.dumps(program)),
                         'source_model':source_model,'source_model_sha':canonical_sha(source_model),
-                        'program_sha':canonical_sha(req.program),'drawing_unit_source':_drawing_unit_source(req.program),
+                        'program_sha':canonical_sha(program),'drawing_unit_source':_drawing_unit_source(program),
                         'result':result}
         cands=result['candidates']
-        try:_persist_workspace(program=req.program,selected=cands[0]['id'] if cands else None,rotate_token=True)
+        try:_persist_workspace(program=program,selected=cands[0]['id'] if cands else None,rotate_token=True)
         except Exception:
             _general_cache=previous_cache
             raise
@@ -1021,10 +1092,16 @@ def general_concept_select(candidate_id:str,req:GeneralConceptPick):
         proposed['planning_review']=planning_review(proposed)
         c['model']=proposed
         c['experience']=journey
+        try:
+            drafts=preview_concepts(_general_cache['program'],proposed.get('concept_options',[]),options_supplied=True)
+        except AuthoringError as exc:raise HTTPException(422,exc.as_dict()) from exc
+        _general_cache['program']['concept_drafts']={'input_fingerprint':drafts['input_fingerprint'],
+            'options':drafts['options'],'selected_id':option['id']}
+        _general_cache['program_sha']=canonical_sha(_general_cache['program'])
         return {'selected_concept_id':option['id'],'experience':journey,
                 'candidate_snapshot':_general_snapshot(_general_model_json(c['model'])),
                 'planning_review':c['model']['planning_review'],
-                'approved':False,'project_modified':False,
+                'source_sha256':_general_cache['program_sha'],'approved':False,'project_modified':False,
                 'note':'Offline planning hypothesis selected for this preview; site geometry unchanged'}
 
 

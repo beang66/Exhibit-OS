@@ -52,6 +52,11 @@ def workspace(monkeypatch, tmp_path, scoped_bundle):
     with TestClient(app.app) as client:
         state = client.get("/api/general/workspace").json()
         client.headers["X-Exhibit-Workspace"] = state["workspace_token"]
+        confirmed = client.post('/api/general/workspace/save', json={
+            'program': program, 'expected_version': state['version'],
+            'min_area_confirmations': {z['id']: z.get('min_area_m2', 0) for z in program['zones']}})
+        assert confirmed.status_code == 200, confirmed.text
+        program = confirmed.json()['program']
         response = client.post("/api/general/generate", json={"program": program, "count": 1})
         assert response.status_code == 200, response.text
         plan = response.json()
@@ -175,7 +180,7 @@ def test_legacy_accept_recalculates_journey_and_review_for_a_general_model(works
     assert all(c["source_revision"] == model["revision"] for c in model["concept_options"])
     assert model["visitor_sequence"] == original["visitor_sequence"]
     assert [scene["zone_id"] for scene in model["scenes"]] == option["sequence"]
-    assert "요청 순서: " + " → ".join(option["sequence"]) in report_html(model)
+    assert "선택한 컨셉 기준: " + " → ".join(option["sequence"]) in report_html(model)
     assert validate(model)["valid"]
 
 

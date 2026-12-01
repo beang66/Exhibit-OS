@@ -1,0 +1,41 @@
+{
+  "name": "p1-07-ces-authoring-v2",
+  "actions": [
+    {
+      "type": "read",
+      "expression": "({phase:'before',program:parseInput(),pending:pendingAuthoring()})"
+    },
+    {
+      "type": "click",
+      "selector": "#spatialGenerate"
+    },
+    {
+      "type": "wait",
+      "expression": "!loading && !!plan && !!assetModel",
+      "timeout": 60000
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'generated',program:parseInput(),candidate:selected,selectedConcept:assetModel.selected_concept_id,concept:assetModel.concept_options?.find(c=>c.id===assetModel.selected_concept_id),route:calculatedRoutePair(assetModel),snapshot:outputSnapshot,experience:assetModel.experience_review,report:assetModel.validation})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-ces-authored-concept-1440"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !!plan && !!assetModel && !projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'reopened',title:parseInput().brief.title,candidate:selected,selectedConcept:assetModel.selected_concept_id,concept:assetModel.concept_options?.find(c=>c.id===assetModel.selected_concept_id),route:calculatedRoutePair(assetModel),snapshot:outputSnapshot,pending:pendingAuthoring()})"
+    }
+  ]
+}

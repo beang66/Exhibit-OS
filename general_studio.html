@@ -84,7 +84,7 @@ async function syncSourceRevision(){
  try{const out=await call('/api/model');if(out.workspace_token&&out.workspace_token!==workspaceToken)return null;sourceRev=out.model.revision;return sourceRev}catch{return null}
 }
 async function loadSample(initial=false){
- if(loading||sampleLoading||candidateBusy||cadPending)return;
+ if(loading||sampleLoading||candidateBusy||cadPending||conceptPreviewBusy||authoringBusy())return;
  const key=$('example').value,version=inputVersion;
  sampleLoading=true;$('loadExample').disabled=true;$('exampleFeedback').hidden=true;
  updateActions();
@@ -126,11 +126,13 @@ function busy(on){
  else $('preview').removeAttribute('aria-busy');
 }
 async function generate(){
- if(loading||sampleLoading||candidateBusy||cadPending)return;
+ if(loading||sampleLoading||candidateBusy||cadPending||conceptPreviewBusy||authoringBusy())return;
+ if(pendingAuthoring()){focusAuthoringApply();return}
  let data;try{data=parseInput()}catch(e){openSettings('json');message(e.message,true);window.exhibitRejectInput($('program'));$('program').focus();return}
  if(hasBriefDraft(data.brief)){focusBriefSave();return}
  if(!await flushWorkspaceSave())return;
- if(loading||sampleLoading||candidateBusy||cadPending)return;
+ if(pendingAuthoring()){focusAuthoringApply();return}
+ if(loading||sampleLoading||candidateBusy||cadPending||conceptPreviewBusy||authoringBusy())return;
  try{data=parseInput()}catch(e){openSettings('json');message(e.message,true);exhibitRejectInput($('program'));$('program').focus();return}
  if(hasBriefDraft(data.brief)){focusBriefSave();return}
  showWorkbench('spatial');
@@ -256,12 +258,20 @@ async function candidateAction(action,operation=()=>true,onError=failCandidate){
  if(!plan?.source_sha256||!selected||!assetModel||!outputSnapshot||candidateBusy||loading||sampleLoading)return;
  if(!await flushWorkspaceSave())return;
  if(!plan?.source_sha256||!selected||!assetModel||!outputSnapshot||candidateBusy||loading||sampleLoading)return;
- const snapshot=plan,c=coverCandidate();candidateBusy=true;updateActions();
+ const snapshot=plan,c=coverCandidate();let restoringWorkspace=false;candidateBusy=true;updateActions();
  try{
   await readSpatialSnapshot(snapshot,snapshot.snapshots);
   if(plan!==snapshot)return;
   const out=await operation(c,snapshot);
   if(plan!==snapshot||!out)return;
+  if(out.workspace){
+   restoringWorkspace=true;
+   const visibleStage=workbenchStage;
+   await hydrateProjectWorkspace(out.workspace);
+   if(views[visibleStage])showWorkbench(visibleStage);
+   await action(out,coverCandidate(),plan);
+   return;
+  }
   if(out.candidate_snapshot){
    const expected={...snapshot.snapshots,[c.id]:out.candidate_snapshot};
    const bundle=await readSpatialSnapshot(snapshot,expected,true);
@@ -269,7 +279,7 @@ async function candidateAction(action,operation=()=>true,onError=failCandidate){
    snapshot.snapshots=expected;comparison=bundle.comparison;spatialModels=bundle.models;
   }
   await action(out,c,snapshot);
- }catch(e){if(plan===snapshot)await onError(e,snapshot)}finally{candidateBusy=false;updateActions()}
+ }catch(e){if(restoringWorkspace)message('변경 응답을 화면에 복원하지 못했습니다. 프로젝트 저장본을 다시 열어 주세요. '+e.message,true);else if(plan===snapshot)await onError(e,snapshot)}finally{candidateBusy=false;updateActions()}
 }
 async function selectConcept(conceptId){
  const hadFocus=$('conceptGallery').contains(document.activeElement);
@@ -291,7 +301,7 @@ async function openInCadcraft(){
  (e,p)=>e.status===409?failCandidate(e,p):message('CADCraft를 열지 못했습니다. 로컬 설치와 연결 상태를 확인하세요.',true));
 }
 async function applyChoice(){
- await candidateAction(async o=>{await hydrateProjectWorkspace(o.workspace);message(`원본 Revision ${o.revision}에 미승인 상태로 반영했습니다. 기하 오류 ${o.report.errors}건. 전문가 승인 전입니다.`)},
+ await candidateAction(async o=>{message(`원본 Revision ${o.revision}에 미승인 상태로 반영했습니다. 기하 오류 ${o.report.errors}건. 전문가 승인 전입니다.`)},
  async(c,p)=>{
   if(!confirm(`${c.id}을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.`))return null;
   await readSpatialSnapshot(p,p.snapshots);
@@ -401,7 +411,7 @@ for(const id of ['dxfUnits','dxfFile'])$(id).addEventListener('change',()=>{pend
 $('recordReference').onclick=recordReference;
 $('recordBXReview').onclick=recordBXReview;
 $('loadExample').onclick=()=>loadSample();$('generate').onclick=generate;$('formatJSON').onclick=()=>{try{$('program').value=JSON.stringify(parseInput(),null,2);$('program').removeAttribute('aria-invalid');$('program').classList.remove('is-shaking');message('JSON 형식을 정리했습니다.')}catch(e){message(e.message,true);exhibitRejectInput($('program'));$('program').focus()}};$('inspectDXF').onclick=inspectDXF;$('downloadProgram').onclick=downloadProgram;
-</script><script src="/general/workbench.js"></script><script src="/general/refinement.js"></script>
+</script><script src="/general/workbench.js"></script><script src="/general/refinement.js"></script><script src="/general/authoring.js"></script>
 <script>
 initializeProjectWorkspace();
 </script></body></html>

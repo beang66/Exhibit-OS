@@ -1,0 +1,410 @@
+{
+  "at": "2026-12-01T20:23:28.963Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p1-07-before-geometry-v2",
+  "steps": [
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"zones\"]",
+      "elapsedMs": 7
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-explicit]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "click",
+      "selector": "#authoringApply",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 162,
+      "value": 162
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept",
+      "elapsedMs": 7
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-preview-concepts]",
+      "elapsedMs": 4
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 161,
+      "value": 161
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "plan": null,
+        "sourceRevision": 1,
+        "boundary": [],
+        "entrances": [],
+        "zones": 2,
+        "refs": 1,
+        "options": [
+          {
+            "id": "CON-FLOW",
+            "title": "메시지 흐름 중심",
+            "sequence": [
+              "Z1",
+              "Z2"
+            ]
+          },
+          {
+            "id": "CON-HERO",
+            "title": "대표 체험 중심",
+            "sequence": [
+              "Z1",
+              "Z2"
+            ]
+          },
+          {
+            "id": "CON-RECALL",
+            "title": "기억에 남는 결말 중심",
+            "sequence": [
+              "Z1",
+              "Z2"
+            ]
+          }
+        ],
+        "brief": {
+          "title": "브리프에서 경험으로",
+          "brand": "제품 기능 검증",
+          "goal": "도면 입력 없이 브리프와 존에서 컨셉을 작성하고, 선택한 서술이 저장·재열기 후에도 유지되는지 확인한다.",
+          "audience": "Exhibit OS 사용성 검증 담당",
+          "experience": "질문을 이해하고 두 존을 순서대로 살펴본다.",
+          "tone": "검증용 초안 · 실제 전시 아님",
+          "constraints": "현장 도면·높이·출입점 미입력. 본 프로젝트는 제품 기능 검증용이다.",
+          "budget": "미정 · 기능 검증",
+          "schedule": "2026-12-02 기능 검증"
+        }
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-concepts-before-geometry-v2",
+      "elapsedMs": 378,
+      "value": "p1-07-concepts-before-geometry-v2.png"
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-FLOW\"]",
+      "elapsedMs": 7
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 154,
+      "value": 154
+    },
+    {
+      "type": "reload",
+      "elapsedMs": 186
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1,
+      "value": 1
+    },
+    {
+      "type": "read",
+      "elapsedMs": 0,
+      "value": {
+        "project": "ee02e442-207a-4645-956a-e4dd2f944790",
+        "selected": "CON-FLOW",
+        "plan": null,
+        "boundary": []
+      }
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-authoring=\"concepts\"]",
+      "elapsedMs": 11
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"zones\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-pick=\"0\"]",
+      "elapsedMs": 4
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/target_area_m2\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1087,
+      "value": 1087
+    },
+    {
+      "type": "click",
+      "selector": ".authoring-header [data-authoring-action=\"close\"]",
+      "elapsedMs": 5
+    },
+    {
+      "type": "reload",
+      "elapsedMs": 184
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 0,
+      "value": 0
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "pending": true,
+        "canonical": 20,
+        "draftValue": "2.",
+        "selected": "CON-FLOW"
+      }
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-resume]",
+      "elapsedMs": 8
+    },
+    {
+      "type": "click",
+      "selector": "#authoringApply",
+      "elapsedMs": 9
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 0,
+      "value": 0
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-incomplete-draft-recovery-v2",
+      "elapsedMs": 490,
+      "value": "p1-07-incomplete-draft-recovery-v2.png"
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "canonical": 20,
+        "draftValue": "2.",
+        "error": "입력 내용을 확인하세요.\n목표 배분 면적에 완성된 숫자를 입력하세요."
+      }
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/target_area_m2\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "click",
+      "selector": ".authoring-header [data-authoring-action=\"close\"]",
+      "elapsedMs": 4
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1406,
+      "value": 1406
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "pending": false,
+        "canonical": 20
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "49008.729",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320885.943907,
+      "elapsedMs": 62
+    },
+    {
+      "requestId": "49008.730",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320885.961687,
+      "elapsedMs": 16
+    },
+    {
+      "requestId": "49008.731",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320886.123178,
+      "elapsedMs": 67
+    },
+    {
+      "requestId": "49008.732",
+      "url": "http://127.0.0.1:8766/api/general/concepts/preview",
+      "status": 200,
+      "timestamp": 320886.128341,
+      "elapsedMs": 3
+    },
+    {
+      "requestId": "49008.733",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320886.143946,
+      "elapsedMs": 15
+    },
+    {
+      "requestId": "49008.734",
+      "url": "http://127.0.0.1:8766/api/general/concepts/preview",
+      "status": 200,
+      "timestamp": 320886.66395,
+      "elapsedMs": 62
+    },
+    {
+      "requestId": "49008.735",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320886.684065,
+      "elapsedMs": 19
+    },
+    {
+      "requestId": "A00BC1E386B7BDA699A3701DFD8AD73B",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 320886.773485,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.737",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 320886.785261,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.738",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 320886.786464,
+      "elapsedMs": 8
+    },
+    {
+      "requestId": "49008.739",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 320886.788649,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.740",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 320886.7951,
+      "elapsedMs": 16
+    },
+    {
+      "requestId": "49008.741",
+      "url": "http://127.0.0.1:8766/general/authoring.js",
+      "status": 200,
+      "timestamp": 320886.795217,
+      "elapsedMs": 16
+    },
+    {
+      "requestId": "49008.747",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 320886.799656,
+      "elapsedMs": 3
+    },
+    {
+      "requestId": "49008.748",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 320886.811057,
+      "elapsedMs": 3
+    },
+    {
+      "requestId": "49008.749",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320888.051459,
+      "elapsedMs": 38
+    },
+    {
+      "requestId": "21779B22F80F0132474457670553B1F3",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 320888.074523,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.752",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 320888.083559,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.751",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 320888.084639,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.753",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 320888.086469,
+      "elapsedMs": 8
+    },
+    {
+      "requestId": "49008.755",
+      "url": "http://127.0.0.1:8766/general/authoring.js",
+      "status": 200,
+      "timestamp": 320888.093719,
+      "elapsedMs": 15
+    },
+    {
+      "requestId": "49008.754",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 320888.093869,
+      "elapsedMs": 15
+    },
+    {
+      "requestId": "49008.761",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 320888.09876,
+      "elapsedMs": 3,
+      "bodyFile": "p1-07-before-geometry-v2-response-22.json"
+    },
+    {
+      "requestId": "49008.762",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 320888.113976,
+      "elapsedMs": 2
+    },
+    {
+      "requestId": "49008.763",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320890.019988,
+      "elapsedMs": 18,
+      "bodyFile": "p1-07-before-geometry-v2-response-24.json"
+    }
+  ]
+}

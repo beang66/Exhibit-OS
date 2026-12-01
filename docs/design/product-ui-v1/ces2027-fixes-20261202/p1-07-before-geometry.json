@@ -1,0 +1,795 @@
+{
+  "at": "2026-12-01T20:20:51.499Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p1-07-before-geometry",
+  "steps": [
+    {
+      "type": "click",
+      "selector": "#tab-dashboard",
+      "elapsedMs": 11
+    },
+    {
+      "type": "click",
+      "selector": "#newProject",
+      "elapsedMs": 7
+    },
+    {
+      "type": "fill",
+      "selector": "#newProjectTitle",
+      "elapsedMs": 3
+    },
+    {
+      "type": "click",
+      "selector": "#projectCreate button[type=\"submit\"]",
+      "elapsedMs": 5
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 157,
+      "value": 157
+    },
+    {
+      "type": "fill",
+      "selector": "#briefTitle",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "#briefBrand",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "elapsedMs": 7
+    },
+    {
+      "type": "fill",
+      "selector": "#briefAudience",
+      "elapsedMs": 5
+    },
+    {
+      "type": "fill",
+      "selector": "#briefExperience",
+      "elapsedMs": 4
+    },
+    {
+      "type": "fill",
+      "selector": "#briefTone",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "#briefConstraints",
+      "elapsedMs": 4
+    },
+    {
+      "type": "fill",
+      "selector": "#briefBudget",
+      "elapsedMs": 5
+    },
+    {
+      "type": "fill",
+      "selector": "#briefSchedule",
+      "elapsedMs": 5
+    },
+    {
+      "type": "click",
+      "selector": "#saveBrief",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1406,
+      "value": 1406
+    },
+    {
+      "type": "click",
+      "selector": ".brief-program-nav [data-authoring=\"zones\"]",
+      "elapsedMs": 7
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1,
+      "value": 1
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-action=\"add\"][data-collection=\"zones\"]",
+      "elapsedMs": 9
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/name\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/target_area_m2\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/min_area_m2\"]",
+      "elapsedMs": 7
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/0/message\"]",
+      "elapsedMs": 7
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-action=\"add\"][data-collection=\"zones\"]",
+      "elapsedMs": 8
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/1/name\"]",
+      "elapsedMs": 5
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/1/target_area_m2\"]",
+      "elapsedMs": 5
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/1/min_area_m2\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/zones/1/message\"]",
+      "elapsedMs": 5
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-section=\"references\"]",
+      "elapsedMs": 4
+    },
+    {
+      "type": "click",
+      "selector": "[data-authoring-action=\"add\"][data-collection=\"references\"]",
+      "elapsedMs": 5
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/references/0/title\"]",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/references/0/source\"]",
+      "elapsedMs": 5
+    },
+    {
+      "type": "fill",
+      "selector": "[data-authoring-path=\"/references/0/observation\"]",
+      "elapsedMs": 5
+    },
+    {
+      "type": "click",
+      "selector": "#authoringApply",
+      "elapsedMs": 6
+    }
+  ],
+  "ok": false,
+  "error": "UI wait timed out: !document.querySelector('#programEditor').open && workspaceReady && !isAuthoringBusy()",
+  "failureState": {
+    "url": "http://127.0.0.1:8766/general",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "title": "Exhibit OS — Experience Design Workbench",
+    "text": "EXHIBIT.\n제품 기능 검증\n›\n브리프\n미승인·개념용 · Rev 1\n현재 단계 1 브리프\n입력 초안 반영\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n공간 프로그램 편집 초안이 있습니다. 아직 계산 입력에 반영하지 않았습니다.\n초안 이어서 편집\n브리프\n\n브랜드와 관람객에게 어떤 경험을 남길지 정의합니다.\n\n현장\n존·관람 순서\n전시품\n참고 자료\n전시 제안 제목\n브랜드\n브랜드 경험 목표\n관람객·타깃\n핵심 경험·관람 후 행동\n톤과 표현 원칙\n제약·확인할 조건\n예산 조건\n일정 조건\n\n브리프를 입력에 반영했습니다. 컨셉 작성으로 이동\n\n브리프 변경사항 반영\n\n입력에 반영하면 이전 후보는 무효화됩니다. 현장 승인 또는 외부 업로드는 하지 않습니다.\n\n현장 조건\n현장 편집\n\n현장 미검증 · 입구 0개 · 출구 0개\n\n현장 근거가 입력되지 않았습니다.\n\n현장 도면 가져오기\n존 요구 사항\n존·관람 순서 편집\n\n목표 면적은 비율 배분의 기준입니다. 최소 가용 면적과 실제 배치 면적은 별도로 검증합니다.\n\n입력된 존이 없습니다.\n\n전시품 0개\n전시품 편집\n\n배정 존, 폭·깊이·높이, 서비스 여유와 치수 근거를 작성합니다.\n\n레퍼런스 0건\n레퍼런스 편집\n\n제공된 레퍼런스가 없습니다.\n\n레퍼런스 편집\n\n입력 초안을 편집합니다. 반영한 조건으로 배치안을 다시 생성할 수 있습니다.\n\n닫기\n현장\n존\n전시품\n레퍼런스\n컨셉\n입력 내용을 확인하세요.\nDeclared visitor sequence needs at least two distinct zone IDs; omit it when unspecified\n레퍼런스 1\n추가\n이름 입력 전\nREF-1\n사용자 제공 자료 · 미검증\nREF-1\n레퍼런스 삭제\n자료 제목\n작성자·발행처 / 출처\n출처 URL 선택\n관련 존\n특정 존 미지정\n질문 발견 · Z1\n경험 확인 · Z2\n직접 확인한 내용과 적용 근거\n\n수동 입력은 독립 검증이나 이용 허가를 의미하지 않습니다. 출처 대조와 이용권 검토는 검토 화면에 기록합니다.\n\n초안 변경 있음 · 닫아도 보존됩니다. 명시적으로 반영하기 전에는 현재 배치가 바뀌지 않습니다.\n\n초안 버리기\n변경사항 반영",
+    "headings": [
+      "브리프",
+      "현장 조건",
+      "존 요구 사항",
+      "전시품 0개",
+      "레퍼런스 0건",
+      "레퍼런스 편집",
+      "레퍼런스 1"
+    ],
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "id": "quickGenerate",
+        "text": "입력 초안 반영",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "primaryCta": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-dashboard",
+        "text": "프로젝트",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "dashboard",
+          "progress": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-brief",
+        "text": "브리프",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "brief",
+          "progress": "current"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-concept",
+        "text": "컨셉",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "concept",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-spatial",
+        "text": "공간",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "spatial",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-critique",
+        "text": "검토",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "critique",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-deliver",
+        "text": "산출물",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "deliver",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "참고 자료",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "go": "concept",
+          "focus": "refs"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "현장 도면",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "settings": "dxf"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "시연 데이터",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "example": ""
+        }
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "기존 Studio",
+        "value": "",
+        "disabled": false,
+        "href": "/",
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "초안 이어서 편집",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringResume": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "현장",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "site"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "존·관람 순서",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "zones"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "전시품",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "assets"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "참고 자료",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "references"
+        }
+      },
+      {
+        "tag": "INPUT",
+        "id": "briefTitle",
+        "text": "",
+        "value": "브리프에서 경험으로",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "INPUT",
+        "id": "briefBrand",
+        "text": "",
+        "value": "제품 기능 검증",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "briefGoal",
+        "text": "",
+        "value": "도면 입력 없이 브리프와 존에서 컨셉을 작성하고, 선택한 서술이 저장·재열기 후에도 유지되는지 확인한다.",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "validationMin": "1"
+        }
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "briefAudience",
+        "text": "",
+        "value": "Exhibit OS 사용성 검증 담당",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "validationMin": "1"
+        }
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "briefExperience",
+        "text": "",
+        "value": "질문을 이해하고 두 존을 순서대로 살펴본다.",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "briefTone",
+        "text": "",
+        "value": "검증용 초안 · 실제 전시 아님",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "briefConstraints",
+        "text": "",
+        "value": "현장 도면·높이·출입점 미입력. 본 프로젝트는 제품 기능 검증용이다.",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "briefBudget",
+        "text": "",
+        "value": "미정 · 기능 검증",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "briefSchedule",
+        "text": "",
+        "value": "2026-12-02 기능 검증",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "briefGenerate",
+        "text": "컨셉 작성으로 이동",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "go": "concept"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "saveBrief",
+        "text": "브리프 변경사항 반영",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "현장 편집",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "site"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "현장 도면 가져오기",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "settings": "dxf"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "존·관람 순서 편집",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "zones"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "전시품 편집",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "assets"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "레퍼런스 편집",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "references"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "닫기",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringAction": "close",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "현장",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringSection": "site",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "존",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringSection": "zones",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "전시품",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringSection": "assets",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "레퍼런스",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringSection": "references",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "컨셉",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringSection": "concept",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "추가",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringAction": "add",
+          "collection": "references",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "이름 입력 전\nREF-1",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringPick": "0",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "레퍼런스 삭제",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringAction": "remove",
+          "collection": "references",
+          "index": "0",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "INPUT",
+        "id": "authoring--references-0-title",
+        "text": "",
+        "value": "기능 검증 메모",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringPath": "/references/0/title",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "INPUT",
+        "id": "authoring--references-0-source",
+        "text": "",
+        "value": "이 프로젝트의 내부 기능 검증 시나리오",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringPath": "/references/0/source",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "INPUT",
+        "id": "authoring--references-0-source_url",
+        "text": "",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringPath": "/references/0/source_url",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "SELECT",
+        "id": "authoring--references-0-zone_id",
+        "text": "특정 존 미지정\n질문 발견 · Z1\n경험 확인 · Z2",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringPath": "/references/0/zone_id",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "authoring--references-0-observation",
+        "text": "",
+        "value": "도면 없이 컨셉을 작성하는 제품 동작을 검증하기 위한 입력이다.",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringPath": "/references/0/observation",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "초안 버리기",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringAction": "discard",
+          "authoringDisabled": "false"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "authoringApply",
+        "text": "변경사항 반영",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoringAction": "apply",
+          "authoringDisabled": "false"
+        }
+      }
+    ],
+    "overflow": false
+  },
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "49008.722",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415&details=false",
+      "status": 200,
+      "timestamp": 320728.489404,
+      "elapsedMs": 88
+    },
+    {
+      "requestId": "49008.723",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=4ab0704d0285e33b98d246dfd990ca7672a1d8dab91fc52277f6eca77bf2b415&details=false",
+      "status": 200,
+      "timestamp": 320728.489657,
+      "elapsedMs": 79
+    },
+    {
+      "requestId": "49008.724",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320728.48988,
+      "elapsedMs": 64,
+      "bodyFile": "p1-07-before-geometry-response-2.json"
+    },
+    {
+      "requestId": "49008.725",
+      "url": "http://127.0.0.1:8766/api/general/projects/new",
+      "status": 200,
+      "timestamp": 320728.510379,
+      "elapsedMs": 17,
+      "bodyFile": "p1-07-before-geometry-response-3.json"
+    },
+    {
+      "requestId": "49008.726",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320730.025246,
+      "elapsedMs": 13,
+      "bodyFile": "p1-07-before-geometry-response-4.json"
+    },
+    {
+      "requestId": "49008.727",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320730.198915,
+      "elapsedMs": 55,
+      "bodyFile": "p1-07-before-geometry-response-5.json"
+    },
+    {
+      "requestId": "49008.728",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 422,
+      "timestamp": 320730.208337,
+      "elapsedMs": 7,
+      "bodyFile": "p1-07-before-geometry-response-6.json"
+    }
+  ]
+}

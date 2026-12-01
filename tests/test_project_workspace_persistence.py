@@ -51,6 +51,15 @@ def headers(state):
 
 
 def generate(client,program,state):
+    if state['program'].get('input_provenance',{}).get('unknown_min_area_zone_ids'):
+        # Recovered geometry has no historical minima. This fixture supplies the
+        # original explicit input again, including deliberate zero declarations.
+        confirmed=client.post('/api/general/workspace/save',headers=headers(state),json={
+            'program':program,'expected_version':state['version'],
+            'min_area_confirmations':{z['id']:z.get('min_area_m2',0) for z in program['zones']}})
+        assert confirmed.status_code==200,confirmed.text
+        state=confirmed.json()
+        program.clear();program.update(deepcopy(state['program']))
     response=client.post('/api/general/generate',headers=headers(state),json={'program':program,'count':2})
     assert response.status_code==200,response.text
     return get_workspace(client)

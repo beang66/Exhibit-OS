@@ -1,0 +1,436 @@
+{
+  "at": "2026-12-01T20:15:44.000Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p1-07-authoring-open",
+  "steps": [
+    {
+      "type": "reload",
+      "elapsedMs": 51
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 650,
+      "value": 650
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept",
+      "elapsedMs": 20
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "project": "PJT-HYUNDAI-CES2027-PILOT",
+        "selected": null,
+        "concepts": [
+          "CON-FLOW",
+          "CON-HERO",
+          "CON-RECALL"
+        ],
+        "draft": false,
+        "zones": 7,
+        "assets": 10
+      }
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-authoring=\"concepts\"]",
+      "elapsedMs": 23
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 0,
+      "value": 0
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "draft": false,
+        "section": "concept",
+        "options": 3,
+        "title": "메시지 흐름 중심",
+        "applyDisabled": true,
+        "overflow": false
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-concept-editor-desktop",
+      "elapsedMs": 386,
+      "value": "p1-07-concept-editor-desktop.png"
+    },
+    {
+      "type": "viewport",
+      "elapsedMs": 16
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-concept-editor-mobile",
+      "elapsedMs": 831,
+      "value": "p1-07-concept-editor-mobile.png"
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "viewport": 390,
+        "dialogWidth": 374,
+        "overflow": false,
+        "bodyOverflow": false
+      }
+    },
+    {
+      "type": "click",
+      "selector": ".authoring-header [data-authoring-action=\"close\"]",
+      "elapsedMs": 7
+    },
+    {
+      "type": "viewport",
+      "elapsedMs": 9
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-FLOW\"]",
+      "elapsedMs": 10
+    }
+  ],
+  "ok": false,
+  "error": "UI wait timed out: !candidateBusy && !projectDirty && !projectSavePromise && coverCandidate()?.selected_concept_id==='CON-FLOW'",
+  "failureState": {
+    "url": "http://127.0.0.1:8766/general",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "title": "Exhibit OS — Experience Design Workbench",
+    "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n컨셉\n미승인·개념용 · Rev 3\n현재 단계 2 컨셉\n컨셉 작성\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n컨셉\n규칙 기반 초안 · 직접 편집\n\n후보 또는 프로젝트 원본이 바뀌었습니다. 이전 컨셉 선택과 상세를 사용할 수 없습니다.\n\n컨셉 초안 비교·선택\n현대자동차 CES 2027 · 제안·미승인 · 브리프\n브랜드 경험 방향\n\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n\n관람객 · 모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.\n\n관람 대상에서 제외: 운영·지원 · 운영 공간과 전시품은 도면에 유지됩니다. 공개·운영 동선의 물리적 분리는 아직 평가하지 않습니다.\n\n컨셉 내용 편집\n컨셉 초안 만들기\n관람 경험부터 구성하세요\n\n브리프와 존을 바탕으로 내러티브·대표 경험·관람 순서를 비교합니다. 현장 도면이나 배치 계산은 아직 필요하지 않습니다.\n\n컨셉 초안 만들기\n레퍼런스 보드\n4건 · 독립 검증 전\n자료 편집\nREF-CES2027 · Z1\nCES 2027 일정·모빌리티 공식 안내\n\nCES 2027은 1월 6–9일 라스베이거스. 참가사 목록의 Kia를 현대자동차 독립 부스 확정으로 해석하지 않는다.\n\n출처: CTA / CES 공식 발표, 2026-11-02\n\n사용자 제공 · 미검증\nREF-HMC-STRATEGY · Z2\n현대자동차 2026 CEO Investor Day\n\nProgress for Humanity, 소프트웨어·AI·모빌리티의 방향을 기획 근거로 참조. 발표된 계획은 달성 사실이나 CES 2027 출품 확정이 아니다.\n\n출처: Hyundai Motor Company 공식 발표, 2026-08-26\n\n사용자 제공 · 미검증\nREF-HMG-CES2026 · Z3\n현대자동차그룹 CES 2026 AI 로보틱스 전시\n\n6개 존과 실험·시연 중심 전시 사례. 그룹/보스턴다이내믹스 자산의 과거 사례이며 2027 현대자동차 부스의 확정 테마·전시품이 아니다.\n\n출처: Hyundai Worldwide 공식 브랜드 저널, 2026-01-07\n\n사용자 제공 · 미검증\nREF-HMC-CES2024 · Z4\n현대자동차 CES 2024 수소·소프트웨어 비전\n\n수소 가치사슬과 소프트웨어·AI를 일상 경험에 연결한 과거 메시지를 참조한다. 이번 에너지 모형은 별도 기획 제안이다.\n\n출처: Hyundai Motor Company 공식 발표, 2024-01-08\n\n사용자 제공 · 미검증",
+    "headings": [
+      "컨셉",
+      "컨셉 초안 비교·선택",
+      "브랜드 경험 방향",
+      "관람 경험부터 구성하세요",
+      "레퍼런스 보드\n4건 · 독립 검증 전",
+      "CES 2027 일정·모빌리티 공식 안내",
+      "현대자동차 2026 CEO Investor Day",
+      "현대자동차그룹 CES 2026 AI 로보틱스 전시",
+      "현대자동차 CES 2024 수소·소프트웨어 비전"
+    ],
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "id": "quickGenerate",
+        "text": "컨셉 작성",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "primaryCta": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-dashboard",
+        "text": "프로젝트",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "dashboard",
+          "progress": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-brief",
+        "text": "브리프",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "brief",
+          "progress": "done"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-concept",
+        "text": "컨셉",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "concept",
+          "progress": "current"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-spatial",
+        "text": "공간",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "spatial",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-critique",
+        "text": "검토",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "critique",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-deliver",
+        "text": "산출물",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "deliver",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "참고 자료",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "go": "concept",
+          "focus": "refs"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "현장 도면",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "settings": "dxf"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "시연 데이터",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "example": ""
+        }
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "기존 Studio",
+        "value": "",
+        "disabled": false,
+        "href": "/",
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "컨셉 내용 편집",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "concepts"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "컨셉 초안 만들기",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "previewConcepts": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "컨셉 초안 만들기",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "previewConcepts": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "자료 편집",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "references"
+        }
+      }
+    ],
+    "overflow": false
+  },
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "8D31BE3EE3A5A726C93A4D967B0E3D18",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 320420.981775,
+      "elapsedMs": 44
+    },
+    {
+      "requestId": "49008.631",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 320421.048342,
+      "elapsedMs": 30
+    },
+    {
+      "requestId": "49008.632",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 320421.049425,
+      "elapsedMs": 30
+    },
+    {
+      "requestId": "49008.634",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 320421.066393,
+      "elapsedMs": 47
+    },
+    {
+      "requestId": "49008.633",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 320421.068801,
+      "elapsedMs": 50
+    },
+    {
+      "requestId": "49008.635",
+      "url": "http://127.0.0.1:8766/general/authoring.js",
+      "status": 200,
+      "timestamp": 320421.078561,
+      "elapsedMs": 59
+    },
+    {
+      "requestId": "49008.642",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 320421.100582,
+      "elapsedMs": 14
+    },
+    {
+      "requestId": "49008.641",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 320421.104066,
+      "elapsedMs": 23,
+      "bodyFile": "p1-07-authoring-open-response-7.json"
+    },
+    {
+      "requestId": "49008.643",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=true",
+      "status": 200,
+      "timestamp": 320421.3404,
+      "elapsedMs": 229
+    },
+    {
+      "requestId": "49008.644",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 320421.599074,
+      "elapsedMs": 68,
+      "bodyFile": "p1-07-authoring-open-response-9.json"
+    },
+    {
+      "requestId": "49008.645",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 320421.599253,
+      "elapsedMs": 68,
+      "bodyFile": "p1-07-authoring-open-response-10.json"
+    },
+    {
+      "requestId": "49008.646",
+      "url": "http://127.0.0.1:8766/general/output/GEN-02/data.json?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f",
+      "status": 200,
+      "timestamp": 320421.599377,
+      "elapsedMs": 68
+    },
+    {
+      "requestId": "49008.647",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 320421.599892,
+      "elapsedMs": 22
+    },
+    {
+      "requestId": "CAC0BE07D1F2DD9EB25E91D1F3F39FF7",
+      "url": "http://127.0.0.1:8766/general/output/GEN-02/proposal.html?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&snapshot=fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117&workspace_token=1a33ec10-8af4-4f1d-9f88-b1eb057a646f&preview=1",
+      "status": 200,
+      "timestamp": 320421.78673,
+      "elapsedMs": 207
+    },
+    {
+      "requestId": "49008.654",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 320421.788876,
+      "elapsedMs": 180
+    },
+    {
+      "requestId": "49008.655",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 200,
+      "timestamp": 320421.791476,
+      "elapsedMs": 170
+    },
+    {
+      "requestId": "49008.656",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 320422.375628,
+      "elapsedMs": 21,
+      "bodyFile": "p1-07-authoring-open-response-16.json"
+    },
+    {
+      "requestId": "49008.657",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=a7272bf86a3c0370580243b46cf43485b3caec494f0d3b105cc980a8d2dd8403&details=false",
+      "status": 409,
+      "timestamp": 320422.966079,
+      "elapsedMs": 60
+    },
+    {
+      "requestId": "49008.658",
+      "url": "http://127.0.0.1:8766/api/model",
+      "status": 200,
+      "timestamp": 320423.372862,
+      "elapsedMs": 399
+    }
+  ]
+}

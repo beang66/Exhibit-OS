@@ -1,0 +1,81 @@
+{
+  "name": "p1-07-authoring-open-v2",
+  "actions": [
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !sampleLoading && typeof openProgramEditor==='function' && !!coverCandidate()"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "read",
+      "expression": "({project:activeProject.title,selected:coverCandidate()?.selected_concept_id,concepts:conceptContext().options.map(o=>o.id),draft:pendingAuthoring(),zones:displayProgram().zones.length,assets:displayProgram().assets.length})"
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-authoring=\"concepts\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector('#programEditor')?.open"
+    },
+    {
+      "type": "read",
+      "expression": "({draft:hasAuthoringDraft(),section:document.querySelector('#authoringEditor').dataset.section,options:document.querySelectorAll('[data-authoring-pick]').length,title:document.querySelector('[data-authoring-path=\"/concept_drafts/options/0/title\"]')?.value,applyDisabled:document.querySelector('#authoringApply').disabled,overflow:document.querySelector('#programEditor').scrollWidth>document.querySelector('#programEditor').clientWidth})"
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-concept-editor-desktop-v2"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "capture",
+      "name": "p1-07-concept-editor-mobile-v2"
+    },
+    {
+      "type": "read",
+      "expression": "({viewport:innerWidth,dialogWidth:document.querySelector('#programEditor').getBoundingClientRect().width,overflow:document.querySelector('#programEditor').scrollWidth>document.querySelector('#programEditor').clientWidth,bodyOverflow:document.documentElement.scrollWidth>innerWidth})"
+    },
+    {
+      "type": "click",
+      "selector": ".authoring-header [data-authoring-action=\"close\"]"
+    },
+    {
+      "type": "viewport",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "type": "click",
+      "selector": "[data-workbench-concept=\"CON-FLOW\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!candidateBusy && !projectDirty && !projectSavePromise && coverCandidate()?.selected_concept_id==='CON-FLOW'"
+    },
+    {
+      "type": "read",
+      "expression": "({selected:coverCandidate()?.selected_concept_id,persisted:parseInput().concept_drafts?.selected_id,source:plan?.source_sha256,stale:!!stalePlan,error:projectSaveError,geometryErrors:coverCandidate()?.metrics?.errors})"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !sampleLoading && coverCandidate()?.selected_concept_id==='CON-FLOW'"
+    },
+    {
+      "type": "read",
+      "expression": "({selected:coverCandidate()?.selected_concept_id,persisted:parseInput().concept_drafts?.selected_id,source:plan?.source_sha256,stale:!!stalePlan})"
+    }
+  ]
+}

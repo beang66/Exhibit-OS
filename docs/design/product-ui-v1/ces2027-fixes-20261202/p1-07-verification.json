@@ -1,0 +1,160 @@
+{
+  "checks": [
+    {
+      "name": "saved-candidate editor selection and reload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pre-spatial concepts and incomplete numeric draft recovery",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "CES edited concept generation and reload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preserve input site",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preserve input zones",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preserve input assets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preserve input references",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preserve input visitor_sequence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preserve input route_width_m",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "proposal title persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authored concept persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same candidate snapshot reopened",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "explicit route pair connected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "applied draft cleared",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no javascript exceptions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no API failures in successful runs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tablet editor overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile editor overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "screenshot p1-07-ces-assets-editor-1440.png",
+      "passed": true,
+      "detail": {
+        "actual": [
+          1440,
+          900
+        ],
+        "expected": [
+          1440,
+          900
+        ]
+      }
+    },
+    {
+      "name": "screenshot p1-07-ces-assets-editor-960.png",
+      "passed": true,
+      "detail": {
+        "actual": [
+          960,
+          900
+        ],
+        "expected": [
+          960,
+          900
+        ]
+      }
+    },
+    {
+      "name": "screenshot p1-07-ces-assets-editor-390.png",
+      "passed": true,
+      "detail": {
+        "actual": [
+          390,
+          844
+        ],
+        "expected": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "name": "screenshot p1-07-ces-authored-concept-1440.png",
+      "passed": true,
+      "detail": {
+        "actual": [
+          1440,
+          900
+        ],
+        "expected": [
+          1440,
+          900
+        ]
+      }
+    }
+  ],
+  "passed": 22,
+  "failed": 0,
+  "candidate": "GEN-01",
+  "snapshot": "7e628b63bc79bb8879043aa349fd8dd207890b6af0344c808b8d9cbdd60e8bc6",
+  "selected_concept": "CON-FLOW",
+  "visitor_distance_m": 136.05,
+  "notes": [
+    "Original CES run captured editor fields and responsive states, but fast tab-to-button automated click issued no generation request. Continued with a fresh actual button click; v2 generated in 3.936 seconds and reopened the identical snapshot.",
+    "Real BX planner usability evaluation: not conducted. Brand, site and statutory approval: not conducted."
+  ]
+}

@@ -563,6 +563,10 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 1400
+        },
         "brand": {
           "type": "string",
           "maxLength": 1400

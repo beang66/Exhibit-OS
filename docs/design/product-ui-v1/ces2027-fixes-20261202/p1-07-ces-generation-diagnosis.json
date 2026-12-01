@@ -1,0 +1,274 @@
+{
+  "at": "2026-12-01T20:33:25.956Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p1-07-ces-generation-diagnosis",
+  "steps": [],
+  "ok": false,
+  "error": "ReferenceError: projectVersion is not defined\n    at <anonymous>:1:186",
+  "failureState": {
+    "url": "http://127.0.0.1:8766/general",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "title": "Exhibit OS — Experience Design Workbench",
+    "text": "EXHIBIT.\n현대자동차\n›\n공간\n미승인·개념용 · Rev 3\n현재 단계 3 공간\n배치안 생성\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n공간\n\n배치와 동선을 비교하고, 전시품을 선택해 위치를 조정합니다.\n\n대안 비교\n공간 조건 편집\n배치안 생성\n고급 설정\n되돌리기\n프로젝트에 반영\n배치 검토도 · 미승인\n−\n＋\n화면 맞춤\n이전 배치안은 사용할 수 없습니다\n\n공간 조건을 바탕으로 미승인 배치안을 계산합니다.\n\n배치안 생성\n현장 면적\n—\n존 수\n—\n생성된 대안\n—\n기하 오류\n—\n배치 대안\n동선 분석",
+    "headings": [
+      "공간",
+      "이전 배치안은 사용할 수 없습니다"
+    ],
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "id": "quickGenerate",
+        "text": "배치안 생성",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "primaryCta": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-dashboard",
+        "text": "프로젝트",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "dashboard",
+          "progress": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-brief",
+        "text": "브리프",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "brief",
+          "progress": "done"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-concept",
+        "text": "컨셉",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "concept",
+          "progress": "done"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-spatial",
+        "text": "공간",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "spatial",
+          "progress": "current"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-critique",
+        "text": "검토",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "critique",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-deliver",
+        "text": "산출물",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "deliver",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "참고 자료",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "go": "concept",
+          "focus": "refs"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "현장 도면",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "settings": "dxf"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "시연 데이터",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "example": ""
+        }
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "기존 Studio",
+        "value": "",
+        "disabled": false,
+        "href": "/",
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toggleCompare",
+        "text": "대안 비교",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "공간 조건 편집",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "authoring": "site"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "spatialGenerate",
+        "text": "배치안 생성",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "generate": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "spatialSettings",
+        "text": "고급 설정",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "settings": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toolbarUndo",
+        "text": "되돌리기",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "applyChoice",
+        "text": "프로젝트에 반영",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "canvasZoomOut",
+        "text": "−",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "canvasZoomIn",
+        "text": "＋",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "canvasFit",
+        "text": "화면 맞춤",
+        "value": "",
+        "disabled": true,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "배치안 생성",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "generate": "배치안 생성"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "배치 대안",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "pane": "spatialAlternatives"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "동선 분석",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "pane": "spatialAnalysis"
+        }
+      }
+    ],
+    "overflow": false
+  },
+  "errors": [],
+  "dialogs": [],
+  "network": []
+}

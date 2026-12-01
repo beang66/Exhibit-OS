@@ -1,0 +1,9 @@
+{
+  "name": "p1-07-ces-generation-diagnosis",
+  "actions": [
+    {
+      "type": "read",
+      "expression": "({loading,sampleLoading,candidateBusy,cadPending,conceptPreviewBusy,authoringBusy:authoringBusy(),pending:pendingAuthoring(),workspaceReady,projectBusy,projectHydrating,projectConflict,projectVersion,projectSaveState:document.querySelector('#projectSaveState')?.innerText,button:document.querySelector('#spatialGenerate')?.outerHTML,selectedTab:document.querySelector('[aria-selected=\"true\"]')?.outerHTML,plan:plan?{keys:Object.keys(plan),candidates:plan.candidates?.length}:null,assetModel:!!assetModel,briefDraft:hasBriefDraft(programForDisplay()?.brief),programTitle:programForDisplay()?.brief?.title})"
+    }
+  ]
+}
