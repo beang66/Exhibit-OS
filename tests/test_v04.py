@@ -158,7 +158,9 @@ def test_html_proposal_and_presentation_are_self_contained():
     report=report_html(BASE)
     slides=presentation_html(BASE)
     assert '<!doctype html>' in report.lower() and '<svg' in report
-    assert 'NOT FOR CONSTRUCTION' in report
+    for document in (report,slides):
+        assert '미승인 컨셉' in document
+        assert '시공용 아님' in document
     assert 'Z05' in report
     assert 'window.print()' in slides
     assert 'ArrowRight' in slides

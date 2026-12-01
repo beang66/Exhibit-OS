@@ -137,7 +137,10 @@ def general_drawing_set(candidate_id:str,req:DrawingSetRequest):
             payloads['blend_styled']=made['styled_blend']
             job=made['job']
             render={'preset':job['preset'],'preset_label':job['preset_label'],'engine':job['engine'],'resolution':job['resolution'],
-                    'views':[{'id':v,'label':r['label'],'sha256':r['sha256'],'seconds':r['seconds'],'camera':r['camera']['type'],'stats':r['stats']} for v,r in job['views'].items()],
+                    'views':[{'id':v,'label':r['label'],'sha256':r['sha256'],'seconds':r['seconds'],'camera':r['camera']['type'],'stats':r['stats'],
+                              'from_entrance':r['camera'].get('from_entrance'),'anchor_basis':r['camera'].get('anchor_basis'),
+                              'annotation_layout':r.get('layout',{})} for v,r in job['views'].items()],
+                    'label_legend':job.get('label_legend',[]),
                     'views_skipped':job['views_skipped'],'source_objects_checked':job['source_objects_checked'],'source_unchanged':job['source_unchanged'],
                     'lights':[l['name'] for l in job['lights']],'materials_assigned':job['materials_assigned'],'styled_check':made['styled_check'],
                     'render_seconds_total':job['render_seconds_total'],'presets_file_sha256':job['presets_file_sha256'],

@@ -120,15 +120,35 @@ def test_workbench_exports_reject_old_snapshot_even_with_same_candidate_revision
             assert "Content-Security-Policy" not in artifact.headers and "window.print()" in artifact.text
     changed = client.post(f"/api/general/candidates/{cid}/concepts/select", json={"source_revision": rev, "concept_id": cand["concepts"][0]["id"]})
     assert changed.status_code == 200
-    assert client.get(f"/api/general/candidates/{cid}/data.json").json()["revision"] == raw.json()["revision"]
-    current = client.get("/general/spatial", params=spatial).json()
+    selected_model = client.get(f"/api/general/candidates/{cid}/data.json").json()
+    assert selected_model["revision"] == raw.json()["revision"]
+    assert all(selected_model[key] == raw.json()[key] for key in ("site", "zones", "assets", "circulation"))
+    # P107 persists the selected concept in program.concept_drafts. That changes
+    # the input binding even though this candidate's geometry/revision is unchanged.
+    current_spatial = {**spatial, "source_sha256": changed.json()["source_sha256"]}
+    assert current_spatial["source_sha256"] != spatial["source_sha256"]
+    assert client.get("/general/spatial", params=spatial).status_code == 409
+    response = client.get("/general/spatial", params=current_spatial)
+    assert response.status_code == 200, response.text
+    current = response.json()
     assert current == {"snapshots": {cid: changed.json()["candidate_snapshot"]}}
     assert current["snapshots"] != generated["snapshots"]
     assert client.get(f"/general/output/{cid}/proposal.html", params=binding).status_code == 409
     assert client.get(f"/general/output/{cid}/presentation.html", params={**binding, "preview": 1}).status_code == 409
+    current_binding = {**current_spatial, "snapshot": current["snapshots"][cid]}
+    for name in ("proposal.html", "presentation.html", "plan.svg", "data.json"):
+        # A fresh input binding must not allow an old candidate snapshot through.
+        assert client.get(f"/general/output/{cid}/{name}",
+                          params={**current_spatial, "snapshot": binding["snapshot"]}).status_code == 409
+        artifact = client.get(f"/general/output/{cid}/{name}", params=current_binding)
+        assert artifact.status_code == 200, artifact.text
+        assert artifact.headers["X-Exhibit-Snapshot"] == current_binding["snapshot"]
+        assert artifact.headers["X-Exhibit-Candidate-Revision"] == str(raw.json()["revision"])
+        assert artifact.headers["X-Exhibit-Source-Revision"] == str(rev)
     replaced = client.post("/api/general/generate", json={"program": example("lshape_216"), "count": 1}).json()
     assert replaced["source_revision"] == rev and replaced["source_sha256"] != spatial["source_sha256"]
     assert client.get("/general/spatial", params={**spatial, "details": True}).status_code == 409
+    assert client.get("/general/spatial", params={**current_spatial, "details": True}).status_code == 409
 
 
 def test_human_bx_review_does_not_follow_stale_candidate_revision():

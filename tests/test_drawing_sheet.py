@@ -404,7 +404,7 @@ def test_cut_line_shows_which_way_the_section_looks(studio, cut, up):
         assert (tip[1] < float(cut_line.get('y1'))) is up  # left of A→A′ on screen: up for +X, down for −X
         assert abs(tip[0] - float(cut_line.get('x1'))) < 1 or abs(tip[0] - float(cut_line.get('x2'))) < 1
     text = ' '.join(root.itertext())
-    assert ('(+0.000, +1.000)' if up else '(+0.000, -1.000)') in text
+    assert ('(+0.00, +1.00)' if up else '(+0.00, -1.00)') in text
     assert '시선: 평면도 화살표 방향 (A→A′ 왼쪽)' in ' '.join(view(root, 'S01').itertext())
 
 

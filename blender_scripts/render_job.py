@@ -2,7 +2,8 @@
 
 blender --background --factory-startup --python-exit-code 1 SOURCE.blend --python render_job.py -- \
         --presets render_presets.json --preset draft --out-dir DIR --stem STEM --report REPORT.json \
-        [--save-styled STYLED.blend] [--views iso,top,front,entrance] [--sha256 SPATIAL_JSON_SHA256]
+        [--save-styled STYLED.blend] [--views iso,top,front,entrance] [--sha256 SPATIAL_JSON_SHA256] \
+        [--entrance-id SOURCE_ID --entrance-basis explicit|legacy_first_pair|legacy_graph_match]
 
 Non-destructive: SOURCE.blend is only read. Source objects (everything that already exists in the file) keep their
 name, location, rotation, scale, dimensions, mesh vertices and ``src_*`` custom properties; this job proves it by
@@ -150,8 +151,18 @@ def material(key):
         emit = nt.nodes.new("ShaderNodeEmission")
         emit.inputs["Color"].default_value = spec["color"]
         emit.inputs["Strength"].default_value = 1.0
+        # Object.visible_shadow is insufficient for EEVEE. A camera-facing annotation is a graphic overlay, so it
+        # must pass shadow rays through rather than print a ghost plate/word onto the exhibition floor.
+        light_path = nt.nodes.new("ShaderNodeLightPath")
+        transparent = nt.nodes.new("ShaderNodeBsdfTransparent")
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(light_path.outputs["Is Shadow Ray"], mix.inputs[0])
+        nt.links.new(emit.outputs["Emission"], mix.inputs[1])
+        nt.links.new(transparent.outputs["BSDF"], mix.inputs[2])
         out = nt.nodes.new("ShaderNodeOutputMaterial")
-        nt.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+        nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+        if hasattr(mat, "use_transparent_shadow"):
+            mat.use_transparent_shadow = True
     elif node is not None:
         node.inputs["Base Color"].default_value = spec["color"]
         node.inputs["Roughness"].default_value = spec["roughness"]
@@ -309,12 +320,20 @@ def make_camera(view, spec):
         cam_data.ortho_scale = max(2 * half_w, 2 * half_h * aspect / (1.0 - band)) * spec.get("margin", 1.2)
         return cam, {"type": "ORTHO", "location": _r(cam.location, 3), "rotation_deg": _r([math.degrees(a) for a in cam.rotation_euler], 3),
                      "ortho_scale": round(cam_data.ortho_scale, 3)}
-    # perspective: stand at the first entrance (nudged towards the site centre) at eye height, look at the site centre
-    ents = sorted((o for o in src_objs if o.get("src_kind") == "entrance"), key=lambda o: o.name)
+    # The host checks this pair against the same source JSON/route graph. Never infer an alphabetic entrance.
+    ents = [o for o in src_objs if o.get("src_kind") == "entrance"]
     if not ents:
         bpy.data.cameras.remove(cam_data)
         return None, "no entrance in the Spatial JSON"
-    ent = ents[0]
+    requested, basis = args.get("entrance-id"), args.get("entrance-basis")
+    if not requested or basis not in ("explicit", "legacy_first_pair", "legacy_graph_match"):
+        bpy.data.cameras.remove(cam_data)
+        return None, "calculated entrance/exit pair is unconfirmed; entrance camera skipped"
+    matched = [o for o in ents if o.get("src_id", o.name) == requested]
+    if len(matched) != 1:
+        bpy.data.cameras.remove(cam_data)
+        return None, "confirmed entrance %s is missing or ambiguous in the BLEND; no substitute used" % requested
+    ent = matched[0]
     base = Vector((ent.location.x, ent.location.y, 0.0))
     inward = (site_center - base)
     inward = inward.normalized() if inward.length > 1e-9 else Vector((1, 0, 0))
@@ -326,7 +345,8 @@ def make_camera(view, spec):
     cam.location = eye
     cam.rotation_euler = _look(target - eye, Vector((0, 0, 1)))
     link(cam, rig_kind="camera", rig_view=view, rig_for=ent.name)
-    return cam, {"type": "PERSP", "from_entrance": ent.name, "location": _r(eye, 3), "target": _r(target, 3),
+    return cam, {"type": "PERSP", "from_entrance": requested, "anchor_basis": basis,
+                 "location": _r(eye, 3), "target": _r(target, 3),
                  "fov_deg": spec["fov_deg"], "eye_height_m": spec["eye_height_m"],
                  "note": "eye height is a camera setting from the preset, not a modelled dimension"}
 
@@ -451,6 +471,7 @@ report = {
     "source_render_flags_changed": flags_changed,
     "materials_assigned": assigned, "rig_objects": sorted(rig_objects), "lights": lights_made,
     "views": results, "views_skipped": skipped, "caption_font": font_path or "(none: ASCII caption)",
+    "label_legend": annotations.label_legend,
     "height_text": height_text, "styled_blend": styled, "render_seconds_total": round(time.time() - t_all, 2),
 }
 json.dump(report, open(args["report"], "w", encoding="utf-8"), ensure_ascii=False, indent=2)

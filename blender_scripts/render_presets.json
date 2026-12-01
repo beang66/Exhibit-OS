@@ -63,14 +63,14 @@
     "iso":      {"label": "아이소 / ISO",    "type": "ORTHO", "azimuth_deg": -45, "elevation_deg": 35.264, "margin": 1.08},
     "top":      {"label": "탑 / TOP",        "type": "ORTHO", "azimuth_deg": 0,   "elevation_deg": 90,     "margin": 1.06},
     "front":    {"label": "정면 / FRONT",    "type": "ORTHO", "azimuth_deg": 0,   "elevation_deg": 12,     "margin": 1.10},
-    "entrance": {"label": "입구 / ENTRANCE", "type": "PERSP", "anchor": "first_entrance", "eye_height_m": 1.6, "inset_m": 0.6,
+    "entrance": {"label": "입구 / ENTRANCE", "type": "PERSP", "anchor": "calculated_route_pair", "eye_height_m": 1.6, "inset_m": 0.6,
                  "fov_deg": 78, "look_at": "site_center", "look_height_frac": 0.8}
   },
 
   "labels": {
-    "size_frac": 0.018, "min_text_px": 27, "lift_m": 0.05, "skip_kinds": ["derived_reference"],
-    "pad_frac": 0.4, "outline_frac": 0.12, "gap_frac": 0.25, "edge_pad_frac": 0.3,
-    "leader_min_shift_frac": 0.6, "leader_width_frac": 0.07, "hide_beyond_frac": 3.0
+    "size_frac": 0.014, "min_text_px": 18, "max_text_px": 22, "lift_m": 0.05, "skip_kinds": ["derived_reference", "site"],
+    "pad_frac": 0.20, "outline_frac": 0.04, "gap_frac": 0.35, "edge_pad_frac": 0.3,
+    "leader_min_shift_frac": 0.6, "leader_width_frac": 0.05, "anchor_dot_frac": 0.10, "hide_beyond_frame_frac": 0.09
   },
   "caption": {
     "size_frac": 0.019, "min_text_px": 27,

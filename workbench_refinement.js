@@ -74,9 +74,9 @@
     probe.remove();
     return theme;
   }
-  function addZoneLabel(svg,zone,model,segments,project,theme,{fontSize=18,showMeta=true,pinRadius=0}={}){
+  function addZoneLabel(svg,zone,model,segments,project,theme,{fontSize=18,showMeta=true,pinRadius=0,labelText}={}){
     const {X,Y,scale}=project,{p:[px,py],clearance}=zoneLabelPoint(zone,model.assets||[],segments,model.site.obstacles||[],pinRadius/scale);
-    const room=Math.max(0,clearance*scale-5),name=String(zone.name||zone.id),lineHeight=fontSize*1.2;
+    const room=Math.max(0,clearance*scale-5),name=String(labelText??(zone.name||zone.id)),fullName=String(zone.name||zone.id),lineHeight=fontSize*1.2;
     textMeasure.font='700 '+fontSize+'px '+theme.font;
     const width=text=>textMeasure.measureText(text).width;
     const lineWidth=halfHeight=>Math.max(fontSize,2*Math.sqrt(Math.max(0,room*room-halfHeight*halfHeight)));
@@ -104,8 +104,8 @@
     textMeasure.font='400 '+metaSize+'px '+theme.font;
     const withMeta=showMeta&&meta&&Math.hypot(Math.max(maxWidth,width(meta))/2,blockHeight/2)<room;
     const totalHeight=lines.length*lineHeight+(withMeta?metaSize+7:0),cy=Y(py),x=fmt(X(px));
-    const label=svgEl('g',{class:'zone-label','data-zone-id':zone.id,'aria-label':zone.id+' '+name});
-    label.append(svgEl('title',{},zone.id+' · '+name+(hasArea?' · '+fmt(area)+' m²':'')));
+    const label=svgEl('g',{class:'zone-label','data-zone-id':zone.id,'aria-label':zone.id+' '+fullName});
+    label.append(svgEl('title',{},zone.id+' · '+fullName+(hasArea?' · '+fmt(area)+' m²':'')));
     const nameText=svgEl('text',{class:'zone-label-id zone-label-name',x,'text-anchor':'middle',fill:theme.ink,
       'font-family':theme.font,'font-size':fontSize,'font-weight':700,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3,'stroke-linejoin':'round'});
     lines.forEach((line,i)=>nameText.append(svgEl('tspan',{x,y:fmt(cy-totalHeight/2+fontSize+i*lineHeight)},line)));
@@ -306,7 +306,7 @@
         svg.append(marker);
       }
     }
-    if(detail)for(const zone of model.zones)addZoneLabel(svg,zone,model,segments,{X,Y,scale},theme,{fontSize:13,showMeta:false});
+    if(detail)for(const zone of model.zones)addZoneLabel(svg,zone,model,segments,{X,Y,scale},theme,{fontSize:13,showMeta:false,labelText:options.zoneLabels==='id'?zone.id:undefined});
     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
   }
   window.candidateThumbnail=candidateThumbnail;
@@ -323,6 +323,9 @@
   region.className='toast-region';region.setAttribute('role','status');region.setAttribute('aria-live','polite');
   document.body.appendChild(region);
   function toast(text,scope='input'){
+    // A newer save replaces an older acknowledgement for the same task.
+    // Preserve a notification whose close button currently owns keyboard focus.
+    for(const previous of [...region.children])if(previous.dataset.scope===scope&&!previous.matches(':focus-within'))previous.remove();
     const item=document.createElement('div');item.className='toast';
     item.dataset.scope=scope;
     item.innerHTML='<span class="toast-mark" aria-hidden="true"></span><span class="toast-text"></span><button type="button" class="toast-close" aria-label="알림 닫기">닫기</button>';

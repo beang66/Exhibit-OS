@@ -4,9 +4,13 @@ Synthetic example input only; renders are concept visuals, not survey, permit, c
 Tests marked ``blender`` run the pinned Blender 5.2.5 (``--background --factory-startup``); the rest never start it.
 """
 import hashlib
+import importlib.util
 import json
 import struct
+import sys
+from copy import deepcopy
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -54,8 +58,99 @@ def test_presets_declare_engine_resolution_and_the_four_views():
     for p in PRESETS['presets'].values():
         assert p['engine'] in ('BLENDER_WORKBENCH', 'BLENDER_EEVEE') and len(p['resolution']) == 2
     assert list(PRESETS['cameras']) == VIEWS
-    assert PRESETS['cameras']['entrance']['anchor'] == 'first_entrance'
+    assert PRESETS['cameras']['entrance']['anchor'] == 'calculated_route_pair'
     assert {x['name'] for x in PRESETS['lights']} == {'KEY', 'FILL', 'RIM'}
+
+
+def test_p2_entrance_anchor_follows_confirmed_pair_not_first_or_alphabetic_marker():
+    doc = json.loads(GEN01.read_bytes())
+    original_entrance = doc['site']['entrances'][0]
+    original_entrance['id'] = 'ENTRY-A'
+    doc['site']['entrances'].append({'id': 'ENTRY-Z', 'point': [2, 0], 'status': 'unverified'})
+    graph = doc['circulation']
+    next(row for row in graph['nodes'] if row['id'] == graph['entrance_node_id'])['point'] = [2, 0]
+    graph['route_selection'] = {'entrance_id': 'ENTRY-Z', 'exit_id': doc['site']['exits'][0]['id']}
+    graph['route_selection_source'] = 'explicit'
+    raw = json.dumps(doc).encode()
+    assert blend_export.render_entrance_anchor(raw) == {'entrance_id': 'ENTRY-Z', 'entrance_basis': 'explicit'}
+    assert json.loads(raw) == doc
+    graph['edges'] = []
+    assert blend_export.render_entrance_anchor(json.dumps(doc).encode()) == {}
+    graph['route_selection']['entrance_id'] = 'NOT-IN-SOURCE'
+    assert blend_export.render_entrance_anchor(json.dumps(doc).encode()) == {}
+
+
+def test_p2_legacy_graph_must_uniquely_match_before_entrance_is_used():
+    raw = GEN01.read_bytes()
+    assert blend_export.render_entrance_anchor(raw) == {
+        'entrance_id': 'ENT-DXF-001', 'entrance_basis': 'legacy_graph_match'}
+    doc = json.loads(raw)
+    doc['site']['entrances'].append({**doc['site']['entrances'][0], 'id': 'ALSO-AT-THIS-POINT'})
+    assert blend_export.render_entrance_anchor(json.dumps(doc).encode()) == {}
+    doc['site']['entrances'] = []
+    assert blend_export.render_entrance_anchor(json.dumps(doc).encode()) == {}
+
+
+def test_p2_confirmed_entrance_and_basis_reach_the_render_command(tmp_path, monkeypatch):
+    captured = []
+    monkeypatch.setattr(blend_export, '_blender_or_raise', lambda: 'test-blender')
+    def completed(argv, **kwargs):
+        captured.append(argv)
+        Path(argv[argv.index('--report') + 1]).write_text('{"views": {}}', encoding='utf-8')
+        return SimpleNamespace(returncode=0, stdout='', stderr='')
+    monkeypatch.setattr(blend_export.subprocess, 'run', completed)
+    blend_export.render_blend(tmp_path/'source.blend', workdir=tmp_path, stem='t', preset='draft',
+        spatial_sha256='a'*64, save_styled=False, entrance_id='ENTRY-Z', entrance_basis='explicit')
+    argv = captured[0]
+    assert argv[argv.index('--entrance-id') + 1] == 'ENTRY-Z'
+    assert argv[argv.index('--entrance-basis') + 1] == 'explicit'
+    assert argv[argv.index('--sha256') + 1] == 'a'*64
+
+
+@pytest.fixture
+def annotation_rules(monkeypatch):
+    # These layout/alias functions are pure; no Blender scene is created or simulated.
+    monkeypatch.setitem(sys.modules, 'bpy', SimpleNamespace())
+    monkeypatch.setitem(sys.modules, 'mathutils', SimpleNamespace(Vector=None))
+    spec = importlib.util.spec_from_file_location('p2_annotation_rules', Path(blend_export.SCRIPTS)/'render_layout.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_p2_short_aliases_preserve_full_ids_names_and_shared_entity_numbering(annotation_rules):
+    rows = [{'source_id': 'SCREEN-VERY-LONG-IDENTIFIER', 'kind': 'asset', 'name': '관람객 체험 화면'},
+            {'source_id': 'COL-A', 'kind': 'obstacle', 'name': '기존 기둥'},
+            {'source_id': 'ZZ-LONG-ZONE-IDENTIFIER', 'kind': 'zone', 'name': '미래 이동 경험'},
+            {'source_id': 'Z1', 'kind': 'zone', 'name': '도입'},
+            {'source_id': 'ENTRY-MAIN', 'kind': 'entrance', 'name': ''},
+            {'source_id': 'EXIT-PUBLIC', 'kind': 'exit', 'name': ''}]
+    before = deepcopy(rows)
+    legend = annotation_rules.compact_label_rows(rows)
+    assert legend == annotation_rules.compact_label_rows(list(reversed(rows))) and rows == before
+    aliases = {row['source_id']: row['display_text'] for row in legend}
+    assert aliases == {'Z1': 'Z01', 'ZZ-LONG-ZONE-IDENTIFIER': 'Z02', 'SCREEN-VERY-LONG-IDENTIFIER': 'E02',
+                       'COL-A': 'O01', 'ENTRY-MAIN': 'IN01', 'EXIT-PUBLIC': 'OUT01'}
+    assert len(set(aliases.values())) == len(rows)
+    assert {row['source_id'] for row in legend} == {row['source_id'] for row in rows}
+    assert next(row['name'] for row in legend if row['display_text'] == 'E02') == '관람객 체험 화면'
+
+
+@pytest.mark.parametrize('width', [1280, 1920, 3840])
+def test_p2_annotation_text_has_a_readable_bounded_size(annotation_rules, width):
+    assert 18 <= annotation_rules.label_text_pixels(PRESETS['labels'], width) <= 22
+    assert {'site', 'derived_reference'} <= set(PRESETS['labels']['skip_kinds'])
+
+
+def test_p2_dense_labels_are_omitted_instead_of_overlapping(annotation_rules):
+    place = annotation_rules._place_rect
+    first = place(0, 0, .5, .25, 5, 3, .05, .1, [])
+    second = place(0, 0, .5, .25, 5, 3, .05, .1, [first])
+    assert first is not None and second is not None and not annotation_rules._overlap(first, second, .05)
+    assert place(0, 0, .5, .25, 5, 3, .05, .1, [(0, 0, 5, 3)]) is None
+    assert place(0, 0, 5, 3, 5, 3, .05, .1, []) is None
+    edge = place(100, 100, .5, .25, 5, 3, .05, .1, [])
+    assert abs(edge[0]) + edge[2] <= 5 and abs(edge[1]) + edge[3] <= 3
 
 
 def test_public_presets_endpoint_lists_presets_and_views_without_paths(studio):
@@ -167,7 +262,8 @@ def test_render_is_reproducible_byte_for_byte_and_never_modifies_the_source_blen
     for i in (1, 2):
         work = tmp_path / f'run{i}'
         work.mkdir()
-        job = blend_export.render_blend(src, workdir=work, stem='t', preset='draft', spatial_sha256=hashlib.sha256(spatial).hexdigest())
+        job = blend_export.render_blend(src, workdir=work, stem='t', preset='draft', spatial_sha256=hashlib.sha256(spatial).hexdigest(),
+                                       **blend_export.render_entrance_anchor(spatial))
         runs.append({v: row['sha256'] for v, row in job['views'].items()})
         assert job['source_unchanged'] is True and job['source_objects_checked'] == 14
         for v, row in job['views'].items():
@@ -182,7 +278,8 @@ def _layout_job(tmp_path, preset):
     blend_export.build_blend(spatial, src, candidate_id='GEN-01', sheet_id='DS-GEN-01-layout')
     work = tmp_path / f'w-{preset}'
     work.mkdir()
-    return blend_export.render_blend(src, workdir=work, stem='t', preset=preset, spatial_sha256=hashlib.sha256(spatial).hexdigest())
+    return blend_export.render_blend(src, workdir=work, stem='t', preset=preset, spatial_sha256=hashlib.sha256(spatial).hexdigest(),
+                                    **blend_export.render_entrance_anchor(spatial))
 
 
 @blender
@@ -203,6 +300,10 @@ def test_id_labels_and_caption_stay_readable_separate_and_inside_the_frame(tmp_p
         assert len(shown) >= 8, (view, lay['labels_hidden'])
         assert lay['label_overlaps'] == 0, (preset, view)  # no two ID plates touch
         assert lay['labels_inside_frame'] is True, (preset, view)  # ENT-DXF-001 / EXIT-DXF-001 are no longer cut by the frame
+        assert 18 <= lay['label_text_px'] <= 22 and lay['label_coverage_fraction'] < .12
+        legend = {entry['source_id']: entry for entry in job['label_legend']}
+        assert all(name in legend and row['display_text'] == legend[name]['display_text'] for name, row in lay['labels'].items())
+        assert all(row.get('hidden_reason') for row in lay['labels'].values() if row.get('hidden'))
         for name, rect in shown.items():  # rectangles are inside the picture area (above the caption band) and inside the image
             x0, y0, x1, y1 = rect['rect_px']
             assert 0 <= x0 < x1 <= job['resolution'][0] and 0 <= y0 < y1 <= lay['caption']['band_px'][1], (view, name, rect)
@@ -216,6 +317,8 @@ def test_id_labels_and_caption_stay_readable_separate_and_inside_the_frame(tmp_p
                for r in job['views'].values())
     # entrance view: objects behind the camera get no label instead of a clipped one, and the report says which
     assert 'ENT-DXF-001' in job['views']['entrance']['layout']['labels_hidden']
+    # Z02 is just outside the camera frame: a short edge callout must survive both render resolutions.
+    assert not job['views']['entrance']['layout']['labels']['Z02']['hidden']
 
 
 @blender
@@ -232,6 +335,36 @@ def test_annotation_objects_cast_no_shadow_in_the_styled_blend(tmp_path):
                     '--python', str(probe), '--', str(out)], check=True, capture_output=True, timeout=120)
     rows = json.loads(out.read_text())
     assert len(rows) >= 10 and not [n for n, shadow in rows if shadow]
+
+
+@blender
+def test_p2_entrance_label_does_not_identify_an_occluded_asset_as_the_foreground_box(tmp_path):
+    """An aligned small rear box is completely hidden by a larger foreground box; its label must not draw through it."""
+    import math
+    doc = json.loads(GEN01.read_bytes())
+    entrance = doc['site']['entrances'][0]['point']
+    boundary = doc['site']['boundary']
+    center = [sum(p[i] for p in boundary) / len(boundary) for i in (0, 1)]
+    delta = [center[i] - entrance[i] for i in (0, 1)]
+    length = math.hypot(*delta)
+    direction = [v / length for v in delta]
+    for asset_id, distance, dimensions in [('PLC-SCREEN', 4, [3, 3, 4]), ('PLC-ROBOT', 8, [1, 1, 1])]:
+        asset = next(a for a in doc['assets'] if a['id'] == asset_id)
+        asset['position'] = [entrance[i] + direction[i] * distance for i in (0, 1)] + [0]
+        asset['dimensions_m'], asset['rotation_deg'] = dimensions, 0
+    raw = json.dumps(doc, ensure_ascii=False, indent=2).encode()
+    src = tmp_path / 'occlusion.blend'
+    blend_export.build_blend(raw, src, candidate_id='GEN-01', sheet_id='DS-OCCLUSION')
+    job = blend_export.render_blend(src, workdir=tmp_path, stem='occlusion', preset='draft', views=['entrance'],
+                                   spatial_sha256=hashlib.sha256(raw).hexdigest(), **blend_export.render_entrance_anchor(raw))
+    labels = job['views']['entrance']['layout']['labels']
+    assert not labels['PLC-SCREEN']['hidden']
+    assert labels['PLC-SCREEN']['anchor_visibility'] == 'raycast_visible_source'
+    rear = labels['PLC-ROBOT']
+    assert rear['hidden'] and rear['hidden_reason'] == 'occluded_by_source'
+    assert 'PLC-SCREEN' in rear['occluded_by']
+    assert any(r['source_id'] == 'PLC-ROBOT' for r in job['label_legend'])
+    assert job['source_unchanged'] is True
 
 
 @blender

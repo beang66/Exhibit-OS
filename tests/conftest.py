@@ -3,6 +3,11 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
+# This is a standalone bpy script, executed under Blender by
+# test_drawing_set.test_converter_unit_checks_inside_blender (all 9 checks).
+# Importing it in CPython cannot run that harness and fails before collection.
+collect_ignore = ["blender/test_spatial_to_blend.py"]
+
 
 def pytest_sessionstart(session):
     root = Path(__file__).resolve().parents[1]

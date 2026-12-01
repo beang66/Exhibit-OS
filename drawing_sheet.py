@@ -2,16 +2,17 @@
 from dataclasses import dataclass, replace
 from html import escape
 from math import cos, dist, hypot, isfinite, radians, sin
-from textwrap import wrap
 
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon
 
 from engine import EPS, asset_shape
 from route_selection import route_usage, route_notes
 from scripts.benchmark_baseline_v09 import canonical_sha
+from svg_annotations import (LABEL_EM, Labels, clamp, display_number, entity_numbers,
+    legend_only, line, plan_candidates, text, text_box, trace_rects, wrap_text,
+    zone_candidates, zone_display_ids)
 
 WIDTH = 680
-LABEL_EM = 19  # layout font size: the largest svg text size used (narrow-screen rule below), so labels never collide there
 STYLE = """
 text{font:14px 'Malgun Gothic',system-ui,sans-serif;fill:#243641;font-variant-numeric:tabular-nums}
 svg .ink{stroke:#253b49;stroke-width:1.6;fill:none} svg .dim{stroke:#536875;fill:none}
@@ -27,22 +28,11 @@ svg .view{stroke:#99501f;stroke-width:2;fill:#99501f}
 
 
 def measure(value):
-    if 0 < abs(value) < 0.01 or abs(value) >= 10_000:
-        return f'{value:.4g} m'
-    return f'{value or 0.0:.2f} m'
+    return display_number(value, fixed=True) + ' m'
 
 
 def point_label(point):
-    return f'({point[0]:.12g}, {point[1]:.12g})'
-
-
-def text(x, y, label, *, cls='', anchor='start'):
-    return f'<text x="{x:.2f}" y="{y:.2f}" class="{cls}" text-anchor="{anchor}">{escape(label)}</text>'
-
-
-def line(a, b, cls='ink'):
-    return (f'<line x1="{a[0]:.2f}" y1="{a[1]:.2f}" x2="{b[0]:.2f}" '
-            f'y2="{b[1]:.2f}" class="{cls}"/>')
+    return f'({display_number(point[0])}, {display_number(point[1])})'
 
 
 def polygon(points, xy, cls, attrs=''):
@@ -87,8 +77,8 @@ def view_direction(cut):
 
 
 def view_label(cut):
-    nx, ny = (round(v, 3) + 0.0 for v in view_direction(cut))
-    return f'({nx:+.3f}, {ny:+.3f})'
+    nx, ny = (round(v, 2) + 0.0 for v in view_direction(cut))
+    return f'({nx:+.2f}, {ny:+.2f})'
 
 
 # ── label layout ─────────────────────────────────────────────────────────────
@@ -97,82 +87,6 @@ def view_label(cut):
 # moved off its own span gets a leader line to the entity. Boxes estimate the rendered glyph
 # extent (ASCII ≈ 0.6 em, CJK ≈ 1 em, plus the white halo); the QA run re-measures them in a
 # real browser render.
-
-def glyph_em(ch):
-    if ch.isdigit():
-        return 0.58
-    if ch.isascii():
-        return 0.8 if ch.isupper() else 0.6
-    return 1.0 if ord(ch) >= 0x1100 else 0.6
-
-
-def text_box(x, y, label, *, anchor='middle', size=LABEL_EM, pad=1.5):
-    width = sum(size * glyph_em(ch) for ch in label)
-    left = {'middle': x - width / 2, 'start': x, 'end': x - width}[anchor]
-    return left - pad, y - size * 0.9 - pad, left + width + pad, y + size * 0.22 + pad
-
-
-def overlaps(a, b):
-    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
-
-
-def clamp(value, low, high):
-    return min(max(value, low), high)
-
-
-def trace_rects(points, half, step=4):
-    """Small boxes along a polyline so labels stay off thin drawn lines."""
-    out = []
-    for (ax, ay), (bx, by) in zip(points, points[1:]):
-        n = max(int(hypot(bx - ax, by - ay) / step), 1)
-        out += [(ax + (bx - ax) * i / n - half, ay + (by - ay) * i / n - half,
-                 ax + (bx - ax) * i / n + half, ay + (by - ay) * i / n + half) for i in range(n + 1)]
-    return out
-
-
-class Labels:
-    def __init__(self, bounds):
-        self.bounds, self.taken, self.parts = bounds, [], []
-
-    def reserve(self, *rects):
-        self.taken.extend(rects)
-
-    def reserve_text(self, x, y, label, **kw):
-        self.taken.append(text_box(x, y, label, **kw))
-
-    def fits(self, rect, avoid, inside):
-        x0, y0, x1, y1 = self.bounds
-        if rect[0] < x0 or rect[1] < y0 or rect[2] > x1 or rect[3] > y1:
-            return False
-        if any(overlaps(rect, other) for other in (*self.taken, *avoid)):
-            return False
-        return inside is None or inside.contains(box(rect[0] + 1.5, rect[1] + 1.5, rect[2] - 1.5, rect[3] - 1.5))
-
-    def place(self, label, candidates, *, name, avoid=(), inside=None, number=None):
-        """candidates: (x, baseline y, leader anchor or None) in order of preference."""
-        crowded = ''
-        for x, y, anchor in candidates:
-            rect = text_box(x, y, label)
-            if self.fits(rect, avoid, inside):
-                break
-        else:  # no free slot: keep the preferred one, flagged so QA can see it
-            x, y, anchor = candidates[0]
-            rect = text_box(x, y, label)
-            crowded = ' data-label-crowded="true"'
-        self.taken.append(rect)
-        mark = ''
-        if anchor:
-            ex, ey = clamp(anchor[0], rect[0] + 2, rect[2] - 2), clamp(anchor[1], rect[1] + 2, rect[3] - 2)
-            if hypot(ex - anchor[0], ey - anchor[1]) > 1:
-                mark = (line(anchor, (ex, ey), 'leader')
-                        + f'<circle cx="{anchor[0]:.2f}" cy="{anchor[1]:.2f}" r="1.8" class="anchor"/>')
-        num = f' data-entity-number="{number:02d}"' if number else ''
-        self.parts.append(f'<g data-label-for="{escape(name, quote=True)}"{num}{crowded}>{mark}'
-                          f'{text(x, y, label, cls="small label", anchor="middle")}</g>')
-
-    def svg(self):
-        return ''.join(self.parts)
-
 
 def profile_candidates(label, x0, x1, ytop, ybot, below):
     """Slots along the entity's own span first, then leader-line rows on either side of it."""
@@ -192,22 +106,6 @@ def profile_candidates(label, x0, x1, ytop, ybot, below):
             y = (ybot + 22 if s > 0 else ytop - 8) + s * row * 25
             for dx in (0, -28, 28, -56, 56, -84, 84, -112, 112, -140, 140):
                 out.append((mid + dx, y, (clamp(mid + dx, x0, x1), ybot if s > 0 else ytop)))
-    return out
-
-
-def plan_candidates(rect, center, label):
-    """Inside the footprint first, then slots around its bounding box with leader lines."""
-    x0, y0, x1, y1 = rect
-    width = text_box(0, 0, label, pad=0)[2] * 2
-    cx, cy = center
-    out = [(cx, cy + 4, None)]
-    for row in range(5):
-        for slide in (0, -28, 28, -56, 56, -84, 84):
-            ux, uy = clamp(cx + slide, x0, x1), clamp(cy + slide, y0, y1)
-            out += [(cx + slide, y0 - 6 - row * 25, (ux, y0)),
-                    (cx + slide, y1 + 22 + row * 25, (ux, y1)),
-                    (x1 + 7 + width / 2 + row * 25, cy + slide + 4, (x1, uy)),
-                    (x0 - 7 - width / 2 - row * 25, cy + slide + 4, (x0, uy))]
     return out
 
 
@@ -298,12 +196,14 @@ def plan_svg(model, site, cut, inside, assets, numbers):
         center = xy(shape.representative_point().coords[0])
         labels.place(label, plan_candidates(rects[number], center, label), name=entity, number=number,
                      avoid=[r for n, r in rects.items() if n != number])
+    aliases = zone_display_ids(model['zones'])
     for zone in model['zones']:
         px, py = xy(Polygon(zone['polygon']).representative_point().coords[0])
-        grid = sorted(((dx, dy) for dx in range(-72, 73, 8) for dy in range(-48, 49, 8)),
-                      key=lambda d: (d[0] ** 2 + d[1] ** 2, d))
-        labels.place(zone['id'][:18], [(px + dx, py + dy, None) for dx, dy in grid], name=zone['id'],
+        placed = labels.place(aliases[zone['id']], zone_candidates((px, py)), name=zone['id'],
+                     full_label=f'{zone["id"]} · {zone.get("name", zone["id"])}', allow_crowded=False,
                      avoid=list(rects.values()), inside=Polygon([xy(p) for p in zone['polygon']]))
+        if not placed:
+            parts.append(legend_only(zone['id'], f'{aliases[zone["id"]]} · {zone.get("name", zone["id"])}'))
     return ''.join(parts) + labels.svg()
 
 
@@ -441,7 +341,7 @@ class Sheet:
         def notes(lines):
             nonlocal y
             for note in lines:
-                for segment in wrap(note, width=54, replace_whitespace=True) or ['']:
+                for segment in wrap_text(note, WIDTH - 32, size=LABEL_EM):
                     y += 19
                     rows.append(text(16, y, segment, cls='small'))
 
@@ -510,11 +410,13 @@ def make_sheet(model, candidate_id, source, program_sha, version, start, end, *,
     entities = [(row['id'], Polygon(row['polygon']), 0.0, None) for row in site_data['obstacles']]
     entities += [(row['id'], shape, row['position'][2], row['dimensions_m'][2]) for row, shape in assets]
     # One number per entity, by entity ID, so P01 / E01 / S01 and their notes agree.
-    ranked = sorted(range(len(entities)), key=lambda i: (entities[i][0], i))
-    numbers = [ranked.index(i) + 1 for i in range(len(entities))]
+    numbers = entity_numbers([entity[0] for entity in entities])
     objects = [(number, *entity) for number, entity in zip(numbers, entities)]
     ids = ('엔티티 번호(ID순) ' + ' · '.join(f'{n:02d} {key}' for n, key in sorted((n, e[0]) for n, e in zip(numbers, entities)))
            if entities else '배치된 전시품·장애물 없음')
+    aliases = zone_display_ids(model['zones'])
+    zone_notes = tuple(f'존 {aliases[z["id"]]} · {z["id"]} · {z.get("name", z["id"])}'
+                       for z in model['zones'] if aliases[z['id']] != z['id'])
 
     def by_position(row):
         return row[2], row[1]
@@ -551,7 +453,7 @@ def make_sheet(model, candidate_id, source, program_sha, version, start, end, *,
              (f'현장 전체 범위 X {measure(right-left)} × Y {measure(high-low)} | 면적 {site.area:.2f} m²',
               f'절단선 A {point_label(start)} → A′ {point_label(end)} (m)',
               f'단면 시선 방향 {view_label(cut)} (m 좌표 단위벡터) · A→A′ 진행의 왼쪽 90° · A는 S01 왼쪽',
-               ids, '입출점 채움: 경로망 반영 · 빈 원(*): 미계산 · 물음표(?): 계산 범위 미확인') + route_notes(model)),
+               ids, '입출점 채움: 경로망 반영 · 빈 원(*): 미계산 · 물음표(?): 계산 범위 미확인') + zone_notes + route_notes(model)),
         View(f'{sheet_id}/E01', '입면도',
              f'−Y에서 +Y를 바라본 개념 정투영 · 겹침/가림 미해석 · 점선: 입력 층고 · {unknown} · 번호: P01과 동일',
              227, profile_svg([(left, right)], elevation, height, (left, right)), object_notes(elevation)),

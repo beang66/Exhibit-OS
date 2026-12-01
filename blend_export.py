@@ -18,6 +18,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from route_selection import route_usage
+
 DEFAULT_BLENDER = ('C:/Users/JB/AppData/Local/Programs/Blender Foundation/'
                    'blender-5.2.5-windows-x64/blender.exe')
 ENV_BLENDER = 'EXHIBIT_OS_BLENDER'
@@ -248,11 +250,22 @@ def _render_timeout():
         return 300.0
 
 
-def render_blend(source_blend, *, workdir, stem, preset, spatial_sha256, views=None, save_styled=True):
+def render_entrance_anchor(spatial_json):
+    """Camera anchor from the connected, identified pair in these exact source bytes."""
+    usage = route_usage(json.loads(spatial_json))
+    if usage['status'] != 'computed_pair':
+        return {}
+    return {'entrance_id': usage['route_selection']['entrance_id'], 'entrance_basis': usage['source']}
+
+
+def render_blend(source_blend, *, workdir, stem, preset, spatial_sha256, views=None, save_styled=True,
+                 entrance_id=None, entrance_basis=None):
     """Run ``render_job.py`` on ``source_blend`` (read only) in a fresh Blender: materials, lights, cameras, PNGs.
 
     Reproducible command: ``blender --background --factory-startup --python-exit-code 1 SOURCE.blend --python
     render_job.py -- --presets render_presets.json --preset NAME --out-dir DIR --stem STEM --report R.json ...``.
+    ``entrance_id`` / ``entrance_basis`` must come from :func:`render_entrance_anchor`.
+    Without a confirmed pair the entrance view is skipped; other views still render.
     Returns the job report (dict). Raises RenderPresetUnknown / RenderFailed.
     """
     if preset not in load_render_presets()['presets']:
@@ -268,6 +281,8 @@ def render_blend(source_blend, *, workdir, stem, preset, spatial_sha256, views=N
             '--report', str(report_path), '--sha256', spatial_sha256]
     if views:
         argv += ['--views', ','.join(views)]
+    if entrance_id is not None:
+        argv += ['--entrance-id', entrance_id, '--entrance-basis', entrance_basis or 'unknown']
     if save_styled:
         argv += ['--save-styled', str(workdir / (stem + '_styled.blend'))]
     try:
@@ -302,7 +317,8 @@ def make_blend_with_render(spatial_json: bytes, *, candidate_id, sheet_id, stem,
         report = verify_blend(spatial_json, out, candidate_id=candidate_id, sheet_id=sheet_id, workdir=tmp)
         data = out.read_bytes()
         spatial_sha = hashlib.sha256(spatial_json).hexdigest()
-        job = render_blend(out, workdir=tmp, stem=stem, preset=preset, spatial_sha256=spatial_sha, views=views)
+        job = render_blend(out, workdir=tmp, stem=stem, preset=preset, spatial_sha256=spatial_sha, views=views,
+                           **render_entrance_anchor(spatial_json))
         if out.read_bytes() != data:  # the source .blend must be byte-identical after the job (it is only ever read)
             raise RenderFailed('렌더 작업이 원본 BLEND를 변경했습니다. 결과를 폐기합니다.', stage='source-immutability')
         styled = tmp / (stem + '_styled.blend')

@@ -11,12 +11,13 @@ import math
 from collections import defaultdict, deque
 from pathlib import Path
 from html import escape as html_escape
-from textwrap import wrap
 
 from jsonschema import Draft202012Validator
 from shapely.affinity import rotate, translate
 from shapely.geometry import LineString, Point, Polygon, box
 from route_selection import resolve_route_selection, RouteSelectionError, route_usage, route_notes
+from svg_annotations import (Labels, display_number, entity_numbers, fit_text, legend_only,
+    plan_candidates, text as svg_text, wrap_text, zone_candidates, zone_display_ids)
 
 BASE = Path(__file__).resolve().parent
 EPS = 1e-5
@@ -279,39 +280,47 @@ def change_asset(model:dict, asset_id:str, dx:float, dy:float, reason:str) -> tu
 COLORS = ["#286589","#427b8f","#536d85","#537b9c","#d7a15e","#41857b","#7b7099","#817c8e","#907168","#25485c","#4a5162"]
 
 def render_svg(model:dict, report:dict) -> str:
+    """A readable display of the same model; labels never become geometry inputs."""
     site = Polygon(model["site"]["boundary"])
     left,bottom,right,top = site.bounds
     scale = min(41.5, 760 / (right-left), 580 / (top-bottom))
     ox,oy=60,70
     def xy(p): return ox+(p[0]-left)*scale, oy+(top-p[1])*scale
-    def shape_points(points): return " ".join(f"{xy(p)[0]:.1f},{xy(p)[1]:.1f}" for p in points)
+    def shape_points(points): return " ".join(f"{x:.1f},{y:.1f}" for x,y in map(xy,points))
+    def screen_shape(shape): return Polygon([xy(point) for point in shape.exterior.coords])
+    def accessible(row):
+        return row['id'] + (' · ' + row['name'] if row.get('name') and row['name'] != row['id'] else '')
+    def entity_polygon(points, row, kind, attrs):
+        name=html_escape(accessible(row),quote=True)
+        return (f'<polygon points="{shape_points(points)}" data-entity="{html_escape(row["id"],quote=True)}" '
+                f'data-kind="{kind}" role="img" aria-label="{name}" {attrs}><title>{name}</title></polygon>')
+
+    obstacles=model["site"].get("obstacles",[])
+    entities=[(row,Polygon(row['polygon']),'obstacle') for row in obstacles]
+    entities += [(row,asset_shape(row),'asset') for row in model['assets']]
+    numbers=entity_numbers([row['id'] for row,_,_ in entities])
+    numbered=list(zip(numbers,entities))
+    aliases=zone_display_ids(model['zones'])
+    labels=Labels((18,66,895,668),size=16,text_class='annotation')
+    geometry=[]
+    for i,zone in enumerate(model["zones"]):
+        geometry.append(entity_polygon(zone['polygon'],zone,'zone',
+            f'fill="{COLORS[i%len(COLORS)]}" fill-opacity="0.68" stroke="#c2d0dd" stroke-width="1.5"'))
+    coords={node['id']:node['point'] for node in model['circulation']['nodes']}
+    for edge in model['circulation']['edges']:
+        x1,y1=xy(coords[edge['from']]);x2,y2=xy(coords[edge['to']])
+        geometry.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+                        'stroke="#e1dd9e" stroke-opacity="0.82" stroke-width="2.5" stroke-dasharray="8 6"/>')
+    rects={}
+    for number,(row,shape,kind) in numbered:
+        attrs=(f'fill="#ee755a" fill-opacity=".72" stroke="#ffcfb6" stroke-width="2"' if kind=='obstacle'
+               else 'fill="#edf0ef" fill-opacity=".9" stroke="#172f40" stroke-width="2"')
+        geometry.append(entity_polygon(shape.exterior.coords[:-1],row,kind,
+                                       attrs+f' data-entity-number="{number:02d}"'))
+        rects[number]=screen_shape(shape).bounds
+    geometry.append(f'<polygon points="{shape_points(model["site"]["boundary"])}" '
+                    'fill="none" stroke="#79cde5" stroke-width="4"/>')
     usage=route_usage(model)
-    scope_lines=[line for note in route_notes(model) for line in wrap(note,100)]
-    height=max(770,745+17*len(scope_lines))
-    items=[f'<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="{height}" viewBox="0 0 1320 {height}">',
-           f'<rect width="1320" height="{height}" fill="#0c1420"/>',
-           '<style>text{font-family:NanumSquare,NotoSansCJK,AppleSDGothicNeo,MalgunGothic,sans-serif} .title{fill:#e6edf4;font-size:25px;font-weight:700}.label{fill:#d7eaf6;font-size:13px;font-weight:600}.sub{fill:#a9bbc8;font-size:12px}</style>',
-           f'<text x="55" y="38" class="title">EXHIBIT OS / {html_escape(model["case_id"])} / Spatial Model v{html_escape(model["schema_version"])}</text>',
-           f'<text x="1260" y="37" fill="#ebaf70" text-anchor="end" font-size="13">CONCEPT ONLY · REV {model["revision"]} · {html_escape(model["site"]["status"])}</text>']
-    for i,z in enumerate(model["zones"]):
-        points=shape_points(z["polygon"])
-        shape=Polygon(z["polygon"]); rp=shape.representative_point();tx,ty=xy([rp.x,rp.y])
-        color = COLORS[i%len(COLORS)]
-        items += [f'<polygon points="{points}" fill="{color}" fill-opacity="0.68" stroke="#c2d0dd" stroke-width="1.5"/>',
-                  f'<text x="{tx:.1f}" y="{ty-4:.1f}" text-anchor="middle" class="label">{html_escape(z["id"])}</text>',
-                  f'<text x="{tx:.1f}" y="{ty+15:.1f}" text-anchor="middle" class="sub">{z["intended_area_m2"]} m²</text>']
-    coords={n['id']:n['point'] for n in model['circulation']['nodes']}
-    for e in model['circulation']['edges']:
-        x1,y1=xy(coords[e['from']]);x2,y2=xy(coords[e['to']])
-        items.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#e1dd9e" stroke-opacity="0.82" stroke-width="2.5" stroke-dasharray="8 6"/>')
-    for obst in model["site"].get("obstacles",[]):
-        items.append(f'<polygon points="{shape_points(obst["polygon"])}" fill="#ee755a" fill-opacity=".72" stroke="#ffcfb6" stroke-width="2"/>')
-    for a in model['assets']:
-        s=asset_shape(a)
-        x,y=xy(a['position']);
-        items.append(f'<polygon points="{shape_points(s.exterior.coords[:-1])}" fill="#edf0ef" fill-opacity="0.9" stroke="#172f40" stroke-width="2"/>')
-        items.append(f'<text x="{x:.1f}" y="{y-12:.1f}" text-anchor="middle" fill="#ffffff" font-size="11">{html_escape(a["id"])}</text>')
-    items.append(f'<polygon points="{shape_points(model["site"]["boundary"])}" fill="none" stroke="#79cde5" stroke-width="4"/>')
     for kind,color in [("entrances","#81dfb4"),("exits","#ffd07f")]:
         for index,portal in enumerate(model["site"].get(kind,[])):
             xx,yy=xy(portal["point"])
@@ -320,27 +329,115 @@ def render_svg(model:dict, report:dict) -> str:
             label={'computed':'경로망 반영','not_computed':'미계산','unknown':'계산 범위 미확인'}[state]
             fill=color if state=='computed' else '#0c1420'
             dash='' if state=='computed' else ' stroke-dasharray="3 2"'
-            items.append(f'<g data-portal-id="{html_escape(portal_id,quote=True)}" data-route-calculation="{state}">'
-                         f'<title>{html_escape(portal_id)} · {label}</title>'
-                         f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="6" fill="{fill}" stroke="{color}" stroke-width="2"{dash}/></g>')
+            name=html_escape(portal_id+' · '+label,quote=True)
+            geometry.append(f'<g data-portal-id="{html_escape(portal_id,quote=True)}" data-route-calculation="{state}" '
+                            f'role="img" aria-label="{name}"><title>{name}</title>'
+                            f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="6" fill="{fill}" stroke="{color}" stroke-width="2"{dash}/></g>')
+            labels.reserve((xx-8,yy-8,xx+8,yy+8))
             if state=='unknown':
-                items.append(f'<text x="{xx+10:.1f}" y="{yy+4:.1f}" class="sub">?</text>')
-    items+=['<rect x="925" y="70" width="340" height="613" rx="14" fill="#162435" stroke="#344459"/>',
-            '<text x="949" y="108" fill="#dbe9f3" font-size="20" font-weight="700">ZONE PROGRAM</text>']
-    for i,z in enumerate(model['zones']):
-        y=145+i*41
-        label=html_escape(z['name'])
-        if len(label)>23:label=label[:22]+'…'
-        items.append(f'<rect x="949" y="{y-11}" width="12" height="12" rx="2" fill="{COLORS[i%len(COLORS)]}"/>')
-        items.append(f'<text x="973" y="{y}" class="label">{z["id"]} · {label}</text>')
-        items.append(f'<text x="1239" y="{y+17}" fill="#a9bbc8" text-anchor="end" font-size="11">{z["intended_area_m2"]}㎡</text>')
-    items.append(f'<text x="948" y="635" fill="#74d4b5" font-size="14">Geometry errors: {report["errors"]} · open reviews: {report.get("review_items",0)}</text>')
-    for i,line in enumerate(scope_lines):
-        items.append(f'<text x="56" y="{706+17*i}" class="sub">{html_escape(line)}</text>')
-    items.append(f'<text x="56" y="{height-28}" fill="#d2a97c" font-size="13">NOT FOR CONSTRUCTION · dimensions/access, building codes and equipment safety UNVERIFIED</text>')
-    items.append('</svg>')
-    return '\n'.join(items)
+                geometry.append(svg_text(xx+10,yy+4,'?',cls='sub'))
+                labels.reserve_text(xx+10,yy+4,'?',anchor='start')
 
+    unplaced=set()
+    for number,(row,shape,kind) in sorted(numbered,key=lambda pair:pair[0]):
+        center=xy(shape.representative_point().coords[0])
+        placed=labels.place(f'{number:02d}',plan_candidates(rects[number],center,f'{number:02d}',size=16),
+            name=row['id'],number=number,full_label=accessible(row),allow_crowded=False,
+            avoid=[rect for key,rect in rects.items() if key!=number])
+        if not placed:
+            unplaced.add(row['id'])
+            geometry.append(legend_only(row['id'],accessible(row)))
+    for zone in model['zones']:
+        shape=screen_shape(Polygon(zone['polygon']))
+        center=shape.representative_point().coords[0]
+        alias=aliases[zone['id']]
+        full=accessible(zone)+' · '+display_number(zone['intended_area_m2'])+'㎡'
+        candidates=zone_candidates(center,dx=160,dy=100,step=10)
+        placed=False
+        for label in (alias+' · '+display_number(zone['intended_area_m2'])+'㎡',alias):
+            placed=labels.place(label,candidates,name=zone['id'],full_label=full,
+                inside=shape,avoid=list(rects.values()),allow_crowded=False)
+            if placed:break
+        if not placed:
+            placed=labels.place(alias,plan_candidates(shape.bounds,center,alias,size=16),name=zone['id'],
+                full_label=full,avoid=list(rects.values()),allow_crowded=False)
+        if not placed:
+            unplaced.add(zone['id'])
+            geometry.append(legend_only(zone['id'],full))
+
+    # Full source IDs remain visible in the legend and in accessible entity titles.
+    zone_rows=[];cursor=136
+    for i,zone in enumerate(model['zones']):
+        key=zone['id'];alias=aliases[key]
+        raw_name=zone.get('name',key)
+        heading=alias+' · '+raw_name if alias!=raw_name else alias
+        zone_rows.append(f'<g data-legend-for="{html_escape(key,quote=True)}"><title>{html_escape(accessible(zone))}</title>'
+                         f'<rect x="949" y="{cursor-12}" width="12" height="12" rx="2" fill="{COLORS[i%len(COLORS)]}"/>'
+                         +svg_text(973,cursor,fit_text(heading,274,size=14),cls='legend'))
+        cursor+=18
+        if alias!=key:
+            for segment in wrap_text(key,274,size=12):
+                zone_rows.append(svg_text(973,cursor,segment,cls='sub'))
+                cursor+=16
+        suffix=' · 범례에서 확인' if key in unplaced else ''
+        zone_rows.append(svg_text(973,cursor,display_number(zone['intended_area_m2'])+'㎡'+suffix,cls='sub')+'</g>')
+        cursor+=28
+    panel_bottom=max(196,cursor+28)
+    zone_legend=(f'<rect x="925" y="70" width="340" height="{panel_bottom-70}" rx="10" fill="#162435" stroke="#344459"/>'
+        +svg_text(949,106,f'존 구성 · {len(model["zones"])}개',cls='heading')+''.join(zone_rows)
+        +svg_text(949,panel_bottom-17,f'기하 오류 {report["errors"]} · 추가 검토 {report.get("review_items",0)}',cls='sub'))
+    cursor=max(704,panel_bottom+30)
+    entity_legend=[]
+    if numbered:
+        entity_legend.append(svg_text(56,cursor,'전시품·장애물 · 번호는 전체 ID순',cls='heading'))
+        cursor+=28
+        ordered=sorted(numbered,key=lambda pair:pair[0])
+        for index in range(0,len(ordered),2):
+            row_bottom=cursor
+            for column,(number,(row,shape,kind)) in enumerate(ordered[index:index+2]):
+                x=56+column*628
+                name=row.get('name') or ('전시품' if kind=='asset' else '장애물')
+                entity_legend.append(f'<g data-legend-for="{html_escape(row["id"],quote=True)}" data-entity-number="{number:02d}">'
+                    f'<title>{html_escape(accessible(row))}</title>'
+                    +svg_text(x,cursor,fit_text(f'{number:02d} · {name}',578,size=14),cls='legend'))
+                y=cursor+19
+                for segment in wrap_text(row['id'],578,size=12):
+                    entity_legend.append(svg_text(x,y,segment,cls='sub'))
+                    y+=16
+                if kind=='asset':
+                    size_label=' × '.join(display_number(value) for value in row['dimensions_m'])+'m'
+                    entity_legend.append(svg_text(x,y,size_label,cls='sub'))
+                    y+=16
+                if row['id'] in unplaced:
+                    entity_legend.append(svg_text(x,y,'도형 주변 라벨 공간 부족 · 이 범례에서 확인',cls='sub'))
+                    y+=16
+                entity_legend.append('</g>')
+                row_bottom=max(row_bottom,y+14)
+            cursor=row_bottom
+    scope=[]
+    for note in route_notes(model):
+        for segment in wrap_text(note,1208,size=12):
+            cursor+=17
+            scope.append(svg_text(56,cursor,segment,cls='sub'))
+    cursor+=31
+    scope.append(svg_text(56,cursor,'미승인 개념 설계 · 시공용 아님 · 실측·안전·법규·장비 조건 별도 확인',cls='notice'))
+    height=max(770,cursor+28)
+    title='전시 공간 배치 · '+str((model.get('brief') or {}).get('title') or model['case_id'])
+    caption=html_escape(title+' · Revision '+str(model['revision']),quote=True)
+    style=('text{font-family:NanumSquare,NotoSansCJK,AppleSDGothicNeo,MalgunGothic,sans-serif;font-variant-numeric:tabular-nums}'
+        '.title{fill:#e6edf4;font-size:23px;font-weight:700}.heading{fill:#dbe9f3;font-size:18px;font-weight:700}'
+        '.legend{fill:#d7eaf6;font-size:14px;font-weight:600}.sub{fill:#a9bbc8;font-size:12px}'
+        '.annotation{fill:#fff;font-size:16px;font-weight:600;paint-order:stroke;stroke:#172535;stroke-width:3;stroke-linejoin:round}'
+        '.leader{stroke:#c2d0dd;stroke-width:1;fill:none}.anchor{fill:#c2d0dd}.notice{fill:#d2a97c;font-size:13px}')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="1320" height="{height}" viewBox="0 0 1320 {height}" '
+        f'role="img" aria-label="{caption}"><title>{caption}</title>'
+        '<desc>번호와 짧은 표시는 전체 ID 범례에 연결됩니다. 표시 숫자는 소수 둘째 자리까지 반올림하며 원본 JSON은 유지됩니다.</desc>'
+        f'<rect width="1320" height="{height}" fill="#0c1420"/><style>{style}</style>'
+        +svg_text(55,38,fit_text(title,850,size=23),cls='title')
+        +svg_text(1260,37,f'미승인 · Revision {model["revision"]}',cls='notice',anchor='end')
+        +'<g data-layer="geometry">'+''.join(geometry)+'</g>'
+        +'<g data-layer="labels">'+labels.svg()+'</g>'
+        +'<g data-layer="legend">'+zone_legend+''.join(entity_legend)+''.join(scope)+'</g></svg>')
 
 def main():
     ap=argparse.ArgumentParser(description="EXHIBIT OS / CASE-001 spatial concept engine")

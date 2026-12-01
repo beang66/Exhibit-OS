@@ -86,16 +86,22 @@ def test_reference_and_expert_reviews_are_attributed_not_auto_certified():
     exported=client.get(api+"/data.json").json()
     assert exported["reference_evidence"]==original["reference_evidence"]
     assert len(exported["human_source_reviews"])==1
+    assert exported["human_source_reviews"][0]["rights_status"]=="permission_required"
+    assert exported["human_source_reviews"][0]["source_fidelity"]=="consistent_with_source"
     assert len(exported["expert_reviews"])==1
     assert exported["expert_reviews"][0]["axis_ratings"]==SCORES
     assert exported["expert_reviews"][0]["source_revision"]==exported["revision"]
     assert validate(exported)["valid"],validate(exported)
     report=client.get(api+"/proposal.html").text
     presentation=client.get(api+"/presentation.html").text
-    for token in ["REF-INTRO","BX Reviewer","Human Researcher","permission_required",
-                  "message_clarity","REFERENCE_RIGHTS_UNCLEAR"]:
+    # Display labels are localized; canonical verdict/rights/axis codes remain in JSON above.
+    for token in ["REF-INTRO","BX Reviewer","Human Researcher","사용 허가 필요",
+                  "브랜드 메시지 명확성","REFERENCE_RIGHTS_UNCLEAR",LONG_NOTE]:
         assert token in report,token
-    assert "BX 사람 평가 1건" in presentation
+    assert "독립적인 출처 사실 검증이나 저작권 허가증을 대체하지 않습니다." in report
+    assert "인간의 주관적 BX 평가" in report
+    assert "기획자 평가 1건" in presentation
+    assert "사실·권리·안전의 인증이 아닙니다." in presentation
     assert app.model==snapshot
 
     candidate=app._general_cache["result"]["candidates"][0]
