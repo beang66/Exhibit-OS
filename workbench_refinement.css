@@ -1,7 +1,7 @@
 /* Exhibit OS v0.9.4 — canvas-first design system and product shell.
    Layered on the earlier v0.9.2/v0.9.3 refinements (their selectors are kept and merged below).
 
-   Colour rule: hex literals exist ONLY inside the single token block below. Everything else uses var(--token).
+   Colour rule: hex literals exist ONLY in the token blocks below. Everything else uses var(--token).
    HEX ALLOWLIST (outside the token block): none (empty list). If a literal is ever unavoidable, list it here.
    workbench_ui.css still declares its own legacy values; it is owned by T2. Its --work-accent and
    --work-border variables are redefined here as aliases of semantic tokens (this file loads later). */
@@ -47,7 +47,15 @@
   /* legacy alias kept only for workbench_ui.css (loaded earlier, owns --work-* names) */
   --work-accent:var(--color-action);--work-border:var(--color-line);
 }
-/* layout variables live on html so the token block stays a single declaration */
+/* Approved Exhibit workbench palette; the legacy Studio keeps its own colors. */
+body:has(.product-header){
+  --color-paper:#fafafa;--color-ink:#18181b;--color-muted:#52525b;--color-subtle:#71717a;
+  --color-soft:#f4f4f5;--color-line:#e4e4e7;--color-line-strong:#d4d4d8;
+  --color-action:#18181b;--color-action-hover:#3f3f46;
+  --color-board-sand:#e9e7e3;--color-board-sage:#ecefee;--color-board-ink:#5d6862;
+  --color-board-warm:#ddd4c5;--color-board-muted:#c3b9a5;--color-hero-surface:#e9e7e1;
+}
+/* Legacy Studio layout variables. */
 html{--header-h:72px;--left-w:250px;--right-w:312px;scroll-behavior:smooth}
 
 /* ---------- base ---------- */

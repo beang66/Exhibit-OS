@@ -54,7 +54,23 @@ const tap=async selector=>{
 };
 const noToast=()=>wait("!document.querySelector('.toast')",'notification queue dismissed');
 const review={};
+async function projectFidelity(){
+ await go('dashboard');
+ const m=await evaljs(`(()=>{
+  const el=s=>document.querySelector(s),box=s=>{const r=el(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)};
+  return {header:box('.product-header'),rail:box('.project-rail'),title:box('#coverTitle'),
+   cta:box('#coverNextAction'),main:box('.project-plan'),flow:box('.cover-flow'),recent:box('#projectWork button'),
+   type:parseFloat(getComputedStyle(el('#coverTitle')).fontSize),paper:getComputedStyle(el('.workspace')).backgroundColor,
+   ctaInHeading:el('.project-heading').contains(el('#coverNextAction'))};
+ })()`);
+ assert(m.header[3]===74&&m.rail[2]===260&&m.paper==='rgb(250, 250, 250)', 'Approved Project at 2×: 74px ink bar, 260px rail, neutral paper: '+JSON.stringify(m));
+ assert(m.title[0]===302&&m.type===44&&m.ctaInHeading&&m.cta[3]>=48, 'Approved Project at 2×: title and working next action aligned in the header: '+JSON.stringify(m));
+ assert(m.main[1]===m.flow[1]&&Math.abs(m.main[1]-252)<=8&&Math.abs(m.main[3]-294)<=6&&Math.abs(m.flow[3]-294)<=16, 'Approved Project at 2×: plan and progress share the 294px band: '+JSON.stringify(m));
+ assert(Math.abs(m.recent[1]-620)<=16&&m.recent[1]+m.recent[3]<=900, 'Approved Project at 2×: all three recent-work cards fit the first viewport: '+JSON.stringify(m));
+ console.log('PROJECT_FIDELITY '+JSON.stringify(m));
+}
 async function approvedLayout(){
+ await projectFidelity();
  const failures=[];
  const geometry=async(assertion,message)=>{
   if(!await evaljs(`(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();return (${assertion})})()`))failures.push(message);
@@ -482,6 +498,10 @@ try{
   await conceptSnapshots(process.env.EXO_QA_PROJECT_ONLY?'project':'concept');assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
  }else if(process.env.EXO_QA_SPATIAL_ONLY){
   await spatialSnapshots();assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
+ }else if(process.env.EXO_QA_FIDELITY_ONLY){
+  await sample('compact_72_brief');await go('spatial');await click('#spatialGenerate');
+  await wait('!loading&&!candidateBusy&&assetModel','generated fidelity candidate');await projectFidelity();
+  assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
  }else if(process.env.EXO_QA_EDGE_ONLY){
   await sample('compact_72_brief');await go('spatial');await click('#spatialGenerate');
   await wait('!loading&&!candidateBusy&&assetModel','generated review candidate');await edgeReviewFocus();
