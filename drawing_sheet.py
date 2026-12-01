@@ -7,6 +7,7 @@ from textwrap import wrap
 from shapely.geometry import LineString, Point, Polygon, box
 
 from engine import EPS, asset_shape
+from route_selection import route_usage, route_notes
 from scripts.benchmark_baseline_v09 import canonical_sha
 
 WIDTH = 680
@@ -234,13 +235,22 @@ def plan_svg(model, site, cut, inside, assets, numbers):
                  for n, (asset, shape) in zip(numbers[len(obstacles):], assets))
     parts.append(polygon(site.exterior.coords, xy, 'ink'))
     labels = Labels((4, 10, WIDTH - 4, 304))
+    usage = route_usage(model)
     for kind, label in [('entrances', 'IN'), ('exits', 'OUT')]:
-        for portal in model['site'][kind]:
+        for index, portal in enumerate(model['site'][kind]):
             px, py = xy(portal['point'])
-            parts.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="3" fill="#253b49"/>')
-            parts.append(text(px, py + 16, label, cls='small label', anchor='middle'))
+            portal_id = portal.get('id', f'{kind.upper()}-{index + 1}')
+            state = usage['marker_status'].get(portal_id, 'unknown')
+            marker_label = f'{label}{index + 1}' + {'computed': '', 'not_computed': '*', 'unknown': '?'}[state]
+            state_label = {'computed': '경로망 반영', 'not_computed': '미계산', 'unknown': '계산 범위 미확인'}[state]
+            fill = '#253b49' if state == 'computed' else '#fff'
+            dash = '' if state == 'computed' else ' stroke-dasharray="2 1"'
+            parts.append(f'<g data-portal-id="{escape(portal_id, quote=True)}" data-route-calculation="{state}">'
+                         f'<title>{escape(portal_id)} · {state_label}</title>'
+                         f'<circle cx="{px:.2f}" cy="{py:.2f}" r="3" fill="{fill}" stroke="#253b49"{dash}/>'
+                         + text(px, py + 16, marker_label, cls='small label', anchor='middle') + '</g>')
             labels.reserve((px - 4, py - 4, px + 4, py + 4))
-            labels.reserve_text(px, py + 16, label)
+            labels.reserve_text(px, py + 16, marker_label)
     a_pt, b_pt = xy(cut.coords[0]), xy(cut.coords[-1])
     parts.append(line(a_pt, b_pt, 'cut'))
     labels.reserve(*trace_rects([a_pt, b_pt], half=4))  # keep labels off the dashed cut line itself
@@ -541,7 +551,7 @@ def make_sheet(model, candidate_id, source, program_sha, version, start, end, *,
              (f'현장 전체 범위 X {measure(right-left)} × Y {measure(high-low)} | 면적 {site.area:.2f} m²',
               f'절단선 A {point_label(start)} → A′ {point_label(end)} (m)',
               f'단면 시선 방향 {view_label(cut)} (m 좌표 단위벡터) · A→A′ 진행의 왼쪽 90° · A는 S01 왼쪽',
-              ids)),
+               ids, '입출점 채움: 경로망 반영 · 빈 원(*): 미계산 · 물음표(?): 계산 범위 미확인') + route_notes(model)),
         View(f'{sheet_id}/E01', '입면도',
              f'−Y에서 +Y를 바라본 개념 정투영 · 겹침/가림 미해석 · 점선: 입력 층고 · {unknown} · 번호: P01과 동일',
              227, profile_svg([(left, right)], elevation, height, (left, right)), object_notes(elevation)),

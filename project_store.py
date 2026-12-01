@@ -15,6 +15,7 @@ from uuid import UUID, uuid4
 
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
+from route_selection import route_usage
 
 
 def now() -> str:
@@ -139,6 +140,9 @@ def program_from_model(saved: dict) -> dict:
     program = {"project_id": saved.get("project_id", ""), "case_id": saved.get("case_id", ""),
         "geometry_unit": saved.get("geometry_unit", "m"), "site": copy.deepcopy(saved["site"]),
         "zones": [], "assets": copy.deepcopy(saved.get("assets", []))}
+    usage = route_usage(saved)
+    if usage['status'] == 'computed_pair':
+        program['route_selection'] = copy.deepcopy(usage['route_selection'])
     for zone in saved.get("zones", []):
         program["zones"].append({"id": zone["id"], "name": zone.get("name", zone["id"]),
             "code": zone.get("code", "ZN-EXP"), "message": zone.get("message", ""),

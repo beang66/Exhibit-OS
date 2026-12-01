@@ -426,7 +426,24 @@
         },
         "exit_node_id": {
           "type": "string"
+        },
+        "route_selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entrance_id", "exit_id"],
+          "properties": {
+            "entrance_id": {"type": "string", "minLength": 1},
+            "exit_id": {"type": "string", "minLength": 1}
+          },
+          "description": "Only this entrance/exit pair is reflected in the route graph; all other site markers are uncomputed. No audience-specific physical separation is implied."
+        },
+        "route_selection_source": {
+          "enum": ["explicit", "legacy_first_pair"]
         }
+      },
+      "dependentRequired": {
+        "route_selection": ["route_selection_source"],
+        "route_selection_source": ["route_selection"]
       }
     },
     "rules": {

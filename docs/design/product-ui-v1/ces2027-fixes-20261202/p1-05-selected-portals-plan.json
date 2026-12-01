@@ -1,0 +1,70 @@
+{
+  "name": "p1-05-selected-portals",
+  "actions": [
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && Boolean(plan)"
+    },
+    {
+      "type": "read",
+      "expression": "({oldExport:exportUrl(coverCandidate(),\"data.json\"),oldSnapshot:outputSnapshot,oldInput:JSON.parse(document.querySelector(\"#program\").value).route_selection||null,oldPair:calculatedRoutePair(assetModel)})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "click",
+      "selector": "#spatialSettings"
+    },
+    {
+      "type": "click",
+      "selector": "#routeSelectionDetails summary"
+    },
+    {
+      "type": "select",
+      "selector": "#routeEntrance",
+      "value": "ENTRY-PARTNER"
+    },
+    {
+      "type": "select",
+      "selector": "#routeExit",
+      "value": "EXIT-PARTNER"
+    },
+    {
+      "type": "read",
+      "expression": "({inputPair:JSON.parse(document.querySelector(\"#program\").value).route_selection,oldCandidateInvalidated:!plan,state:document.querySelector(\"#routeSelectionState\").textContent})"
+    },
+    {
+      "type": "capture",
+      "name": "p1-05-explicit-pair-selection"
+    },
+    {
+      "type": "click",
+      "selector": "#generate"
+    },
+    {
+      "type": "wait",
+      "expression": "!loading && (Boolean(plan?.candidates.length)||!document.querySelector(\"#generationRecovery\").hidden)",
+      "timeout": 180000
+    },
+    {
+      "type": "read",
+      "expression": "({generated:Boolean(plan),validCount:plan?.valid_count,pair:assetModel?.circulation.route_selection,source:assetModel?.circulation.route_selection_source,nodes:assetModel?.circulation.nodes.filter(n=>[\"ENT\",\"EXIT\"].includes(n.id)),markers:[...document.querySelectorAll(\"#preview [data-portal-id]\")].map(m=>({id:m.dataset.portalId,state:m.dataset.routeState,label:m.textContent})),error:document.querySelector(\"#generationRecovery\").hidden?null:document.querySelector(\"#generationRecovery\").innerText,inputPair:JSON.parse(document.querySelector(\"#program\").value).route_selection})"
+    },
+    {
+      "type": "click",
+      "selector": "[data-pane=\"spatialAnalysis\"]"
+    },
+    {
+      "type": "capture",
+      "name": "p1-05-selected-route-analysis"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

@@ -561,6 +561,10 @@ body:not([data-stage="spatial"]):not([data-stage="critique"]) .sidebar.right>.se
 .generation-recovery[data-partial="true"]{border-color:var(--color-line);padding:var(--space-2)}
 .generation-recovery[data-partial="true"]>details{margin:0}
 .has-generation-failure :is(#spatialLayout,#spatialHud,.workbench-dock){display:none}
+.route-pair-fields{align-items:stretch}.route-pair-fields>div{flex:1;min-width:0}.routing-scope{border-bottom:1px solid var(--color-line);padding:var(--space-2) 0}
+.routing-scope .route-pair-result{font-weight:var(--weight-strong);overflow-wrap:anywhere;margin:var(--space-1) 0}
+.routing-scope .minor{margin:var(--space-1) 0;overflow-wrap:anywhere}
+@media(max-width:680px){.route-pair-fields{flex-direction:column}.routing-scope .detail-head{align-items:flex-start;flex-direction:column;gap:var(--space-1)}}
 .generation-recovery ul{list-style:none;padding:0;margin:0}
 .generation-recovery li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:var(--space-2) 0;border-top:1px solid var(--color-line)}
 .generation-recovery li>div{min-width:0}.generation-recovery h3{font-size:var(--text-sm);overflow-wrap:anywhere}

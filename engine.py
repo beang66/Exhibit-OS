@@ -11,10 +11,12 @@ import math
 from collections import defaultdict, deque
 from pathlib import Path
 from html import escape as html_escape
+from textwrap import wrap
 
 from jsonschema import Draft202012Validator
 from shapely.affinity import rotate, translate
 from shapely.geometry import LineString, Point, Polygon, box
+from route_selection import resolve_route_selection, RouteSelectionError, route_usage, route_notes
 
 BASE = Path(__file__).resolve().parent
 EPS = 1e-5
@@ -193,6 +195,15 @@ def validate(model: dict) -> dict:
         graph[dst].add(src)
     entrance = model["circulation"]["entrance_node_id"]
     exit_ = model["circulation"]["exit_node_id"]
+    if 'route_selection' in model['circulation']:
+        try:
+            selected_entrance,selected_exit,_=resolve_route_selection(model['site'],model['circulation']['route_selection'])
+            for marker,node_id in ((selected_entrance,entrance),(selected_exit,exit_)):
+                if node_id not in point_by_id or math.dist(marker['point'],point_by_id[node_id])>EPS:
+                    emit('ROUTE_SELECTION_ENDPOINT','error',marker['id'],
+                         f'Selected portal must match circulation node {node_id}')
+        except RouteSelectionError as exc:
+            emit(exc.code,'error',exc.details.get('entity','SITE-001'),str(exc))
     reached = {entrance}
     q = deque([entrance])
     while q:
@@ -274,8 +285,11 @@ def render_svg(model:dict, report:dict) -> str:
     ox,oy=60,70
     def xy(p): return ox+(p[0]-left)*scale, oy+(top-p[1])*scale
     def shape_points(points): return " ".join(f"{xy(p)[0]:.1f},{xy(p)[1]:.1f}" for p in points)
-    items=['<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="770" viewBox="0 0 1320 770">',
-           '<rect width="1320" height="770" fill="#0c1420"/>',
+    usage=route_usage(model)
+    scope_lines=[line for note in route_notes(model) for line in wrap(note,100)]
+    height=max(770,745+17*len(scope_lines))
+    items=[f'<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="{height}" viewBox="0 0 1320 {height}">',
+           f'<rect width="1320" height="{height}" fill="#0c1420"/>',
            '<style>text{font-family:NanumSquare,NotoSansCJK,AppleSDGothicNeo,MalgunGothic,sans-serif} .title{fill:#e6edf4;font-size:25px;font-weight:700}.label{fill:#d7eaf6;font-size:13px;font-weight:600}.sub{fill:#a9bbc8;font-size:12px}</style>',
            f'<text x="55" y="38" class="title">EXHIBIT OS / {html_escape(model["case_id"])} / Spatial Model v{html_escape(model["schema_version"])}</text>',
            f'<text x="1260" y="37" fill="#ebaf70" text-anchor="end" font-size="13">CONCEPT ONLY · REV {model["revision"]} · {html_escape(model["site"]["status"])}</text>']
@@ -299,9 +313,18 @@ def render_svg(model:dict, report:dict) -> str:
         items.append(f'<text x="{x:.1f}" y="{y-12:.1f}" text-anchor="middle" fill="#ffffff" font-size="11">{html_escape(a["id"])}</text>')
     items.append(f'<polygon points="{shape_points(model["site"]["boundary"])}" fill="none" stroke="#79cde5" stroke-width="4"/>')
     for kind,color in [("entrances","#81dfb4"),("exits","#ffd07f")]:
-        for portal in model["site"].get(kind,[]):
+        for index,portal in enumerate(model["site"].get(kind,[])):
             xx,yy=xy(portal["point"])
-            items.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="6" fill="{color}" stroke="#102735" stroke-width="2"/>')
+            portal_id=portal.get('id',f'{kind.upper()}-{index+1}')
+            state=usage['marker_status'].get(portal_id,'unknown')
+            label={'computed':'경로망 반영','not_computed':'미계산','unknown':'계산 범위 미확인'}[state]
+            fill=color if state=='computed' else '#0c1420'
+            dash='' if state=='computed' else ' stroke-dasharray="3 2"'
+            items.append(f'<g data-portal-id="{html_escape(portal_id,quote=True)}" data-route-calculation="{state}">'
+                         f'<title>{html_escape(portal_id)} · {label}</title>'
+                         f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="6" fill="{fill}" stroke="{color}" stroke-width="2"{dash}/></g>')
+            if state=='unknown':
+                items.append(f'<text x="{xx+10:.1f}" y="{yy+4:.1f}" class="sub">?</text>')
     items+=['<rect x="925" y="70" width="340" height="613" rx="14" fill="#162435" stroke="#344459"/>',
             '<text x="949" y="108" fill="#dbe9f3" font-size="20" font-weight="700">ZONE PROGRAM</text>']
     for i,z in enumerate(model['zones']):
@@ -312,7 +335,9 @@ def render_svg(model:dict, report:dict) -> str:
         items.append(f'<text x="973" y="{y}" class="label">{z["id"]} · {label}</text>')
         items.append(f'<text x="1239" y="{y+17}" fill="#a9bbc8" text-anchor="end" font-size="11">{z["intended_area_m2"]}㎡</text>')
     items.append(f'<text x="948" y="635" fill="#74d4b5" font-size="14">Geometry errors: {report["errors"]} · open reviews: {report.get("review_items",0)}</text>')
-    items.append('<text x="56" y="723" fill="#d2a97c" font-size="13">NOT FOR CONSTRUCTION · dimensions/access, building codes and equipment safety UNVERIFIED</text>')
+    for i,line in enumerate(scope_lines):
+        items.append(f'<text x="56" y="{706+17*i}" class="sub">{html_escape(line)}</text>')
+    items.append(f'<text x="56" y="{height-28}" fill="#d2a97c" font-size="13">NOT FOR CONSTRUCTION · dimensions/access, building codes and equipment safety UNVERIFIED</text>')
     items.append('</svg>')
     return '\n'.join(items)
 

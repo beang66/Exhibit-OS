@@ -11,3 +11,5 @@
 {"at":"2026-12-01T19:05:43.166Z","scenario":"p0-03-metric-basis","ok":true,"log":"p0-03-metric-basis.json","steps":25}
 {"at":"2026-12-01T19:13:27.703Z","scenario":"p1-04-recovery","ok":true,"log":"p1-04-recovery.json","steps":25}
 {"at":"2026-12-01T19:15:13.968Z","scenario":"p1-04-recovery","ok":true,"log":"p1-04-recovery.json","steps":25}
+{"at":"2026-12-01T19:30:35.546Z","scenario":"p1-05-selected-portals","ok":true,"log":"p1-05-selected-portals.json","steps":16}
+{"at":"2026-12-01T19:32:28.841Z","scenario":"p1-05-reopen","ok":true,"log":"p1-05-reopen.json","steps":15}

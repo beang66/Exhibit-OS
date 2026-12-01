@@ -207,17 +207,18 @@
       svg.append(pin);
     }
     svg.append(svgEl('polygon',{points:path(bounds),fill:'none',stroke:drawingInk.boundary,'stroke-width':3.2,'stroke-linejoin':'round'}));
-    for(const portal of model.site.entrances||[]){
-      svg.append(svgEl('circle',{cx:fmt(X(portal.point[0])),cy:fmt(Y(portal.point[1])),r:7,fill:drawingInk.entry,stroke:'#fff','stroke-width':2.5}));
-      const left=portal.point[0]<cx;
-      svg.append(svgEl('text',{class:'portal-label',x:fmt(X(portal.point[0])+(left?12:-12)),y:fmt(Y(portal.point[1])-12),
-        'text-anchor':left?'start':'end','font-family':theme.font,fill:drawingInk.entry,'font-size':16,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},'입구'));
-    }
-    for(const portal of model.site.exits||[]){
-      svg.append(svgEl('circle',{cx:fmt(X(portal.point[0])),cy:fmt(Y(portal.point[1])),r:7,fill:drawingInk.exit,stroke:'#fff','stroke-width':2.5}));
-      const left=portal.point[0]<cx;
-      svg.append(svgEl('text',{class:'portal-label',x:fmt(X(portal.point[0])+(left?12:-12)),y:fmt(Y(portal.point[1])-12),
-        'text-anchor':left?'start':'end','font-family':theme.font,fill:drawingInk.exit,'font-size':16,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},'출구'));
+    for(const [key,label,color] of [['entrances','입구',drawingInk.entry],['exits','출구',drawingInk.exit]]){
+      for(const [index,portal] of (model.site[key]||[]).entries()){
+        const state=routeMarkerState(model,key,portal,index),used=state==='used';
+        const marker=svgEl('g',{'data-portal-id':portalId(portal,key,index),'data-route-state':state});
+        const status=used?'경로망 반영':state==='unused'?'미계산':'연결 미확인';
+        marker.append(svgEl('title',{},portalId(portal,key,index)+' · '+status));
+        marker.append(svgEl('circle',{cx:fmt(X(portal.point[0])),cy:fmt(Y(portal.point[1])),r:7,fill:used?color:theme.surface,stroke:used?theme.surface:theme.muted,'stroke-width':2.5,'stroke-dasharray':used?'none':'3 2'}));
+        const left=portal.point[0]<cx;
+        marker.append(svgEl('text',{class:'portal-label',x:fmt(X(portal.point[0])+(left?12:-12)),y:fmt(Y(portal.point[1])-12),
+          'text-anchor':left?'start':'end','font-family':theme.font,fill:used?color:theme.muted,'font-size':16,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},label+' · '+status));
+        svg.append(marker);
+      }
     }
     // Names are the primary label; IDs and measured model values remain in the detail/title.
     const segments=model.circulation.edges.map(edge=>[positions.get(edge.from),positions.get(edge.to)]).filter(pair=>pair[0]&&pair[1]);
@@ -293,14 +294,15 @@
     }
     svg.append(svgEl('polygon',{points:points(boundary),fill:'none',stroke:drawingInk.boundary,'stroke-width':detail?2:1.6,'stroke-linejoin':'round'}));
     for(const [key,label,color] of [['entrances','입구',drawingInk.entry],['exits','출구',drawingInk.exit]]){
-      for(const portal of model.site[key]||[]){
+      for(const [index,portal] of (model.site[key]||[]).entries()){
         const x=X(portal.point[0]),y=Y(portal.point[1]);
-        const marker=svgEl('g',{'data-portal':key});
-        marker.append(svgEl('title',{},label+(portal.id?' · '+portal.id:'')));
-        marker.append(svgEl('circle',{cx:fmt(x),cy:fmt(y),r:detail?4.5:3.2,fill:color,stroke:theme.surface,'stroke-width':1.6}));
+        const state=routeMarkerState(model,key,portal,index),used=state==='used',status=used?'반영':state==='unused'?'미계산':'미확인';
+        const marker=svgEl('g',{'data-portal':key,'data-route-state':state});
+        marker.append(svgEl('title',{},label+' · '+portalId(portal,key,index)+' · '+status));
+        marker.append(svgEl('circle',{cx:fmt(x),cy:fmt(y),r:detail?4.5:3.2,fill:used?color:theme.surface,stroke:used?theme.surface:theme.muted,'stroke-width':1.6,'stroke-dasharray':used?'none':'2 1'}));
         if(detail)marker.append(svgEl('text',{x:fmt(x+(x<width/2?8:-8)),y:fmt(y+(y<height/2?16:-8)),
           'text-anchor':x<width/2?'start':'end','font-family':theme.font,'font-size':11,'font-weight':600,
-          fill:color,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},label));
+          fill:used?color:theme.muted,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},label+' · '+status));
         svg.append(marker);
       }
     }

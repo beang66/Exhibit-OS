@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "ui_passed": true,
+    "selection_persisted": true,
+    "explicit_source": true,
+    "actual_endpoints": true,
+    "used_markers": true,
+    "uncalculated_markers": true,
+    "unknown_is_not_promoted": true,
+    "reopened_controls": true,
+    "same_snapshot": true,
+    "stale_output_rejected": true,
+    "all_outputs_scope": true,
+    "no_horizontal_overflow": true
+  },
+  "selected": "GEN-02",
+  "pair": {
+    "entrance_id": "ENTRY-PARTNER",
+    "exit_id": "EXIT-PARTNER"
+  },
+  "distance_m": 99.05,
+  "files": {
+    "data.json": {
+      "bytes": 81496,
+      "sha256": "fec01a3da90486a57cbcb622793c3900ed87b607f8f0aac9af9a74b2b95a4117"
+    },
+    "plan.svg": {
+      "bytes": 32568,
+      "sha256": "ed355e780452f49ce551906f0023e60da98d3235dac73be522371f35edab69f7"
+    },
+    "proposal.html": {
+      "bytes": 48511,
+      "sha256": "5a754053a6d7dbe6612a2ba96c7e72161418b4d65c6a731728118cf9385359bb"
+    },
+    "presentation.html": {
+      "bytes": 41728,
+      "sha256": "6026d9e4a07da81eac459823d48547a8497cc230b8dba1594b81a21b34f4cfcf"
+    }
+  },
+  "stale_status": 409
+}

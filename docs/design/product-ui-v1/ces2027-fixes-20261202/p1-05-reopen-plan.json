@@ -1,0 +1,63 @@
+{
+  "name": "p1-05-reopen",
+  "actions": [
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && assetModel?.circulation.route_selection?.entrance_id===\"ENTRY-PARTNER\""
+    },
+    {
+      "type": "read",
+      "expression": "({pair:calculatedRoutePair(assetModel),selected:coverCandidate().id,distance:assetModel.experience_review.itinerary_length_m,snapshot:outputSnapshot,scope:document.querySelector(\"#routingScope\").textContent,markers:[...document.querySelectorAll(\"#preview [data-portal-id]\")].map(m=>({id:m.dataset.portalId,state:m.dataset.routeState})),unknownIfDisconnected:calculatedRoutePair({...assetModel,circulation:{...assetModel.circulation,edges:[]}})===null,unknownIfNullMetadata:calculatedRoutePair({...assetModel,circulation:{...assetModel.circulation,route_selection:null}})===null,unknownIfMissingEndpoint:calculatedRoutePair({...assetModel,circulation:{...assetModel.circulation,entrance_node_id:null}})===null})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "capture",
+      "name": "p1-05-calculated-vs-uncalculated-markers"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "click",
+      "selector": "[data-pane=\"spatialAnalysis\"]"
+    },
+    {
+      "type": "capture",
+      "name": "p1-05-route-scope-mobile"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "click",
+      "selector": "#routingScope [data-settings=\"route\"]"
+    },
+    {
+      "type": "capture",
+      "name": "p1-05-pair-settings-mobile"
+    },
+    {
+      "type": "inspect"
+    },
+    {
+      "type": "read",
+      "expression": "({entrance:document.querySelector(\"#routeEntrance\").value,exit:document.querySelector(\"#routeExit\").value})"
+    },
+    {
+      "type": "click",
+      "selector": "#inputPane [data-close-dialog]"
+    }
+  ]
+}

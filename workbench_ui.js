@@ -51,6 +51,7 @@ function setupWorkbench(){
   <div class="workbench-dock"><div class="subtabs" role="group" aria-label="공간 분석"><button type="button" data-pane="spatialAlternatives" aria-pressed="true">배치 대안</button><button type="button" data-pane="spatialAnalysis" aria-pressed="false">동선 분석</button></div><section id="spatialAlternatives"></section><section id="spatialAnalysis" hidden><details><summary>존별 면적</summary></details></section></div>`;
  $('drawingSlot').append($('preview'),$('assetLayer'));$('spatialHud').append(document.querySelector('.metrics'));$('spatialAlternatives').append($('candidates'));
  $('spatialAnalysis').prepend($('experienceReview'));$('spatialAnalysis').querySelector('details').append($('zoneList'));
+ const routeScope=document.createElement('section');routeScope.id='routingScope';routeScope.className='routing-scope';$('experienceReview').before(routeScope);
  views.critique.innerHTML=`${sectionHead('검토','항목별 근거를 확인하고 다음 조치를 기록합니다.')}${staleNotice('critiqueStale')}
   <div id="critiqueSummary" class="critique-grid"></div><div class="subtabs" role="group" aria-label="검토 영역"><button type="button" data-pane="critiqueIssues" aria-pressed="true">검토 항목</button><button type="button" data-pane="critiqueCompare" aria-pressed="false">대안 비교</button><button type="button" data-pane="critiquePeople" aria-pressed="false">사람 평가</button></div>
   <div id="critiqueIssues"><div id="issueList"></div><section id="findingDetail" aria-label="검토 항목 상세" hidden><div id="findingBody"></div></section></div><div id="critiqueCompare" hidden></div><div id="critiquePeople" hidden><p id="bxGate" class="note"></p></div>`;
@@ -69,6 +70,7 @@ function setupWorkbench(){
  const spatialTools=()=>{$('spatialMore').open=!orientation.matches};
  spatialTools();orientation.addEventListener('change',spatialTools);
  $('briefForm').onsubmit=e=>{e.preventDefault();saveWorkbenchBrief()};
+ $('routeEntrance').onchange=applyRouteSelection;$('routeExit').onchange=applyRouteSelection;
  $('briefForm').addEventListener('input',updateActions);
  $('editAssetId').onchange=()=>selectWorkbenchAsset($('editAssetId').value,assetTrigger);
  $('moveAsset').onclick=submitAssetEdit;$('undoAsset').onclick=undoCandidateEdit;$('toolbarUndo').onclick=undoCandidateEdit;
@@ -111,7 +113,7 @@ function showWorkbench(name,focus=false){
 function openSettings(part='',trigger=document.activeElement){
  showWorkbench('spatial');const dialog=$('inputPane');
  if(!dialog.open){dialog.returnFocus=trigger?.getClientRects().length?trigger:$('spatialSettings');dialog.showModal()}
- const target=part==='dxf'?$('dxfDetails'):part==='json'?$('programSourceDetails'):null;
+ const target=part==='dxf'?$('dxfDetails'):part==='json'?$('programSourceDetails'):part==='route'?$('routeSelectionDetails'):null;
  if(target){target.open=true;target.querySelector('summary').focus()}
 }
 function showSubpane(button){
@@ -410,6 +412,7 @@ function updateActions(){
   $('coverNextAction').textContent=next.label;$('coverNextStep').innerHTML=next.step;$('coverNextWhy').innerHTML=next.why;
  }
  for(const id of ['generate','spatialGenerate','saveBrief'])$(id).disabled=waiting;
+ for(const id of ['routeEntrance','routeExit'])$(id).disabled=waiting||!$(id).options.length;
  $('generate').textContent=loading?'공간 제약·동선을 계산하는 중…':draft?briefApplyLabel:'공간 배치 대안 생성';
  $('spatialGenerate').textContent=loading?'계산 중…':draft?briefApplyLabel:plan?'배치안 다시 생성':'배치안 생성';
  $('toggleCompare').disabled=waiting||!comparison||!ready;$('applyChoice').disabled=waiting||!ready;
@@ -461,11 +464,66 @@ function refreshWorkbench(syncBrief=false){
   for(const [key,id] of Object.entries(briefFields))$(id).value=program.brief?.[key]||'';
  }
  refreshProject(program,hasInput);
+ renderRouteSelection(program);
  const notice=stalePlan?`${stalePlan.detail} 이전 후보 ${stalePlan.candidate}를 사용할 수 없습니다. 배치안을 다시 생성해야 합니다.`:'';
  for(const id of ['projectStale','briefStale','critiqueStale'])$(id).textContent=notice;
  if(stalePlan)$('spatialStale').textContent=stalePlan.detail+' 이전 후보 '+stalePlan.candidate+'는 다시 생성해야 합니다.';
  $('conceptStale').textContent=stalePlan?stalePlan.detail+' 이전 컨셉 선택과 상세를 사용할 수 없습니다.':'';
  renderEvidence(program,cand);renderCritique(cand);renderDeliverables();updateActions();
+}
+const portalId=(portal,key,index)=>portal.id===undefined?key.toUpperCase()+'-'+(index+1):portal.id;
+function calculatedRoutePair(model){
+ const circulation=model?.circulation;if(!circulation)return null;
+ const nodes=circulation.nodes||[],declared=circulation.route_selection;
+ const isPoint=p=>Array.isArray(p)&&p.length===2&&p.every(v=>typeof v==='number'&&Number.isFinite(v));
+ const allPortals=['entrances','exits'].flatMap(key=>(model.site?.[key]||[]).map((p,i)=>({...p,id:portalId(p,key,i)})));
+ if(allPortals.some(p=>typeof p.id!=='string'||!p.id.trim()||!isPoint(p.point))||new Set(allPortals.map(p=>p.id)).size!==allPortals.length)return null;
+ const nodeIds=new Set(nodes.map(n=>n.id));if(nodeIds.size!==nodes.length)return null;
+ const start=circulation.entrance_node_id,end=circulation.exit_node_id;if(!start||!end||start===end)return null;
+ if('route_selection'in circulation&&(!declared||Object.keys(declared).sort().join(',')!=='entrance_id,exit_id'||Object.values(declared).some(v=>typeof v!=='string'||!v.trim())||!['explicit','legacy_first_pair'].includes(circulation.route_selection_source)))return null;
+ const adjacency=new Map(nodes.map(n=>[n.id,[]]));
+ for(const edge of circulation.edges||[]){if(!adjacency.has(edge.from)||!adjacency.has(edge.to))return null;adjacency.get(edge.from).push(edge.to);adjacency.get(edge.to).push(edge.from)}
+ const queue=[start],seen=new Set(queue);for(let i=0;i<queue.length;i++)for(const next of adjacency.get(queue[i])||[])if(!seen.has(next)){seen.add(next);queue.push(next)}
+ if(!seen.has(end))return null;
+ const pair={};
+ for(const [key,field,nodeField] of [['entrances','entrance_id','entrance_node_id'],['exits','exit_id','exit_node_id']]){
+  const node=nodes.find(n=>n.id===circulation[nodeField]);if(!isPoint(node?.point))return null;
+  const portals=(model.site?.[key]||[]).map((p,i)=>({...p,id:portalId(p,key,i)}));if(new Set(portals.map(p=>p.id)).size!==portals.length)return null;
+  const matches=portals.filter(p=>
+   (!declared||p.id===declared[field])&&isPoint(p.point)&&Math.hypot(p.point[0]-node.point[0],p.point[1]-node.point[1])<=1e-5);
+  if(matches.length!==1)return null;pair[field]=matches[0].id;
+ }
+ return {...pair,source:declared?circulation.route_selection_source:'legacy_graph_match'};
+}
+function routeMarkerState(model,key,portal,index){
+ const pair=calculatedRoutePair(model);if(!pair)return 'unknown';
+ return pair[key==='entrances'?'entrance_id':'exit_id']===portalId(portal,key,index)?'used':'unused';
+}
+function renderRouteSelection(program){
+ const site=program.site||{},selectedPair=program.route_selection;
+ for(const [key,id,field] of [['entrances','routeEntrance','entrance_id'],['exits','routeExit','exit_id']]){
+  const portals=site[key]||[],control=$(id);
+  control.innerHTML=portals.map((p,i)=>{const pid=portalId(p,key,i);return `<option value="${esc(pid)}">${esc((p.name?p.name+' · ':'')+pid)}</option>`}).join('');
+  const selectedId=selectedPair?.[field]||portals[0]&&portalId(portals[0],key,0);
+  if(selectedId&&!portals.some((p,i)=>portalId(p,key,i)===selectedId))control.insertAdjacentHTML('afterbegin',`<option value="${esc(selectedId)}">${esc(selectedId)} · 입력에 없음</option>`);
+  if(selectedId)control.value=selectedId;
+ }
+ $('routeSelectionState').textContent=site.entrances?.length&&site.exits?.length?(selectedPair?'선택한 출입점을 다음 배치 계산에 사용합니다.':'선택을 바꾸지 않으면 첫 입구와 첫 출구를 사용합니다.'):'현장에 입구와 출구를 먼저 입력하세요.';
+ const pair=calculatedRoutePair(assetModel),markers=['entrances','exits'].flatMap(key=>(assetModel?.site?.[key]||[]).map((p,i)=>({id:portalId(p,key,i),key,portal:p,index:i})));
+ const unused=pair?markers.filter(m=>routeMarkerState(assetModel,m.key,m.portal,m.index)==='unused').map(m=>m.id):[];
+ const label=pair?`${pair.entrance_id} → ${pair.exit_id}`:assetModel?'이 저장본의 출입점 연결 범위를 확인할 수 없습니다.':'아직 계산한 동선망이 없습니다.';
+ $('routingScope').innerHTML=`<div class="detail-head"><h3>동선망에 반영한 출입점</h3><button type="button" data-settings="route">출입점 선택 변경</button></div><p class="route-pair-result">${esc(label)}</p>${pair?`<p class="minor">${pair.source==='legacy_first_pair'?'첫 입·출구 기본값으로 계산. ':pair.source==='legacy_graph_match'?'기존 그래프의 끝점 좌표와 대조. ':''}${unused.length?'미계산 출입점: '+esc(unused.join(', ')):'다른 출입점 없음'}</p>`:''}<p class="minor">선택한 한 쌍의 경로망만 계산합니다. 공개·파트너·운영 동선 분리와 피난 적합성은 평가하지 않습니다.</p>`;
+}
+function applyRouteSelection(){
+ if(!workspaceReady||loading||candidateBusy||projectBusy||projectConflict)return;
+ try{
+  const program=parseInput(),pair={entrance_id:$('routeEntrance').value,exit_id:$('routeExit').value};
+  if(!pair.entrance_id||!pair.exit_id)return;
+  if(program.route_selection?.entrance_id===pair.entrance_id&&program.route_selection?.exit_id===pair.exit_id)return;
+  program.route_selection=pair;$('program').value=JSON.stringify(program,null,2);
+  invalidatePlans('계산할 입구·출구가 바뀌었습니다.');refreshWorkbench();markWorkspaceDraft();
+  $('settingsFeedback').innerHTML='<p class="note">출입점 선택을 입력에 반영했습니다. 배치안을 다시 생성하면 새 동선이 계산됩니다.</p>';
+ }catch(error){message(error.message,true)}
 }
 function conceptStory(option,zones){
  return `<ol class="story-sequence" aria-label="관람 순서">${option.sequence.map((id,i)=>{
@@ -826,7 +884,7 @@ function sheetBlock(){
    return '<div class="sheet-tb-cell" data-title-block="'+key+'"><span class="sheet-tb-label">'+label+'</span><b class="sheet-tb-value"'+id+'>—</b></div>';
   }).join('')+'</div>'+
   '<div class="sheet-legend-wrap"><h4 class="sheet-legend-title">범례</h4><ul class="sheet-legend" id="sheetLegend"></ul>'+
-  '<p class="sheet-legend-note">존 색은 이름 기반 자동 분류이며 승인·법규 구분이 아닙니다. 각 존은 색 외에 ID·라벨·선 모양으로도 구분합니다. 선: 동선 · 갈색 영역: 고정 장애물 · 원 숫자: 전시품 · 녹색 점: 입구 / 주황 점: 출구.</p></div></details>';
+  '<p class="sheet-legend-note">존 색은 이름 기반 자동 분류이며 승인·법규 구분이 아닙니다. 선: 동선 · 갈색 영역: 고정 장애물 · 원 숫자: 전시품 · 채운 녹색/주황 점: 경로망에 반영한 입구/출구 · 빈 점선 원: 미계산 또는 연결 미확인 출입점.</p></div></details>';
  $('preview').after(block);
  const narrow=matchMedia('(max-width:760px)'),details=$('sheetDetails');
  const adapt=()=>{details.open=!narrow.matches;updateScale()};

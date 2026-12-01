@@ -25,6 +25,7 @@ from experience_review import evaluate_itinerary
 from ai_engine import basic_brief, normalize_brief, offline_general_concepts
 from planning_evidence import normalize_references, planning_review
 from visitor_scope import visitor_zone_sequence, zone_role
+from route_selection import normalized_portals, resolve_route_selection, RouteSelectionError
 
 MAX_ZONES=25
 MAX_AREA=10000
@@ -60,9 +61,9 @@ def _bounds_site(site):
         for b in obstacles[i+1:]:
             if a.intersection(b).area>EPS:
                 raise FeasibilityError('OBSTACLE_OVERLAP','Obstacles must not overlap')
-    for typ in ['entrances','exits']:
-        points=site.get(typ,[])
-        if not points:raise FeasibilityError('NO_PORTAL',f'Site needs at least one {typ} marker')
+    try: portals=normalized_portals(site)
+    except RouteSelectionError as exc:raise FeasibilityError(exc.code,str(exc),exc.details) from exc
+    for typ,points in portals.items():
         for pt in points:
             if not shape.buffer(0.02).covers(Point(pt['point'])):
                 raise FeasibilityError('PORTAL_OUTSIDE',f'{typ} marker {pt.get("id")} is outside site')
@@ -87,6 +88,8 @@ def _normalize_program(program: dict):
     if 'references' in program and 'brief' not in program:
         raise FeasibilityError('REFERENCES','A source list requires a project brief')
     site,obs=_bounds_site(program['site'])
+    try: resolve_route_selection(program['site'],program.get('route_selection'))
+    except RouteSelectionError as exc:raise FeasibilityError(exc.code,str(exc),exc.details) from exc
     zones=program.get('zones') or []
     if not 2<=len(zones)<=MAX_ZONES:
         raise FeasibilityError('ZONE_COUNT',f'Please supply 2–{MAX_ZONES} zones')
@@ -253,8 +256,10 @@ def _place_assets(site,obstacles,zones_dict,asset_spec,seed:int,variant:int,site
     return result
 
 
-def _routing(site,obstacles,zones,assets,siteinfo,width,resolution,visitor_sequence=None):
+def _routing(site,obstacles,zones,assets,siteinfo,width,resolution,visitor_sequence=None,route_selection=None):
     """4-neighbour path search on true free-space geometry, including object clearances."""
+    try: entrance,exit_,selection_source=resolve_route_selection(siteinfo,route_selection)
+    except RouteSelectionError as exc:raise FeasibilityError(exc.code,str(exc),exc.details) from exc
     clearance=width/2+0.01
     free=site.buffer(-clearance)
     blockers=[p.buffer(clearance) for p in obstacles]+[asset_shape(a).buffer(clearance) for a in assets]
@@ -292,7 +297,7 @@ def _routing(site,obstacles,zones,assets,siteinfo,width,resolution,visitor_seque
             return k
         raise FeasibilityError('PORTAL_BLOCKED',f'{marker.get("id","PORTAL")}: no safe concept route connection from entry/exit marker',
                                {'entity':marker.get('id','PORTAL')})
-    start=portal(siteinfo['entrances'][0]);end=portal(siteinfo['exits'][0])
+    start=portal(entrance);end=portal(exit_)
     # Global reachable component and shortest path from entrance to exit.
     pred={start:None};queue=deque([start])
     while queue:
@@ -375,7 +380,7 @@ def _routing(site,obstacles,zones,assets,siteinfo,width,resolution,visitor_seque
     key_ids={}
     for key in sorted(active_nodes):key_ids[key]=f'G{key[0]:03d}-{key[1]:03d}'
     for zoneid,k in anchors.items():key_ids[k]=f'A-{zoneid}'
-    node_list=[{'id':'ENT','point':siteinfo['entrances'][0]['point']},{'id':'EXIT','point':siteinfo['exits'][0]['point']}]
+    node_list=[{'id':'ENT','point':copy.deepcopy(entrance['point'])},{'id':'EXIT','point':copy.deepcopy(exit_['point'])}]
     node_list.extend({'id':key_ids[k],'point':list(coords[k])} for k in sorted(active_nodes))
     edge_list=[]
     def edge(u,v):
@@ -383,7 +388,9 @@ def _routing(site,obstacles,zones,assets,siteinfo,width,resolution,visitor_seque
              'width_m':width,'status':'concept_route_not_code_checked'})
     edge('ENT',key_ids[start]);edge('EXIT',key_ids[end])
     for a,b in sorted(active_edges):edge(key_ids[a],key_ids[b])
-    return {'nodes':node_list,'edges':edge_list,'entrance_node_id':'ENT','exit_node_id':'EXIT'},anchors
+    return {'nodes':node_list,'edges':edge_list,'entrance_node_id':'ENT','exit_node_id':'EXIT',
+            'route_selection':{'entrance_id':entrance['id'],'exit_id':exit_['id']},
+            'route_selection_source':selection_source},anchors
 
 
 def _model_from_parts(program,shapes,assets,circulation,anchors,variant:int):
@@ -466,7 +473,7 @@ def generate_layout(program:dict,variant:int=0,resolution:float=.5):
     exhibits=_place_assets(site,obstacles,shapes,program.get('assets',[]),seed=variant+21,variant=variant,
                           site_height=program['site'].get('height_m'))
     circulation,anchors=_routing(site,obstacles,[{'id':z['id'],'polygon':_coords(shapes[z['id']])} for z in zs],
-               exhibits,program['site'],width,resolution,program.get('visitor_sequence'))
+               exhibits,program['site'],width,resolution,program.get('visitor_sequence'),program.get('route_selection'))
     doc=_model_from_parts(program,shapes,exhibits,circulation,anchors,variant)
     if 'brief' in program:
         doc['brief']=normalize_brief(program['brief'],doc)
