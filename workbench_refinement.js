@@ -183,10 +183,18 @@
     const X=x=>160+(x-(x0+x1)/2)*scale,Y=y=>95-(y-(y0+y1)/2)*scale;
     const points=vertices=>vertices.map(p=>fmt(X(p[0]))+','+fmt(Y(p[1]))).join(' ');
     const svg=svgEl('svg',{xmlns:NS,viewBox:'0 0 320 190','aria-label':'배치 후보 공간 개요'});
-    svg.append(svgEl('rect',{x:0,y:0,width:320,height:190,fill:'#edf2f1'}));
+    // Transparent paper: the hosting preview owns the neutral background.
     model.zones.forEach((z,i)=>svg.append(svgEl('polygon',{
       points:points(z.polygon),fill:palette[i%palette.length][0],stroke:'#859e9b','stroke-width':1.2
     })));
+    const nodes=new Map((model.circulation?.nodes||[]).map(n=>[n.id,n.point]));
+    for(const edge of model.circulation?.edges||[]){
+      const a=nodes.get(edge.from),b=nodes.get(edge.to);
+      if(!a||!b)continue;
+      svg.append(svgEl('line',{x1:fmt(X(a[0])),y1:fmt(Y(a[1])),
+        x2:fmt(X(b[0])),y2:fmt(Y(b[1])),stroke:'#8a642f','stroke-width':1.8,
+        'stroke-dasharray':'4 3','stroke-linecap':'round'}));
+    }
     for(const obstacle of model.site.obstacles||[]){
       svg.append(svgEl('polygon',{points:points(obstacle.polygon),fill:'#b18b7e',stroke:'#805a4c','stroke-width':1}));
     }

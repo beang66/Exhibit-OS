@@ -296,3 +296,56 @@ html:has(.product-header){--product-bar:74px;scroll-behavior:auto;scroll-padding
  }
  #deliverFormats{gap:4px}#deliverFormats .deliver-cover{padding:4px;font-size:var(--text-xs)}.deliver-art{aspect-ratio:1.25;padding:3px}.document-cover{width:100%;padding:4px;font-size:var(--text-xs)}.document-cover small{display:none}.deliver-technical{font-size:var(--text-xs)}.deliver-document #deliverPreview iframe{height:420px}
 }
+
+/* Approved Project overview: meaningful, readable previews even before generation. */
+.project-plan .cover-plan-canvas{padding:4px 12px 35px;background:var(--color-hero-surface)}
+.project-plan #coverCandidateArt img{padding-block:4px 30px}
+#projectWork .work-visual{min-width:0;font-size:14px;line-height:1.35;align-content:center}
+#projectWork .work-concepts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:4px}
+#projectWork .work-concepts span{white-space:normal;overflow-wrap:anywhere;min-height:28px;padding:5px 8px;border-radius:3px}
+#projectWork .work-concepts span:first-child{grid-row:span 2}
+#projectWork .work-concepts span:nth-child(2){grid-column:auto}
+#projectWork .work-review{padding:4px 8px;gap:4px}
+#projectWork .work-review span{white-space:normal;overflow-wrap:anywhere}
+#projectWork .work-outline{display:grid;place-items:center;width:100%;height:100%;min-height:0}
+#projectWork .work-outline svg{display:block;width:100%;height:100%;max-height:128px}
+#projectWork .work-brief-preview{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;padding:4px;text-align:left}
+#projectWork .work-brief-preview>span{display:grid;gap:3px;min-width:0;padding:8px;border-radius:3px;background:var(--color-board-warm)}
+#projectWork .work-brief-preview>span:first-child{grid-row:span 2;background:var(--color-board-muted);align-content:center}
+#projectWork .work-brief-preview small{font-size:11px;color:var(--color-text);font-weight:400}
+#projectWork .work-brief-preview b{font-size:14px;font-weight:600}
+@media(max-width:760px){
+ #projectWork .work-visual{font-size:9px;line-height:1.25;padding:3px}
+ #projectWork .work-concepts,#projectWork .work-review,#projectWork .work-brief-preview{padding:0;gap:2px}
+ #projectWork .work-concepts span,#projectWork .work-brief-preview>span{padding:2px;min-height:0}
+ #projectWork .work-brief-preview small{font-size:8px}
+ #projectWork .work-brief-preview b{font-size:9px}
+ #projectWork .work-outline svg{max-height:60px}
+}
+
+/* Preserve the approved board layout; make dark surfaces and output previews readable. */
+#view-concept .concept-gallery>.concept-tile:first-child :is(h3,p,small,.minor,.minor b){color:var(--color-on-action)}
+#view-concept .concept-tile h3{font-size:20px;line-height:1.4;margin:10px 0}
+#view-concept .concept-tile p{font-size:14px;line-height:1.65}
+#view-concept .concept-tile{border-radius:10px}
+#view-concept .concept-tile button{min-height:40px}
+.brief-document .workbench-field .input{border-radius:6px;background:var(--color-surface);font-size:15px;line-height:1.6}
+#planningReview .finding-row b{font-size:15px}
+#planningReview .finding-row small{font-size:12px;line-height:1.5}
+.document-cover b{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.deliver-art{border-radius:6px}
+.deliver-art img{max-height:none}
+@media(min-width:1101px){
+ #deliverFormats .deliver-cover{min-height:0;grid-template-rows:auto 1fr auto;gap:12px}
+ #deliverFormats .deliver-art{aspect-ratio:1.25}
+ #deliverFormats .document-cover{width:min(82%,260px);padding:12px}
+}
+@media(max-width:760px){
+ #view-concept .concept-tile h3{font-size:18px}
+ #view-concept .concept-tile p{font-size:13px}
+ #planningReview .finding-row b{font-size:14px}
+ #planningReview .finding-row small{font-size:11px}
+}
+#projectWork .work-visual:has(>img){position:relative;display:block;min-height:0}
+#projectWork .work-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#view-concept .concept-gallery>.concept-tile:first-child .minor{color:var(--color-on-action)!important}
