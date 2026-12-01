@@ -82,6 +82,92 @@ async function approvedLayout(){
  assert(!failures.length,failures.join('\n'));
  console.log('APPROVED_LAYOUT '+JSON.stringify({desktop:true,workspaces:6}));
 }
+// Measure actual keyboard focus and hit targets, not just DOM visibility.
+const viewportTarget=selector=>evaljs(`(()=>{
+ const el=document.querySelector(${JSON.stringify(selector)}),r=el.getBoundingClientRect();
+ const header=document.querySelector('.product-header').getBoundingClientRect(),nav=document.querySelector('#workflowNav').getBoundingClientRect();
+ const inHeader=el.closest('.product-header'),top=inHeader?0:Math.max(0,header.bottom),bottom=innerWidth<=760?nav.top:innerHeight;
+ const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+ return {visible:r.width>0&&r.left>=0&&r.right<=innerWidth&&r.top>=top&&r.bottom<=bottom&&el.contains(hit),
+  top:r.top,bottom:r.bottom,scrollTop:scrollY,headerBottom:header.bottom,limit:bottom,hit:hit?.closest('button,input,select,summary,textarea')?.id||hit?.tagName,
+  focused:el===document.activeElement,expanded:el.getAttribute('aria-expanded'),ring:el.matches(':focus-visible')};
+})()`);
+async function edgeReviewFocus(){
+ const issues=[],samples={};
+ const check=(condition,label,data)=>{if(!condition)issues.push(`${label}: ${JSON.stringify(data)}`)};
+ const close='#findingDetail [data-close-detail]';
+ for(const [width,height,title] of [[390,844,'현장 실측'],[1024,768,'설치·운영 조건']]){
+  await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
+  await go('critique');await click('[data-pane=critiqueIssues]');await wait('!candidateBusy','Critique snapshot ready');
+  const row=await evaljs(`(()=>{
+   const el=[...document.querySelectorAll('[data-finding]')].find(e=>e.querySelector('b').textContent===${JSON.stringify(title)});
+   el.focus({preventScroll:true});const edge=innerWidth<=760?document.querySelector('#workflowNav').getBoundingClientRect().top:innerHeight;
+   window.scrollBy({top:el.getBoundingClientRect().bottom-edge+8,behavior:'instant'});return '[data-finding="'+el.dataset.finding+'"]';
+  })()`);
+  const start=await viewportTarget(row);
+  assert(start.visible&&start.focused&&start.limit-start.bottom<=20,'Finding begins at the visible edge: '+JSON.stringify(start));
+  await key('Enter',13);
+  const open=await viewportTarget(close);
+  const trigger=await viewportTarget(row);
+  check(open.visible&&open.focused&&open.ring&&trigger.expanded==='true',width+' visible focus immediately on expansion', {open,trigger});
+  await capture('critique-edge-open-'+width);
+  await key('Escape',27);
+  const escape=await viewportTarget(row);
+  check(escape.visible&&escape.focused&&escape.ring&&escape.expanded==='false',width+' visible row restored by Escape',escape);
+  await capture('critique-edge-escape-'+width);
+  await key('Enter',13);await key('Enter',13);
+  const closed=await viewportTarget(row);
+  check(closed.visible&&closed.focused&&closed.expanded==='false',width+' visible row restored by Close',closed);
+  await key('Enter',13); // Reverse Tab back to the expanded row.
+  await cmd('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
+  await cmd('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
+  const repeat=await viewportTarget(row);
+  check(repeat.visible&&repeat.focused&&repeat.expanded==='true',width+' reverse Tab reaches the expanded row',repeat);
+  await key('Enter',13);
+  const collapsed=await viewportTarget(row);
+  check(collapsed.visible&&collapsed.focused&&collapsed.expanded==='false',width+' activating the same row collapses it',collapsed);
+  samples[width]={start,open,escape,closed,repeat,collapsed};
+  if(width===390){
+   await key('Enter',13);await key('PageDown',34);
+   await wait(`scrollY>${open.scrollTop}+20`,'scroll review past the top bar');
+   samples.critiqueHeader=await mobileHeader('critique-scrolled-header-390');
+   check(samples.critiqueHeader.visible,'390 persistent project, progress and CTA in scrolled Critique',samples.critiqueHeader);
+   await key('Escape',27);
+   const deepEscape=await viewportTarget(row);
+   check(deepEscape.visible&&deepEscape.focused&&deepEscape.expanded==='false','390 restores row even after scrolling the expanded detail away',deepEscape);
+  }
+ }
+ await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await go('critique');await wait('!candidateBusy','Current source evidence');
+ const source='#planningReview [data-ref-review]';
+ await evaljs(`document.querySelector('${source}').focus();true`);await key('Enter',13);
+ const fields=['#sourceReviewPanel summary','#refReviewId','#refReviewVerdict','#refReviewRights','#refReviewer','#refRationale','#recordReference'];
+ for(const selector of fields){
+  await key('Tab',9);
+  const field=await viewportTarget(selector);
+  check(field.visible&&field.focused&&field.ring,'390 Tab reaches an unobscured source review field '+selector,field);
+ }
+ samples.sourceSubmit=await viewportTarget('#recordReference');await capture('critique-source-keyboard-390');
+ await key('Escape',27);
+ const sourceReturn=await viewportTarget(source);
+ check(sourceReturn.visible&&sourceReturn.focused&&sourceReturn.expanded==='false','390 Esc returns from the source form to its visible trigger',sourceReturn);
+ await go('brief');await key('End',35);await wait('scrollY>100','scroll down to Brief evidence');
+ samples.briefHeader=await mobileHeader('brief-evidence-header-390');
+ check(samples.briefHeader.visible,'390 persistent project, progress and CTA in scrolled Brief',samples.briefHeader);
+ if(samples.briefHeader.visible){
+  await cmd('Emulation.setTouchEmulationEnabled',{enabled:true});await tap('#quickGenerate');await cmd('Emulation.setTouchEmulationEnabled',{enabled:false});
+  await wait("document.body.dataset.stage==='concept'",'sticky CTA opens next workspace');
+ }
+ await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await go('spatial');
+ console.log('CRITIQUE_EDGE_FOCUS '+JSON.stringify(samples));
+ assert(!issues.length,issues.join('\n'));
+}
+async function mobileHeader(name){
+ const parts=await Promise.all(['#projectName','#workflowProgress','#quickGenerate'].map(viewportTarget));
+ await capture(name);
+ return {visible:parts.every(el=>el.visible),scrollTop:parts[0].scrollTop,barBottom:parts[0].headerBottom};
+}
 async function htmlPreview(format){
  const url=await evaljs("document.querySelector('#deliverPreview iframe').src");
  const expression=`(()=>{if(location.href!==${JSON.stringify(url)})return null;const drawn=e=>e.getBoundingClientRect().width>0;
@@ -396,6 +482,10 @@ try{
   await conceptSnapshots(process.env.EXO_QA_PROJECT_ONLY?'project':'concept');assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
  }else if(process.env.EXO_QA_SPATIAL_ONLY){
   await spatialSnapshots();assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
+ }else if(process.env.EXO_QA_EDGE_ONLY){
+  await sample('compact_72_brief');await go('spatial');await click('#spatialGenerate');
+  await wait('!loading&&!candidateBusy&&assetModel','generated review candidate');await edgeReviewFocus();
+  assert(!errors.length,'Uncaught browser script error: '+JSON.stringify(errors));
  }else{
  const originalProject=await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))");
  assert(await evaljs(`(()=>{const p=document.querySelector('#view-dashboard'),tabs=[...document.querySelectorAll('#workflowNav [role=tab]')];return p.getAttribute('role')==='tabpanel'&&tabs.length===6&&tabs.every(t=>document.getElementById(t.getAttribute('aria-controls')).getAttribute('aria-labelledby')===t.id)})()`),'Six workspaces must expose labelled tab panels');
@@ -420,6 +510,7 @@ try{
  await wait("loading&&document.querySelector('#preview[aria-busy=true] .skeleton-block')&&document.querySelector('#applyChoice').disabled",'pending generation skeleton');
  await wait("!loading&&plan?.valid_count===3&&comparison?.candidates.length===3&&assetModel",'plans and comparison');
  await approvedLayout();
+ await edgeReviewFocus();
  const count=await evaljs("plan.valid_count"),compare=await evaljs("document.querySelector('#comparisonPanel').textContent.includes('파레토 비교')");
  assert(compare,'comparison table missing');
  const summaryContrast=await evaljs("(()=>{const el=document.querySelector('#comparisonPanel details summary'),a=getComputedStyle(el).color,b=getComputedStyle(document.querySelector('#comparisonPanel')).backgroundColor;const lum=s=>{const rgb=s.match(/[\\d.]+/g).slice(0,3).map(v=>Number(v)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)})()");

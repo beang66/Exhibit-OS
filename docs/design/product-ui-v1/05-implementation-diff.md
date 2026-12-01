@@ -17,6 +17,17 @@ EXO-UX-02 `t_c57e13b5` · 제품 `/general` · JB 2026-12-01 14:54 KST 승인. �
 - 같은 Chrome 경로의 집중 증거: [프로젝트 stale 복귀](after/jb-approved/project-cross-tab-stale-return-390.png) · [모바일 브리프 반영 포커스](after/jb-approved/brief-draft-apply-focus-390.png) · [선택 속성](after/jb-approved/spatial-selected-1280.png) · [모바일 저장 토스트](after/jb-approved/spatial-saved-toast-390.png) · [검토 인라인 상세](after/jb-approved/critique-inline-1440.png) · [격리 발표자료](after/jb-approved/deliverables-presentation-1024.png) · [stale 산출물](after/jb-approved/deliverables-stale-390.png) · [216㎡ 예시](after/jb-approved/spatial-lshape-390.png).
 - 승인 SVG 7개는 Aside에서 직접 렌더했다. 제품은 실제 Chrome의 배치·포커스·터치 및 캡처로 대조했고 PNG 픽셀의 육안 판정은 별도다. 기본 캡처 데이터는 가상 `compact_72_brief`이며 실무 BX 사용성 증거가 아니다. Designer는 같은 `/general`과 `after/jb-approved/`를 8게이트로 새로 판정한다.
 
+### JB 승인판 재검수 · 검토 포커스와 모바일 공통 바 (F-01/07/11/37/38/64)
+
+승인 SVG와 6개 화면의 구성은 그대로다. **최신 캡처**는 [`after/jb-approved/keyboard-r1/`](after/jb-approved/keyboard-r1/)의 기본 18장(6화면 × 3폭)과 아래 8장이다. 위 표의 PNG는 최초 승인판 구현 이력이다.
+
+| 지적 | 변경 및 Chrome 확인 | 집중 캡처 |
+|---|---|---|
+| P1 · 검토 상세 진입/복귀 | 가상 `compact_72_brief` 생성 → 검토. 390×844 `현장 실측`, 1024×768 `설치·운영 조건`을 하단 가장자리에 두고 Enter. `닫기`에 초점이 오면 상단 바와 하단 한계 사이로 필요한 만큼 즉시 스크롤한다. `닫기`의 y 범위는 각각 613.97–650.56(하단 탭 시작 784), 718.92–755.52(화면 끝 768)이고 중앙 히트도 실제 버튼이다. Esc·닫기 Enter·Shift+Tab 뒤 같은 행 Enter 모두 보이는 원래 행으로 복원한다. 모바일 출처 기록은 Tab으로 펼친 폼의 모든 필드와 기록 버튼까지 이동하며 Esc로 진입 버튼에 복귀한다. | [열기 390](after/jb-approved/keyboard-r1/critique-edge-open-390.png) · [Esc 390](after/jb-approved/keyboard-r1/critique-edge-escape-390.png) · [열기 1024](after/jb-approved/keyboard-r1/critique-edge-open-1024.png) · [Esc 1024](after/jb-approved/keyboard-r1/critique-edge-escape-1024.png) · [출처 폼](after/jb-approved/keyboard-r1/critique-source-keyboard-390.png) |
+| P2 · 390px 스크롤 중 프로젝트·현재 단계·다음 행동 | 검토의 PageDown과 브리프 근거까지 End 이후에도 상단 바 하단 y=89.88 유지. 프로젝트명·진행·다음 행동의 실제 히트와 다음 행동을 터치해 컨셉으로 이동하는 것을 확인했다. 두 탭 stale 복구 경로에서는 `브리프 반영으로 이동` 뒤 실제 반영 버튼이 두 고정 바 사이에 표시되고 터치/Enter로 반영된다. 자동 저장·생성은 없다. | [스크롤한 검토](after/jb-approved/keyboard-r1/critique-scrolled-header-390.png) · [브리프 근거](after/jb-approved/keyboard-r1/brief-evidence-header-390.png) · [브리프 반영 초점](after/jb-approved/keyboard-r1/brief-draft-apply-focus-390.png) |
+
+`EXO_QA_EDGE_ONLY=1 node scripts/workbench_e2e_cdp.mjs`는 합성 예제로 두 가지 지적을 집중 재현한다. 전체 E2E도 같은 경로를 실행한다. 독립 육안 검수는 Designer 레인에서 별도로 진행한다.
+
 ## 이전 인계판 이력 (현행 시각 기준 아님)
 
 아래는 앞선 구현의 기능 보존·Designer 지적 이력이다. `after/` 최상위 PNG는 그 당시의 실제 제품 Chrome 렌더다.

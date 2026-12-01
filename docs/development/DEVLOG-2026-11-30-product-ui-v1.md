@@ -147,3 +147,19 @@
 - **시간 계측(KST):** 15:12:18 작업 트리 확인으로 시작 → 15:20:18 첫 구현의 정적 검사 → 15:23:53 최종 제품 변경의 정적 검사 → 15:26:01 PNG 규격·바이트와 ZIP 검증 종료. 셸 `time`으로 자동 실행 구간만 각각 측정했다(병렬 실행이므로 합산 시간이 아니다). 설계·편집·디버깅·검토 활성 구간만 따로 잰 시계가 없어 순수 개발시간 합계는 **미계측**이다. 이정표 사이 벽시계 경과나 도구·브라우저 대기, 승인·이전 중단 시간을 순수 개발로 더하지 않았다. 신규 설치 없음. 계측 범위를 인수할지는 Master 결정이 필요하다.
 - **재현:** 로컬 `./.venv/Scripts/python.exe -m uvicorn app:app --host 127.0.0.1 --port 18847` → `/general`. `EXO_STUDIO_URL`, `EXO_CDP_URL`, `EXO_QA_OUTPUT`(Windows 네이티브 `C:/…` scratch 경로)을 지정하여 Chrome 회귀 2종을 순서대로 실행한다. 이 실행의 Bash `$TMPDIR`이 `/tmp`로 풀려 Windows Node 원 캡처가 `C:/tmp/exo-jb-final`에 생성되었다. 검증 복사본만 저장소에 남겼고 원 캡처를 삭제하지 않았다.
 - **미해결·제외:** Designer가 새 승인 기준으로 `/general`·PNG를 독립 육안 재검수(8게이트)해야 한다. 작업자는 실제 렌더의 위치·DOM·접근성 트리·상호작용은 검증했으나 PNG 픽셀은 육안 판정하지 않았다. 실무 BX UT, 실기기·보조기기 전수, 실제 인쇄/CADCraft GUI, 원본 영속 반영, Master 인수는 별도다. 푸시·배포 없음.
+
+## JB 승인판 Designer 재검수 수정 · 2026-12-01
+
+- `t_c57e13b5` · Exhibit OS Spatial Studio · `feat/product-ui-v1` · 기준 `0bdb430` · 모델 `openai-codex/gpt-6.2-sol`. Designer 코멘트 188의 P1/P2만 수정했다. `workbench_ui.js`의 인라인 검토·브리프 반영 초점을 새 공통 스크롤 여백 안으로 안내하고, `workbench_ui.css`에서 모바일 가로 클리핑이 세로 스크롤 컨테이너를 만들지 않게 했다. 문서 스크롤은 즉시 진행되어 Tab 직후 출처 입력이 가려지지 않는다. 기존 구조·동작·데이터 계약 유지. `scripts/workbench_e2e_cdp.mjs`에 실제 키 입력과 히트/좌표 검사 추가.
+
+| 실행 | 결과 |
+|---|---|
+| `EXO_QA_EDGE_ONLY=1` · 기준 RED | 2.549초. 390에서 `닫기` y=784.97–821.56은 하단 탭(`tab-deliver`) 뒤, 1024에서 y=776.92–813.52는 화면 밖. 390 스크롤 때 검토/브리프의 상단 바 하단 y=-358.13/-615.13. 첫 시험은 초기 행 위치 허용폭 확인에서 멈춰 경계 20px 이내로 조정했다. |
+| 집중 GREEN 및 보강 | 첫 GREEN 2.607초. 보강 검사에서 Tab이 모바일 출처 폼에 도달했지만 이전의 부드러운 문서 스크롤 때문에 즉시 보이지 않는 것을 재현(2.624초). 제품 문서 스크롤을 즉시로 지정 후 최종 집중 **PASS**, 2.960초. 390/1024 Enter/닫기/Esc/같은 행 재활성, 모바일 폼 탭 순서와 중앙 히트, PageDown/End 뒤 공통 바와 터치 CTA 확인. 별도 Aside 390 실렌더에서 브리프 근거로 스크롤(611px)한 뒤 접근성 트리의 프로젝트·현재 단계·CTA와 바 하단 88.89px 확인. |
+| `.venv/Scripts/python.exe -m pytest -q` | **124 통과**, 기존 Starlette 경고 1건. pytest 56.67초 / 셸 58.210초. |
+| UI/Node 구문·Git diff | `scripts/check_ui_syntax.py`, `node --check`(제품 JS 및 두 브라우저 스크립트), `git diff --check` 통과. |
+| 전체 Chrome CDP 2종 | workbench E2E **75.906초**, P1 ReQA **6.094초**, 각각 종료 0·JS 예외 0. 합성 72㎡ 브리프 수정→3안→`CON-FLOW`→객체 이동/Undo(1→2→1)→BX·출처 각 1건→HTML 2종/SVG/JSON 4/4 HTTP 200, 입력·후보 Revision 및 스냅샷 일치, 이전 출력 409. 두 탭의 미반영 편집값·포커스와 정상 후보 보존도 재통과. `lshape_216` 216㎡·6존, 예시 DXF 36,622B 로컬 검사 후 입력 JSON에만 1회 반영, 원본 `/api/model` 및 DXF 불변. DXF SHA-256 `57513dace48b2ab6819d0db030497eb9aad9de949058c182b0f8d60da630f2a8`. |
+| [현행 차이표 및 26장](../design/product-ui-v1/05-implementation-diff.md#jb-승인판-재검수--검토-포커스와-모바일-공통-바-f-010711373864) | `after/jb-approved/keyboard-r1/` 기본 18장 + 집중 8장. 원 캡처와 바이트 일치, PNG 크기 및 ZIP 내 해시 검증. ZIP 1,244,473B, SHA-256 `7592dbbc7932c226688cce6e8646644ab88a1b9506d547b09918395bc6aa165d`. |
+
+- **시간(KST):** 15:50:59 시작·작업 트리 확인 → 15:56:02 최종 정적 검사 → 15:57:35 캡처 파일·압축 검증. 자동 실행시간은 위 표에 Bash `time`의 `real`로 분리했다. 병렬 실행은 합산하지 않았다. 실제 설계·편집·디버깅·검토의 활성 합계는 미계측이며, 도구·검증 대기와 이전 승인/중단 시간, 벽시계 경과를 순수 작업시간으로 대체하지 않는다. 신규 설치 없음. Master의 계측 범위 인수 결정은 남아 있다.
+- **재현과 제외:** `./.venv/Scripts/python.exe -m uvicorn app:app --host 127.0.0.1 --port 18857` → `/general`; Chrome CDP `127.0.0.1:19292`, `EXO_STUDIO_URL`, `EXO_CDP_URL`, `EXO_QA_OUTPUT` 지정. 독립 Designer 픽셀 검수 및 Master 인수, 실무 BX UT·실기기·보조기기·실제 인쇄/CADCraft GUI·영속 원본 반영은 별도. 외부 전송·푸시·배포·엔진/모델/CAD 변경 없음.

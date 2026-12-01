@@ -140,10 +140,14 @@ function briefFormValues(){
 function hasBriefDraft(applied){
  return Object.entries(briefFormValues()).some(([key,value])=>value!==String(applied?.[key]??'').trim());
 }
+function focusInWorkbench(element){
+ element.focus({preventScroll:true});
+ element.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+}
 function focusBriefSave(){
  const dialog=$('inputPane');
  if(dialog.open){dialog.returnFocus=null;dialog.close()}
- showWorkbench('brief');$('saveBrief').focus();
+ showWorkbench('brief');focusInWorkbench($('saveBrief'));
 }
 function saveWorkbenchBrief(){
  if(!validateFields({briefGoal:1,briefAudience:1},'briefFormError'))return;
@@ -435,7 +439,7 @@ function openFinding(index,ref=''){
  const from=ref||findings()[index]?.reference_ids?.[0];
  if(from&&[...$('refReviewId').options].some(o=>o.value===from))$('refReviewId').value=from;
  if(!$('sourceReviewPanel').hidden)$('sourceReviewPanel').open=true;
- $('findingBody').querySelector('button').focus({preventScroll:true});
+ focusInWorkbench($('findingBody').querySelector('button'));
 }
 function closeSelection(id){
  let restore;
@@ -450,6 +454,8 @@ function closeSelection(id){
   findingIndex=null;renderCritique(coverCandidate());
   if(restore?.dataset.finding)restore=$('planningReview').querySelector(`[data-finding="${restore.dataset.finding}"]`);
   else restore=$('planningReview').querySelector('[data-ref-review]')||$('planningReview');
+  if(restore)focusInWorkbench(restore);
+  return;
  }
  restore?.focus({preventScroll:true});
 }
