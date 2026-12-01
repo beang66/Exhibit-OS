@@ -5,7 +5,7 @@
   const NS='http://www.w3.org/2000/svg';
   const preview=document.querySelector('#preview'),mobile=matchMedia('(max-width:760px)');
   let currentSvg=null, currentVB={x:0,y:0,w:1000,h:640}, fitBox={x:0,y:0,w:1000,h:640}, drag=null;
-  let resetFit,refreshLabels;
+  let resetFit,refreshLabels,pinObserver;
   mobile.addEventListener('change',()=>{
     // Relabel in place: preserve selection/focus and never resurrect a cleared/stale drawing.
     if(currentSvg?.isConnected){resetFit?.();refreshLabels?.();}
@@ -116,7 +116,23 @@
   }
   function setVB(box){
     currentVB={...box};
-    if(currentSvg)currentSvg.setAttribute('viewBox',[fmt(box.x),fmt(box.y),fmt(box.w),fmt(box.h)].join(' '));
+    if(currentSvg){currentSvg.setAttribute('viewBox',[fmt(box.x),fmt(box.y),fmt(box.w),fmt(box.h)].join(' '));sizePins()}
+  }
+  function sizePins(){
+    const matrix=currentSvg?.getScreenCTM();
+    if(!matrix||!currentSvg.getBoundingClientRect().width)return;
+    const scale=Math.hypot(matrix.a,matrix.b),pins=[...currentSvg.querySelectorAll('.asset-pin')];
+    if(!scale)return;
+    for(const pin of pins){
+      const x=+pin.dataset.pinX,y=+pin.dataset.pinY;
+      const distance=Math.min(Infinity,...pins.filter(other=>other!==pin).map(other=>Math.hypot(x-other.dataset.pinX,y-other.dataset.pinY)*scale));
+      // Keep neighbouring hit areas separate; the layer list remains an exact alternative for dense plans.
+      const hit=Math.max(0,Math.min(22,(distance-2)/2)),radius=Math.min(14,hit);
+      pin.querySelector('.asset-hit').setAttribute('r',hit/scale);
+      pin.querySelector('.asset-dot').setAttribute('r',radius/scale);
+      pin.querySelector('.asset-dot').setAttribute('stroke-width',2/scale);
+      const text=pin.querySelector('text');text.setAttribute('font-size',Math.min(12,radius)/scale);text.setAttribute('y',y+Math.min(4.3,radius/3)/scale);
+    }
   }
   function zoom(factor){
     if(!currentSvg)return;
@@ -126,6 +142,11 @@
   document.querySelector('#canvasZoomIn').onclick=()=>zoom(1.3);
   document.querySelector('#canvasZoomOut').onclick=()=>zoom(1/1.3);
   document.querySelector('#canvasFit').onclick=()=>setVB(fitBox);
+  for(const button of document.querySelectorAll('[data-canvas-pan]'))button.onclick=()=>{
+    if(!currentSvg?.isConnected||!assetModel)return;
+    const [x,y]=button.dataset.canvasPan.split(',').map(Number);
+    setVB({...currentVB,x:currentVB.x+x*currentVB.w*.2,y:currentVB.y+y*currentVB.h*.2});
+  };
 
   function render(model){
     const bounds=model.site.boundary;
@@ -175,9 +196,10 @@
         transform:'rotate('+(-toNum(asset.rotation_deg))+' '+fmt(ax)+' '+fmt(ay)+')'});
       svg.append(rect);
       const pin=svgEl('g',{class:'asset-pin',role:'button',tabindex:0,'aria-label':'전시품 '+asset.id+' 선택',
-        'aria-pressed':String(asset.id===assetSelected),'data-asset':asset.id,style:'cursor:pointer'});
+        'aria-pressed':String(asset.id===assetSelected),'data-asset':asset.id,'data-pin-x':ax,'data-pin-y':ay,style:'cursor:pointer'});
       pin.append(svgEl('title',{},'전시품 '+asset.id+' · '+(asset.name||asset.title||asset.zone_id)+' · X '+fmt(asset.position[0])+'m / Y '+fmt(asset.position[1])+'m'));
-      pin.append(svgEl('circle',{cx:fmt(ax),cy:fmt(ay),r:14,fill:'#185f58',stroke:'#fff','stroke-width':2}));
+      pin.append(svgEl('circle',{class:'asset-hit',cx:fmt(ax),cy:fmt(ay),r:22,fill:'transparent',opacity:0,'pointer-events':'all'}));
+      pin.append(svgEl('circle',{class:'asset-dot',cx:fmt(ax),cy:fmt(ay),r:14,fill:'#185f58',stroke:'#fff','stroke-width':2}));
       pin.append(svgEl('text',{x:fmt(ax),y:fmt(ay+4.3),fill:'#fff','font-size':11,
         'font-weight':750,'text-anchor':'middle','pointer-events':'none'},String(index+1)));
       pin.addEventListener('click',()=>selectWorkbenchAsset(asset.id,pin));
@@ -201,7 +223,7 @@
     const segments=model.circulation.edges.map(edge=>[positions.get(edge.from),positions.get(edge.to)]).filter(pair=>pair[0]&&pair[1]);
     refreshLabels=()=>{
       svg.querySelectorAll('.zone-label').forEach(label=>label.remove());
-      for(const zone of model.zones)addZoneLabel(svg,zone,model,segments,{X,Y,scale},theme,{fontSize:mobile.matches?28:18,showMeta:!mobile.matches,pinRadius:14});
+      for(const zone of model.zones)addZoneLabel(svg,zone,model,segments,{X,Y,scale},theme,{fontSize:mobile.matches?28:18,showMeta:!mobile.matches,pinRadius:mobile.matches?40:18});
     };
     refreshLabels();
     svg.dataset.unitsPerMeter=scale;
@@ -211,6 +233,8 @@
     foot.innerHTML='<span>'+model.zones.length+'개 존</span><span>'+model.assets.length+'개 전시품</span><span>미승인 배치안</span>';
     frame.append(foot);
     preview.replaceChildren(frame);
+    pinObserver?.disconnect();
+    pinObserver=new ResizeObserver(sizePins);pinObserver.observe(svg);
     const selector=document.querySelector('#editAssetId');
     selector.replaceChildren(...model.assets.map(asset=>{
       const option=document.createElement('option');option.value=asset.id;option.textContent=asset.id+' · '+asset.zone_id;return option;
@@ -325,10 +349,4 @@
   new MutationObserver(list=>{for(const m of list)if(m.target.getAttribute('aria-invalid')==='true')shake(m.target)})
     .observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-invalid']});
   window.exhibitRejectInput=el=>{if(!el)return;if(el.getAttribute('aria-invalid')==='true')shake(el);else el.setAttribute('aria-invalid','true')};
-  document.addEventListener('input',e=>{
-    if(e.target.getAttribute?.('aria-invalid')!=='true')return;
-    e.target.removeAttribute('aria-invalid');e.target.classList.remove('is-shaking');
-    const id=e.target.getAttribute('aria-describedby'),form=e.target.closest('form,details,dialog');
-    if(id&&form&&!form.querySelector('[aria-invalid=true]')&&$(id)?.matches('p'))$(id).hidden=true;
-  });
 })();

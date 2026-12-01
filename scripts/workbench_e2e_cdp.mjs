@@ -1,6 +1,7 @@
 /* No extra browser dependency: Chrome's built-in local DevTools protocol. */
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 const root=process.env.EXO_CDP_URL||'http://127.0.0.1:9222';
 const studio=process.env.EXO_STUDIO_URL||'http://127.0.0.1:8765/general';
 const after=process.env.EXO_QA_OUTPUT||'workspace';
@@ -53,7 +54,8 @@ const tap=async selector=>{
  await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
 };
 const noToast=()=>wait("!document.querySelector('.toast')",'notification queue dismissed');
-const review={};
+const review={},evidence={};
+function recordEvidence(name,value){evidence[name]=value;console.log(name+' '+JSON.stringify(value))}
 async function projectFidelity(){
  await go('dashboard');
  const m=await evaljs(`(()=>{
@@ -67,7 +69,7 @@ async function projectFidelity(){
  assert(m.title[0]===302&&m.type===44&&m.ctaInHeading&&m.cta[3]>=48, 'Approved Project at 2×: title and working next action aligned in the header: '+JSON.stringify(m));
  assert(m.main[1]===m.flow[1]&&Math.abs(m.main[1]-252)<=8&&Math.abs(m.main[3]-294)<=6&&Math.abs(m.flow[3]-294)<=16, 'Approved Project at 2×: plan and progress share the 294px band: '+JSON.stringify(m));
  assert(Math.abs(m.recent[1]-620)<=16&&m.recent[1]+m.recent[3]<=900, 'Approved Project at 2×: all three recent-work cards fit the first viewport: '+JSON.stringify(m));
- console.log('PROJECT_FIDELITY '+JSON.stringify(m));
+ recordEvidence('PROJECT_FIDELITY',m);
 }
 async function approvedLayout(){
  await projectFidelity();
@@ -96,7 +98,7 @@ async function approvedLayout(){
  await geometry(`box('[data-format="proposal.html"]').right<box('[data-format="presentation.html"]').left&&box('[data-format="presentation.html"]').right<box('[data-format="plan.svg"]').left&&box('#deliverPreview').top>box('#deliverFormats').bottom`, 'Approved Deliverables: three front covers above the selected preview');
  await go('spatial');
  assert(!failures.length,failures.join('\n'));
- console.log('APPROVED_LAYOUT '+JSON.stringify({desktop:true,workspaces:6}));
+ recordEvidence('APPROVED_LAYOUT',{desktop:true,workspaces:6});
 }
 // Measure actual keyboard focus and hit targets, not just DOM visibility.
 const viewportTarget=selector=>evaljs(`(()=>{
@@ -178,7 +180,7 @@ async function edgeReviewFocus(){
  }
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await go('spatial');
- console.log('CRITIQUE_EDGE_FOCUS '+JSON.stringify(samples));
+ recordEvidence('CRITIQUE_EDGE_FOCUS',samples);
  assert(!issues.length,issues.join('\n'));
 }
 async function mobileHeader(name){
@@ -268,7 +270,7 @@ async function spatialSnapshots(){
   await wait(`!candidateBusy&&((${stale})||(selected==='GEN-02'&&assetModel))`,'tab A resolves candidate selection and releases the action lock');
   if(!await evaljs(stale)){
    await click('#toggleCompare');
-   console.log('SPATIAL_SNAPSHOT_MISMATCH '+JSON.stringify(await evaljs(`({geometry:${geometry},labels:[...document.querySelectorAll('.zone-label-id')].map(n=>n.textContent),applyDisabled:document.querySelector('#applyChoice').disabled})`)));
+   recordEvidence('SPATIAL_SNAPSHOT_MISMATCH',await evaljs(`({geometry:${geometry},labels:[...document.querySelectorAll('.zone-label-id')].map(n=>n.textContent),applyDisabled:document.querySelector('#applyChoice').disabled})`));
   }
   assert(await evaljs(`(${stale})&&!document.querySelector('#preview .spatial-drawing,#spatialComparison article,#candidates .candidate,#comparisonPanel .compare-table')&&document.querySelector('#sheetBlock').hidden&&document.querySelector('#inspectorPane').hidden&&['toggleCompare','moveAsset','toolbarUndo','applyChoice'].every(id=>document.getElementById(id).disabled)&&!document.querySelector('#spatialGenerate').disabled`),'Tab A must hide stale drawings/metrics and block comparison, edit, Undo and apply');
   await noToast();await capture('spatial-cross-tab-stale-1440');
@@ -294,7 +296,7 @@ async function spatialSnapshots(){
   await wait(stale,'tab A detects same-input candidate change on returning to tab');
   assert(await evaljs("!document.querySelector('#spatialComparison article,#preview .spatial-drawing')&&document.querySelector('#applyChoice').disabled"),'Same-input candidate change must also hide stale comparison and drawing');
   assert(originalProject===await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))"),'Cross-tab check must not change the original project');
-  console.log('SPATIAL_SNAPSHOTS '+JSON.stringify({a,b,oldExport:409,blocked:true,recovered:true,sameInputCandidateChangeOnFocus:true}));
+  recordEvidence('SPATIAL_SNAPSHOTS',{a,b,oldExport:409,blocked:true,recovered:true,sameInputCandidateChangeOnFocus:true});
  }finally{await cmd('Target.closeTarget',{targetId})}
 }
 async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
@@ -306,7 +308,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  const blocked=blockedWith('배치안 생성');
  const observe=async(stage,name)=>{
   const pass=await wait(blocked,name,2500).catch(()=>false),actual=await evaljs(status);
-  if(!pass)console.log('PROJECT_SNAPSHOT_MISMATCH '+JSON.stringify({name,actual}));
+  if(!pass)recordEvidence('PROJECT_SNAPSHOT_MISMATCH',{name,actual});
   assert(pass&&actual.stage===stage,'Stale project/Brief must show the warning and agree with the shared next action: '+JSON.stringify({name,actual}));
   await capture(name+'-1440');
  };
@@ -359,7 +361,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  if(await evaljs(bodyRecovery)){
   await click('#briefGenerate');await wait(ready,'old action generates from previous Brief');await go('concept');
   const actual=await evaljs("({hash:plan.source_sha256,summary:document.querySelector('#conceptBrief b').textContent,edited:document.querySelector('#briefGoal').value})");
-  console.log('BRIEF_DRAFT_MISMATCH '+JSON.stringify({previous:draftEntry.a.input,...actual}));
+  recordEvidence('BRIEF_DRAFT_MISMATCH',{previous:draftEntry.a.input,...actual});
   throw Error('Brief recovery generated before applying the pending edit');
  }
  assert(await evaljs(`(${draftBlocked})&&document.querySelector('#briefDraftNotice:not([hidden])').textContent.includes('변경사항 반영')`),'Body and shared next action must both explain that the Brief needs applying first');
@@ -384,7 +386,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  const applied=await evaljs("({hash:plan.source_sha256,comparisonHash:comparison.source_sha256,summary:document.querySelector('#conceptBrief b').textContent,cards:document.querySelectorAll('#conceptGallery .concept-tile').length,stale:!document.querySelector('#conceptStale').hidden})");
  assert(applied.hash!==draftEntry.a.input&&applied.hash===applied.comparisonHash&&applied.summary===draft&&applied.cards===3&&!applied.stale,'New candidates and Concept summary must reflect the applied Brief: '+JSON.stringify(applied));
  await noToast();await capture('concept-applied-brief-recovery-1440');
- console.log('BRIEF_DRAFT_RECOVERY '+JSON.stringify({oldHash:draftEntry.a.input,newHash:applied.hash,comparisonHash:applied.comparisonHash,briefAndFocusPreserved:true,noImplicitGenerateOrSave:true,settingsAndMobileRouteToApply:true,appliedConceptGoal:applied.summary}));
+ recordEvidence('BRIEF_DRAFT_RECOVERY',{oldHash:draftEntry.a.input,newHash:applied.hash,comparisonHash:applied.comparisonHash,briefAndFocusPreserved:true,noImplicitGenerateOrSave:true,settingsAndMobileRouteToApply:true,appliedConceptGoal:applied.summary});
  await sample('compact_72_brief');
  await regenerate();await go('brief');await replaceWithHero();
  await cmd('Target.activateTarget',{targetId});await cmd('Target.activateTarget',{targetId:page.id});
@@ -406,7 +408,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  await evaljs("window.dispatchEvent(new FocusEvent('focus'));true");
  await wait("!document.querySelector('#deliverStale').hidden&&!document.querySelector('#exportLinks a')",'Returning to Deliverables clears stale exports');
  assert(!await evaljs(ready),'No stale candidate should remain in the viewport');
- console.log('PROJECT_SNAPSHOTS '+JSON.stringify({entry,projectEntry:true,projectReturn:true,briefReturn:true,deliverableReturn:true,sharedAndCoverActionsBlocked:true,inputPreserved:true,unsavedBriefAndFocusPreserved:true,recovered:true,mobileWarning:true,mobileToastCleared,briefToastCleared}));
+ recordEvidence('PROJECT_SNAPSHOTS',{entry,projectEntry:true,projectReturn:true,briefReturn:true,deliverableReturn:true,sharedAndCoverActionsBlocked:true,inputPreserved:true,unsavedBriefAndFocusPreserved:true,recovered:true,mobileWarning:true,mobileToastCleared,briefToastCleared});
 }
 async function conceptSnapshots(mode){
  const state="({input:plan.source_sha256,sourceRevision:plan.source_revision,revision:assetModel.revision,snapshot:outputSnapshot,concept:assetModel.selected_concept_id})";
@@ -485,7 +487,7 @@ async function conceptSnapshots(mode){
   await go('spatial');assert(await evaljs("!document.querySelector('#spatialStale').hidden&&document.querySelector('#applyChoice').disabled"),'Concept invalidation must also block Spatial apply');
   await go('deliver');assert(await evaljs("!document.querySelector('#deliverStale').hidden&&!document.querySelector('#exportLinks a')"),'Concept invalidation must also block current exports');
   assert(original===await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))"),'Concept regression must not persist changes to the original project');
-  console.log('CONCEPT_SNAPSHOTS '+JSON.stringify({changed,openBlocked:true,entryBlocked:true,returnBlocked:true,recovered:true,focusRestored:true,originalUnchanged:true}));
+  recordEvidence('CONCEPT_SNAPSHOTS',{changed,openBlocked:true,entryBlocked:true,returnBlocked:true,recovered:true,focusRestored:true,originalUnchanged:true});
   if(!mode)await projectSnapshots({targetId,selectFlow,replaceWithHero});
   assert(original===await evaljs("fetch('/api/model').then(r=>r.json()).then(x=>JSON.stringify(x.model))"),'Cross-tab regression must not persist changes to the original project');
  }finally{await cmd('Target.closeTarget',{targetId})}
@@ -522,7 +524,10 @@ try{
  const goal=await evaljs("document.querySelector('#briefGoal').value");
  await evaljs("document.querySelector('#briefGoal').value='';true");await click('#saveBrief');
  assert(await evaljs("document.activeElement.id==='briefGoal'&&document.activeElement.getAttribute('aria-invalid')==='true'&&!document.querySelector('#briefFormError').hidden"),'Brief rejection must focus first invalid field');
+ await evaljs("document.querySelector('#briefGoal').value='  ';document.querySelector('#briefGoal').dispatchEvent(new Event('input',{bubbles:true}));true");
+ assert(await evaljs("document.querySelector('#briefGoal').getAttribute('aria-invalid')==='true'&&!document.querySelector('#briefFormError').hidden"),'Whitespace must not clear the required-field error');
  await evaljs(`const t=document.querySelector('#briefGoal');t.value=${JSON.stringify(goal+' · 합성 QA')};t.dispatchEvent(new Event('input',{bubbles:true}));true`);
+ assert(await evaljs("!document.querySelector('#briefGoal').hasAttribute('aria-invalid')&&document.querySelector('#briefFormError').hidden"),'A valid correction must clear the required-field error');
  await click('#saveBrief');assert(await evaljs(`JSON.parse(document.querySelector('#program').value).brief.goal.endsWith('합성 QA')&&document.querySelector('.toast').textContent.includes('브리프')&&!document.querySelector('#briefSaved').hidden`),'Brief edit and toast must reflect saved input');
  const briefGenerate='#briefSaved [data-generate]';
  const briefRecoveryVisible=`!!document.querySelector('${briefGenerate}')?.getClientRects().length&&!document.querySelector('${briefGenerate}').disabled`;
@@ -586,6 +591,7 @@ try{
  assert(concepts===3,'concept gallery expected 3 cards');
  await evaljs("document.querySelector('#conceptGallery button[data-workbench-concept]').click();true");
  await wait("!candidateBusy&&assetModel?.selected_concept_id&&!document.querySelector('#conceptDetail').hidden",'concept selected');
+ assert(await evaljs("document.querySelectorAll('.concept-selected').length===1&&document.querySelectorAll('[data-workbench-concept][aria-pressed=true]').length===1&&document.querySelector('#conceptSelection').textContent.startsWith('선택한 컨셉')"),'The actual concept choice must have one explicit selection mark and accessible pressed state');
  await evaljs("showWorkbench('spatial');true");
  await wait("document.querySelectorAll('.asset-pin').length>=1",'asset pins rendered');
  assert(await evaljs("document.querySelector('.spatial-drawing')?.tagName.toLowerCase()==='svg'"),'Native model vector canvas missing');
@@ -610,12 +616,17 @@ try{
  await evaljs("document.querySelector('#editAssetX').value='50';document.querySelector('#moveAsset').click();true");
  await wait("document.querySelector('#assetError').hidden===false",'invalid move explanation');
  assert(await evaljs("document.querySelector('#assetError').textContent.length>5 && document.querySelector('#editAssetX').getAttribute('aria-invalid')==='true'"),'Invalid move must be localized and accessible');
- assert(await evaljs("document.querySelector('#editAssetX').value!== '50' && assetModel.revision===1"),'Rejected edit must restore coordinate and preserve revision');
+ assert(await evaljs(`document.querySelector('#editAssetX').value==='50'&&assetModel.revision===1&&JSON.stringify(assetModel.assets[0].position.slice(0,2))===${JSON.stringify(JSON.stringify(original))}`),'Rejected edit must preserve the entered draft and validated model');
+ await evaljs("document.querySelector('#editAssetX').value='51';document.querySelector('#editAssetX').dispatchEvent(new Event('input',{bubbles:true}));true");
+ assert(await evaljs("document.querySelector('#editAssetX').getAttribute('aria-invalid')==='true'&&!document.querySelector('#assetError').hidden"),'Changing an invalid coordinate must not hide the geometry rejection');
  assert(!await evaljs("document.querySelector('#feedback').textContent.includes('GEOMETRY_CONSTRAINT')"),'Raw English JSON must not appear in feedback');
  await capture('spatial-rejected-1440');
  assert(await evaljs("(()=>{const e=new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:130});document.querySelector('.spatial-drawing').dispatchEvent(e);return !e.defaultPrevented})()"),'Canvas must not trap ordinary wheel scrolling');
- await evaljs("document.querySelector('#editAssetX').value=(Number(document.querySelector('#editAssetX').value)+0.1).toFixed(3);document.querySelector('#moveAsset').click();true");
+ await evaljs(`document.querySelector('#editAssetX').value=${JSON.stringify((original[0]+0.1).toFixed(3))};document.querySelector('#editAssetX').dispatchEvent(new Event('input',{bubbles:true}));true`);
+ assert(await evaljs("document.querySelector('#editAssetX').getAttribute('aria-invalid')==='true'&&!document.querySelector('#assetError').hidden"),'A numeric correction must retain the geometry rejection until verified');
+ await click('#moveAsset');
  await wait("!candidateBusy&&assetModel&&assetModel.revision>1",'asset move applied or rejected',12000);
+ assert(await evaljs("document.querySelector('#assetError').hidden&&!document.querySelector('#editAssetX').hasAttribute('aria-invalid')"),'Successful geometry validation must clear the rejection');
  const moved=await evaljs("assetModel.revision");
  assert(moved===2,'expected candidate draft revision increment');
  await evaljs("document.querySelector('#undoAsset').click();true");
@@ -626,7 +637,12 @@ try{
  await go('critique');
  assert(await evaljs("document.querySelector('#view-critique').hidden===false"),'critique tab hidden');
  await click('#planningReview [data-ref-review]');
- await evaljs("document.querySelector('#refReviewer').value='합성 QA 검토자';document.querySelector('#refRationale').value='시연 자료의 표기와 관찰 문구를 테스트 목적으로 대조했습니다.';true");
+ await evaljs("document.querySelector('#refReviewer').value='합성 QA 검토자';document.querySelector('#refRationale').value='짧음';true");
+ await click('#recordReference');
+ await evaljs("document.querySelector('#refRationale').value='여전히 짧음';document.querySelector('#refRationale').dispatchEvent(new Event('input',{bubbles:true}));true");
+ assert(await evaljs("document.querySelector('#refRationale').getAttribute('aria-invalid')==='true'&&!document.querySelector('#sourceFormError').hidden"),'A correction below 15 characters must retain the source rationale error');
+ await evaljs("document.querySelector('#refRationale').value='시연 자료의 표기와 관찰 문구를 테스트 목적으로 대조했습니다.';document.querySelector('#refRationale').dispatchEvent(new Event('input',{bubbles:true}));true");
+ assert(await evaljs("!document.querySelector('#refRationale').hasAttribute('aria-invalid')&&document.querySelector('#sourceFormError').hidden"),'A valid rationale must clear its error before submission');
  await click('#recordReference');await wait("!candidateBusy&&assetModel?.human_source_reviews?.length===1",'source review record');
  await click('#findingDetail [data-close-detail]');await click('[data-pane=critiquePeople]');
  await evaljs("document.querySelector('#bxReviewer').value='합성 QA 평가자';document.querySelector('#bxNextAction').value='현장에서 동선의 이해와 관람객 반응을 별도로 검토해야 합니다.';for(const e of document.querySelectorAll('[id^=reason_]'))e.value='이 입력은 브라우저 회귀용 합성 근거로 실제 평가는 아닙니다.';true");
@@ -662,8 +678,8 @@ try{
  await click('#deliverFormats [data-format="proposal.html"]');
  const scenes=['dashboard','brief','concept','spatial','critique','deliver'];
  const names=['project','brief','concept','spatial','critique','deliverables'];
- for(const [width,height] of [[1440,900],[1024,768],[390,844]]){
-  await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
+ for(const [width,height] of [[1440,900],[1024,768],[390,844],[320,844]]){
+  await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=760});
   for(const [i,stage] of scenes.entries()){
    await go(stage);if(stage==='concept'&&await evaljs("!document.querySelector('#conceptDetail').hidden"))await click('#conceptDetail [data-close-detail]');
    if(stage==='critique')await click('[data-pane=critiqueIssues]');
@@ -704,6 +720,18 @@ try{
  }
  await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await go('spatial');
+ await wait("Math.abs(document.querySelector('.asset-hit').getBoundingClientRect().width-44)<.2",'screen-sized exhibit target');
+ const beforePan=await evaljs("({model:JSON.stringify(assetModel),box:document.querySelector('.spatial-drawing').getAttribute('viewBox')})");
+ await click('#canvasZoomIn');await click('#canvasPan summary');await tap('[data-canvas-pan="1,0"]');
+ assert(await evaljs(`JSON.stringify(assetModel)===${JSON.stringify(beforePan.model)}&&document.querySelector('.spatial-drawing').getAttribute('viewBox')!==${JSON.stringify(beforePan.box)}&&Math.abs(document.querySelector('.asset-hit').getBoundingClientRect().width-44)<.2&&Math.abs(document.querySelector('.asset-dot').getBoundingClientRect().width-28)<.2`),'Tap panning and zoom must preserve model/Revision and readable screen-sized exhibit markers');
+ await evaljs("document.querySelector('[data-canvas-pan]').focus();true");await key('Escape',27);
+ assert(await evaljs("!document.querySelector('#canvasPan').open&&document.activeElement.matches('#canvasPan summary')"),'Closing pan controls must return focus to their visible disclosure');
+ await click('#canvasFit');assert(await evaljs("document.querySelector('.spatial-drawing').getAttribute('viewBox')")===beforePan.box,'Fit must restore the original drawing view after panning');
+ assert(await evaljs("!document.querySelector('#sheetDetails').open&&document.querySelector('#sheetSummary').textContent.includes('미승인')"),'Mobile drawing metadata must start compact with the unapproved Revision context visible');
+ await click('#sheetDetails summary');
+ await wait("document.querySelector('[data-title-block=scale] .scale-mark')?.getBoundingClientRect().width>0",'scale after disclosure');
+ assert(await evaljs("(()=>{const e=document.querySelector('[data-title-block=scale]');return Math.abs(e.querySelector('.scale-mark').getBoundingClientRect().width-Number(e.dataset.pxPerMeter)*parseFloat(e.querySelector('b').textContent))<.1})()"),'Expanded mobile scale must match the current SVG view');
+ await click('#sheetDetails summary');
  const pin=await evaljs("(()=>{const r=document.querySelector('.asset-pin circle').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
  await cmd('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...pin});
  await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...pin});
@@ -779,6 +807,14 @@ try{
  await click('#acceptCadReview');await wait("!cadPending&&JSON.parse(document.querySelector('#program').value).site.status==='drawing_imported_unverified'",'DXF review apply to input only');
  assert(await evaljs("plan===null&&document.querySelector('#settingsFeedback').textContent.includes('원본에는 저장되지 않았습니다')"),'DXF should invalidate candidates without changing source');
  await click('#inputPane [data-close-dialog]');await sample('compact_72_brief');await go('spatial');
+ await click('#spatialSettings');
+ await evaljs("window.qaValidProgram=document.querySelector('#program').value;document.querySelector('#program').value='{';document.querySelector('#program').dispatchEvent(new Event('input',{bubbles:true}));true");
+ await click('#formatJSON');
+ await evaljs("document.querySelector('#program').value='{ ';document.querySelector('#program').dispatchEvent(new Event('input',{bubbles:true}));true");
+ assert(await evaljs("document.querySelector('#program').getAttribute('aria-invalid')==='true'&&!!document.querySelector('#settingsFeedback .error')"),'Malformed JSON must retain its parse error while still malformed');
+ await evaljs("document.querySelector('#program').value=window.qaValidProgram;document.querySelector('#program').dispatchEvent(new Event('input',{bubbles:true}));true");
+ assert(await evaljs("!document.querySelector('#program').hasAttribute('aria-invalid')&&!document.querySelector('#settingsFeedback .error')"),'Valid JSON must clear its parse error without changing the saved project');
+ await click('#inputPane [data-close-dialog]');
  await evaljs(`window.qaFetch=window.fetch;window.fetch=(url,opts)=>url==='/api/general/generate'?new Promise(resolve=>{window.qaRelease=()=>window.qaFetch(url,opts).then(resolve)}):window.qaFetch(url,opts);true`);
  await click('#spatialGenerate');await wait("loading&&typeof window.qaRelease==='function'",'hold generation response');
  await click('#spatialSettings');await evaljs("(()=>{const p=document.querySelector('#program');p.value=p.value.replace('PJT-BRIEF-DEMO','PJT-NEW-INPUT');p.dispatchEvent(new Event('input',{bubbles:true}));window.fetch=window.qaFetch;window.qaRelease();return true})()");
@@ -802,13 +838,15 @@ try{
    tablet:review.tablet.every(x=>x.active&&x.roving===1&&x.orientation==='vertical'&&x.resources&&x.touch&&x.labels.length===6&&x.names.length===6&&new Set(x.labels.map(t=>t.text)).size===6&&x.labels.every(t=>t.visible&&x.names.some(n=>n.startsWith(t.text)))&&x.labels.filter(t=>t.progress==='done').length>=3)
   }).filter(([,pass])=>!pass).map(([name])=>name)
  ];
- console.log('DESIGNER_REVIEW_REGRESSIONS '+JSON.stringify({...review,failures}));
+ recordEvidence('DESIGNER_REVIEW_REGRESSIONS',{...review,failures});
  assert(!failures.length,'Designer review regressions: '+failures.join(', '));
  const results={browser:'Chrome headless',tabs:tabCount,brief_inputs:true,generated_candidates:count,
   brief_recovery:{first:true,current_preserved:afterRecovery,stale:true,different_input_reset:true},
   concept_cards:concepts,spatial_compare:true,vector_thumbnails:true,asset_pin:true,asset_move_revision:moved,
   asset_undo:true,mobile_next_action_visible:mobileCTA,deliverable_links:links,output,lshape,dxf,sheet,mobile_edit_above_dock:true,late_result_discarded:true,reduced_motion:true,expired_dxf_rejected:true,original_unchanged:true,uncaught_js_errors:errors.length};
- console.log('BROWSER_WORKBENCH_E2E '+JSON.stringify(results));
+ recordEvidence('BROWSER_WORKBENCH_E2E',results);
+ const sourceHashes=Object.fromEntries(['general_studio.html','workbench_ui.js','workbench_ui.css','workbench_refinement.js','workbench_refinement.css'].map(file=>[file,createHash('sha256').update(fs.readFileSync(new URL('../'+file,import.meta.url))).digest('hex')]));
+ fs.writeFileSync(path.join(after,'browser-regression.json'),JSON.stringify({testedAt:new Date().toISOString(),browser:await cmd('Browser.getVersion'),sourceHashes,evidence},null,2));
  }
 }finally{
  await cmd('Page.close').catch(()=>{});

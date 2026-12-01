@@ -371,12 +371,20 @@ async function recordBXReview(){
   await render();exhibitToast('BX 평가를 미승인 후보에 기록했습니다.','candidate');
  },(c,p)=>post(candidatePath(c.id)+'/expert-review',{...data,source_revision:p.source_revision,concept_id:c.selected_concept_id}));
 }
-$('program').addEventListener('input',()=>{invalidatePlans();refreshWorkbench(true)});
+$('program').addEventListener('input',()=>{
+ if($('program').getAttribute('aria-invalid')==='true'){
+  try{
+   parseInput();$('program').removeAttribute('aria-invalid');$('program').classList.remove('is-shaking');
+   if($('settingsFeedback').textContent.startsWith('공간 프로그램 JSON 오류:'))$('settingsFeedback').replaceChildren();
+  }catch{}
+ }
+ invalidatePlans();refreshWorkbench(true);
+});
 for(const id of ['optionCount','resolution'])$(id).addEventListener('change',()=>{invalidatePlans();refreshWorkbench()});
 for(const id of ['dxfUnits','dxfFile'])$(id).addEventListener('change',()=>{pendingCad=null;$('cadReview').classList.add('hide');updateActions()});
 $('recordReference').onclick=recordReference;
 $('recordBXReview').onclick=recordBXReview;
-$('loadExample').onclick=()=>loadSample();$('generate').onclick=generate;$('formatJSON').onclick=()=>{try{$('program').value=JSON.stringify(parseInput(),null,2);message('JSON 형식을 정리했습니다.')}catch(e){message(e.message,true);exhibitRejectInput($('program'));$('program').focus()}};$('inspectDXF').onclick=inspectDXF;$('downloadProgram').onclick=downloadProgram;
+$('loadExample').onclick=()=>loadSample();$('generate').onclick=generate;$('formatJSON').onclick=()=>{try{$('program').value=JSON.stringify(parseInput(),null,2);$('program').removeAttribute('aria-invalid');$('program').classList.remove('is-shaking');message('JSON 형식을 정리했습니다.')}catch(e){message(e.message,true);exhibitRejectInput($('program'));$('program').focus()}};$('inspectDXF').onclick=inspectDXF;$('downloadProgram').onclick=downloadProgram;
 </script><script src="/general/workbench.js"></script><script src="/general/refinement.js"></script>
 <script>
 syncSourceRevision().then(updateActions);

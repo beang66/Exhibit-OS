@@ -1,5 +1,14 @@
 # Exhibit OS — Professional Exhibition Planning Workbench
 
+## Current manual application · 2026-12-02
+- Apply **웹앱 UI/UX 제품 매뉴얼 v1.0.0** (2026-12-01), source: `C:/Users/JB/Documents/Obsidian Vault/wiki/concepts/웹앱 UI-UX 제품 매뉴얼.md`.
+- This iteration uses sections **0, 4–8, 10–12**. The existing JB-approved SVG structure remains the visual baseline; this is an implementation refinement, with no new mockups or approval cycle.
+- Continue existing card **t_c57e13b5**, branch `feat/product-ui-v1`, and the canonical repository specified by the current user request. The current task-specific layouts take precedence over the earlier generic three-zone/worktree guidance below.
+- Keep input drafts after rejected edits. Clear required/minimum-length/JSON errors only after the corresponding condition is valid; keep geometric rejection until server validation succeeds. The displayed drawing remains the validated model.
+- On narrow screens, preserve candidate actions, readable exhibit selection and single-tap pan controls. Collapse drawing metadata while retaining the visible candidate, Revision, area and unapproved status. Details retain the full identifiers, source hash, measured scale and legend.
+- State labels describe actual input, selection, generated alternatives and review records. Neither a completed worker nor a prior test run counts as user approval.
+- Evidence and remaining scope: `docs/design/product-ui-v1/fidelity/manual-v1-20261202/README.md`. Actual BX planner usability research, assistive-device testing and field Web Vitals are separate from this implementation review.
+
 ## Product boundary
 Exhibit OS is an evidence-backed exhibition / brand-experience *concept planning* tool, not CAD authoring, construction engineering, ERP or event CMS.
 The authoritative artifact is revision-bound site/zones/assets/paths/constraints JSON validated server-side. Human judgement and approval remain separate from machine checks.
