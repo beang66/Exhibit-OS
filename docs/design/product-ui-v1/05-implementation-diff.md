@@ -1,6 +1,25 @@
 # 05 · Product UI v1 구현 차이표
 
-EXO-UX-02 `t_c57e13b5` · 설계 인수 `b35bafe` · 제품 `/general`. 아래의 `after/`는 시안을 렌더한 것이 아니라 가상 `compact_72_brief`를 편집·생성·검토한 **실제 제품의 Chrome 렌더**다. 브라우저·DOM 확인은 픽셀 육안 검수나 실무 BX 사용성 테스트가 아니다.
+EXO-UX-02 `t_c57e13b5` · 제품 `/general` · JB 2026-12-01 14:54 KST 승인. 시각 기준은 [종합 SVG 0](reference/jb-approved-0.svg)과 [SVG 1–6](reference/)이며, 앞서 불합격한 설계 인수판 `b35bafe`는 시각 기준에서 제외한다. 기능 계약은 [F-01–67](02-scenario-ia.md#4-기능-인벤토리--새-위치-매핑)과 `1b92468`의 Revision 회귀를 유지했다.
+
+## JB 승인 SVG → 실제 제품
+
+| 기준 | 실제 제품 구조 | 차이와 근거 | 실화면 1440×900 · 1024×768 · 390×844 |
+|---|---|---|---|
+| 0 · 공통 | 레일과 본문을 가로지르는 검은 상단 바, 6개 탐색 항목, 현재 단계·다음 행동 | `Share project` 대신 이미 있는 다음 행동을 사용. 공유·별도 프로젝트 관리 기능 추가 없음. 태블릿은 라벨 레일, 폰은 키보드 접근 가능한 한 벌의 하단 탭. | 아래 6화면 공통 |
+| [0/1 · 프로젝트](reference/jb-approved-1.svg) | 넓은 배치 개요 + 세로 진행표, 아래 최근 작업 3칸. 입력·속성 상시 패널 없음 | 현재 후보 JSON에서 개요를 그린다. 후보가 없거나 stale이면 미검증 입력 외곽만 보여 주고 이전 썸네일을 제거한다. 입력 외곽·존 프로그램·사람 확인은 별도 읽기 섹션. | [1440](after/jb-approved/project-1440.png) · [1024](after/jb-approved/project-1024.png) · [390](after/jb-approved/project-390.png) |
+| [2 · 브리프](reference/jb-approved-2.svg) | 중앙의 문서 한 장: 반영 가능한 브리프 → 현장 조건 → 존 요구 표 → 출처 | 별도 목차/근거 레일 없음. 현장과 JSON 링크는 공간 고급 설정을 열며, 표는 현재 프로그램의 목표/최소 면적만 표시한다. | [1440](after/jb-approved/brief-1440.png) · [1024](after/jb-approved/brief-1024.png) · [390](after/jb-approved/brief-390.png) |
+| [3 · 컨셉](reference/jb-approved-3.svg) | 좌측 브리프·출처 메모, 우측 넓은 초안 하나와 하단 두 안의 비대칭 보드 | 실제 규칙 초안의 논지·대표 존·방문 순서. 임의 이미지나 가상 KPI 없음. 큰 카드는 보드의 배치이자 읽기 시작점이며 우수 순위가 아니다. 상세는 선택 시에만 열림. | [1440](after/jb-approved/concept-1440.png) · [1024](after/jb-approved/concept-1024.png) · [390](after/jb-approved/concept-390.png) |
+| [4 · 공간](reference/jb-approved-4.svg) | 제도면 중심, 상단 전용 조작 줄과 대안·하단 도크 | 실모델 도면·축척/표제란 유지. 시안의 우측 열은 선택 시에만 열리는 속성으로 해석한다. 기본은 전폭이고, 폰 선택 시 하단 시트. DXF·JSON·해상도는 고급 설정만. | [1440](after/jb-approved/spatial-1440.png) · [1024](after/jb-approved/spatial-1024.png) · [390](after/jb-approved/spatial-390.png) |
+| [5 · 검토](reference/jb-approved-5.svg) | 심각도·근거가 붙은 전폭 목록, 선택 행 안에서 조치·출처 펼침 | 기계 검사/사람 평가/승인을 독립된 압축 상태줄로 보존. 확인 근거와 편집 폼을 별도 우측 패널로 보내지 않는다. 접기·Esc가 해당 행으로 복귀한다. | [1440](after/jb-approved/critique-1440.png) · [1024](after/jb-approved/critique-1024.png) · [390](after/jb-approved/critique-390.png) |
+| [6 · 산출물](reference/jb-approved-6.svg) | 기획서·발표자료·SVG의 세 표지 아래에 선택 파일의 버전·내보내기와 실제 본문 미리보기 | 표지에는 현재 후보 데이터만 표시. 기존 실제 HTML을 격리 프레임으로, SVG/JSON도 같은 Revision으로 미리 본다. JSON/DXF 제어와 원본 HTML은 구분한다. | [1440](after/jb-approved/deliverables-1440.png) · [1024](after/jb-approved/deliverables-1024.png) · [390](after/jb-approved/deliverables-390.png) |
+
+- 같은 Chrome 경로의 집중 증거: [프로젝트 stale 복귀](after/jb-approved/project-cross-tab-stale-return-390.png) · [모바일 브리프 반영 포커스](after/jb-approved/brief-draft-apply-focus-390.png) · [선택 속성](after/jb-approved/spatial-selected-1280.png) · [모바일 저장 토스트](after/jb-approved/spatial-saved-toast-390.png) · [검토 인라인 상세](after/jb-approved/critique-inline-1440.png) · [격리 발표자료](after/jb-approved/deliverables-presentation-1024.png) · [stale 산출물](after/jb-approved/deliverables-stale-390.png) · [216㎡ 예시](after/jb-approved/spatial-lshape-390.png).
+- 승인 SVG 7개는 Aside에서 직접 렌더했다. 제품은 실제 Chrome의 배치·포커스·터치 및 캡처로 대조했고 PNG 픽셀의 육안 판정은 별도다. 기본 캡처 데이터는 가상 `compact_72_brief`이며 실무 BX 사용성 증거가 아니다. Designer는 같은 `/general`과 `after/jb-approved/`를 8게이트로 새로 판정한다.
+
+## 이전 인계판 이력 (현행 시각 기준 아님)
+
+아래는 앞선 구현의 기능 보존·Designer 지적 이력이다. `after/` 최상위 PNG는 그 당시의 실제 제품 Chrome 렌더다.
 
 | 화면 | 인계 시안 → 구현 | 시안과 달라진 부분 / 검토 포인트 | 1440×900 · 1024×768 · 390×844 |
 |---|---|---|---|

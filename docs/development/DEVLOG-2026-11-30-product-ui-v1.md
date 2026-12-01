@@ -128,3 +128,22 @@
 
 - KST 이정표: `05:20:14` 재개·기준 확인 → `05:24:31` 최종 정적 검토 → `05:25:47` 최종 브라우저·PNG 검증 완료. 재개 전 순수 설계·구현 시간과 재개 후 검토·디버깅의 활성 합계는 **미계측**이다. 자동 실행시간은 별도(기준 RED 위, 집중 GREEN 33.932초, 최종 위 표). 도구 대기·중단·설치/승인 시간은 순수 개발에 합산하지 않았다. 신규 설치 없음.
 - 서버 `127.0.0.1:18837/general`, CDP `127.0.0.1:19282`. 같은 두 탭 경로는 `EXO_QA_PROJECT_ONLY=1 node scripts/workbench_e2e_cdp.mjs`로 재실행할 수 있다(`EXO_STUDIO_URL`, `EXO_CDP_URL`, `EXO_QA_OUTPUT` 지정). Designer의 독립 8게이트 육안 검수와 Master 인수, 실무 BX UT·실기기·보조기기·실제 인쇄/CADCraft GUI·원본 영속 반영은 별도다. 푸시·배포 없음.
+
+## JB 승인 SVG 구현 · 2026-12-01
+
+- `t_c57e13b5` · Exhibit OS Spatial Studio · `feat/product-ui-v1`, 기준 `1b92468` · 모델 `openai-codex/gpt-6.2-sol`. Master 14:54 KST 승인 코멘트의 `reference/jb-approved-0.svg`~`jb-approved-6.svg`를 Aside에서 각각 직접 렌더했다. 앞서 불합격한 시안은 시각 기준으로 쓰지 않았다. 변경한 제품 파일은 `general_studio.html`, `workbench_ui.js`, `workbench_ui.css`, `workbench_refinement.css`다. 신규 의존성·라우트 및 엔진·모델·CAD 변경 없음.
+- 전체 폭의 상단 바, 프로젝트 도면·세로 진행표·최근 작업 3칸, 브리프 원고/존 요구 표, 컨셉 비대칭 보드, 공간 제도면과 전용 도구줄, 검토 행 인라인 상세, 산출물 표지 3종과 실제 본문으로 변경했다. 현행 후보 검증을 그대로 사용하며, stale일 때 프로젝트 후보 개요·썸네일을 없애고 가정 외곽으로 돌아간다. 두 탭 회귀가 입력·미반영 편집값·포커스 유지와 후보 개요 제거를 확인한다. 인라인 상세는 같은 행 활성화 또는 Esc로 접고 포커스를 복원한다.
+
+| 실행 | 결과 |
+|---|---|
+| 기준 `1b92468` + 새 Chrome 레이아웃 검사 | **RED**, 2.052초. 상단 바와 Project/Brief/Concept/Critique/Deliverables 배치가 승인 구조 조건에 실패했다. 공간의 기본 전폭·선택 전 속성 없음은 기준부터 충족했다. |
+| 첫 실화면 검토 및 수정 | 첫 GREEN에서 6화면 배치 및 전체 E2E 통과(75.709초). 펼친 검토 행에 다시 입력해도 접히지 않는 문제를 추가 테스트로 재현(RED 1.683초), 같은 행 접기를 구현하고 실제 브라우저에서 재검수했다. 모바일 브리프 반영 포커스는 버튼이 헤더/하단 탭에 가리지 않고 터치 가능한 위치가 될 때 캡처한다. |
+| `.venv/Scripts/python.exe -m pytest -q` | **124 통과**, 기존 Starlette 경고 1건. pytest 52.24초 / 셸 53.337초. |
+| `scripts/check_ui_syntax.py`, `node --check`, `git diff --check` | 통과. |
+| `node scripts/workbench_e2e_cdp.mjs` | **PASS** 77.601초, 제품 JS 예외 0건. 승인 레이아웃 6화면 및 3폭의 외부 가로 넘침/중복 작업대 없음, 인라인 검토 열기·닫기, HTML 미리보기 격리, 토스트·셰이크·포커스·모션 감소/스켈레톤·stale 회귀. 가상 `compact_72_brief` 수정 → 3안 생성 → `CON-FLOW` → 객체 이동·Undo(후보 Rev 1→2→1) → BX·출처 각 1건 → HTML 2종/SVG/JSON 4/4 HTTP 200, 입력·후보 Revision과 스냅샷 일치, 오래된 출력 409. `lshape_216` 216㎡·6존, 예시 DXF 36,622B 확인, 만료 토큰 거부 후 DXF 검수 결과 **입력 JSON에만** 한 번 반영. `/api/model` 전후 동일. 예시 DXF SHA-256 전후 `57513dace48b2ab6819d0db030497eb9aad9de949058c182b0f8d60da630f2a8` 일치. |
+| `node scripts/workbench_p1_reqa_cdp.mjs` / Aside | **PASS** 6.138초, JS 예외 0건, 1440/1280/1024/960/390, 접근 가능한 내비 이름·키보드, 헤더와 실제 입력, 오류 JSON. 별도 Aside 390px 실제 탭 활성화와 한 문서의 입력·현장·존 표·레퍼런스 접근성 트리 확인. |
+| [차이표 및 캡처](../design/product-ui-v1/05-implementation-diff.md#jb-승인-svg--실제-제품) | `after/jb-approved/`의 18 기본 + 8 집중 상태(26장). 원 캡처와 복사본 바이트 일치·PNG 규격 검증. 압축본 1,320,266B, SHA-256 `481a00a1366a57a04da3103912ef5181c5838033abcb73d3c6870a456636fba7`. 기존 시안·이전 캡처·사용자 `AGENTS.md` 변경 보존. |
+
+- **시간 계측(KST):** 15:12:18 작업 트리 확인으로 시작 → 15:20:18 첫 구현의 정적 검사 → 15:23:53 최종 제품 변경의 정적 검사 → 15:26:01 PNG 규격·바이트와 ZIP 검증 종료. 셸 `time`으로 자동 실행 구간만 각각 측정했다(병렬 실행이므로 합산 시간이 아니다). 설계·편집·디버깅·검토 활성 구간만 따로 잰 시계가 없어 순수 개발시간 합계는 **미계측**이다. 이정표 사이 벽시계 경과나 도구·브라우저 대기, 승인·이전 중단 시간을 순수 개발로 더하지 않았다. 신규 설치 없음. 계측 범위를 인수할지는 Master 결정이 필요하다.
+- **재현:** 로컬 `./.venv/Scripts/python.exe -m uvicorn app:app --host 127.0.0.1 --port 18847` → `/general`. `EXO_STUDIO_URL`, `EXO_CDP_URL`, `EXO_QA_OUTPUT`(Windows 네이티브 `C:/…` scratch 경로)을 지정하여 Chrome 회귀 2종을 순서대로 실행한다. 이 실행의 Bash `$TMPDIR`이 `/tmp`로 풀려 Windows Node 원 캡처가 `C:/tmp/exo-jb-final`에 생성되었다. 검증 복사본만 저장소에 남겼고 원 캡처를 삭제하지 않았다.
+- **미해결·제외:** Designer가 새 승인 기준으로 `/general`·PNG를 독립 육안 재검수(8게이트)해야 한다. 작업자는 실제 렌더의 위치·DOM·접근성 트리·상호작용은 검증했으나 PNG 픽셀은 육안 판정하지 않았다. 실무 BX UT, 실기기·보조기기 전수, 실제 인쇄/CADCraft GUI, 원본 영속 반영, Master 인수는 별도다. 푸시·배포 없음.

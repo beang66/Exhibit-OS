@@ -54,6 +54,34 @@ const tap=async selector=>{
 };
 const noToast=()=>wait("!document.querySelector('.toast')",'notification queue dismissed');
 const review={};
+async function approvedLayout(){
+ const failures=[];
+ const geometry=async(assertion,message)=>{
+  if(!await evaljs(`(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();return (${assertion})})()`))failures.push(message);
+ };
+ await go('dashboard');
+ await geometry(`box('.product-header').left===0&&box('.product-header').width===document.documentElement.clientWidth&&box('.project-rail').top>=box('.product-header').bottom`, 'Approved shell: the dark bar spans both rail and content');
+ await geometry(`box('.project-plan').right<box('#coverFlow').left&&box('#coverFlow li:nth-child(2)').top>box('#coverFlow li').top&&box('#projectWork').top>box('#coverFlow').bottom`, 'Approved Project: drawing beside vertical progress and work below');
+ await go('brief');
+ await geometry(`box('#briefForm').left>box('#view-brief').left+40&&box('#briefRefs').top>=box('#saveBrief').bottom`, 'Approved Brief: one centered paper sheet with supporting content in reading order');
+ await go('concept');
+ await geometry(`box('#conceptBrief').right<box('.concept-tile').left&&box('.concept-tile').width>box('.concept-tile:nth-child(2)').width*1.5&&box('.concept-tile:nth-child(2)').top>box('.concept-tile').top`, 'Approved Concept: asymmetric board with one wide and two paired concepts');
+ await go('spatial');
+ await geometry(`box('#preview').width>box('#view-spatial').width*.95&&!box('#inspectorPane').width&&box('#candidates').top>box('#preview').top`, 'Approved Spatial: drawing first and no unselected properties');
+ await go('critique');
+ await click('[data-finding="0"]');
+ await geometry(`box('#findingDetail').left>=box('#planningReview').left&&box('#findingDetail').right<=box('#planningReview').right&&box('#findingDetail').top>=box('[data-finding="0"]').bottom&&box('#findingDetail').bottom<=box('[data-finding="1"]').top`, 'Approved Critique: finding evidence expands inside its list row');
+ await noToast();await capture('critique-inline-1440');
+ await key('Escape',27);
+ assert(await evaljs("document.activeElement.matches('[data-finding=\"0\"][aria-expanded=false]')&&document.querySelector('#findingDetail').hidden"),'Closing inline evidence restores focus and expanded state');
+ await click('[data-finding="0"]');await click('[data-finding="0"]');
+ assert(await evaljs("document.querySelector('#findingDetail').hidden"),'Activating the expanded review row again must collapse it');
+ await go('deliver');
+ await geometry(`box('[data-format="proposal.html"]').right<box('[data-format="presentation.html"]').left&&box('[data-format="presentation.html"]').right<box('[data-format="plan.svg"]').left&&box('#deliverPreview').top>box('#deliverFormats').bottom`, 'Approved Deliverables: three front covers above the selected preview');
+ await go('spatial');
+ assert(!failures.length,failures.join('\n'));
+ console.log('APPROVED_LAYOUT '+JSON.stringify({desktop:true,workspaces:6}));
+}
 async function htmlPreview(format){
  const url=await evaljs("document.querySelector('#deliverPreview iframe').src");
  const expression=`(()=>{if(location.href!==${JSON.stringify(url)})return null;const drawn=e=>e.getBoundingClientRect().width>0;
@@ -187,6 +215,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  await regenerate();await go('dashboard');await noToast();
  assert(await evaljs(current),'Current project must show CON-FLOW and BX as the next step');
  const input=await evaljs(candidateSummary);
+ assert(await evaljs("!document.querySelector('#coverCandidateArt').hidden&&document.querySelector('#coverCandidateArt img').src===candidateThumbnail(assetModel)&&!document.querySelector('#coverInputOutline').open"),'Current Project artwork must use the checked candidate; the separate input outline must remain available');
  await capture('project-current-cover-1440');
  await click('#coverNextAction');
  await wait(`(${status}).stage==='critique'&&!document.querySelector('#critiquePeople').hidden`,'Current cover next action opens BX review');
@@ -195,6 +224,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  await go('brief');const entry=await replaceWithHero();await go('dashboard');
  await observe('dashboard','project-cross-tab-stale-entry');
  assert(JSON.stringify(await evaljs(candidateSummary))===JSON.stringify(input),'Candidate invalidation must preserve the Brief, program and assumed outline');
+ assert(await evaljs("document.querySelector('#coverCandidateArt').hidden&&!document.querySelector('#coverCandidateArt img,#projectWork img')&&document.querySelector('#coverInputOutline').open"),'Stale Project must discard candidate artwork and reveal only the input outline');
  await selectFlow('#coverNextAction');await click('#conceptDetail [data-close-detail]');await go('dashboard');
  assert(await evaljs(current),'Project regeneration must restore the current cover');
 
@@ -241,6 +271,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  await go('spatial');
  await tap('#quickGenerate');
  assert(await evaljs(`document.body.dataset.stage==='brief'&&document.activeElement.id==='saveBrief'&&(${pending})&&document.documentElement.scrollWidth===document.documentElement.clientWidth`),'Mobile next action must preserve the draft and reach Apply with no overflow');
+ await wait("(()=>{const b=document.querySelector('#saveBrief'),r=b.getBoundingClientRect();return r.bottom<document.querySelector('#workflowNav').getBoundingClientRect().top&&r.top>document.querySelector('.product-header').getBoundingClientRect().bottom&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()",'mobile Brief Apply focus is in the unobstructed viewport');
  await capture('brief-draft-apply-focus-390');
  await cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await key('Enter',13);
@@ -388,6 +419,7 @@ try{
  await click(briefGenerate);
  await wait("loading&&document.querySelector('#preview[aria-busy=true] .skeleton-block')&&document.querySelector('#applyChoice').disabled",'pending generation skeleton');
  await wait("!loading&&plan?.valid_count===3&&comparison?.candidates.length===3&&assetModel",'plans and comparison');
+ await approvedLayout();
  const count=await evaljs("plan.valid_count"),compare=await evaljs("document.querySelector('#comparisonPanel').textContent.includes('파레토 비교')");
  assert(compare,'comparison table missing');
  const summaryContrast=await evaljs("(()=>{const el=document.querySelector('#comparisonPanel details summary'),a=getComputedStyle(el).color,b=getComputedStyle(document.querySelector('#comparisonPanel')).backgroundColor;const lum=s=>{const rgb=s.match(/[\\d.]+/g).slice(0,3).map(v=>Number(v)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)})()");

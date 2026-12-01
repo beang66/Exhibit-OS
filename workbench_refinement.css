@@ -23,7 +23,9 @@
   /* drawing sheet + grid */
   --color-sheet:#e8ede9;--color-grid:#bdc9c3;
   /* product header (dark band) */
-  --color-header:#182c33;--color-header-line:#384e54;--color-header-text:#c8d6d6;
+  --color-header:#18181b;--color-header-line:#3f3f46;--color-header-text:#d4d4d8;
+  --color-nav-surface:#f4f4f5;--color-nav-active:#e4e4e7;
+  --color-board-sand:#f1eae0;--color-board-sage:#e5ece4;
   --color-header-chip:#284349;--color-header-chip-line:#536f70;
   --color-header-btn:#29434a;--color-header-btn-line:#49636a;--color-header-btn-hover:#38565e;
   --color-header-disabled:#52686a;--color-header-accent:#e7b188;
