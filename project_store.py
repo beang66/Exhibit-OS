@@ -1,0 +1,183 @@
+"""Durable, local-only workbench projects; filenames never come from project titles.
+
+The catalog is the workbench commit record. It includes drafts and complete candidate
+snapshots, so opening a project never reruns the layout generator or grants approval.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import math
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import UUID, uuid4
+
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+def project_id() -> str:
+    return str(uuid4())
+
+
+def valid_id(value: str) -> bool:
+    try:
+        return str(UUID(value)) == value
+    except (ValueError, TypeError, AttributeError):
+        return False
+
+
+def same_program(left, right) -> bool:
+    """JSON numeric values survive JavaScript's 140.0 -> 140 serialization.
+
+    Keep booleans distinct from numbers (unlike Python's True == 1), and retain
+    list order and every object key. This is input equality, not an export hash.
+    """
+    if isinstance(left, bool) or isinstance(right, bool):
+        return type(left) is type(right) and left == right
+    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return left == right
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(same_program(left[key], right[key]) for key in left)
+    if isinstance(left, list):
+        return len(left) == len(right) and all(same_program(a, b) for a, b in zip(left, right))
+    return left == right
+
+
+def atomic_write_json(path: Path, value: dict) -> None:
+    """One replace commits the whole catalog; failed writes leave its previous bytes."""
+    raw = (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    atomic_write_bytes(path, raw)
+
+
+def atomic_write_bytes(path: Path, raw: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name("." + path.name + "." + uuid4().hex + ".tmp")
+    try:
+        with temporary.open("xb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def read_catalog(path: Path) -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if (not isinstance(data, dict) or data.get("schema_version") != 1
+            or not isinstance(data.get("projects"), dict)
+            or data.get("active_id") not in data["projects"]
+            or not valid_id(data.get("workspace_token"))):
+        raise ValueError("Invalid project catalog")
+    for key, record in data["projects"].items():
+        if (not valid_id(key) or not isinstance(record, dict) or record.get("id") != key
+                or not isinstance(record.get("program"), dict)
+                or not isinstance(record.get("model"), dict)
+                or not isinstance(record.get("draft", {}), dict)
+                or not isinstance(record.get("version"), int) or record["version"] < 1
+                or not isinstance(record.get("title"), str)
+                or not isinstance(record.get("saved_at"), str)
+                or (record.get("cache") is not None and not isinstance(record["cache"], dict))):
+            raise ValueError("Invalid project record")
+        cache = record.get("cache")
+        if cache is not None:
+            if (not isinstance(cache.get("program"), dict)
+                    or not isinstance(cache.get("result"), dict)
+                    or not isinstance(cache["result"].get("candidates"), list)
+                    or not isinstance(cache.get("source_revision"), int)
+                    or not isinstance(cache.get("program_sha"), str)
+                    or not isinstance(cache.get("source_model_sha"), str)):
+                raise ValueError("Invalid saved candidate bundle")
+            for candidate in cache['result']['candidates']:
+                if (not isinstance(candidate, dict) or not isinstance(candidate.get('model'), dict)
+                        or not isinstance(candidate.get('report'), dict)
+                        or not isinstance(candidate.get('metrics'), dict)
+                        or not isinstance(candidate.get('id'), str)):
+                    raise ValueError("Invalid saved candidate")
+    return data
+
+
+def blank_program() -> dict:
+    return {"project_id": "", "case_id": "", "site": {
+        "boundary": [], "obstacles": [], "entrances": [], "exits": []},
+        "zones": [], "assets": [], "visitor_sequence": [], "brief": {}}
+
+
+def blank_model(program: dict) -> dict:
+    """An explicitly incomplete project seed, never a generated/validated candidate."""
+    site = copy.deepcopy(program.get("site") or {})
+    site.setdefault("boundary", [])
+    site.setdefault("obstacles", [])
+    site.setdefault("entrances", [])
+    site.setdefault("exits", [])
+    site.update(id="SITE-DRAFT", nominal_area_m2=0, status="draft_unverified")
+    return {"schema_version": "0.8.2", "project_id": program.get("project_id", ""),
+        "case_id": program.get("case_id", ""), "revision": 1,
+        "lifecycle": "concept_unapproved", "geometry_unit": "m",
+        "coordinate_system": "local_xy_m_z_up", "source_data": {
+            "notion_db": "", "record_count": 0, "verified_fields": [], "source_date": "unverified_input"},
+        "site": site, "zones": [], "scenes": [], "assets": [],
+        "circulation": {"nodes": [], "edges": []}, "rules": [], "deliverables": [],
+        "revisions": [], "risk_register": [], "brief": copy.deepcopy(program.get("brief", {}))}
+
+
+def program_from_model(saved: dict) -> dict:
+    """Recover editable inputs from actual geometry, with missing constraints explicit.
+
+    The historical model did not store original target/minimum-area requirements.
+    Derived area targets below describe the saved geometry; they are not restored
+    client requirements. The caller exposes this migration limitation to the user.
+    """
+    program = {"project_id": saved.get("project_id", ""), "case_id": saved.get("case_id", ""),
+        "geometry_unit": saved.get("geometry_unit", "m"), "site": copy.deepcopy(saved["site"]),
+        "zones": [], "assets": copy.deepcopy(saved.get("assets", []))}
+    for zone in saved.get("zones", []):
+        program["zones"].append({"id": zone["id"], "name": zone.get("name", zone["id"]),
+            "code": zone.get("code", "ZN-EXP"), "message": zone.get("message", ""),
+            "target_area_m2": Polygon(zone["polygon"]).area, "min_area_m2": 0})
+    sequence = (saved.get("experience_review") or {}).get("sequence")
+    if not sequence:
+        sequence = [s["zone_id"] for s in sorted(saved.get("scenes", []), key=lambda s: s.get("order", 0))]
+    sequence = list(dict.fromkeys(sequence or []))
+    if len(sequence) >= 2:
+        program["visitor_sequence"] = sequence
+    widths = [e["width_m"] for e in saved.get("circulation", {}).get("edges", []) if "width_m" in e]
+    if widths:
+        program["route_width_m"] = min(widths)
+    if saved.get("brief"):
+        program["brief"] = copy.deepcopy(saved["brief"])
+        fields = {"id", "title", "source", "observation", "zone_id", "source_url"}
+        program["references"] = [{k: v for k, v in r.items() if k in fields}
+                                  for r in saved.get("reference_evidence", [])]
+    return program
+
+
+def restored_result(saved: dict, checked: dict, program: dict) -> dict:
+    """Measure a saved candidate without changing its model or generating geometry."""
+    site = Polygon(saved["site"]["boundary"])
+    obstacles = unary_union([Polygon(x["polygon"]) for x in saved["site"].get("obstacles", [])])
+    metrics = {"site_area_m2": round(site.area, 3),
+        "net_site_area_m2": round(site.difference(obstacles).area, 3),
+        "obstacle_area_m2": round(site.intersection(obstacles).area, 3),
+        "geometry_errors": checked["errors"], "route_width_m": program.get("route_width_m")}
+    for zone in saved.get("zones", []):
+        shape = Polygon(zone["polygon"])
+        metrics[zone["id"]] = {"gross_area_m2": round(shape.area, 3),
+            "net_area_m2": round(shape.difference(obstacles).area, 3),
+            "minimum_net_m2": None, "target_share_area_m2": round(shape.area, 3)}
+    nodes = {n["id"]: n["point"] for n in saved.get("circulation", {}).get("nodes", [])}
+    metrics["route_length_m"] = round(sum(math.dist(nodes[e["from"]], nodes[e["to"]])
+        for e in saved.get("circulation", {}).get("edges", [])), 2)
+    return {"valid_count": 1, "requested_count": 1, "rejected": [],
+        "limitations": "저장한 기하·브리프·검토 기록을 복구했습니다. 기존 모델에 없던 원래 목표·최소면적 조건은 복구되지 않았습니다.",
+        "candidates": [{"id": "GEN-01", "label": "저장한 배치", "model": copy.deepcopy(saved),
+            "report": checked, "metrics": metrics, "experience": copy.deepcopy(saved.get("experience_review", {})),
+            "generator": "restored_saved_model", "approval": "unapproved_concept"}]}

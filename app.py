@@ -2,8 +2,11 @@
 from __future__ import annotations
 import json
 import sys
+import copy
+from contextvars import ContextVar
+from functools import wraps
 from pathlib import Path
-from threading import Lock
+from threading import RLock
 from io import BytesIO
 from typing import Literal
 
@@ -31,18 +34,67 @@ from planning_evidence import planning_review
 from review_workflow import reference_review, expert_review, AXES
 import os
 import re
+import project_store
 
 BASE=Path(__file__).resolve().parent
 STORE=BASE/'workspace'
 SAVEFILE=STORE/'current_model.json'
-LOCK=Lock()
+LOCK=RLock()
 model=load(SAVEFILE if SAVEFILE.exists() else BASE/'case001_spatial.json')
 site_candidate: dict | None = None
 _layout_cache:dict|None=None
 _concept_cache:dict|None=None
 _general_cache:dict|None=None
 _cad_cache:dict|None=None
+_workspace_state:dict|None=None
+_workspace_path:Path|None=None
+_request_workspace_token=ContextVar('exhibit_workspace_token',default=None)
+_request_workspace_write=ContextVar('exhibit_workspace_write',default=False)
 app=FastAPI(title="Exhibit OS · Spatial Studio",version="0.9.2",docs_url="/api/docs",redoc_url=None)
+
+@app.middleware('http')
+async def workspace_identity(request:Request,call_next):
+    # Browser fetches and native download/form URLs use the same ownership guard.
+    token=_request_workspace_token.set(request.headers.get('X-Exhibit-Workspace')
+                                       or request.query_params.get('workspace_token'))
+    write=_request_workspace_write.set(request.method not in ('GET','HEAD','OPTIONS'))
+    try:return await call_next(request)
+    finally:
+        _request_workspace_token.reset(token)
+        _request_workspace_write.reset(write)
+
+
+def _legacy_workspace_mutation(fn):
+    """Keep the still-linked legacy editor in the active project's history."""
+    @wraps(fn)
+    def durable(*args,**kwargs):
+        global model,_general_cache,_layout_cache,_concept_cache,site_candidate
+        with LOCK:
+            _check_workspace_token()
+            if not _workspace_active():return fn(*args,**kwargs)
+            prior=(model,_general_cache,_layout_cache,_concept_cache,site_candidate)
+            prior_file=SAVEFILE.read_bytes() if fn.__name__=='save' and SAVEFILE.exists() else None
+            response=None
+            try:
+                response=fn(*args,**kwargs)
+                if (isinstance(response,Response) and response.status_code>=400
+                        or isinstance(response,dict) and response.get('accepted') is False):return response
+                _commit_legacy_workspace_change()
+            except Exception:
+                model,_general_cache,_layout_cache,_concept_cache,site_candidate=prior
+                if fn.__name__=='save' and response is not None:
+                    try:
+                        if prior_file is None:SAVEFILE.unlink(missing_ok=True)
+                        else:project_store.atomic_write_bytes(SAVEFILE,prior_file)
+                    except OSError as rollback:
+                        raise HTTPException(500,{'code':'WORKSPACE_SAVE_ROLLBACK_FAILED',
+                            'message':'저장 파일 복구에 실패했습니다. 이전 프로젝트 카탈로그는 보존되어 있습니다.'}) from rollback
+                raise
+            if isinstance(response,dict):
+                response.update(_workspace_version_fields())
+                response['workspace_source_changed']=True
+            return response
+    return durable
 
 class MoveRequest(BaseModel):
     asset_id:str
@@ -65,11 +117,13 @@ def home():
 @app.get('/api/model')
 def get_model():
     with LOCK:
-        return {'model':model,'report':validate(model),'critique':critique(model)}
+        _check_workspace_token()
+        return {'model':model,'report':validate(model),'critique':critique(model),**_workspace_version_fields()}
 
 @app.get('/api/plan.svg')
 def plan_svg():
     with LOCK:
+        _check_workspace_token()
         return Response(render_svg(model,validate(model)),media_type='image/svg+xml')
 
 @app.get('/api/example.dxf')
@@ -79,14 +133,17 @@ def example_dxf():
 @app.get('/api/proposal.md')
 def proposal():
     with LOCK:
+        _check_workspace_token()
         return PlainTextResponse(proposal_markdown(model),headers={'Content-Disposition':'attachment; filename="exhibit-os-concept-proposal.md"'})
 
 @app.get('/api/export.json')
 def json_export():
     with LOCK:
+        _check_workspace_token()
         return Response(json.dumps(model,ensure_ascii=False,indent=2)+'\n',media_type="application/json",headers={"Content-Disposition":"attachment; filename=exhibit-os-spatial-revision.json"})
 
 @app.post('/api/revision/move')
+@_legacy_workspace_mutation
 def move(req:MoveRequest):
     global model
     with LOCK:
@@ -104,6 +161,7 @@ def move(req:MoveRequest):
         return {'accepted':True,'delta':delta,'model':model,'report':report,'critique':critique(model)}
 
 @app.post('/api/revision/message')
+@_legacy_workspace_mutation
 def edit_message(req:MessageRequest):
     global model
     with LOCK:
@@ -147,10 +205,13 @@ async def inspect_dxf(file:UploadFile=File(...),units:str=Form('auto')):
         with LOCK:site_candidate=None
         raise HTTPException(409,'WALL or DOOR_OPENING layers require the /general CAD review workflow; legacy import cannot ignore physical walls')
     candidate=inspected
-    with LOCK:site_candidate=candidate
+    with LOCK:
+        _check_workspace_token()
+        site_candidate=candidate
     return {'candidate':candidate,'applied':False,'message':'Preview candidate only; current model is unchanged'}
 
 @app.post('/api/site/dxf/apply')
+@_legacy_workspace_mutation
 def apply_dxf(req:SiteApply):
     global model,site_candidate
     with LOCK:
@@ -160,6 +221,7 @@ def apply_dxf(req:SiteApply):
         return {'accepted':True,'delta':info,'model':model,'report':validate(model),'critique':critique(model)}
 
 @app.post('/api/save')
+@_legacy_workspace_mutation
 def save():
     with LOCK:
         SAVEFILE.parent.mkdir(parents=True,exist_ok=True)
@@ -170,12 +232,14 @@ def save():
                 'validation':validate(model)}
 
 @app.post('/api/reset')
+@_legacy_workspace_mutation
 def reset():
     global model,site_candidate
     with LOCK:
         model=load(BASE/'case001_spatial.json');site_candidate=None
         return {'model':model,'report':validate(model),'critique':critique(model),
-                'note':'Reset in-memory state to original seed; saved workspace file is unchanged until Save'}
+                'note':('현재 프로젝트의 원본을 예시 모델로 초기화하고 프로젝트 저장본에 반영했습니다. 이전 후보와 작성 중인 입력은 미적용 상태로 보존했습니다.'
+                        if _workspace_active() else 'Reset in-memory state to original seed; saved workspace file is unchanged until Save')}
 
 # --- legacy v0.4: layout alternatives, brief, concept decisions and optional AI critique ---
 class LayoutApply(BaseModel):
@@ -212,6 +276,7 @@ def capabilities():
 @app.get('/api/layouts')
 def layouts():
     with LOCK:
+        _check_workspace_token()
         result=_layouts()
         return {k:v for k,v in result.items() if k!='candidates'}|{
           'candidates':[{k:v for k,v in c.items() if k not in ('model','report')}|{
@@ -221,12 +286,14 @@ def layouts():
 @app.get('/api/layouts/{candidate_id}/plan.svg')
 def candidate_plan(candidate_id:str):
     with LOCK:
+        _check_workspace_token()
         c=next((x for x in _layouts()['candidates'] if x['id']==candidate_id),None)
         if c is None:raise HTTPException(404,'Unknown layout option')
         return Response(render_svg(c['model'],c['report']),media_type='image/svg+xml',
           headers={'Cache-Control':'no-store'})
 
 @app.post('/api/layouts/apply')
+@_legacy_workspace_mutation
 def layout_apply(req:LayoutApply):
     global model
     with LOCK:
@@ -245,9 +312,12 @@ def layout_apply(req:LayoutApply):
 
 @app.get('/api/brief')
 def current_brief():
-    with LOCK:return {'brief':model.get('brief') or basic_brief(model),'revision':model['revision']}
+    with LOCK:
+        _check_workspace_token()
+        return {'brief':model.get('brief') or basic_brief(model),'revision':model['revision']}
 
 @app.post('/api/brief')
+@_legacy_workspace_mutation
 def brief_update(req:BriefRequest):
     global model
     with LOCK:
@@ -273,6 +343,8 @@ def brief_update(req:BriefRequest):
 def generate_concepts(req:ConceptGenerate):
     global _concept_cache
     with LOCK:
+        _check_workspace_token()
+        source_model=model
         snapshot=json.loads(json.dumps(model))
         rev=snapshot['revision']
     if req.mode=='offline':
@@ -283,12 +355,14 @@ def generate_concepts(req:ConceptGenerate):
         try:options=ai_concepts(snapshot)
         except RuntimeError as exc:raise HTTPException(502,str(exc)) from exc
     with LOCK:
-        if model['revision']!=rev:raise HTTPException(409,'Project changed during concept generation; retry')
+        _check_workspace_token()
+        if model is not source_model or model['revision']!=rev:raise HTTPException(409,'Project changed during concept generation; retry')
         _concept_cache={'revision':rev,'mode':req.mode,'options':options}
     return {'source_revision':rev,'mode':req.mode,'options':options,
       'status':'unapproved_generation_only','external_data_sent':req.mode=='ai'}
 
 @app.post('/api/concepts/accept')
+@_legacy_workspace_mutation
 def select_concept(req:ConceptSelect):
     global model
     with LOCK:
@@ -314,7 +388,7 @@ def select_concept(req:ConceptSelect):
 
 @app.post('/api/ai/critique')
 async def critique_with_ai(image:UploadFile|None=File(None)):
-    global model
+    global model,_general_cache
     if not os.environ.get('OPENAI_API_KEY'):
         raise HTTPException(503,'OpenAI API key not configured; deterministic critique remains available')
     raw=None;mime=None
@@ -325,22 +399,36 @@ async def critique_with_ai(image:UploadFile|None=File(None)):
         raw=await image.read(3_000_001)
         if len(raw)>3_000_000:raise HTTPException(413,'Image exceeds 3MB')
     with LOCK:
+        _check_workspace_token()
+        source_model=model
         snapshot=json.loads(json.dumps(model));rev=snapshot['revision']
     try:review=ai_critique(snapshot,raw,mime)
     except (ValueError,RuntimeError) as exc:raise HTTPException(502,str(exc)) from exc
     with LOCK:
-        if model['revision']!=rev:raise HTTPException(409,'Project changed while AI reviewed it')
+        _check_workspace_token()
+        if model is not source_model or model['revision']!=rev:raise HTTPException(409,'Project changed while AI reviewed it')
+        previous_cache=_general_cache
+        model=copy.deepcopy(model)
         model.setdefault('ai_reviews',[]).append(review)
-        return {'ai_review':review,'source_revision':rev,'mode':'AI opinion, not certified validation'}
+        try:_commit_legacy_workspace_change()
+        except Exception:
+            model=source_model;_general_cache=previous_cache
+            raise
+        return {'ai_review':review,'source_revision':rev,'mode':'AI opinion, not certified validation',
+                **_workspace_version_fields()}
 
 @app.get('/api/proposal.html',response_class=HTMLResponse)
 def proposal_print():
-    with LOCK:snapshot=json.loads(json.dumps(model))
+    with LOCK:
+        _check_workspace_token()
+        snapshot=json.loads(json.dumps(model))
     return HTMLResponse(report_html(snapshot),headers={'Cache-Control':'no-store'})
 
 @app.get('/api/presentation.html',response_class=HTMLResponse)
 def presentation():
-    with LOCK:snapshot=json.loads(json.dumps(model))
+    with LOCK:
+        _check_workspace_token()
+        snapshot=json.loads(json.dumps(model))
     return HTMLResponse(presentation_html(snapshot),headers={'Cache-Control':'no-store'})
 
 # v0.5: generic space briefs / arbitrary polygon geometry, vector DXF source
@@ -387,6 +475,300 @@ class GeneralApply(BaseModel):
     source_revision:int
     reason:str='User accepted a generic layout as unapproved concept'
 
+class WorkspaceDraft(BaseModel):
+    program_text:str|None=Field(default=None,max_length=2_000_000)
+    brief:dict|None=None
+    stage:str|None=Field(default=None,max_length=40)
+    option_count:int|None=Field(default=None,ge=1,le=4)
+    resolution:float|None=Field(default=None,ge=.3,le=1.5,allow_inf_nan=False)
+
+class WorkspaceSave(BaseModel):
+    program:dict|None=None
+    draft:WorkspaceDraft|None=None
+    selected:str|None=None
+    title:str|None=Field(default=None,min_length=1,max_length=200)
+    expected_version:int|None=Field(default=None,ge=1)
+
+class WorkspaceNew(BaseModel):
+    title:str=Field(default='새 프로젝트',min_length=1,max_length=200)
+    program:dict|None=None
+    expected_version:int|None=Field(default=None,ge=1)
+
+class WorkspaceOpen(BaseModel):
+    expected_version:int|None=Field(default=None,ge=1)
+
+
+def _project_store_path():
+    # Tests and the isolated pilot server replace SAVEFILE after importing app.
+    return SAVEFILE.parent.resolve()/'workbench_projects.json'
+
+
+def _workspace_active():
+    return _workspace_state is not None and _workspace_path==_project_store_path()
+
+
+def _check_workspace_token():
+    # A legacy tab may be the first request after restarting the server. Recover
+    # the durable active project before any old endpoint can touch the seed model.
+    if not _workspace_active() and _project_store_path().exists():_initialize_workspace()
+    supplied=_request_workspace_token.get()
+    if _workspace_active() and _request_workspace_write.get() and not supplied:
+        raise HTTPException(409,{'code':'WORKSPACE_TOKEN_REQUIRED',
+            'message':'현재 프로젝트 정보를 먼저 불러와 주세요. 이전 탭의 저장 요청은 반영하지 않았습니다.'})
+    if supplied and (not _workspace_active() or supplied!=_workspace_state['workspace_token']):
+        raise HTTPException(409,{'code':'WORKSPACE_CHANGED',
+            'message':'다른 탭에서 프로젝트가 바뀌었습니다. 현재 프로젝트를 다시 열어 주세요.'})
+
+
+def _workspace_record():
+    return _workspace_state['projects'][_workspace_state['active_id']]
+
+
+def _check_workspace_version(expected):
+    if expected is not None and expected!=_workspace_record()['version']:
+        raise HTTPException(409,{'code':'WORKSPACE_VERSION_CONFLICT',
+            'message':'다른 탭에서 작업이 저장되었습니다. 최신 작업을 다시 열어 주세요.',
+            'workspace_version':_workspace_record()['version']})
+
+
+def _serializable_cache(cache):
+    # Restore the alias only after verifying the source hash; never serialize it as a second truth.
+    return copy.deepcopy({k:v for k,v in cache.items() if k!='source_model'}) if cache else None
+
+
+def _write_workspace(state):
+    global _workspace_state,_workspace_path
+    try:project_store.atomic_write_json(_project_store_path(),state)
+    except (OSError,ValueError,TypeError) as exc:
+        raise HTTPException(500,{'code':'WORKSPACE_SAVE_FAILED',
+            'message':'프로젝트를 저장하지 못했습니다. 이전 저장본과 현재 입력을 유지합니다.'}) from exc
+    _workspace_state=state
+    _workspace_path=_project_store_path()
+
+
+def _restore_workspace_runtime(record):
+    global model,_general_cache,_cad_cache,_layout_cache,_concept_cache,site_candidate
+    model=copy.deepcopy(record['model'])
+    _general_cache=copy.deepcopy(record.get('cache'))
+    if _general_cache:
+        matches=(not _general_cache.get('stale_source') and _general_cache.get('source_revision')==model.get('revision')
+                 and _general_cache.get('source_model_sha')==canonical_sha(model))
+        _general_cache['source_model']=model if matches else None
+    _cad_cache=copy.deepcopy(record.get('cad_cache'))
+    _layout_cache=None;_concept_cache=None;site_candidate=None
+
+
+def _initialize_workspace():
+    """Import the legacy saved model once; never replace it with a bundled sample."""
+    global _workspace_state,_workspace_path
+    if _workspace_active():return
+    path=_project_store_path()
+    if path.exists():
+        try:state=project_store.read_catalog(path)
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            raise HTTPException(500,{'code':'WORKSPACE_RECOVERY_FAILED',
+                'message':'프로젝트 저장본을 읽지 못했습니다. 저장 파일을 보존한 채 복구가 필요합니다.'}) from exc
+        _workspace_state=state;_workspace_path=path
+        _restore_workspace_runtime(_workspace_record())
+        return
+    key=project_store.project_id()
+    checked=validate(model)
+    cache=None
+    notice=None
+    if _general_cache and _general_cache.get('source_model') is model:
+        program=copy.deepcopy(_general_cache['program'])
+        cache=_serializable_cache(_general_cache)
+    elif checked['valid']:
+        program=project_store.program_from_model(model)
+        cache={'source_revision':model['revision'],'source_model_sha':canonical_sha(model),
+            'program':copy.deepcopy(program),'program_sha':canonical_sha(program),
+            'drawing_unit_source':'geometry_unit=m' if model.get('geometry_unit')=='m' else None,
+            'result':project_store.restored_result(model,checked,program)}
+        notice='저장된 배치·브리프·검토 기록을 복구했습니다. 원래 목표·최소면적 조건은 저장 모델에 없어 목표면적은 현재 배치에서 가져왔으며 최소면적은 미입력 상태입니다.'
+    else:
+        program=project_store.blank_program()
+        notice='저장된 모델은 보존했지만 유효한 후보로 열 수 없습니다. 공간 입력을 확인해 주세요.'
+    record={'id':key,'title':model.get('project_id') or model.get('case_id') or '복구한 프로젝트',
+        'saved_at':project_store.now(),'version':1,'program':program,
+        'draft':{'program_text':json.dumps(program,ensure_ascii=False,indent=2),'brief':copy.deepcopy(program.get('brief',{})),
+                 'stage':'project'},'selected':cache['result']['candidates'][0]['id'] if cache and cache['result']['candidates'] else None,
+        'model':copy.deepcopy(model),'cache':cache,'cad_cache':copy.deepcopy(_cad_cache),
+        'restoration_notice':notice}
+    _write_workspace({'schema_version':1,'active_id':key,'workspace_token':project_store.project_id(),'projects':{key:record}})
+    _restore_workspace_runtime(record)
+
+
+def _persist_workspace(program=None,selected=None,rotate_token=False,source_changed=False):
+    """Commit complete runtime state; callers hold LOCK and restore memory on failure."""
+    if not _workspace_active():return
+    state=copy.deepcopy(_workspace_state)
+    record=state['projects'][state['active_id']]
+    record.update(model=copy.deepcopy(model),cache=_serializable_cache(_general_cache),
+                  cad_cache=copy.deepcopy(_cad_cache),saved_at=project_store.now(),version=record['version']+1)
+    if program is not None:
+        record['program']=copy.deepcopy(program)
+        record['draft'].update(program_text=json.dumps(program,ensure_ascii=False,indent=2),
+                               brief=copy.deepcopy(program.get('brief',{})))
+        record['restoration_notice']=None
+        record['source_changed']=False
+    if program is not None or selected is not None:record['selected']=selected
+    if rotate_token:state['workspace_token']=project_store.project_id()
+    if source_changed:
+        record['source_changed']=True
+        record['restoration_notice']='기존 편집 화면에서 원본 프로젝트가 변경되었습니다. 작성 중인 입력과 이전 후보는 보존했습니다. 원본 변경을 확인하고 공간 입력을 다시 적용해 주세요.'
+    _write_workspace(state)
+
+
+def _commit_legacy_workspace_change():
+    global _general_cache,_layout_cache,_concept_cache
+    if not _workspace_active():return
+    if _general_cache:
+        _general_cache=copy.deepcopy(_general_cache)
+        _general_cache['source_model']=None
+        _general_cache['stale_source']=True
+    _persist_workspace(rotate_token=True,source_changed=True)
+    _layout_cache=None;_concept_cache=None
+
+
+def _workspace_version_fields():
+    if not _workspace_active():return {}
+    return {'workspace_version':_workspace_record()['version'],'version':_workspace_record()['version'],
+            'workspace_token':_workspace_state['workspace_token']}
+
+
+def _workspace_mutation(fn):
+    """Short candidate mutations form one in-memory/disk transaction under the lock."""
+    @wraps(fn)
+    def durable(*args,**kwargs):
+        global _general_cache,_cad_cache
+        with LOCK:
+            _check_workspace_token()
+            before_cache=copy.deepcopy(_general_cache)
+            if before_cache is not None:
+                before_cache['source_model']=_general_cache.get('source_model')
+            before_cad=copy.deepcopy(_cad_cache)
+            try:
+                response=fn(*args,**kwargs)
+                _persist_workspace(rotate_token=True)
+            except Exception:
+                _general_cache=before_cache;_cad_cache=before_cad
+                raise
+            if isinstance(response,dict):response.update(_workspace_version_fields())
+            return response
+    return durable
+
+
+def _has_unapplied_input(record):
+    if record.get('source_changed'):return True
+    draft=record.get('draft',{})
+    raw=draft.get('program_text')
+    if raw is not None:
+        try:
+            if not project_store.same_program(json.loads(raw),record['program']):return True
+        except (ValueError,TypeError):return True
+    return not project_store.same_program(draft.get('brief',record['program'].get('brief',{})),record['program'].get('brief',{}))
+
+
+def _current_plan_available():
+    return bool(_general_cache and not _general_cache.get('stale_source') and _general_cache.get('source_model') is model
+        and _general_cache['source_revision']==model['revision']
+        and (not _workspace_active() or project_store.same_program(_workspace_record()['program'],_general_cache['program'])))
+
+
+def _workspace_payload():
+    record=_workspace_record()
+    return {'project':{key:record[key] for key in ('id','title','saved_at')},
+        'workspace_token':_workspace_state['workspace_token'],**_workspace_version_fields(),
+        'program':copy.deepcopy(record['program']),'draft':copy.deepcopy(record.get('draft',{})),
+        'plan':_general_plan_summary() if _current_plan_available() else None,
+        'undo_available':[c['id'] for c in (_general_cache or {}).get('result',{}).get('candidates',[])
+                          if c.get('undo_stack') and _current_plan_available()],
+        'undo_counts':{c['id']:len(c.get('undo_stack',[]))
+                       for c in (_general_cache or {}).get('result',{}).get('candidates',[])
+                       if _current_plan_available()},
+        'selected':record.get('selected'),'source_revision':model['revision'],'dirty':False,
+        'source_changed':bool(record.get('source_changed')),
+        'has_unapplied_input':_has_unapplied_input(record),'restoration_notice':record.get('restoration_notice')}
+
+
+@app.get('/api/general/workspace')
+def general_workspace():
+    with LOCK:
+        _initialize_workspace()
+        return JSONResponse(_workspace_payload(),headers={'Cache-Control':'no-store'})
+
+
+@app.get('/api/general/projects')
+def general_projects():
+    with LOCK:
+        _initialize_workspace()
+        return {'active_id':_workspace_state['active_id'],'projects':[
+            {key:r[key] for key in ('id','title','saved_at','version')}|{
+                'has_candidate':bool(r.get('cache')),'selected':r.get('selected'),
+                'source_revision':r['model']['revision']}
+            for r in sorted(_workspace_state['projects'].values(),
+                            key=lambda r:r.get('opened_at',r['saved_at']),reverse=True)]}
+
+
+@app.post('/api/general/workspace/save')
+def general_workspace_save(req:WorkspaceSave):
+    with LOCK:
+        _initialize_workspace();_check_workspace_token();_check_workspace_version(req.expected_version)
+        state=copy.deepcopy(_workspace_state)
+        record=state['projects'][state['active_id']]
+        if req.program is not None:
+            record['program']=copy.deepcopy(req.program)
+            record['draft'].update(program_text=json.dumps(req.program,ensure_ascii=False,indent=2),
+                                   brief=copy.deepcopy(req.program.get('brief',{})))
+        if req.draft is not None:
+            record['draft'].update(req.draft.model_dump(exclude_unset=True,exclude_none=True))
+        if req.title is not None:
+            if not req.title.strip():raise HTTPException(422,'프로젝트 이름을 입력해 주세요.')
+            record['title']=req.title.strip()
+        if 'selected' in req.model_fields_set:
+            candidates=(_general_cache or {}).get('result',{}).get('candidates',[])
+            if req.selected is not None and not any(c['id']==req.selected for c in candidates):
+                raise HTTPException(422,'선택한 배치안을 찾을 수 없습니다.')
+            record['selected']=req.selected
+        record.update(model=copy.deepcopy(model),cache=_serializable_cache(_general_cache),
+                      cad_cache=copy.deepcopy(_cad_cache),saved_at=project_store.now(),version=record['version']+1)
+        _write_workspace(state)
+        return _workspace_payload()
+
+
+@app.post('/api/general/projects/new')
+def general_project_new(req:WorkspaceNew):
+    with LOCK:
+        _initialize_workspace();_check_workspace_token();_check_workspace_version(req.expected_version)
+        title=req.title.strip()
+        if not title:raise HTTPException(422,'프로젝트 이름을 입력해 주세요.')
+        key=project_store.project_id()
+        program=copy.deepcopy(req.program) if req.program is not None else project_store.blank_program()
+        record={'id':key,'title':title,'saved_at':project_store.now(),'version':1,'program':program,
+            'draft':{'program_text':json.dumps(program,ensure_ascii=False,indent=2),
+                     'brief':copy.deepcopy(program.get('brief',{})),'stage':'brief'},
+            'selected':None,'model':project_store.blank_model(program),'cache':None,'cad_cache':None,
+            'restoration_notice':None}
+        state=copy.deepcopy(_workspace_state)
+        state['projects'][key]=record;state['active_id']=key;state['workspace_token']=project_store.project_id()
+        _write_workspace(state)
+        _restore_workspace_runtime(record)
+        return _workspace_payload()
+
+
+@app.post('/api/general/projects/{project_id}/open')
+def general_project_open(project_id:str,req:WorkspaceOpen):
+    with LOCK:
+        _initialize_workspace();_check_workspace_token();_check_workspace_version(req.expected_version)
+        if not project_store.valid_id(project_id) or project_id not in _workspace_state['projects']:
+            raise HTTPException(404,'저장한 프로젝트를 찾을 수 없습니다.')
+        state=copy.deepcopy(_workspace_state)
+        state['active_id']=project_id;state['workspace_token']=project_store.project_id()
+        state['projects'][project_id]['opened_at']=project_store.now()
+        _write_workspace(state)
+        _restore_workspace_runtime(_workspace_record())
+        return _workspace_payload()
+
 @app.get('/general/workbench.css')
 def workbench_stylesheet():
     return Response((BASE/'workbench_ui.css').read_text(encoding='utf-8'),
@@ -418,8 +800,31 @@ def _general_snapshot(data):
 def _general_snapshot_map(candidates):
     return {c['id']: _general_snapshot(_general_model_json(c['model'])) for c in candidates}
 
+def _general_plan_summary():
+    result=_general_cache['result']
+    cands=result['candidates']
+    return {'source_revision':_general_cache['source_revision'],
+      'source_sha256':canonical_sha(_general_cache['program']),
+      'snapshots':_general_snapshot_map(cands),'valid_count':len(cands),
+      'requested_count':result.get('requested_count',len(cands)),
+      'candidates':[{'id':x['id'],'label':x['label'],'metrics':x['metrics'],
+           'errors':x['report']['errors'],'warnings':x['report']['warnings'],
+           'review_items':x['report'].get('review_items',0),
+           'zone_count':len(x['model']['zones']),'asset_count':len(x['model']['assets']),
+           'experience':x.get('experience',{}),
+           'selected_concept_id':x['model'].get('selected_concept_id'),
+           'concepts':x['model'].get('concept_options',[]),
+           'planning_review':x['model'].get('planning_review'),
+           'reference_evidence':x['model'].get('reference_evidence',[]),
+           'human_source_reviews':x['model'].get('human_source_reviews',[]),
+           'expert_reviews':x['model'].get('expert_reviews',[])} for x in cands],
+      'concepts':cands[0]['model'].get('concept_options',[]) if cands else [],
+      'rejected':result.get('rejected',[]),'limitations':result.get('limitations',''),
+      'approved':False,**_workspace_version_fields()}
+
 def _workbench_source_matches(source_revision, source_sha256):
-    return (_general_cache and model['revision'] == source_revision
+    _check_workspace_token()
+    return (_current_plan_available() and model['revision'] == source_revision
             and _general_cache['source_revision'] == source_revision
             and canonical_sha(_general_cache['program']) == source_sha256)
 
@@ -499,11 +904,19 @@ async def inspect_general_dxf(file:UploadFile=File(...),units:str=Form('auto')):
     token=hashlib.sha256(raw+(file.filename or '').encode('utf-8')+units.encode('ascii')).hexdigest()
     global _cad_cache
     with LOCK:
+        _check_workspace_token()
+        before=_cad_cache
         _cad_cache={'token':token,'candidate':result}
+        try:_persist_workspace(rotate_token=True)
+        except Exception:
+            _cad_cache=before
+            raise
     return {'candidate':result,'token':token,'approved':False,
+       **_workspace_version_fields(),
        'guidance':'Confirm extracted wall solids and geometrical openings. Nothing is automatically site-approved or applied.'}
 
 @app.post('/api/general/dxf/review')
+@_workspace_mutation
 def review_general_dxf(req:CadDoorReview):
     with LOCK:
         if not _cad_cache or req.token!=_cad_cache['token']:
@@ -527,40 +940,36 @@ def _drawing_unit_source(program):
 def general_generate(req:GeneralGenerate):
     global _general_cache
     with LOCK:
+        _check_workspace_token()
         source_model=model
         base_revision=model['revision']
+        starting_version=_workspace_record()['version'] if _workspace_active() else None
     try:result=generate_layouts(req.program,req.count,req.resolution)
     except FeasibilityError as exc:raise HTTPException(422,exc.as_dict()) from exc
     with LOCK:
+        _check_workspace_token()
         if model is not source_model or model['revision']!=base_revision:
             raise HTTPException(409,'Source project changed while generating layouts; retry')
+        if starting_version is not None:_check_workspace_version(starting_version)
+        previous_cache=_general_cache
         _general_cache={'source_revision':base_revision,'program':json.loads(json.dumps(req.program)),
                         'source_model':source_model,'source_model_sha':canonical_sha(source_model),
                         'program_sha':canonical_sha(req.program),'drawing_unit_source':_drawing_unit_source(req.program),
                         'result':result}
         cands=result['candidates']
-        return {'source_revision':base_revision,'source_sha256':canonical_sha(req.program),
-          'snapshots':_general_snapshot_map(cands),'valid_count':len(cands),'requested_count':req.count,
-          'candidates':[{'id':x['id'],'label':x['label'],'metrics':x['metrics'],
-               'errors':x['report']['errors'],'warnings':x['report']['warnings'],
-               'review_items':x['report'].get('review_items',0),
-               'zone_count':len(x['model']['zones']),'asset_count':len(x['model']['assets']),
-               'experience':x['experience'],
-               'selected_concept_id':x['model'].get('selected_concept_id'),
-               'concepts':x['model'].get('concept_options',[]),
-               'planning_review':x['model'].get('planning_review'),
-               'reference_evidence':x['model'].get('reference_evidence',[]),
-               'human_source_reviews':x['model'].get('human_source_reviews',[]),
-               'expert_reviews':x['model'].get('expert_reviews',[])} for x in cands],
-          'concepts':cands[0]['model'].get('concept_options',[]) if cands else [],
-          'rejected':result['rejected'],'limitations':result['limitations'],'approved':False}
+        try:_persist_workspace(program=req.program,selected=cands[0]['id'] if cands else None,rotate_token=True)
+        except Exception:
+            _general_cache=previous_cache
+            raise
+        return _general_plan_summary()
 
 @app.get('/api/general/compare')
 def general_compare():
     with LOCK:
+        _check_workspace_token()
         if _general_cache is None:
             raise HTTPException(404,'Generate plans before comparing')
-        if _general_cache['source_revision']!=model['revision']:
+        if not _current_plan_available():
             raise HTTPException(409,'Current project revision changed; regenerate plans')
         return compare_candidates(_general_cache['program'],
                                   _general_cache['result']['candidates'],
@@ -568,12 +977,16 @@ def general_compare():
 
 
 def _general_candidate(cid):
+    _check_workspace_token()
     if _general_cache is None:raise HTTPException(404,'Generate plans first')
+    if _workspace_active() and not _current_plan_available():
+        raise HTTPException(409,'저장한 공간 입력이 후보와 다릅니다. 배치안을 다시 생성해 주세요.')
     c=next((v for v in _general_cache['result']['candidates'] if v['id']==cid),None)
     if c is None:raise HTTPException(404,'Unknown candidate')
     return c
 
 @app.post('/api/general/candidates/{candidate_id}/concepts/select')
+@_workspace_mutation
 def general_concept_select(candidate_id:str,req:GeneralConceptPick):
     with LOCK:
         if (_general_cache is None or _general_cache['source_revision']!=req.source_revision
@@ -600,6 +1013,7 @@ def general_concept_select(candidate_id:str,req:GeneralConceptPick):
 
 
 @app.post('/api/general/candidates/{candidate_id}/source-review')
+@_workspace_mutation
 def general_source_review(candidate_id:str,req:SourceReviewRequest):
     with LOCK:
         if (_general_cache is None or _general_cache['source_revision']!=req.source_revision
@@ -618,6 +1032,7 @@ def general_source_review(candidate_id:str,req:SourceReviewRequest):
 
 
 @app.post('/api/general/candidates/{candidate_id}/expert-review')
+@_workspace_mutation
 def general_expert_review(candidate_id:str,req:ExpertReviewRequest):
     with LOCK:
         if (_general_cache is None or _general_cache['source_revision']!=req.source_revision
@@ -636,6 +1051,7 @@ def general_expert_review(candidate_id:str,req:ExpertReviewRequest):
 
 
 @app.post('/api/general/candidates/{candidate_id}/assets/move')
+@_workspace_mutation
 def general_move_asset(candidate_id:str,req:CandidateAssetMove):
     with LOCK:
         if (_general_cache is None or _general_cache['source_revision']!=req.source_revision
@@ -674,6 +1090,7 @@ def general_move_asset(candidate_id:str,req:CandidateAssetMove):
 
 
 @app.post('/api/general/candidates/{candidate_id}/undo')
+@_workspace_mutation
 def general_undo_asset(candidate_id:str,req:CandidateUndo):
     with LOCK:
         if (_general_cache is None or _general_cache['source_revision']!=req.source_revision
@@ -784,32 +1201,55 @@ app.include_router(drawing_routes.router)
 def general_apply(req:GeneralApply):
     global model,_general_cache,_layout_cache,_concept_cache
     with LOCK:
+        _check_workspace_token()
         if req.source_revision!=model['revision']:raise HTTPException(409,'Source project changed; regenerate proposals')
         c=_general_candidate(req.candidate_id)
         proposed=apply_generated_layout(model,c,req.reason)
         previous_tag=re.sub(r'[^A-Za-z0-9_-]','_',str(model.get('case_id','prior')))[:40]
-        backup=SAVEFILE.parent/'backups'/f'{previous_tag}_revision_{model["revision"]}.json'
-        proposed['revisions'][-1]['previous_snapshot_file']='workspace/backups/'+backup.name
+        backup_dir=SAVEFILE.parent/'backups'
+        if _workspace_active():backup_dir=backup_dir/_workspace_state['active_id']
+        backup=backup_dir/f'{previous_tag}_revision_{model["revision"]}.json'
+        backup_label='workspace/'+backup.relative_to(SAVEFILE.parent).as_posix()
+        proposed['revisions'][-1]['previous_snapshot_file']=backup_label
         check=validate(proposed)
         if not check['valid']:raise HTTPException(422,{'code':'INVALID_CANDIDATE','issues':check['issues']})
-        # User explicitly selected the concept: persist atomically so a restart keeps it.
+        # Catalog is the workbench commit record. Roll back its legacy model mirror
+        # if that commit fails; a partial write must not acknowledge a saved revision.
+        previous_model=model;previous_cache=_general_cache
+        previous_file=None
+        replaced=False
         try:
-            SAVEFILE.parent.mkdir(parents=True,exist_ok=True)
-            backup.parent.mkdir(parents=True,exist_ok=True)
-            backup_tmp=backup.with_suffix('.tmp')
-            backup_tmp.write_text(json.dumps(model,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-            backup_tmp.replace(backup)
-            temp=SAVEFILE.with_suffix('.tmp')
-            temp.write_text(json.dumps(proposed,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-            temp.replace(SAVEFILE)
-        except OSError as exc:
+            previous_file=SAVEFILE.read_bytes() if SAVEFILE.exists() else None
+            project_store.atomic_write_json(backup,model)
+            project_store.atomic_write_json(SAVEFILE,proposed)
+            replaced=True
+            model=proposed
+            if _workspace_active():
+                _general_cache=copy.deepcopy(previous_cache)
+                _general_cache.update(source_revision=model['revision'],source_model=model,
+                                      source_model_sha=canonical_sha(model))
+                accepted=next(x for x in _general_cache['result']['candidates'] if x['id']==req.candidate_id)
+                accepted.update(model=copy.deepcopy(model),report=check,
+                                experience=copy.deepcopy(model.get('experience_review',{})))
+                _persist_workspace(selected=req.candidate_id,rotate_token=True)
+            else:_general_cache=None
+        except (OSError,ValueError,TypeError,HTTPException) as exc:
+            model=previous_model;_general_cache=previous_cache
+            if replaced:
+                try:
+                    if previous_file is None:SAVEFILE.unlink(missing_ok=True)
+                    else:project_store.atomic_write_bytes(SAVEFILE,previous_file)
+                except OSError as rollback:
+                    raise HTTPException(500,{'code':'WORKSPACE_SAVE_ROLLBACK_FAILED',
+                        'message':'저장 실패 후 모델 파일 복구에도 실패했습니다. 이전 프로젝트 카탈로그와 백업은 보존되어 있습니다.'}) from rollback
+            if isinstance(exc,HTTPException):raise
             raise HTTPException(500,'Could not persist accepted layout; project unchanged') from exc
-        model=proposed
-        _general_cache=None;_layout_cache=None;_concept_cache=None
+        _layout_cache=None;_concept_cache=None
         return {'accepted':True,'revision':model['revision'],'report':check,
            'model':model,'stale_outputs':[d['id'] for d in model['deliverables']],
            'approved':False,'saved_path':'workspace/current_model.json',
-           'previous_snapshot':'workspace/backups/'+backup.name,
+           'previous_snapshot':backup_label,**_workspace_version_fields(),
+           **({'workspace':_workspace_payload()} if _workspace_active() else {}),
            'message':'Unapproved concept persisted as new revision; not surveyed or certified'}
 
 if __name__=='__main__':

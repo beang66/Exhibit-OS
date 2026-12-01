@@ -1,5 +1,7 @@
 /* Exhibit OS — one model, six task-specific workspaces. */
 let workbenchStage='',assetModel=null,assetSelected=null,assetInvalid=false,outputSnapshot='';
+let activeProject=null,workspaceVersion=null,workspaceReady=false,projectHydrating=false,projectBusy=false;
+let projectDirty=false,projectConflict=false,projectSaveError='',projectSaveTimer=null,projectSavePromise=null,projectEditSerial=0,lastPersistedProgram=null;
 let assetTrigger=null,conceptOpen=false,findingIndex=null,deliverFormat='proposal.html';
 let briefSavedInput=null;
 const briefFields={brand:'briefBrand',goal:'briefGoal',audience:'briefAudience'};
@@ -102,7 +104,7 @@ function showWorkbench(name,focus=false){
   const active=tab.dataset.stage===name;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
  }
  document.body.dataset.stage=name;$('activeStage').textContent=stageLabels[name];
- if(changed){$('feedback').replaceChildren();window.scrollTo({top:0,behavior:'instant'});if(name==='deliver')renderDeliverables();checkVisibleCandidates()}
+ if(changed){if(!projectSaveError)$('feedback').replaceChildren();window.scrollTo({top:0,behavior:'instant'});if(name==='deliver')renderDeliverables();checkVisibleCandidates();markWorkspaceDraft()}
  if(focus)(views[name].querySelector('[data-page-title]')||views[name]).focus({preventScroll:true});
 }
 function openSettings(part='',trigger=document.activeElement){
@@ -179,6 +181,7 @@ function saveWorkbenchBrief(){
   program.brief={...program.brief,...briefFormValues()};
   briefSavedInput=$('program').value=JSON.stringify(program,null,2);
   invalidatePlans();refreshWorkbench(true);
+  markWorkspaceDraft();
   exhibitToast('브리프를 입력에 반영했습니다.');
  }catch(err){message(err.message,true)}
 }
@@ -330,14 +333,14 @@ async function pickCandidate(id,trigger){
  const group=trigger.closest('#candidateSwitch,#candidates,#spatialComparison');
  await candidateAction(()=>{
   if(selected===id)return;
-  assetSelected=null;assetTrigger=null;conceptOpen=false;findingIndex=null;selected=id;render();
+  assetSelected=null;assetTrigger=null;conceptOpen=false;findingIndex=null;selected=id;render();markWorkspaceDraft();
  });
  if(workbenchStage!=='spatial'||(document.activeElement!==document.body&&!group?.contains(document.activeElement)))return;
  const restore=stalePlan?$('spatialStale'):[...(group?.querySelectorAll('button[data-select]')||[])].find(btn=>btn.dataset.select===id);
  restore?.focus({preventScroll:true});
 }
 function updateActions(){
- const waiting=loading||sampleLoading||cadPending||candidateBusy,cand=coverCandidate(),ready=Boolean(cand&&assetModel&&plan?.source_sha256);
+ const waiting=!workspaceReady||projectBusy||projectConflict||loading||sampleLoading||cadPending||candidateBusy,cand=coverCandidate(),ready=Boolean(cand&&assetModel&&plan?.source_sha256);
  const program=programForDisplay(),draft=!!program&&hasBriefDraft(program.brief),next=coverNextStep(program);
  $('quickGenerate').textContent=loading?'계산 중…':sampleLoading?'불러오는 중…':next.label;
  $('quickGenerate').disabled=waiting;
@@ -375,6 +378,7 @@ function updateActions(){
  $('assetLayer').hidden=!assetModel?.assets.length;
  for(const id of ['projectStale','briefStale','conceptStale','spatialStale','critiqueStale','deliverStale'])$(id).hidden=loading||!stalePlan;
  updateInspectorState();
+ updateProjectSaveState();
 }
 function refreshProject(program,hasInput){
  const name=$('projectName'),p=programForDisplay(),projectId=p?.project_id||'',area=program.site.boundary.length>=3?trimNumber(polygonArea(program.site.boundary)):null;
@@ -382,6 +386,7 @@ function refreshProject(program,hasInput){
  name.title=[name.textContent,projectId].filter(Boolean).join(' · ');name.dataset.projectId=projectId;name.dataset.siteArea=area??'';
  $('projectContext').querySelector('small').textContent=(area!=null?area+'㎡ · ':'')+'현장 미검증';
  renderCover(program);
+ if(p&&!p.brief?.brand&&!p.project_id&&activeProject){name.textContent=activeProject.title;$('coverTitle').textContent=activeProject.title}
  if(hasInput&&!p){$('coverTitle').textContent='공간 프로그램 입력 오류';$('coverPlan').textContent='고급 설정에서 JSON을 수정하세요.'}
 }
 function refreshWorkbench(syncBrief=false){
@@ -521,7 +526,7 @@ function drawingSheetForm(prefix){
  form.id='drawingSheetForm';form.className='workbench-panel';form.method='get';
  form.action=prefix+'/drawing-sheet.html';form.target='_blank';form.rel='noopener';
  form.innerHTML='<h3>기본설계 시트</h3><p>평면·입면·단면을 한 시트에서 확인합니다.</p>'+
-  '<input type="hidden" name="version"><p role="status" data-drawing-status>후보 리비전과 도면 단위 확인 중…</p>'+
+  '<input type="hidden" name="version"><input type="hidden" name="workspace_token" value="'+esc(workspaceToken)+'"><p role="status" data-drawing-status>후보 리비전과 도면 단위 확인 중…</p>'+
   '<fieldset hidden disabled aria-describedby="drawingCutHelp"><legend>절단선 A–A′</legend>'+
   '<p id="drawingCutHelp">평면의 로컬 좌표(미터)로 시작점 A와 끝점 A′를 입력하세요. 절단선은 현장 내부를 통과해야 합니다.</p><div class="drawing-cut-fields">'+
   [['ax','A · X'],['ay','A · Y'],['bx','A′ · X'],['by','A′ · Y']].map(([name,label])=>
@@ -632,7 +637,7 @@ async function createDrawingSet(form,prefix,withBlend=true){
  status.textContent=wantRender?'도면 3종·BLEND와 렌더 4장을 만드는 중입니다… 초안은 보통 10~20초, 표준(EEVEE)은 처음 한 번 30초 안팎 더 걸릴 수 있습니다.':withBlend?'도면 3종과 BLEND를 만드는 중입니다… Blender 재오픈 검증까지 보통 5~10초 걸립니다.':'도면 3종(SVG)을 만드는 중입니다… BLEND는 만들지 않습니다.';
  let landing=null;
  try{
-  const r=await fetch(prefix+'/drawing-set',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const r=await fetch(prefix+'/drawing-set',{method:'POST',headers:{'Content-Type':'application/json','X-Exhibit-Workspace':workspaceToken},body:JSON.stringify(body)});
   const out=await r.json().catch(()=>null);
   if(!r.ok)throw Error(drawingSetError(out,r.status));
   if(!form.isConnected)return;
@@ -657,7 +662,7 @@ let drawingSheetKey='';
 function updateDrawingSheet(c,ready){
  const host=$('drawingSheetHost');
  if(!host)return;
- const key=ready?[plan.source_sha256,c.id,outputSnapshot].join('/'):'';
+ const key=ready?[workspaceToken,plan.source_sha256,c.id,outputSnapshot].join('/'):'';
  if(key===drawingSheetKey)return;
  drawingSheetKey=key;
  host.replaceChildren();
@@ -704,7 +709,7 @@ function renderDeliverables(){
  $('revisionInspector').innerHTML=`<dl><dt>프로젝트 원본</dt><dd>Rev ${esc(sourceRev??'—')}</dd><dt>후보 내부</dt><dd>${ready?'Rev '+esc(revision):'—'}</dd><dt>승인</dt><dd>전문 승인 전</dd></dl>`;
  $('exportLinks').innerHTML=ready?Object.entries(formats).filter(([k])=>k!=='dxf').map(([key,label])=>`<a class="btn ${key===deliverFormat?'primary':''}" target="_blank" rel="noopener" href="${exportUrl(c,key)}">${label} ${key==='data.json'?'받기':'열기 ↗'}</a>`).join(''):'';
  updateDrawingSheet(c,ready);
- const key=ready?[plan.source_sha256,c.id,outputSnapshot,deliverFormat].join('/'):'empty';
+ const key=ready?[workspaceToken,plan.source_sha256,c.id,outputSnapshot,deliverFormat].join('/'):'empty';
  if(workbenchStage!=='deliver'||key===previewKey)return;
  previewKey=key;
  if(!ready){$('deliverPreview').innerHTML='<div class="empty"><p>배치안을 생성한 뒤 현재 후보에서 산출물을 확인하세요.</p><button type="button" data-go="spatial">공간으로 이동</button></div>';return}
@@ -716,7 +721,7 @@ function renderDeliverables(){
   '<p class="note">검토용 DXF는 CADCraft에서 별도 복사본으로 엽니다. 원본 CAD를 수정하거나 다시 가져오지 않습니다.</p>';
 }
 function exportUrl(c,key){
- const query=new URLSearchParams({source_revision:plan.source_revision,source_sha256:plan.source_sha256,snapshot:outputSnapshot});
+ const query=new URLSearchParams({source_revision:plan.source_revision,source_sha256:plan.source_sha256,snapshot:outputSnapshot,workspace_token:workspaceToken});
  return '/general/output/'+encodeURIComponent(c.id)+'/'+key+'?'+query;
 }
 async function checkVisibleCandidates(){
@@ -865,7 +870,7 @@ function coverSkeleton(widths,label,block){
   widths.map(w=>'<span class="skeleton-bar" aria-hidden="true" style="width:'+w+'%"></span>').join(''))+'</span>';
 }
 function coverMarkup(){
- return `<div class="project-cover"><header class="page-heading project-heading"><div><p id="coverId" class="cover-id"></p><h1 id="coverTitle" data-page-title tabindex="-1">프로젝트를 불러오는 중…</h1><p id="coverSubtitle"></p></div><button type="button" class="primary" id="coverNextAction" data-cover-action="next" disabled>불러오는 중…</button></header>
+ return `<div class="project-cover"><div class="project-filebar" role="group" aria-label="프로젝트 파일"><button type="button" id="newProject" aria-haspopup="dialog">새 프로젝트</button><button type="button" id="openProject" aria-haspopup="dialog">불러오기</button><button type="button" id="saveProject" disabled>저장</button><span id="projectSaveState" role="status" aria-live="polite">저장본 확인 중…</span></div><div id="projectSaveError" class="error" role="alert" hidden></div><header class="page-heading project-heading"><div><p id="coverId" class="cover-id"></p><h1 id="coverTitle" data-page-title tabindex="-1">프로젝트를 불러오는 중…</h1><p id="coverSubtitle"></p></div><button type="button" class="primary" id="coverNextAction" data-cover-action="next" disabled>불러오는 중…</button></header>
   ${staleNotice('projectStale')}
   <div class="project-sheet-grid"><section class="project-plan" aria-labelledby="coverPlanTitle"><h2 id="coverPlanTitle">현장 평면 · 가정 도면</h2><figure class="cover-plan" id="coverCandidateArt" hidden></figure><div class="cover-plan-canvas" id="coverPlan">${coverSkeleton([],'평면을 불러오는 중…',true)}</div></section>
   <section class="cover-flow" aria-labelledby="coverFlowTitle"><h2 id="coverFlowTitle">프로젝트 진행</h2><ol id="coverFlow"><li>${coverSkeleton([85,65,75],'작업 흐름을 불러오는 중…')}</li></ol></section></div>
@@ -1012,4 +1017,183 @@ function renderCover(program){
 }
 window.exhibitNextStep=()=>coverNextStep();
 
+function rememberWorkspaceResponse(out){
+ if(out?.workspace_token)workspaceToken=out.workspace_token;
+ const version=out?.workspace_version??out?.version;
+ if(Number.isInteger(version))workspaceVersion=version;
+}
+function resetProjectReviewForms(){
+ for(const panel of ['sourceReviewPanel','expertReviewPanel']){
+  for(const field of $(panel).querySelectorAll('input,textarea,select')){
+   if(field.tagName==='SELECT')field.selectedIndex=Math.max(0,[...field.options].findIndex(option=>option.defaultSelected));
+   else if(field.type==='checkbox'||field.type==='radio')field.checked=field.defaultChecked;
+   else field.value=field.defaultValue;
+   field.removeAttribute('aria-invalid');field.classList.remove('is-shaking');
+  }
+ }
+ for(const id of ['sourceFormError','bxFormError','briefFormError']){$(id).hidden=true;$(id).textContent=''}
+ for(const id of Object.values(briefFields)){$(id).removeAttribute('aria-invalid');$(id).classList.remove('is-shaking')}
+}
+function workspaceDraft(){
+ return {program_text:$('program').value,brief:briefFormValues(),stage:workbenchStage,
+  option_count:Number($('optionCount').value),resolution:Number($('resolution').value)};
+}
+function updateProjectSaveState(){
+ const label=$('projectSaveState');if(!label)return;
+ const waiting=projectBusy||sampleLoading||loading||candidateBusy||cadPending;
+ label.textContent=projectBusy?'프로젝트를 여는 중…':!workspaceReady?'저장본 확인 중…':projectConflict?'다른 창의 변경 확인 필요':projectSaveError?'저장하지 못함':projectSavePromise?'저장 중…':projectDirty?'변경 사항 저장 대기':'저장됨';
+ label.dataset.state=projectConflict||projectSaveError?'error':projectDirty?'pending':'saved';
+ $('saveProject').disabled=!workspaceReady||waiting||!!projectSavePromise||projectConflict;
+ $('saveProject').textContent=projectSaveError?'다시 저장':'저장';
+ $('newProject').disabled=$('openProject').disabled=waiting||!workspaceReady;
+ const error=$('projectSaveError');
+ error.hidden=!projectSaveError;
+ if(projectSaveError){
+  error.replaceChildren(document.createTextNode(projectSaveError+' 입력 내용은 현재 화면에 남아 있습니다. '));
+  if(projectConflict){
+   const backup=document.createElement('button');backup.type='button';backup.textContent='입력 백업 받기';backup.onclick=downloadWorkspaceDraft;
+   const reopen=document.createElement('button');reopen.type='button';reopen.textContent='서버 저장본 다시 열기';reopen.onclick=reloadSavedWorkspace;
+   error.append(backup,reopen);
+  }
+  else if(!workspaceReady){const retry=document.createElement('button');retry.type='button';retry.textContent='저장본 다시 불러오기';retry.onclick=initializeProjectWorkspace;error.append(retry)}
+ }
+}
+function markWorkspaceDraft(){
+ if(!workspaceReady||projectHydrating)return;
+ projectDirty=true;projectEditSerial++;clearTimeout(projectSaveTimer);
+ if(!projectConflict)projectSaveTimer=setTimeout(()=>flushWorkspaceSave(),700);
+ updateProjectSaveState();
+}
+async function flushWorkspaceSave(force=false){
+ clearTimeout(projectSaveTimer);
+ if(!workspaceReady||projectHydrating)return false;
+ if(projectConflict)return false;
+ if(projectSavePromise){await projectSavePromise;return projectDirty?flushWorkspaceSave(force):!projectSaveError}
+ if(!projectDirty&&!force)return true;
+ if(loading||candidateBusy||cadPending||sampleLoading||projectBusy){projectSaveTimer=setTimeout(()=>flushWorkspaceSave(),700);return false}
+ const serial=projectEditSerial,draft=workspaceDraft();
+ let program=lastPersistedProgram;
+ try{program=parseInput()}catch{/* The raw, incomplete JSON is saved separately from the last valid input. */}
+ projectSaveError='';
+ projectSavePromise=(async()=>{
+  try{
+   const out=await post('/api/general/workspace/save',{program,draft,...(selected?{selected}:{}),expected_version:workspaceVersion});
+   activeProject=out.project;lastPersistedProgram=program;
+   if(serial===projectEditSerial)projectDirty=false;
+   return true;
+  }catch(err){
+   projectConflict=err.status===409;
+   projectSaveError=projectConflict?'다른 창에서 프로젝트가 변경되었습니다.':err.message;
+   message('프로젝트를 저장하지 못했습니다. '+projectSaveError+' 프로젝트 화면에서 입력 백업과 복구를 진행하세요.',true);
+   return false;
+  }
+ })();
+ updateProjectSaveState();
+ const ok=await projectSavePromise;projectSavePromise=null;
+ if(projectConflict)projectSaveError='다른 창에서 프로젝트가 변경되었습니다. 입력을 백업하거나 서버 저장본을 다시 열어 주세요.';
+ updateProjectSaveState();
+ if(ok&&projectDirty)return flushWorkspaceSave();
+ return ok;
+}
+async function hydrateProjectWorkspace(out){
+ if(!out?.project||!out.program)throw Error('저장된 프로젝트 응답이 올바르지 않습니다.');
+ const changedProject=activeProject?.id!==out.project.id;
+ projectHydrating=true;workspaceReady=false;clearTimeout(projectSaveTimer);
+ try{
+  invalidatePlans();stalePlan=null;previewKey='';drawingSheetKey='';
+  activeProject=out.project;workspaceToken=out.workspace_token;rememberWorkspaceResponse(out);
+  if(changedProject)resetProjectReviewForms();
+  sourceRev=out.source_revision;lastPersistedProgram=out.program;
+  const draft=out.draft||{};
+  $('program').value=draft.program_text??JSON.stringify(out.program,null,2);
+  $('program').removeAttribute('aria-invalid');pendingCad=null;$('cadReview').classList.add('hide');
+  refreshWorkbench(true);
+  for(const [key,id] of Object.entries(briefFields))if(typeof draft.brief?.[key]==='string')$(id).value=draft.brief[key];
+  $('optionCount').value=String(draft.option_count??3);
+  $('resolution').value=String(draft.resolution??0.5);
+  let matching=false;
+  try{matching=JSON.stringify(parseInput())===JSON.stringify(out.program)}catch{}
+  if(out.plan&&matching){
+   const bundle=await readSpatialSnapshot(out.plan,out.plan.snapshots,true);
+   plan=out.plan;selected=plan.candidates.some(c=>c.id===out.selected)?out.selected:plan.candidates[0]?.id;
+   comparison=bundle.comparison;spatialModels=bundle.models;
+   for(const id of out.undo_available||[])undoCandidates.set(id,out.undo_counts?.[id]||1);
+   $('alternatives').textContent=`${plan.valid_count}/${plan.requested_count}`;render();
+  }
+  briefSavedInput=null;projectDirty=false;projectConflict=false;projectSaveError='';workspaceReady=true;
+  message('');
+  showWorkbench(views[draft.stage]?draft.stage:'dashboard');
+  if(!out.program.brief?.brand){$('projectName').textContent=activeProject.title;$('coverTitle').textContent=activeProject.title}
+  if(out.restoration_notice)message(out.restoration_notice);
+ }catch(err){projectSaveError='프로젝트를 온전히 복원하지 못했습니다. '+err.message;throw err}
+ finally{projectHydrating=false;updateActions()}
+}
+async function initializeProjectWorkspace(){
+ projectBusy=sampleLoading=true;updateActions();
+ try{await hydrateProjectWorkspace(await call('/api/general/workspace'))}
+ catch(err){
+  projectSaveError='저장본을 열지 못했습니다. '+err.message;
+  $('coverTitle').textContent='프로젝트를 열지 못했습니다.';
+  $('coverPlan').replaceChildren(document.createTextNode('저장본을 확인한 뒤 작업을 시작할 수 있습니다. '));
+  const retry=document.createElement('button');retry.type='button';retry.textContent='다시 불러오기';retry.onclick=initializeProjectWorkspace;$('coverPlan').append(retry);
+ }finally{projectBusy=sampleLoading=false;updateActions()}
+}
+function downloadWorkspaceDraft(){
+ const blob=new Blob([JSON.stringify({project:activeProject,draft:workspaceDraft()},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='exhibit-project-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+async function reloadSavedWorkspace(){
+ if(projectDirty&&!confirm('현재 화면의 미저장 입력을 서버 저장본으로 바꾸시겠습니까? 필요하면 먼저 입력 백업을 받아 주세요.'))return;
+ workspaceToken='';await initializeProjectWorkspace();
+}
+async function showProjectDialog(mode){
+ const dialog=$('projectDialog');dialog.returnFocus=document.activeElement;
+ $('projectDialogError').hidden=true;$('projectCreate').hidden=mode!=='new';$('projectRecent').hidden=mode==='new';
+ $('projectDialogTitle').textContent=mode==='new'?'새 프로젝트':'프로젝트 불러오기';
+ if(!dialog.open)dialog.showModal();
+ if(mode==='new'){$('newProjectTitle').value='';$('newProjectTitle').focus();return}
+ const list=$('projectList');list.innerHTML=coverSkeleton([80,55,70],'저장된 프로젝트를 불러오는 중…');
+ try{
+  const out=await call('/api/general/projects');list.replaceChildren();
+  for(const item of out.projects){
+   const button=document.createElement('button');button.type='button';button.className='project-recent-item';
+   button.dataset.projectId=item.id;button.setAttribute('aria-current',String(item.id===out.active_id));
+   const name=document.createElement('b');name.textContent=item.title;
+   const detail=document.createElement('span');const date=new Date(item.saved_at);
+   detail.textContent=[item.id===out.active_id?'현재 프로젝트':'',item.has_candidate?'배치안 저장됨':'입력 초안',Number.isNaN(date.valueOf())?'':date.toLocaleString('ko-KR')].filter(Boolean).join(' · ');
+   button.append(name,detail);button.onclick=()=>changeProject(item.id);list.append(button);
+  }
+  if(!out.projects.length)list.textContent='저장된 프로젝트가 없습니다.';
+ }catch(err){list.textContent='목록을 불러오지 못했습니다. '+err.message}
+}
+async function changeProject(id){
+ if(projectBusy)return;
+ if(!await flushWorkspaceSave()){$('projectDialogError').textContent=projectSaveError||'현재 작업을 저장한 뒤 다시 열어 주세요.';$('projectDialogError').hidden=false;return}
+ if(projectBusy||sampleLoading||loading||candidateBusy||cadPending)return;
+ projectBusy=sampleLoading=true;updateActions();$('projectDialogError').hidden=true;
+ $('projectDialog').querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+  const url=id?'/api/general/projects/'+encodeURIComponent(id)+'/open':'/api/general/projects/new';
+  const out=await post(url,{...(id?{}:{title:$('newProjectTitle').value.trim()}),expected_version:workspaceVersion});
+  await hydrateProjectWorkspace(out);$('projectDialog').close();
+  showWorkbench(id?(views[out.draft?.stage]?out.draft.stage:'dashboard'):'brief',true);
+  exhibitToast(id?'저장된 프로젝트를 열었습니다.':'새 프로젝트를 만들었습니다. 브리프부터 입력하세요.');
+ }catch(err){$('projectDialogError').textContent=err.message;$('projectDialogError').hidden=false}
+ finally{projectBusy=sampleLoading=false;$('projectDialog').querySelectorAll('button').forEach(b=>b.disabled=false);updateActions()}
+}
+function setupProjectWorkspace(){
+ const dialog=document.createElement('dialog');dialog.id='projectDialog';dialog.className='project-dialog';dialog.setAttribute('aria-labelledby','projectDialogTitle');
+ dialog.innerHTML=`<header class="detail-head"><h2 id="projectDialogTitle">프로젝트 불러오기</h2><button type="button" data-close-dialog aria-label="프로젝트 창 닫기">닫기</button></header><div id="projectDialogError" class="error" role="alert" hidden></div><form id="projectCreate" hidden><label for="newProjectTitle">프로젝트 이름</label><input class="input" id="newProjectTitle" maxlength="160" autocomplete="off" required placeholder="예: 현대자동차 CES 2027"><p class="minor">브리프와 공간 조건을 직접 입력하는 빈 프로젝트입니다.</p><button type="submit" class="primary">프로젝트 만들기</button></form><section id="projectRecent" aria-label="저장된 프로젝트"><div id="projectList"></div></section>`;
+ document.body.append(dialog);dialog.addEventListener('close',()=>dialog.returnFocus?.focus());
+ dialog.addEventListener('cancel',event=>{if(projectBusy)event.preventDefault()});
+ $('projectCreate').addEventListener('submit',event=>{event.preventDefault();if($('projectCreate').reportValidity())changeProject()});
+ $('newProject').onclick=()=>showProjectDialog('new');$('openProject').onclick=()=>showProjectDialog('open');
+ $('saveProject').onclick=async()=>{if(await flushWorkspaceSave(true))exhibitToast('프로젝트와 작업 초안을 저장했습니다.')};
+ document.addEventListener('input',event=>{if(['program',...Object.values(briefFields)].includes(event.target.id))markWorkspaceDraft()});
+ for(const id of ['optionCount','resolution'])$(id).addEventListener('change',markWorkspaceDraft);
+ document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'){event.preventDefault();$('saveProject').click()}});
+ window.addEventListener('beforeunload',event=>{if(projectDirty||projectSavePromise){event.preventDefault();event.returnValue=''}});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&projectDirty)flushWorkspaceSave()});
+}
 setupWorkbench();
+setupProjectWorkspace();

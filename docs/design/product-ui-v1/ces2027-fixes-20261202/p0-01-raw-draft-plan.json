@@ -1,0 +1,107 @@
+{
+  "name": "p0-01-raw-draft",
+  "acceptDialogText": "현재 화면의 미저장 입력을 서버 저장본으로 바꾸시겠습니까? 필요하면 먼저 입력 백업을 받아 주세요.",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#projectSaveError button:last-child"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !projectDirty && !projectConflict"
+    },
+    {
+      "type": "read",
+      "expression": "({goal:document.querySelector(\"#briefGoal\").value,candidates:plan?.candidates.length,snapshot:outputSnapshot})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "text": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다."
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise && !projectSaveError"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "click",
+      "selector": "#spatialSettings"
+    },
+    {
+      "type": "click",
+      "selector": "#programSourceDetails summary"
+    },
+    {
+      "type": "fill",
+      "selector": "#program",
+      "text": "{\"project_id\":\"초안 검증\","
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise && !projectSaveError"
+    },
+    {
+      "type": "press",
+      "key": "Escape"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy"
+    },
+    {
+      "type": "read",
+      "expression": "({raw:document.querySelector(\"#program\").value,planVisible:Boolean(plan),save:document.querySelector(\"#projectSaveState\").textContent})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "click",
+      "selector": "#spatialSettings"
+    },
+    {
+      "type": "click",
+      "selector": "#programSourceDetails summary"
+    },
+    {
+      "type": "fill",
+      "selector": "#program",
+      "file": "p0-01-recovered-input.json"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise && !projectSaveError"
+    },
+    {
+      "type": "press",
+      "key": "Escape"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && Boolean(plan?.candidates.length)"
+    },
+    {
+      "type": "read",
+      "expression": "({project:activeProject,selected,snapshot:outputSnapshot,candidates:plan.candidates.length,goal:document.querySelector(\"#briefGoal\").value})"
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-raw-draft-recovered"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "p0-01-concurrent-writer",
+  "newTab": true,
+  "actions": [
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "text": "다른 창에서 저장한 브리프 초안 — 동시 편집 충돌을 검증합니다."
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise && !projectSaveError"
+    },
+    {
+      "type": "read",
+      "expression": "({project:activeProject,version:workspaceVersion,goal:document.querySelector(\"#briefGoal\").value,selected,snapshot:outputSnapshot})"
+    }
+  ]
+}

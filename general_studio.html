@@ -66,17 +66,21 @@
 const $=id=>document.getElementById(id);
 let plan=null,selected=null,loading=false,pendingCad=null,comparison=null,spatialModels=null;
 let sourceRev=null,stalePlan=null,inputVersion=0,sampleLoading=false,candidateBusy=false,cadPending=false;
+let workspaceToken='';
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function message(text,bad=false){const target=$('inputPane').open?$('settingsFeedback'):$('feedback');target.innerHTML=text?`<div class="${bad?'error':'note ok'}">${esc(text)}</div>`:''}
 async function call(url,opt){
- const r=await fetch(url,{cache:'no-store',...opt});
+ const headers=new Headers(opt?.headers||{});
+ if(workspaceToken)headers.set('X-Exhibit-Workspace',workspaceToken);
+ const r=await fetch(url,{cache:'no-store',...opt,headers});
  const obj=await r.json().catch(()=>({detail:'응답을 읽지 못했습니다. 다시 시도하세요.'}));
  if(!r.ok){const d=obj.detail||obj;throw Object.assign(Error(typeof d==='object'?`${d.code||'REQUEST_FAILED'}: ${d.message||JSON.stringify(d)}`:d),{status:r.status,detail:d})}
+ if(url!=='/api/model'&&typeof rememberWorkspaceResponse==='function')rememberWorkspaceResponse(obj);
  return obj;
 }
 const post=(url,data)=>call(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
 async function syncSourceRevision(){
- try{const {model}=await call('/api/model');sourceRev=model.revision;return sourceRev}catch{return null}
+ try{const out=await call('/api/model');if(out.workspace_token&&out.workspace_token!==workspaceToken)return null;sourceRev=out.model.revision;return sourceRev}catch{return null}
 }
 async function loadSample(initial=false){
  if(loading||sampleLoading||candidateBusy||cadPending)return;
@@ -88,6 +92,7 @@ async function loadSample(initial=false){
   if(version!==inputVersion)return;
   $('program').value=JSON.stringify(data,null,2);$('program').removeAttribute('aria-invalid');pendingCad=null;$('cadReview').classList.add('hide');
   invalidatePlans();refreshWorkbench(true);
+  markWorkspaceDraft();
   if($('exampleDialog').open)$('exampleDialog').close();
   if(!initial)message('가상 예시를 불러왔습니다. 현재 입력으로 배치안을 생성할 수 있습니다.');
  }catch{
@@ -120,6 +125,10 @@ function busy(on){
 async function generate(){
  if(loading||sampleLoading||candidateBusy||cadPending)return;
  let data;try{data=parseInput()}catch(e){openSettings('json');message(e.message,true);window.exhibitRejectInput($('program'));$('program').focus();return}
+ if(hasBriefDraft(data.brief)){focusBriefSave();return}
+ if(!await flushWorkspaceSave())return;
+ if(loading||sampleLoading||candidateBusy||cadPending)return;
+ try{data=parseInput()}catch(e){openSettings('json');message(e.message,true);exhibitRejectInput($('program'));$('program').focus();return}
  if(hasBriefDraft(data.brief)){focusBriefSave();return}
  showWorkbench('spatial');
  if($('inputPane').open)$('inputPane').close();
@@ -213,7 +222,7 @@ function render(){if(!plan)return;const c=coverCandidate();
  `<b>요청된 관람 순서</b>: ${esc(c.experience.sequence.join(' → '))}<br><b>예상 이동 거리</b>: ${c.experience.itinerary_length_m}m · 직선거리 하한 ${c.experience.straight_line_lower_bound_m}m · 되돌아가는 구간 ${c.experience.repeated_segment_length_m}m (${c.experience.repeated_travel_pct}%)<br><span class='minor'>존별 출입지점 기준 격자 경로 계산치입니다. 체류·감성·시야·피난·접근성 품질은 검증하지 않습니다.</span>`:
  '방문 순서가 지정되지 않아 경험 기반 거리 비교는 수행하지 않았습니다. JSON에 visitor_sequence를 명시하세요.';
  $('zoneList').innerHTML=`<div class="note ok">총면적 ${c.metrics.site_area_m2}㎡, 실제 가용면적 ${c.metrics.net_site_area_m2}㎡, 장애물 면적 ${c.metrics.obstacle_area_m2}㎡, 경로 총길이 ${c.metrics.route_length_m}m</div>`+
- Object.entries(c.metrics).filter(([key,value])=>typeof value==='object'&&value.gross_area_m2!==undefined).map(([key,value])=>`<div class="zrow"><b>${esc(key)}</b><span>총 ${value.gross_area_m2}㎡ / 가용 ${value.net_area_m2}㎡<br><span class="tiny">최소 가용 ${value.minimum_net_m2}㎡</span></span><span>✓</span></div>`).join('');
+ Object.entries(c.metrics).filter(([key,value])=>value&&typeof value==='object'&&value.gross_area_m2!==undefined).map(([key,value])=>`<div class="zrow"><b>${esc(key)}</b><span>총 ${value.gross_area_m2}㎡ / 가용 ${value.net_area_m2}㎡<br><span class="tiny">최소 가용 ${value.minimum_net_m2==null?'미입력':value.minimum_net_m2+'㎡'}</span></span><span>✓</span></div>`).join('');
  renderComparison();
  return refreshWorkbench();
 }
@@ -239,6 +248,8 @@ async function failCandidate(err,snapshot){
  }else message(err.message,true);
 }
 async function candidateAction(action,operation=()=>true,onError=failCandidate){
+ if(!plan?.source_sha256||!selected||!assetModel||!outputSnapshot||candidateBusy||loading||sampleLoading)return;
+ if(!await flushWorkspaceSave())return;
  if(!plan?.source_sha256||!selected||!assetModel||!outputSnapshot||candidateBusy||loading||sampleLoading)return;
  const snapshot=plan,c=coverCandidate();candidateBusy=true;updateActions();
  try{
@@ -275,7 +286,7 @@ async function openInCadcraft(){
  (e,p)=>e.status===409?failCandidate(e,p):message('CADCraft를 열지 못했습니다. 로컬 설치와 연결 상태를 확인하세요.',true));
 }
 async function applyChoice(){
- await candidateAction(o=>{sourceRev=o.revision;invalidatePlans('프로젝트 원본을 새 Revision으로 반영했습니다.');refreshWorkbench();message(`원본 Revision ${o.revision}에 미승인 상태로 반영했습니다. 기하 오류 ${o.report.errors}건. 전문가 승인 전입니다.`)},
+ await candidateAction(async o=>{await hydrateProjectWorkspace(o.workspace);message(`원본 Revision ${o.revision}에 미승인 상태로 반영했습니다. 기하 오류 ${o.report.errors}건. 전문가 승인 전입니다.`)},
  async(c,p)=>{
   if(!confirm(`${c.id}을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.`))return null;
   await readSpatialSnapshot(p,p.snapshots);
@@ -318,7 +329,7 @@ async function applyCadReview(){
    p.site.boundary=c.boundary;p.site.obstacles=c.obstacles;p.site.entrances=c.entrances;p.site.exits=c.exits;
    p.site.status='drawing_imported_unverified';p.site.source_format='dxf';p.site.cad_review=c.cad_review;
    p.site.evidence=`CAD ${c.filename}, ${c.source_units}. Reviewed opening cuts: ${accepted.join(',')||'none'}; NOT surveyed/approved`;
-   $('program').value=JSON.stringify(p,null,2);pendingCad=null;$('cadReview').classList.add('hide');invalidatePlans();refreshWorkbench(true);
+   $('program').value=JSON.stringify(p,null,2);pendingCad=null;$('cadReview').classList.add('hide');invalidatePlans();refreshWorkbench(true);markWorkspaceDraft();
    message(`CAD 기하 검토 반영: 차단 장애물 ${c.obstacles.length}개, 채택된 개구부 ${accepted.length}개. 아직 프로젝트 원본에는 저장되지 않았습니다. JSON을 검토하고 배치안을 생성하세요.`);
  }catch(e){if(e.status===409){pendingCad=null;$('cadReview').classList.add('hide');message('도면 검토 정보가 만료됐습니다. 같은 DXF를 다시 추출하세요.',true)}else message(e.message,true)}
  finally{cadPending=false;updateActions()}
@@ -387,6 +398,5 @@ $('recordBXReview').onclick=recordBXReview;
 $('loadExample').onclick=()=>loadSample();$('generate').onclick=generate;$('formatJSON').onclick=()=>{try{$('program').value=JSON.stringify(parseInput(),null,2);$('program').removeAttribute('aria-invalid');$('program').classList.remove('is-shaking');message('JSON 형식을 정리했습니다.')}catch(e){message(e.message,true);exhibitRejectInput($('program'));$('program').focus()}};$('inspectDXF').onclick=inspectDXF;$('downloadProgram').onclick=downloadProgram;
 </script><script src="/general/workbench.js"></script><script src="/general/refinement.js"></script>
 <script>
-syncSourceRevision().then(updateActions);
-loadSample(true);
+initializeProjectWorkspace();
 </script></body></html>

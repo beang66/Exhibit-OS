@@ -1,0 +1,8 @@
+{"at":"2026-12-01T18:24:29.358Z","scenario":"p0-01-bootstrap","ok":true,"log":"p0-01-bootstrap.json","steps":4}
+{"at":"2026-12-01T18:25:32.258Z","scenario":"p0-01-reopen-draft","ok":false,"log":"p0-01-reopen-draft.json","steps":19,"error":"UI wait timed out: workspaceReady && !projectBusy && Boolean(plan?.candidates.length) && activeProject.id===\"2524d5a6-2d90-40b0-9413-6fa8a47a8404\""}
+{"at":"2026-12-01T18:30:10.321Z","scenario":"p0-01-recovery","ok":true,"log":"p0-01-recovery.json","steps":25}
+{"at":"2026-12-01T18:30:43.265Z","scenario":"p0-01-concurrent-writer","ok":true,"log":"p0-01-concurrent-writer.json","steps":5}
+{"at":"2026-12-01T18:31:23.315Z","scenario":"p0-01-stale-tab","ok":true,"log":"p0-01-stale-tab.json","steps":9}
+{"at":"2026-12-01T18:32:37.159Z","scenario":"p0-01-raw-draft","ok":true,"log":"p0-01-raw-draft.json","steps":25}
+{"at":"2026-12-01T18:36:03.323Z","scenario":"p0-01-edit-apply","ok":false,"log":"p0-01-edit-apply.json","steps":4,"error":"Error: Control unavailable\n    at <anonymous>:1:273\n    at <anonymous>:1:345"}
+{"at":"2026-12-01T18:36:41.777Z","scenario":"p0-01-edit-apply-v2","ok":true,"log":"p0-01-edit-apply-v2.json","steps":22}

@@ -1,0 +1,93 @@
+{
+  "name": "p0-01-reopen-draft",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#tab-brief"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "text": "저장 복원 검증 중인 브리프 초안 — 기획 조건은 아직 반영하지 않았습니다."
+    },
+    {
+      "type": "wait",
+      "expression": "!projectDirty && !projectSavePromise && !projectSaveError"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && document.querySelector(\"#briefGoal\").value.startsWith(\"저장 복원 검증\")"
+    },
+    {
+      "type": "read",
+      "expression": "({project:activeProject,stage:workbenchStage,goalDraft:document.querySelector(\"#briefGoal\").value,appliedGoal:JSON.parse(document.querySelector(\"#program\").value).brief.goal,candidates:plan?.candidates.length,selected,snapshot:outputSnapshot})"
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-draft-restored"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "click",
+      "selector": "#newProject"
+    },
+    {
+      "type": "fill",
+      "selector": "#newProjectTitle",
+      "text": "저장·전환 검증용 빈 프로젝트"
+    },
+    {
+      "type": "click",
+      "selector": "#projectCreate button[type=submit]"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !document.querySelector(\"#projectDialog\").open && activeProject.title===\"저장·전환 검증용 빈 프로젝트\""
+    },
+    {
+      "type": "read",
+      "expression": "({project:activeProject,program:JSON.parse(document.querySelector(\"#program\").value),goalDraft:document.querySelector(\"#briefGoal\").value,candidates:plan?.candidates.length??0,optionCount:document.querySelector(\"#optionCount\").value,resolution:document.querySelector(\"#resolution\").value})"
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-new-project"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "click",
+      "selector": "#openProject"
+    },
+    {
+      "type": "wait",
+      "expression": "Boolean(document.querySelector(\"#projectList [data-project-id=\\\"2524d5a6-2d90-40b0-9413-6fa8a47a8404\\\"]\"))"
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-recent-projects"
+    },
+    {
+      "type": "click",
+      "selector": "#projectList [data-project-id=\"2524d5a6-2d90-40b0-9413-6fa8a47a8404\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && Boolean(plan?.candidates.length) && activeProject.id===\"2524d5a6-2d90-40b0-9413-6fa8a47a8404\""
+    },
+    {
+      "type": "read",
+      "expression": "({project:activeProject,goalDraft:document.querySelector(\"#briefGoal\").value,candidates:plan.candidates.length,selected,snapshot:outputSnapshot,sourceRev})"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "at": "2026-12-01T18:31:23.315Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p0-01-stale-tab",
+  "steps": [
+    {
+      "type": "click",
+      "selector": "#tab-brief",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "elapsedMs": 8
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 931,
+      "value": 931
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "conflict": true,
+        "dirty": true,
+        "localGoal": "이전 창의 미저장 초안 — 서버의 새 입력을 덮어쓰면 안 됩니다.",
+        "error": "다른 창에서 프로젝트가 변경되었습니다. 입력을 백업하거나 서버 저장본을 다시 열어 주세요.",
+        "feedback": "프로젝트를 저장하지 못했습니다. 다른 창에서 프로젝트가 변경되었습니다. 프로젝트 화면에서 입력 백업과 복구를 진행하세요."
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-conflict-preserved",
+      "elapsedMs": 856,
+      "value": "p0-01-conflict-preserved.png"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard",
+      "elapsedMs": 244
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "error": "다른 창에서 프로젝트가 변경되었습니다. 입력을 백업하거나 서버 저장본을 다시 열어 주세요. 입력 내용은 현재 화면에 남아 있습니다. 입력 백업 받기서버 저장본 다시 열기",
+        "saveDisabled": true
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-conflict-recovery-actions",
+      "elapsedMs": 787,
+      "value": "p0-01-conflict-recovery-actions.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 2,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n프로젝트\n미승인·개념용 · Rev 2\n현재 단계 4 검토\nBX 평가 기록\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n새 프로젝트\n불러오기\n다시 저장\n다른 창의 변경 확인 필요\n다른 창에서 프로젝트가 변경되었습니다. 입력을 백업하거나 서버 저장본을 다시 열어 주세요. 입력 내용은 현재 화면에 남아 있습니다. 입력 백업 받기서버 저장본 다시 열기\n\nPJT-HYUNDAI-CES2027-PILOT · HYUNDAI-CES2027-CONCEPT-01\n\n현대자동차 CES 2027 · 제안·미승인\n\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n\nBX 평가 기록\n배치안 A · 저장한 배치\n\n1200\n㎡\n\n40 × 30 m · 7개 존\n\n질문의 광장\n140㎡\n나의 이동\n300㎡\n보이지 않는 지능\n220㎡\n에너지의 순환\n180㎡\n근거와 다음 단계\n100㎡\n파트너 라운지\n160㎡\n운영·지원\n100㎡\n\n계산한 동선 · 현장 미검증\n\n후보 Rev 2 · 축척 없음 · 미승인\n프로젝트 진행\n브리프\n목표·관람객 입력 · 레퍼런스 4건\n입력됨\n컨셉\n메시지 흐름 중심\n선택됨\n공간 배치\n1/1안 기하 통과 · GEN-01 보는 중\n1안 생성\n검토\n사람 BX 평가 0건 · 출처 검토 0건\n평가 대기\n산출물\nHTML 기획서·발표자료·SVG·JSON · 미승인\n미승인 출력\n최근 작업\n메시지 흐름 중심\n대표 체험 중심\n기억에 남는 결말 중심\n컨셉 보드\n메시지 흐름 중심\n공간 배치\n1안 · GEN-01\n현장 실측 대조\n레퍼런스 출처·권리\nBX 기획자 평가\n피난·접근성·소방·하중\n검토 체크리스트\n4개 확인 항목 · 0건 평가 · 0건 출처\n프로젝트 근거\n미승인 기획안\n가정 외곽 · 실측 전\n\n경험 목표\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n관람객 · 모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.\n\n다음 행동\n\n선택한 컨셉을 사람이 평가하세요.\n\n기하 검증 통과는 브랜드 경험 품질을 뜻하지 않습니다. 네 축 점수와 판단 근거를 남겨야 산출물에 검토 이력이 표시됩니다.\n입력 외곽과 근거\n존 프로그램\nZ1\n질문의 광장\n140 ㎡\nZ2\n나의 이동\n300 ㎡\nZ3\n보이지 않는 지능\n220 ㎡\nZ4\n에너지의 순환\n180 ㎡\nZ5\n근거와 다음 단계\n100 ㎡\nZ6\n파트너 라운지\n160 ㎡\nZ7\n운영·지원\n100 ㎡\n\n목표 합계 1200 ㎡ / 외곽 1200 ㎡ · 전시품 10개\n\n사람 확인이 남은 항목\n현장 실측 대조\n가정 외곽 · 실측 전\n확인 항목\n도면 단위·기둥·출입 위치를 현장에서 확인하기 전입니다.\n레퍼런스 출처·권리\n4/4건 미검토\n출처 검토\n검토 기록은 법적 허가 증명이 아닙니다.\nBX 기획자 평가\n0건\n평가 기록\n점수 평균이나 자동 순위는 만들지 않습니다.\n피난·접근성·소방·하중\n판정 안 함\n이 프로그램은 판정하지 않습니다. 전문가 검토가 필요합니다.\n시연 데이터 불러오기\n산출물 보기\n기존 Studio ↗",
+        "headings": [
+          "현대자동차 CES 2027 · 제안·미승인",
+          "배치안 A · 저장한 배치",
+          "프로젝트 진행",
+          "최근 작업",
+          "프로젝트 근거",
+          "다음 행동",
+          "존 프로그램",
+          "사람 확인이 남은 항목"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "BX 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "newProject",
+            "text": "새 프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "openProject",
+            "text": "불러오기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "saveProject",
+            "text": "다시 저장",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "입력 백업 받기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "서버 저장본 다시 열기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "coverNextAction",
+            "text": "BX 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "coverAction": "next"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "브리프\n목표·관람객 입력 · 레퍼런스 4건\n입력됨",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "brief",
+              "state": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "컨셉\n메시지 흐름 중심\n선택됨",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "concept",
+              "state": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "공간 배치\n1/1안 기하 통과 · GEN-01 보는 중\n1안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "spatial",
+              "state": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "검토\n사람 BX 평가 0건 · 출처 검토 0건\n평가 대기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique",
+              "state": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "산출물\nHTML 기획서·발표자료·SVG·JSON · 미승인\n미승인 출력",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "deliver",
+              "state": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "메시지 흐름 중심\n대표 체험 중심\n기억에 남는 결말 중심\n컨셉 보드\n메시지 흐름 중심",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "concept"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "공간 배치\n1안 · GEN-01",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "spatial"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 실측 대조\n레퍼런스 출처·권리\nBX 기획자 평가\n피난·접근성·소방·하중\n검토 체크리스트\n4개 확인 항목 · 0건 평가 · 0건 출처",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique"
+            }
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "입력 외곽과 근거",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "확인 항목",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "출처 검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터 불러오기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "산출물 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "deliver"
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "49008.101",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314160.287241,
+      "elapsedMs": 66
+    },
+    {
+      "requestId": "49008.102",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 409,
+      "timestamp": 314161.009631,
+      "elapsedMs": 4,
+      "bodyFile": "p0-01-stale-tab-response-1.json"
+    },
+    {
+      "requestId": "49008.103",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314162.316138,
+      "elapsedMs": 56
+    }
+  ]
+}

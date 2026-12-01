@@ -1,0 +1,364 @@
+{
+  "at": "2026-12-01T18:32:37.159Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p0-01-raw-draft",
+  "steps": [
+    {
+      "type": "click",
+      "selector": "#projectSaveError button:last-child",
+      "elapsedMs": 34
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 546,
+      "value": 545
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "goal": "다른 창에서 저장한 브리프 초안 — 동시 편집 충돌을 검증합니다.",
+        "candidates": 1,
+        "snapshot": "b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91"
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief",
+      "elapsedMs": 5
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1408,
+      "value": 1408
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial",
+      "elapsedMs": 22
+    },
+    {
+      "type": "click",
+      "selector": "#spatialSettings",
+      "elapsedMs": 7
+    },
+    {
+      "type": "click",
+      "selector": "#programSourceDetails summary",
+      "elapsedMs": 24
+    },
+    {
+      "type": "fill",
+      "selector": "#program",
+      "elapsedMs": 24
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 936,
+      "value": 936
+    },
+    {
+      "type": "press",
+      "elapsedMs": 4
+    },
+    {
+      "type": "reload",
+      "elapsedMs": 185
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 0,
+      "value": 0
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "raw": "{\"project_id\":\"초안 검증\",",
+        "planVisible": false,
+        "save": "저장됨"
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial",
+      "elapsedMs": 3
+    },
+    {
+      "type": "click",
+      "selector": "#spatialSettings",
+      "elapsedMs": 6
+    },
+    {
+      "type": "click",
+      "selector": "#programSourceDetails summary",
+      "elapsedMs": 2
+    },
+    {
+      "type": "fill",
+      "selector": "#program",
+      "elapsedMs": 1679
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 1102,
+      "value": 1102
+    },
+    {
+      "type": "press",
+      "elapsedMs": 3
+    },
+    {
+      "type": "reload",
+      "elapsedMs": 169
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 317,
+      "value": 317
+    },
+    {
+      "type": "read",
+      "elapsedMs": 6,
+      "value": {
+        "project": {
+          "id": "2524d5a6-2d90-40b0-9413-6fa8a47a8404",
+          "title": "PJT-HYUNDAI-CES2027-PILOT",
+          "saved_at": "2026-12-01T18:32:43.119+00:00"
+        },
+        "selected": "GEN-01",
+        "snapshot": "b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91",
+        "candidates": 1,
+        "goal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다."
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-raw-draft-recovered",
+      "elapsedMs": 407,
+      "value": "p0-01-raw-draft-recovered.png"
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "현재 화면의 미저장 입력을 서버 저장본으로 바꾸시겠습니까? 필요하면 먼저 입력 백업을 받아 주세요.",
+      "accepted": true
+    }
+  ],
+  "network": [
+    {
+      "requestId": "49008.104",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 314234.146915,
+      "elapsedMs": 55
+    },
+    {
+      "requestId": "49008.105",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314234.382689,
+      "elapsedMs": 232
+    },
+    {
+      "requestId": "49008.106",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314234.63826,
+      "elapsedMs": 24
+    },
+    {
+      "requestId": "49008.107",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314234.638458,
+      "elapsedMs": 24
+    },
+    {
+      "requestId": "49008.108",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91&workspace_token=f09de3c8-b124-450b-b471-1930906acccc",
+      "status": 200,
+      "timestamp": 314234.638619,
+      "elapsedMs": 24
+    },
+    {
+      "requestId": "49008.109",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314234.63885,
+      "elapsedMs": 18
+    },
+    {
+      "requestId": "49008.115",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 314236.036635,
+      "elapsedMs": 21
+    },
+    {
+      "requestId": "49008.116",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314236.18654,
+      "elapsedMs": 105
+    },
+    {
+      "requestId": "49008.117",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 314237.0367,
+      "elapsedMs": 25
+    },
+    {
+      "requestId": "6C40C712D48936E41DE35E0A4117B462",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 314237.090221,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.119",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 314237.101218,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.120",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 314237.102069,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.121",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 314237.103716,
+      "elapsedMs": 9
+    },
+    {
+      "requestId": "49008.122",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 314237.110657,
+      "elapsedMs": 15
+    },
+    {
+      "requestId": "49008.127",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 314237.117478,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.128",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 314237.127781,
+      "elapsedMs": 3
+    },
+    {
+      "requestId": "49008.129",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 314240.03504,
+      "elapsedMs": 25
+    },
+    {
+      "requestId": "42B1775CA9CED6143316700064460046",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 314240.068791,
+      "elapsedMs": 3
+    },
+    {
+      "requestId": "49008.132",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 314240.077862,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.131",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 314240.078667,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.133",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 314240.080129,
+      "elapsedMs": 8
+    },
+    {
+      "requestId": "49008.134",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 314240.085365,
+      "elapsedMs": 13
+    },
+    {
+      "requestId": "49008.139",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 314240.092364,
+      "elapsedMs": 6,
+      "bodyFile": "p0-01-raw-draft-response-22.json"
+    },
+    {
+      "requestId": "49008.140",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 314240.093422,
+      "elapsedMs": 3
+    },
+    {
+      "requestId": "49008.141",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314240.298939,
+      "elapsedMs": 202
+    },
+    {
+      "requestId": "49008.147",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314240.541796,
+      "elapsedMs": 11,
+      "bodyFile": "p0-01-raw-draft-response-25.json"
+    },
+    {
+      "requestId": "49008.148",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314240.541919,
+      "elapsedMs": 11,
+      "bodyFile": "p0-01-raw-draft-response-26.json"
+    },
+    {
+      "requestId": "49008.149",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91&workspace_token=f09de3c8-b124-450b-b471-1930906acccc",
+      "status": 200,
+      "timestamp": 314240.542022,
+      "elapsedMs": 11
+    },
+    {
+      "requestId": "49008.150",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314240.545167,
+      "elapsedMs": 8
+    }
+  ]
+}

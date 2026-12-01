@@ -1,0 +1,1008 @@
+{
+  "at": "2026-12-01T18:36:41.777Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p0-01-edit-apply-v2",
+  "steps": [
+    {
+      "type": "reload",
+      "elapsedMs": 177
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 298,
+      "value": 298
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial",
+      "elapsedMs": 5
+    },
+    {
+      "type": "click",
+      "selector": ".asset-pin[data-asset=\"MOBILITY-MOCKUP\"]",
+      "elapsedMs": 31
+    },
+    {
+      "type": "fill",
+      "selector": "#editAssetX",
+      "elapsedMs": 7
+    },
+    {
+      "type": "click",
+      "selector": "#moveAsset",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 670,
+      "value": 670
+    },
+    {
+      "type": "read",
+      "elapsedMs": 6,
+      "value": {
+        "snapshot": "44aa8eaa8a6416b555230f5c7d83bd5535a03caaab29c02a859831def3c452be",
+        "revision": 3,
+        "undo": 1,
+        "asset": {
+          "id": "MOBILITY-MOCKUP",
+          "name": "이동 경험 모형 · 실제 차종 미확정",
+          "zone_id": "Z2",
+          "type": "concept_exhibit",
+          "position": [
+            15,
+            10,
+            0
+          ],
+          "rotation_deg": 0,
+          "dimensions_m": [
+            5.2,
+            2.2,
+            1.8
+          ],
+          "service_clearance_m": 1.5,
+          "status": "concept_unapproved",
+          "evidence": "Auto-placed hypothetical footprint; verify supplier specifications, load and safety"
+        }
+      }
+    },
+    {
+      "type": "reload",
+      "elapsedMs": 181
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 331,
+      "value": 331
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "snapshot": "44aa8eaa8a6416b555230f5c7d83bd5535a03caaab29c02a859831def3c452be",
+        "revision": 3,
+        "undo": 1,
+        "x": 15
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#toolbarUndo",
+      "elapsedMs": 8
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 651,
+      "value": 651
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "snapshot": "b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91",
+        "revision": 2,
+        "undo": 0
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#applyChoice",
+      "elapsedMs": 4
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 695,
+      "value": 695
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "snapshot": "4e0990a00747fd6ea7e70418b976a9339609e6e15faa2ca49423fb2d13192a64",
+        "sourceRev": 3,
+        "revision": 3,
+        "selected": "GEN-01",
+        "candidateCount": 1,
+        "save": "저장됨"
+      }
+    },
+    {
+      "type": "reload",
+      "elapsedMs": 9
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 440,
+      "value": 440
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "snapshot": "4e0990a00747fd6ea7e70418b976a9339609e6e15faa2ca49423fb2d13192a64",
+        "sourceRev": 3,
+        "revision": 3,
+        "selected": "GEN-01",
+        "candidateCount": 1
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-applied-candidate-reopened",
+      "elapsedMs": 438,
+      "value": "p0-01-applied-candidate-reopened.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 3,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n공간\n미승인·개념용 · Rev 3\n현재 단계 4 검토\nBX 평가 기록\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n저장된 배치·브리프·검토 기록을 복구했습니다. 원래 목표·최소면적 조건은 저장 모델에 없어 목표면적은 현재 배치에서 가져왔으며 최소면적은 미입력 상태입니다.\n공간\n\n배치와 동선을 비교하고, 전시품을 선택해 위치를 조정합니다.\n\nA안\n대안 비교\n배치안 다시 생성\n고급 설정\n되돌리기\n프로젝트에 반영\n배치 검토도 · 미승인\n−\n＋\n화면 맞춤\n이동\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n입구\n입구\n출구\n출구\n질문의 광장\n나의 이동\nZ2 · 300 m²\n보이지 않는지능\nZ3 · 220 m²\n에너지의순환\nZ4 · 180 m²\n근거와다음 단계\n파트너라운지\n운영·지원\n7개 존\n10개 전시품\n미승인 배치안\n프로젝트 ID\nPJT-HYUNDAI-CES2027-PILOT\nRevision\n입력 3 · 후보 3\n원본 SHA-256 1a952a2d0c7d…\n배치 대안\nGEN-01\n면적\n1200 m²\n검토 상태\n미승인 · 개념 검토용\n화면 축척\n1 m\n화면용 · 인쇄·실측 축척 아님\n범례\n기타 존 Z1, Z2, Z3, Z4, Z7\n마무리·연계 존 Z5, Z6\n\n존 색은 이름 기반 자동 분류이며 승인·법규 구분이 아닙니다. 각 존은 색 외에 ID·라벨·선 모양으로도 구분합니다. 선: 동선 · 갈색 영역: 고정 장애물 · 원 숫자: 전시품 · 녹색 점: 입구 / 주황 점: 출구.\n\n전시품 레이어\n현장 면적\n1200㎡\n존 수\n7\n생성된 대안\n1/1\n기하 오류\n0\n배치 대안\n동선 분석\nA · 저장한 배치\n\n관람 이동 160.05m · 면적 편차 0.00㎡ · 기하 오류 0건\n\n선택한 대안",
+        "headings": [
+          "공간",
+          "A · 저장한 배치"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "BX 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "참고 자료",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "go": "concept",
+              "focus": "refs"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 도면",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": "dxf"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "A안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "select": "GEN-01"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toggleCompare",
+            "text": "대안 비교",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialGenerate",
+            "text": "배치안 다시 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "generate": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "spatialSettings",
+            "text": "고급 설정",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "settings": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "toolbarUndo",
+            "text": "되돌리기",
+            "value": "",
+            "disabled": true,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "applyChoice",
+            "text": "프로젝트에 반영",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomOut",
+            "text": "−",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasZoomIn",
+            "text": "＋",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "canvasFit",
+            "text": "화면 맞춤",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "이동",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 위쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "0,-1"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 왼쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "-1,0"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 오른쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "1,0"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "도면의 아래쪽 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "canvasPan": "0,1"
+            }
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "전시품 레이어",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "OPS-STORE"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "MOBILITY-MOCKUP"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "ROBOT-MEDIA"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "ENERGY-MODEL"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "MEETING-A"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "MEETING-B"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "AI-EXPLAINER"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "WELCOME"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "SDV-CONSOLE"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "assetRow": "EVIDENCE-WALL"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "배치 대안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAlternatives"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "동선 분석",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "pane": "spatialAnalysis"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "선택한 대안",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "select": "GEN-01"
+            }
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "GEN-01을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.",
+      "accepted": true
+    }
+  ],
+  "network": [
+    {
+      "requestId": "DA78B7234F987B8F9E798F267561A0F4",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 314478.689369,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.174",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 314478.699479,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.175",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 314478.700365,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.176",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 314478.703496,
+      "elapsedMs": 9
+    },
+    {
+      "requestId": "49008.177",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 314478.708199,
+      "elapsedMs": 14
+    },
+    {
+      "requestId": "49008.182",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 314478.714668,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.183",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 314478.718711,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.184",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314478.905227,
+      "elapsedMs": 187
+    },
+    {
+      "requestId": "49008.185",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314479.149888,
+      "elapsedMs": 18
+    },
+    {
+      "requestId": "49008.186",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314479.150133,
+      "elapsedMs": 19
+    },
+    {
+      "requestId": "49008.187",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91&workspace_token=f09de3c8-b124-450b-b471-1930906acccc",
+      "status": 200,
+      "timestamp": 314479.150337,
+      "elapsedMs": 19
+    },
+    {
+      "requestId": "49008.188",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314479.150575,
+      "elapsedMs": 13
+    },
+    {
+      "requestId": "49008.194",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314479.259679,
+      "elapsedMs": 104
+    },
+    {
+      "requestId": "49008.195",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314479.260114,
+      "elapsedMs": 60
+    },
+    {
+      "requestId": "49008.196",
+      "url": "http://127.0.0.1:8766/api/general/candidates/GEN-01/assets/move",
+      "status": 200,
+      "timestamp": 314479.458105,
+      "elapsedMs": 197
+    },
+    {
+      "requestId": "49008.197",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314479.634321,
+      "elapsedMs": 176
+    },
+    {
+      "requestId": "49008.198",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314479.871311,
+      "elapsedMs": 16
+    },
+    {
+      "requestId": "49008.199",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314479.871507,
+      "elapsedMs": 16
+    },
+    {
+      "requestId": "49008.200",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=44aa8eaa8a6416b555230f5c7d83bd5535a03caaab29c02a859831def3c452be&workspace_token=93c5ddd1-e688-4666-854f-45a6c87df8ee",
+      "status": 200,
+      "timestamp": 314479.871689,
+      "elapsedMs": 16
+    },
+    {
+      "requestId": "E8C8F540F663CAB02A26BE888474CDBC",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 314479.88871,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.208",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 314479.898961,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.207",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 314479.899746,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.209",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 314479.901258,
+      "elapsedMs": 8
+    },
+    {
+      "requestId": "49008.210",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 314479.905989,
+      "elapsedMs": 13
+    },
+    {
+      "requestId": "49008.215",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 314479.913655,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.216",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 314479.918361,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.217",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314480.136026,
+      "elapsedMs": 218
+    },
+    {
+      "requestId": "49008.223",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314480.386621,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.224",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314480.386961,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.225",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=44aa8eaa8a6416b555230f5c7d83bd5535a03caaab29c02a859831def3c452be&workspace_token=93c5ddd1-e688-4666-854f-45a6c87df8ee",
+      "status": 200,
+      "timestamp": 314480.389315,
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "49008.226",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314480.389906,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.227",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314480.449421,
+      "elapsedMs": 55
+    },
+    {
+      "requestId": "49008.228",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314480.449608,
+      "elapsedMs": 52
+    },
+    {
+      "requestId": "49008.229",
+      "url": "http://127.0.0.1:8766/api/general/candidates/GEN-01/undo",
+      "status": 200,
+      "timestamp": 314480.651139,
+      "elapsedMs": 201
+    },
+    {
+      "requestId": "49008.230",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314480.840305,
+      "elapsedMs": 189
+    },
+    {
+      "requestId": "49008.234",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314481.0483,
+      "elapsedMs": 16
+    },
+    {
+      "requestId": "49008.235",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314481.048492,
+      "elapsedMs": 16
+    },
+    {
+      "requestId": "49008.236",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91&workspace_token=c94126fa-888e-41a3-9ca4-ed864b841e08",
+      "status": 200,
+      "timestamp": 314481.048618,
+      "elapsedMs": 16
+    },
+    {
+      "requestId": "49008.239",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314481.120787,
+      "elapsedMs": 66
+    },
+    {
+      "requestId": "49008.240",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314481.131349,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.241",
+      "url": "http://127.0.0.1:8766/api/general/apply",
+      "status": 200,
+      "timestamp": 314481.364193,
+      "elapsedMs": 232
+    },
+    {
+      "requestId": "49008.242",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314481.557025,
+      "elapsedMs": 189
+    },
+    {
+      "requestId": "49008.248",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314481.75265,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.249",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314481.753072,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.250",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=3&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=4e0990a00747fd6ea7e70418b976a9339609e6e15faa2ca49423fb2d13192a64&workspace_token=50cb1335-362c-45ba-a8d3-e5bebc2d4294",
+      "status": 200,
+      "timestamp": 314481.758862,
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "A6210579FE0C0D80E13B5B7295A3BF2A",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 314481.76452,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.253",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 314481.773864,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.252",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 314481.775366,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.255",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 314481.778743,
+      "elapsedMs": 9
+    },
+    {
+      "requestId": "49008.254",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 314481.779315,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.260",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 314481.79265,
+      "elapsedMs": 6,
+      "bodyFile": "p0-01-edit-apply-v2-response-50.json"
+    },
+    {
+      "requestId": "49008.261",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 314481.798314,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.262",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314482.005135,
+      "elapsedMs": 207
+    },
+    {
+      "requestId": "49008.268",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314482.196234,
+      "elapsedMs": 9,
+      "bodyFile": "p0-01-edit-apply-v2-response-53.json"
+    },
+    {
+      "requestId": "49008.269",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314482.196364,
+      "elapsedMs": 9,
+      "bodyFile": "p0-01-edit-apply-v2-response-54.json"
+    },
+    {
+      "requestId": "49008.270",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=3&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=4e0990a00747fd6ea7e70418b976a9339609e6e15faa2ca49423fb2d13192a64&workspace_token=50cb1335-362c-45ba-a8d3-e5bebc2d4294",
+      "status": 200,
+      "timestamp": 314482.198271,
+      "elapsedMs": 11
+    },
+    {
+      "requestId": "49008.271",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=3&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314482.200521,
+      "elapsedMs": 8
+    }
+  ]
+}

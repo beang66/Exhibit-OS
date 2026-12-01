@@ -1,0 +1,41 @@
+{
+  "name": "p0-01-stale-tab",
+  "actions": [
+    {
+      "type": "click",
+      "selector": "#tab-brief"
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "text": "이전 창의 미저장 초안 — 서버의 새 입력을 덮어쓰면 안 됩니다."
+    },
+    {
+      "type": "wait",
+      "expression": "projectConflict && projectDirty && !projectSavePromise"
+    },
+    {
+      "type": "read",
+      "expression": "({conflict:projectConflict,dirty:projectDirty,localGoal:document.querySelector(\"#briefGoal\").value,error:projectSaveError,feedback:document.querySelector(\"#feedback\").textContent})"
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-conflict-preserved"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "read",
+      "expression": "({error:document.querySelector(\"#projectSaveError\").textContent,saveDisabled:document.querySelector(\"#saveProject\").disabled})"
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-conflict-recovery-actions"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

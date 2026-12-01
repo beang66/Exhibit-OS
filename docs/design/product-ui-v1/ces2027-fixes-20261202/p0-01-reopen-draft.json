@@ -1,0 +1,594 @@
+{
+  "at": "2026-12-01T18:25:32.258Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p0-01-reopen-draft",
+  "steps": [
+    {
+      "type": "click",
+      "selector": "#tab-brief",
+      "elapsedMs": 46
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "elapsedMs": 11
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 783,
+      "value": 783
+    },
+    {
+      "type": "reload",
+      "elapsedMs": 179
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 0,
+      "value": 0
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "project": {
+          "id": "2524d5a6-2d90-40b0-9413-6fa8a47a8404",
+          "title": "PJT-HYUNDAI-CES2027-PILOT",
+          "saved_at": "2026-12-01T18:25:33.029+00:00"
+        },
+        "stage": "brief",
+        "goalDraft": "저장 복원 검증 중인 브리프 초안 — 기획 조건은 아직 반영하지 않았습니다.",
+        "appliedGoal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.",
+        "selected": null,
+        "snapshot": ""
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-draft-restored",
+      "elapsedMs": 325,
+      "value": "p0-01-draft-restored.png"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard",
+      "elapsedMs": 9
+    },
+    {
+      "type": "click",
+      "selector": "#newProject",
+      "elapsedMs": 6
+    },
+    {
+      "type": "fill",
+      "selector": "#newProjectTitle",
+      "elapsedMs": 6
+    },
+    {
+      "type": "click",
+      "selector": "#projectCreate button[type=submit]",
+      "elapsedMs": 4
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 168,
+      "value": 168
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "project": {
+          "id": "da3e731b-8bf0-4407-a0bf-0154208214e1",
+          "title": "저장·전환 검증용 빈 프로젝트",
+          "saved_at": "2026-12-01T18:25:33.654+00:00"
+        },
+        "program": {
+          "project_id": "",
+          "case_id": "",
+          "site": {
+            "boundary": [],
+            "obstacles": [],
+            "entrances": [],
+            "exits": []
+          },
+          "zones": [],
+          "assets": [],
+          "visitor_sequence": [],
+          "brief": {}
+        },
+        "goalDraft": "",
+        "candidates": 0,
+        "optionCount": "3",
+        "resolution": "0.5"
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-new-project",
+      "elapsedMs": 324,
+      "value": "p0-01-new-project.png"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard",
+      "elapsedMs": 15
+    },
+    {
+      "type": "click",
+      "selector": "#openProject",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 156,
+      "value": 156
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-recent-projects",
+      "elapsedMs": 322,
+      "value": "p0-01-recent-projects.png"
+    },
+    {
+      "type": "click",
+      "selector": "#projectList [data-project-id=\"2524d5a6-2d90-40b0-9413-6fa8a47a8404\"]",
+      "elapsedMs": 4
+    }
+  ],
+  "ok": false,
+  "error": "UI wait timed out: workspaceReady && !projectBusy && Boolean(plan?.candidates.length) && activeProject.id===\"2524d5a6-2d90-40b0-9413-6fa8a47a8404\"",
+  "failureState": {
+    "url": "http://127.0.0.1:8766/general",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "title": "Exhibit OS — Experience Design Workbench",
+    "text": "EXHIBIT.\n현대자동차 CES 2027 · 제안·미승인\n›\n프로젝트\n미승인·개념용 · Rev 2\n현재 단계 3 공간\n브리프 반영으로 이동\n프로젝트\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n자료\n참고 자료\n현장 도면\n시연 데이터\n기존 Studio\nv0.9.4 · 미승인 작업 공간\n저장된 배치·브리프·검토 기록을 복구했습니다. 원래 목표·최소면적 조건은 저장 모델에 없어 목표면적은 현재 배치에서 가져왔으며 최소면적은 미입력 상태입니다.\n새 프로젝트\n불러오기\n저장\n저장됨\n\nPJT-HYUNDAI-CES2027-PILOT · HYUNDAI-CES2027-CONCEPT-01\n\n현대자동차 CES 2027 · 제안·미승인\n\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n\n브리프 반영으로 이동\n현장 평면 · 가정 도면\nIN\nIN\nOUT\nOUT\n40 m\n30 m\n프로젝트 진행\n브리프\n목표·관람객 입력 · 레퍼런스 4건\n입력됨\n컨셉\n배치안 생성 후 규칙 기반 초안\n생성 전\n공간 배치\n배치안 생성 전\n생성 전\n검토\n사람 BX 평가 0건 · 출처 검토 0건\n평가 대기\n산출물\n배치안 생성 후 열람\n생성 전\n최근 작업\n경험 목표\n입력됨\n관람객\n입력됨\n공간 프로그램\n7개 존\n컨셉 보드\n배치안 생성 후 제공\nIN\nIN\nOUT\nOUT\n40 m\n30 m\n공간 배치\n생성 전\n현장 실측 대조\n레퍼런스 출처·권리\nBX 기획자 평가\n피난·접근성·소방·하중\n검토 체크리스트\n4개 확인 항목 · 0건 평가 · 0건 출처\n프로젝트 근거\n미승인 기획안\n가정 외곽 · 실측 전\n\n경험 목표\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n관람객 · 모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.\n\n다음 행동\n\n배치안을 만들기 전에 브리프 변경사항을 반영하세요.\n\n화면에서 편집한 내용은 아직 배치 입력에 포함되지 않습니다.\n입력 외곽과 근거\n입력 외곽 평면 · 화면 맞춤, 축척 없음 · 근거: 앱 실무 검증용 가상 부스 40×30m=1,200㎡. 현대자동차의 2027 CES 참가·부스 위치·면적·도면은 미확인. 기둥·천장·리깅·설비 정보 없음. 출입점은 제안 관람 방향이며 법정 출구가 아님. [검증 3차] 자동 배치된 근거 보드가 첫 출구를 막아, 미확정 출구 가정을 (40,8)에서 (40,3)으로 이동했다. 실제 현장 가능 여부 미검증.\n프로젝트\nPJT-HYUNDAI-CES2027-PILOT\n외곽 면적\n1200 ㎡\n외곽 치수\n40 × 30 m\n입력 Revision\n생성 전\n검토 상태\nUNAPPROVED · CONCEPT ONLY\n존 프로그램\nZ1\n질문의 광장\n140 ㎡\nZ2\n나의 이동\n300 ㎡\nZ3\n보이지 않는 지능\n220 ㎡\nZ4\n에너지의 순환\n180 ㎡\nZ5\n근거와 다음 단계\n100 ㎡\nZ6\n파트너 라운지\n160 ㎡\nZ7\n운영·지원\n100 ㎡\n\n목표 합계 1200 ㎡ / 외곽 1200 ㎡ · 전시품 10개\n\n사람 확인이 남은 항목\n현장 실측 대조\n가정 외곽 · 실측 전\n확인 항목\n도면 단위·기둥·출입 위치를 현장에서 확인하기 전입니다.\n레퍼런스 출처·권리\n4/4건 미검토\n검토 기록은 법적 허가 증명이 아닙니다.\nBX 기획자 평가\n0건\n점수 평균이나 자동 순위는 만들지 않습니다.\n피난·접근성·소방·하중\n판정 안 함\n이 프로그램은 판정하지 않습니다. 전문가 검토가 필요합니다.\n시연 데이터 불러오기\n산출물 보기\n기존 Studio ↗",
+    "headings": [
+      "현대자동차 CES 2027 · 제안·미승인",
+      "현장 평면 · 가정 도면",
+      "프로젝트 진행",
+      "최근 작업",
+      "프로젝트 근거",
+      "다음 행동",
+      "존 프로그램",
+      "사람 확인이 남은 항목"
+    ],
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "id": "quickGenerate",
+        "text": "브리프 반영으로 이동",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "primaryCta": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-dashboard",
+        "text": "프로젝트",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "dashboard",
+          "progress": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-brief",
+        "text": "브리프",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "brief",
+          "progress": "done"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-concept",
+        "text": "컨셉",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "concept",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-spatial",
+        "text": "공간",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "spatial",
+          "progress": "current"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-critique",
+        "text": "검토",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "critique",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tab-deliver",
+        "text": "산출물",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "stage": "deliver",
+          "progress": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "참고 자료",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "go": "concept",
+          "focus": "refs"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "현장 도면",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "settings": "dxf"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "시연 데이터",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "example": ""
+        }
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "기존 Studio",
+        "value": "",
+        "disabled": false,
+        "href": "/",
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "newProject",
+        "text": "새 프로젝트",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "openProject",
+        "text": "불러오기",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "saveProject",
+        "text": "저장",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "coverNextAction",
+        "text": "브리프 반영으로 이동",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "coverAction": "next"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "브리프\n목표·관람객 입력 · 레퍼런스 4건\n입력됨",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "overviewGo": "brief",
+          "state": "done"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "컨셉\n배치안 생성 후 규칙 기반 초안\n생성 전",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "overviewGo": "concept",
+          "state": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "공간 배치\n배치안 생성 전\n생성 전",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "overviewGo": "spatial",
+          "state": "current"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "검토\n사람 BX 평가 0건 · 출처 검토 0건\n평가 대기",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "overviewGo": "critique",
+          "state": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "산출물\n배치안 생성 후 열람\n생성 전",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "overviewGo": "deliver",
+          "state": "todo"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "경험 목표\n입력됨\n관람객\n입력됨\n공간 프로그램\n7개 존\n컨셉 보드\n배치안 생성 후 제공",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "overviewGo": "concept"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "IN\nIN\nOUT\nOUT\n40 m\n30 m\n공간 배치\n생성 전",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "overviewGo": "spatial"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "현장 실측 대조\n레퍼런스 출처·권리\nBX 기획자 평가\n피난·접근성·소방·하중\n검토 체크리스트\n4개 확인 항목 · 0건 평가 · 0건 출처",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "overviewGo": "critique"
+        }
+      },
+      {
+        "tag": "SUMMARY",
+        "id": "",
+        "text": "입력 외곽과 근거",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {}
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "확인 항목",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "overviewGo": "critique"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "시연 데이터 불러오기",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "example": ""
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "산출물 보기",
+        "value": "",
+        "disabled": false,
+        "href": null,
+        "data": {
+          "overviewGo": "deliver"
+        }
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "기존 Studio ↗",
+        "value": "",
+        "disabled": false,
+        "href": "/",
+        "data": {}
+      }
+    ],
+    "overflow": false
+  },
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "49008.21",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 313809.205986,
+      "elapsedMs": 46
+    },
+    {
+      "requestId": "49008.22",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 313809.206153,
+      "elapsedMs": 46
+    },
+    {
+      "requestId": "49008.23",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 313809.262066,
+      "elapsedMs": 59
+    },
+    {
+      "requestId": "49008.24",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 313809.940046,
+      "elapsedMs": 21
+    },
+    {
+      "requestId": "C319CF7DB33EEFBF846D3482A4471E92",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 313810.008797,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.26",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 313810.019765,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.27",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 313810.020675,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.29",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 313810.024929,
+      "elapsedMs": 11
+    },
+    {
+      "requestId": "49008.28",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 313810.025055,
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "49008.34",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 313810.034253,
+      "elapsedMs": 4,
+      "bodyFile": "p0-01-reopen-draft-response-9.json"
+    },
+    {
+      "requestId": "49008.35",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 313810.044278,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.36",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 313810.55002,
+      "elapsedMs": 22,
+      "bodyFile": "p0-01-reopen-draft-response-11.json"
+    },
+    {
+      "requestId": "49008.37",
+      "url": "http://127.0.0.1:8766/api/general/projects/new",
+      "status": 200,
+      "timestamp": 313810.568322,
+      "elapsedMs": 17,
+      "bodyFile": "p0-01-reopen-draft-response-12.json"
+    },
+    {
+      "requestId": "49008.38",
+      "url": "http://127.0.0.1:8766/api/general/projects",
+      "status": 200,
+      "timestamp": 313811.05335,
+      "elapsedMs": 11,
+      "bodyFile": "p0-01-reopen-draft-response-13.json"
+    },
+    {
+      "requestId": "49008.39",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 313811.539584,
+      "elapsedMs": 16,
+      "bodyFile": "p0-01-reopen-draft-response-14.json"
+    },
+    {
+      "requestId": "49008.40",
+      "url": "http://127.0.0.1:8766/api/general/projects/2524d5a6-2d90-40b0-9413-6fa8a47a8404/open",
+      "status": 200,
+      "timestamp": 313811.558401,
+      "elapsedMs": 18,
+      "bodyFile": "p0-01-reopen-draft-response-15.json"
+    }
+  ]
+}

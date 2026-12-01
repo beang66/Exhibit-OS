@@ -1,0 +1,21 @@
+{
+  "name": "p0-01-bootstrap",
+  "actions": [
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && Boolean(plan?.candidates?.length)",
+      "timeout": 20000
+    },
+    {
+      "type": "read",
+      "expression": "({project:activeProject,workspace_version:workspaceVersion,sourceRev,selected,program:JSON.parse(document.querySelector(\"#program\").value),candidateCount:plan?.candidates.length,modelProject:assetModel?.project_id,modelRevision:assetModel?.revision,snapshot:outputSnapshot,save:document.querySelector(\"#projectSaveState\").textContent})"
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-restored-project-desktop"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

@@ -1,0 +1,771 @@
+{
+  "at": "2026-12-01T18:30:10.321Z",
+  "tabId": "AE4FE99A646D458C4EC75BD45E56E8ED",
+  "scenario": "p0-01-recovery",
+  "steps": [
+    {
+      "type": "reload",
+      "elapsedMs": 292
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 469,
+      "value": 469
+    },
+    {
+      "type": "read",
+      "elapsedMs": 4,
+      "value": {
+        "project": {
+          "id": "2524d5a6-2d90-40b0-9413-6fa8a47a8404",
+          "title": "PJT-HYUNDAI-CES2027-PILOT",
+          "saved_at": "2026-12-01T18:25:33.637+00:00"
+        },
+        "selected": "GEN-01",
+        "candidates": 1,
+        "snapshot": "b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91",
+        "sourceRev": 2,
+        "goalDraft": "저장 복원 검증 중인 브리프 초안 — 기획 조건은 아직 반영하지 않았습니다."
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief",
+      "elapsedMs": 10
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "elapsedMs": 11
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 781,
+      "value": 781
+    },
+    {
+      "type": "reload",
+      "elapsedMs": 187
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 321,
+      "value": 321
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "project": {
+          "id": "2524d5a6-2d90-40b0-9413-6fa8a47a8404",
+          "title": "PJT-HYUNDAI-CES2027-PILOT",
+          "saved_at": "2026-12-01T18:30:11.838+00:00"
+        },
+        "selected": "GEN-01",
+        "candidates": 1,
+        "snapshot": "b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91",
+        "sourceRev": 2,
+        "goalDraft": "저장 복원 검증 2 — 후보 보존 여부를 확인하는 미반영 초안입니다.",
+        "appliedGoal": "‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다."
+      }
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-draft-and-candidate-restored",
+      "elapsedMs": 330,
+      "value": "p0-01-draft-and-candidate-restored.png"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard",
+      "elapsedMs": 10
+    },
+    {
+      "type": "click",
+      "selector": "#openProject",
+      "elapsedMs": 8
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 169,
+      "value": 169
+    },
+    {
+      "type": "click",
+      "selector": "#projectList [data-project-id=\"da3e731b-8bf0-4407-a0bf-0154208214e1\"]",
+      "elapsedMs": 10
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 168,
+      "value": 168
+    },
+    {
+      "type": "read",
+      "elapsedMs": 1,
+      "value": {
+        "title": "저장·전환 검증용 빈 프로젝트",
+        "zoneCount": 0,
+        "goal": "",
+        "candidateCount": 0
+      }
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard",
+      "elapsedMs": 3
+    },
+    {
+      "type": "click",
+      "selector": "#openProject",
+      "elapsedMs": 6
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 160,
+      "value": 160
+    },
+    {
+      "type": "click",
+      "selector": "#projectList [data-project-id=\"2524d5a6-2d90-40b0-9413-6fa8a47a8404\"]",
+      "elapsedMs": 4
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 489,
+      "value": 489
+    },
+    {
+      "type": "read",
+      "elapsedMs": 2,
+      "value": {
+        "project": {
+          "id": "2524d5a6-2d90-40b0-9413-6fa8a47a8404",
+          "title": "PJT-HYUNDAI-CES2027-PILOT",
+          "saved_at": "2026-12-01T18:30:12.933+00:00"
+        },
+        "selected": "GEN-01",
+        "candidates": 1,
+        "snapshot": "b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91",
+        "sourceRev": 2,
+        "goalDraft": "저장 복원 검증 2 — 후보 보존 여부를 확인하는 미반영 초안입니다."
+      }
+    },
+    {
+      "type": "viewport",
+      "elapsedMs": 12
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-project-reopened-mobile",
+      "elapsedMs": 366,
+      "value": "p0-01-project-reopened-mobile.png"
+    },
+    {
+      "type": "inspect",
+      "elapsedMs": 4,
+      "value": {
+        "url": "http://127.0.0.1:8766/general",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "title": "Exhibit OS — Experience Design Workbench",
+        "text": "현대자동차 CES 2027 · 제안·미승인\n프로젝트\n미승인·개념용 · Rev 2\n현재 단계 4 검토\nBX 평가 기록\n프로젝트\n브리프\n컨셉\n공간\n검토\n산출물\n저장된 배치·브리프·검토 기록을 복구했습니다. 원래 목표·최소면적 조건은 저장 모델에 없어 목표면적은 현재 배치에서 가져왔으며 최소면적은 미입력 상태입니다.\n새 프로젝트\n불러오기\n저장\n저장됨\n\nPJT-HYUNDAI-CES2027-PILOT · HYUNDAI-CES2027-CONCEPT-01\n\n현대자동차 CES 2027 · 제안·미승인\n\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n\nBX 평가 기록\n배치안 A · 저장한 배치\n후보 Rev 2 · 축척 없음 · 미승인\n프로젝트 진행\n브리프\n목표·관람객 입력 · 레퍼런스 4건\n입력됨\n컨셉\n메시지 흐름 중심\n선택됨\n공간 배치\n1/1안 기하 통과 · GEN-01 보는 중\n1안 생성\n검토\n사람 BX 평가 0건 · 출처 검토 0건\n평가 대기\n산출물\nHTML 기획서·발표자료·SVG·JSON · 미승인\n미승인 출력\n최근 작업\n메시지 흐름 중심\n대표 체험 중심\n기억에 남는 결말 중심\n컨셉 보드\n메시지 흐름 중심\n공간 배치\n1안 · GEN-01\n현장 실측 대조\n레퍼런스 출처·권리\nBX 기획자 평가\n피난·접근성·소방·하중\n검토 체크리스트\n4개 확인 항목 · 0건 평가 · 0건 출처\n프로젝트 근거\n미승인 기획안\n가정 외곽 · 실측 전\n\n경험 목표\n‘움직임을 증명하다’ — 현대자동차의 소프트웨어·AI·모빌리티 기술이 관람객의 이동과 일상에 주는 가치를 체험과 작동 근거로 연결한다. 질문 → 이동 경험 → 기술 해설 → 에너지 연결 → 현재/계획/미검증 구분 → 파트너 상담으로 전개한다. 메시지 회상·체험 완료·단계 구분 이해·유효 후속 대화를 성과 가설로 두며 수치 목표는 미정이다.\n관람객 · 모빌리티·도시·물류 사업 파트너, 기술 미디어·분석가와 산업 관계자. 짧은 탐색 방문과 깊은 상담 방문을 구분하고, 서 있는 관람·휠체어 접근·다국어 안내를 후속 설계 조건으로 둔다.\n\n다음 행동\n\n선택한 컨셉을 사람이 평가하세요.\n\n기하 검증 통과는 브랜드 경험 품질을 뜻하지 않습니다. 네 축 점수와 판단 근거를 남겨야 산출물에 검토 이력이 표시됩니다.\n입력 외곽과 근거\n존 프로그램\nZ1\n질문의 광장\n140 ㎡\nZ2\n나의 이동\n300 ㎡\nZ3\n보이지 않는 지능\n220 ㎡\nZ4\n에너지의 순환\n180 ㎡\nZ5\n근거와 다음 단계\n100 ㎡\nZ6\n파트너 라운지\n160 ㎡\nZ7\n운영·지원\n100 ㎡\n\n목표 합계 1200 ㎡ / 외곽 1200 ㎡ · 전시품 10개\n\n사람 확인이 남은 항목\n현장 실측 대조\n가정 외곽 · 실측 전\n확인 항목\n도면 단위·기둥·출입 위치를 현장에서 확인하기 전입니다.\n레퍼런스 출처·권리\n4/4건 미검토\n출처 검토\n검토 기록은 법적 허가 증명이 아닙니다.\nBX 기획자 평가\n0건\n평가 기록\n점수 평균이나 자동 순위는 만들지 않습니다.\n피난·접근성·소방·하중\n판정 안 함\n이 프로그램은 판정하지 않습니다. 전문가 검토가 필요합니다.\n시연 데이터 불러오기\n산출물 보기\n기존 Studio ↗\n저장된 프로젝트를 열었습니다.\n닫기\n저장된 프로젝트를 열었습니다.\n닫기",
+        "headings": [
+          "현대자동차 CES 2027 · 제안·미승인",
+          "배치안 A · 저장한 배치",
+          "프로젝트 진행",
+          "최근 작업",
+          "프로젝트 근거",
+          "다음 행동",
+          "존 프로그램",
+          "사람 확인이 남은 항목"
+        ],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "id": "quickGenerate",
+            "text": "BX 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "primaryCta": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-dashboard",
+            "text": "프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "dashboard",
+              "progress": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-brief",
+            "text": "브리프",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "brief",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-concept",
+            "text": "컨셉",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "concept",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-spatial",
+            "text": "공간",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "spatial",
+              "progress": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-critique",
+            "text": "검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "critique",
+              "progress": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "tab-deliver",
+            "text": "산출물",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "stage": "deliver",
+              "progress": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "newProject",
+            "text": "새 프로젝트",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "openProject",
+            "text": "불러오기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "saveProject",
+            "text": "저장",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "coverNextAction",
+            "text": "BX 평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "coverAction": "next"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "브리프\n목표·관람객 입력 · 레퍼런스 4건\n입력됨",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "brief",
+              "state": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "컨셉\n메시지 흐름 중심\n선택됨",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "concept",
+              "state": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "공간 배치\n1/1안 기하 통과 · GEN-01 보는 중\n1안 생성",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "spatial",
+              "state": "done"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "검토\n사람 BX 평가 0건 · 출처 검토 0건\n평가 대기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique",
+              "state": "current"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "산출물\nHTML 기획서·발표자료·SVG·JSON · 미승인\n미승인 출력",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "deliver",
+              "state": "todo"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "메시지 흐름 중심\n대표 체험 중심\n기억에 남는 결말 중심\n컨셉 보드\n메시지 흐름 중심",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "concept"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "공간 배치\n1안 · GEN-01",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "spatial"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "현장 실측 대조\n레퍼런스 출처·권리\nBX 기획자 평가\n피난·접근성·소방·하중\n검토 체크리스트\n4개 확인 항목 · 0건 평가 · 0건 출처",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique"
+            }
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "text": "입력 외곽과 근거",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "확인 항목",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "출처 검토",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "평가 기록",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "critique"
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "시연 데이터 불러오기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "example": ""
+            }
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "산출물 보기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {
+              "overviewGo": "deliver"
+            }
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "text": "기존 Studio ↗",
+            "value": "",
+            "disabled": false,
+            "href": "/",
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "text": "닫기",
+            "value": "",
+            "disabled": false,
+            "href": null,
+            "data": {}
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "E8ACCF9CBBBC8FB03A0CFFD27A53527B",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 314087.322613,
+      "elapsedMs": 91
+    },
+    {
+      "requestId": "49008.42",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 314087.353072,
+      "elapsedMs": 25
+    },
+    {
+      "requestId": "49008.44",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 314087.391986,
+      "elapsedMs": 63
+    },
+    {
+      "requestId": "49008.43",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 314087.406022,
+      "elapsedMs": 78
+    },
+    {
+      "requestId": "49008.45",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 314087.411117,
+      "elapsedMs": 82
+    },
+    {
+      "requestId": "49008.51",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 314087.440308,
+      "elapsedMs": 13
+    },
+    {
+      "requestId": "49008.50",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 314087.452343,
+      "elapsedMs": 33
+    },
+    {
+      "requestId": "49008.52",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314087.745551,
+      "elapsedMs": 274
+    },
+    {
+      "requestId": "49008.53",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314087.983106,
+      "elapsedMs": 38
+    },
+    {
+      "requestId": "49008.54",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314087.983342,
+      "elapsedMs": 38
+    },
+    {
+      "requestId": "49008.55",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91&workspace_token=d26d8343-7cfd-4dd9-9902-c16352df22aa",
+      "status": 200,
+      "timestamp": 314087.983569,
+      "elapsedMs": 38
+    },
+    {
+      "requestId": "49008.61",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314088.002464,
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "49008.62",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314088.024784,
+      "elapsedMs": 29
+    },
+    {
+      "requestId": "49008.63",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 314088.754676,
+      "elapsedMs": 45
+    },
+    {
+      "requestId": "1F2A44DE774CEC36887C7EC211D5237D",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 314088.799926,
+      "elapsedMs": 5
+    },
+    {
+      "requestId": "49008.66",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 314088.81081,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "49008.68",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 314088.812135,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "49008.65",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 314088.812232,
+      "elapsedMs": 8
+    },
+    {
+      "requestId": "49008.67",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 314088.81625,
+      "elapsedMs": 11
+    },
+    {
+      "requestId": "49008.73",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 314088.829867,
+      "elapsedMs": 7,
+      "bodyFile": "p0-01-recovery-response-19.json"
+    },
+    {
+      "requestId": "49008.74",
+      "url": "http://127.0.0.1:8766/favicon.ico",
+      "status": 404,
+      "timestamp": 314088.833992,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.75",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314089.10814,
+      "elapsedMs": 274
+    },
+    {
+      "requestId": "49008.81",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314089.294955,
+      "elapsedMs": 11,
+      "bodyFile": "p0-01-recovery-response-22.json"
+    },
+    {
+      "requestId": "49008.82",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314089.295128,
+      "elapsedMs": 11,
+      "bodyFile": "p0-01-recovery-response-23.json"
+    },
+    {
+      "requestId": "49008.83",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91&workspace_token=d26d8343-7cfd-4dd9-9902-c16352df22aa",
+      "status": 200,
+      "timestamp": 314089.295395,
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "49008.84",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314089.298218,
+      "elapsedMs": 9
+    },
+    {
+      "requestId": "49008.85",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314089.640736,
+      "elapsedMs": 10
+    },
+    {
+      "requestId": "49008.86",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314089.641299,
+      "elapsedMs": 4
+    },
+    {
+      "requestId": "49008.87",
+      "url": "http://127.0.0.1:8766/api/general/projects",
+      "status": 200,
+      "timestamp": 314089.652523,
+      "elapsedMs": 6,
+      "bodyFile": "p0-01-recovery-response-28.json"
+    },
+    {
+      "requestId": "49008.88",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 314089.845884,
+      "elapsedMs": 25,
+      "bodyFile": "p0-01-recovery-response-29.json"
+    },
+    {
+      "requestId": "49008.89",
+      "url": "http://127.0.0.1:8766/api/general/projects/da3e731b-8bf0-4407-a0bf-0154208214e1/open",
+      "status": 200,
+      "timestamp": 314089.889667,
+      "elapsedMs": 42,
+      "bodyFile": "p0-01-recovery-response-30.json"
+    },
+    {
+      "requestId": "49008.90",
+      "url": "http://127.0.0.1:8766/api/general/projects",
+      "status": 200,
+      "timestamp": 314090.007101,
+      "elapsedMs": 4,
+      "bodyFile": "p0-01-recovery-response-31.json"
+    },
+    {
+      "requestId": "49008.91",
+      "url": "http://127.0.0.1:8766/api/general/projects/2524d5a6-2d90-40b0-9413-6fa8a47a8404/open",
+      "status": 200,
+      "timestamp": 314090.187469,
+      "elapsedMs": 21,
+      "bodyFile": "p0-01-recovery-response-32.json"
+    },
+    {
+      "requestId": "49008.92",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314090.438388,
+      "elapsedMs": 247
+    },
+    {
+      "requestId": "49008.98",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314090.65738,
+      "elapsedMs": 13,
+      "bodyFile": "p0-01-recovery-response-34.json"
+    },
+    {
+      "requestId": "49008.99",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314090.65753,
+      "elapsedMs": 13,
+      "bodyFile": "p0-01-recovery-response-35.json"
+    },
+    {
+      "requestId": "49008.100",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91&workspace_token=f09de3c8-b124-450b-b471-1930906acccc",
+      "status": 200,
+      "timestamp": 314090.657663,
+      "elapsedMs": 13
+    }
+  ]
+}

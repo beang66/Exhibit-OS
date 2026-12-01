@@ -1,0 +1,91 @@
+{
+  "name": "p0-01-edit-apply",
+  "acceptDialogText": "GEN-01을 새 Revision의 미승인 기획안으로 반영하시겠습니까? 현재 모델의 존과 배치가 교체됩니다.",
+  "actions": [
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && Boolean(plan?.candidates.length)"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "click",
+      "selector": "#assetRows [data-asset-row=\"MOBILITY-MOCKUP\"]"
+    },
+    {
+      "type": "fill",
+      "selector": "#editAssetX",
+      "text": "15"
+    },
+    {
+      "type": "click",
+      "selector": "#moveAsset"
+    },
+    {
+      "type": "wait",
+      "expression": "!candidateBusy && assetModel.assets.find(a=>a.id===\"MOBILITY-MOCKUP\").position[0]===15"
+    },
+    {
+      "type": "read",
+      "expression": "({snapshot:outputSnapshot,revision:assetModel.revision,undo:undoCandidates.get(selected),asset:assetModel.assets.find(a=>a.id===\"MOBILITY-MOCKUP\")})"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && !document.querySelector(\"#toolbarUndo\").disabled"
+    },
+    {
+      "type": "read",
+      "expression": "({snapshot:outputSnapshot,revision:assetModel.revision,undo:undoCandidates.get(selected),x:assetModel.assets.find(a=>a.id===\"MOBILITY-MOCKUP\").position[0]})"
+    },
+    {
+      "type": "click",
+      "selector": "#toolbarUndo"
+    },
+    {
+      "type": "wait",
+      "expression": "!candidateBusy && assetModel.assets.find(a=>a.id===\"MOBILITY-MOCKUP\").position[0]===14.5"
+    },
+    {
+      "type": "read",
+      "expression": "({snapshot:outputSnapshot,revision:assetModel.revision,undo:undoCandidates.get(selected)})"
+    },
+    {
+      "type": "click",
+      "selector": "#applyChoice"
+    },
+    {
+      "type": "wait",
+      "expression": "!candidateBusy && sourceRev===3 && Boolean(plan?.candidates.length)"
+    },
+    {
+      "type": "read",
+      "expression": "({snapshot:outputSnapshot,sourceRev,revision:assetModel.revision,selected,candidateCount:plan.candidates.length,save:document.querySelector(\"#projectSaveState\").textContent})"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "wait",
+      "expression": "workspaceReady && !projectBusy && sourceRev===3 && Boolean(plan?.candidates.length)"
+    },
+    {
+      "type": "read",
+      "expression": "({snapshot:outputSnapshot,sourceRev,revision:assetModel.revision,selected,candidateCount:plan.candidates.length})"
+    },
+    {
+      "type": "capture",
+      "name": "p0-01-applied-candidate-reopened"
+    },
+    {
+      "type": "inspect"
+    }
+  ]
+}

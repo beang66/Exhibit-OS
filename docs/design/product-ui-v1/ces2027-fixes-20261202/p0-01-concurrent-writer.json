@@ -1,0 +1,149 @@
+{
+  "at": "2026-12-01T18:30:43.265Z",
+  "tabId": "8E3A468B49BE019DE99F59E49B4DD498",
+  "scenario": "p0-01-concurrent-writer",
+  "steps": [
+    {
+      "type": "wait",
+      "elapsedMs": 343,
+      "value": 343
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief",
+      "elapsedMs": 37
+    },
+    {
+      "type": "fill",
+      "selector": "#briefGoal",
+      "elapsedMs": 27
+    },
+    {
+      "type": "wait",
+      "elapsedMs": 784,
+      "value": 784
+    },
+    {
+      "type": "read",
+      "elapsedMs": 0,
+      "value": {
+        "project": {
+          "id": "2524d5a6-2d90-40b0-9413-6fa8a47a8404",
+          "title": "PJT-HYUNDAI-CES2027-PILOT",
+          "saved_at": "2026-12-01T18:30:44.388+00:00"
+        },
+        "version": 6,
+        "goal": "다른 창에서 저장한 브리프 초안 — 동시 편집 충돌을 검증합니다.",
+        "selected": "GEN-01",
+        "snapshot": "b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91"
+      }
+    }
+  ],
+  "ok": true,
+  "errors": [],
+  "dialogs": [],
+  "network": [
+    {
+      "requestId": "1BDBAA1F5D9320B3BCEAC0E8A06D0F80",
+      "url": "http://127.0.0.1:8766/general",
+      "status": 200,
+      "timestamp": 314119.993679,
+      "elapsedMs": 15
+    },
+    {
+      "requestId": "43912.2",
+      "url": "http://127.0.0.1:8766/general/workbench.css",
+      "status": 200,
+      "timestamp": 314120.004406,
+      "elapsedMs": 6
+    },
+    {
+      "requestId": "43912.3",
+      "url": "http://127.0.0.1:8766/general/refinement.css",
+      "status": 200,
+      "timestamp": 314120.005448,
+      "elapsedMs": 7
+    },
+    {
+      "requestId": "43912.5",
+      "url": "http://127.0.0.1:8766/general/refinement.js",
+      "status": 200,
+      "timestamp": 314120.029354,
+      "elapsedMs": 31
+    },
+    {
+      "requestId": "43912.4",
+      "url": "http://127.0.0.1:8766/general/workbench.js",
+      "status": 200,
+      "timestamp": 314120.02948,
+      "elapsedMs": 31
+    },
+    {
+      "requestId": "43912.10",
+      "url": "http://127.0.0.1:8766/api/general/workspace",
+      "status": 200,
+      "timestamp": 314120.059143,
+      "elapsedMs": 8,
+      "bodyFile": "p0-01-concurrent-writer-response-5.json"
+    },
+    {
+      "requestId": "43912.11",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=true",
+      "status": 200,
+      "timestamp": 314120.301345,
+      "elapsedMs": 236
+    },
+    {
+      "requestId": "43912.12",
+      "url": "http://127.0.0.1:8766/api/general/blender/status",
+      "status": 200,
+      "timestamp": 314120.50914,
+      "elapsedMs": 40,
+      "bodyFile": "p0-01-concurrent-writer-response-7.json"
+    },
+    {
+      "requestId": "43912.13",
+      "url": "http://127.0.0.1:8766/api/general/render/presets",
+      "status": 200,
+      "timestamp": 314120.509383,
+      "elapsedMs": 40,
+      "bodyFile": "p0-01-concurrent-writer-response-8.json"
+    },
+    {
+      "requestId": "43912.14",
+      "url": "http://127.0.0.1:8766/general/output/GEN-01/data.json?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&snapshot=b567c4ed031c5a3da6e162304a0be6a4b5631fb95a9b5644a0236da8886f0b91&workspace_token=f09de3c8-b124-450b-b471-1930906acccc",
+      "status": 200,
+      "timestamp": 314120.509511,
+      "elapsedMs": 40
+    },
+    {
+      "requestId": "43912.21",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314120.547598,
+      "elapsedMs": 35
+    },
+    {
+      "requestId": "43912.20",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314120.547763,
+      "elapsedMs": 36
+    },
+    {
+      "requestId": "43912.22",
+      "url": "http://127.0.0.1:8766/general/spatial?source_revision=2&source_sha256=1a952a2d0c7d3b2da697b5a59fcdf54594333d1b3d4735cda5e6559e9864604b&details=false",
+      "status": 200,
+      "timestamp": 314120.570418,
+      "elapsedMs": 25
+    },
+    {
+      "requestId": "43912.23",
+      "url": "http://127.0.0.1:8766/api/general/workspace/save",
+      "status": 200,
+      "timestamp": 314121.300657,
+      "elapsedMs": 22,
+      "bodyFile": "p0-01-concurrent-writer-response-13.json"
+    }
+  ]
+}
