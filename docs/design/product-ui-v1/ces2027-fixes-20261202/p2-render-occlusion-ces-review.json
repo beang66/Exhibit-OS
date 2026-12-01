@@ -1,0 +1,166 @@
+{
+  "passed": true,
+  "source_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+  "source_blend_sha256": "9010b065518e47f76c0e7df3339ce00a7e9171d856a1427e461e28b6b81e687c",
+  "source_unchanged": true,
+  "source_objects_checked": 22,
+  "styled_verification": {
+    "total": 155,
+    "failed": 0
+  },
+  "views": {
+    "iso": {
+      "count_shown": 21,
+      "hidden": {},
+      "contrast_min": 7.7,
+      "overlaps": 0,
+      "camera": {
+        "type": "ORTHO",
+        "location": [
+          -37.807,
+          -42.807,
+          59.057
+        ],
+        "rotation_deg": [
+          54.736,
+          -0.0,
+          -45.0
+        ],
+        "ortho_scale": 70.828
+      },
+      "sha256": "c13f22117236c969c071c0ff4148a0f20bd1ca43191b5168b86eb1db5ed54de4"
+    },
+    "top": {
+      "count_shown": 21,
+      "hidden": {},
+      "contrast_min": 7.4,
+      "overlaps": 0,
+      "camera": {
+        "type": "ORTHO",
+        "location": [
+          20.0,
+          15.0,
+          52.562
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ortho_scale": 68.112
+      },
+      "sha256": "3d62dfa15f6dd62cfe73eca9e9e027023d6bc111b76504f2994d4fcc132788da"
+    },
+    "front": {
+      "count_shown": 21,
+      "hidden": {},
+      "contrast_min": 7.5,
+      "overlaps": 0,
+      "camera": {
+        "type": "ORTHO",
+        "location": [
+          20.0,
+          -82.937,
+          22.067
+        ],
+        "rotation_deg": [
+          78.0,
+          -0.0,
+          -0.0
+        ],
+        "ortho_scale": 44.0
+      },
+      "sha256": "dfd23887208dc4231d13e54284cc35db781769d6c1c61a0c6c07db7456505664"
+    },
+    "entrance": {
+      "count_shown": 9,
+      "hidden": {
+        "ENTRY-MAIN": {
+          "reason": "behind_camera",
+          "occluded_by": []
+        },
+        "ENTRY-PARTNER": {
+          "reason": "outside_frame",
+          "occluded_by": []
+        },
+        "EXIT-PARTNER": {
+          "reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        },
+        "EXIT-PUBLIC": {
+          "reason": "occluded_by_source",
+          "occluded_by": [
+            "WELCOME"
+          ]
+        },
+        "AI-EXPLAINER": {
+          "reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        },
+        "EVIDENCE-WALL": {
+          "reason": "outside_frame",
+          "occluded_by": []
+        },
+        "MEETING-A": {
+          "reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        },
+        "OPS-STORE": {
+          "reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        },
+        "ROBOT-MEDIA": {
+          "reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        },
+        "SDV-CONSOLE": {
+          "reason": "occluded_by_source",
+          "occluded_by": [
+            "MOBILITY-MOCKUP"
+          ]
+        },
+        "Z5": {
+          "reason": "outside_frame",
+          "occluded_by": []
+        },
+        "Z7": {
+          "reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        }
+      },
+      "contrast_min": 7.5,
+      "overlaps": 0,
+      "camera": {
+        "type": "PERSP",
+        "from_entrance": "ENTRY-MAIN",
+        "anchor_basis": "explicit",
+        "location": [
+          0.566,
+          8.198,
+          1.6
+        ],
+        "target": [
+          20.0,
+          15.0,
+          1.28
+        ],
+        "fov_deg": 78,
+        "eye_height_m": 1.6,
+        "note": "eye height is a camera setting from the preset, not a modelled dimension"
+      },
+      "sha256": "44430f8d42cd9e32d3b49df9af4d06450bad859a61befcb11f94cac8a46f160f"
+    }
+  }
+}

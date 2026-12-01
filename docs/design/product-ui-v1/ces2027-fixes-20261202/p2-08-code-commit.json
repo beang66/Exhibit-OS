@@ -1,0 +1,28 @@
+{
+  "commit": "b9578e36086afe05ff50d4ce378d9a00fc27e2bf",
+  "branch": "feat/product-ui-v1",
+  "files": [
+    "blend_export.py",
+    "blender_scripts/render_job.py",
+    "blender_scripts/render_layout.py",
+    "blender_scripts/render_presets.json",
+    "drawing_routes.py",
+    "drawing_sheet.py",
+    "engine.py",
+    "svg_annotations.py",
+    "html_export.py",
+    "general_studio.html",
+    "workbench_ui.js",
+    "workbench_refinement.css",
+    "workbench_refinement.js",
+    "tests/conftest.py",
+    "tests/test_drawing_sheet.py",
+    "tests/test_human_review_v082.py",
+    "tests/test_render_automation.py",
+    "tests/test_v04.py",
+    "tests/test_workbench_ux_v10.py",
+    "tests/test_html_export_p208.py",
+    "tests/test_svg_annotations_p208.py"
+  ],
+  "result": "[feat/product-ui-v1 b9578e3] fix: make CES review outputs readable and traceable\n 21 files changed, 1404 insertions(+), 385 deletions(-)\n create mode 100644 svg_annotations.py\n create mode 100644 tests/test_html_export_p208.py\n create mode 100644 tests/test_svg_annotations_p208.py"
+}

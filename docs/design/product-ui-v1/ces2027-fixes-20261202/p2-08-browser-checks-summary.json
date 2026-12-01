@@ -1,0 +1,388 @@
+{
+  "ui": {
+    "ok": true,
+    "errors": [],
+    "checks": [
+      {
+        "phase": "project-1440",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:21:52.724+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "brief-1440",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:21:53.870+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "concept-1440",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:21:54.991+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "spatial-1440",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:21:56.121+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "critique-1440",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:21:57.241+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "deliverables-1440",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:21:58.376+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "project-390",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:21:59.562+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "brief-390",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:22:00.680+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "concept-390",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:22:01.801+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "spatial-390",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:22:02.922+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "critique-390",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:22:04.034+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "deliverables-390",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "overflow": false,
+        "stage": "true",
+        "project": {
+          "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+          "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+          "saved_at": "2026-12-01T21:22:05.161+00:00"
+        },
+        "source": 2,
+        "candidate": "GEN-04",
+        "revision": 2,
+        "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+        "stored": true
+      },
+      {
+        "phase": "project-1280",
+        "overflow": false,
+        "mainWidth": 1005
+      },
+      {
+        "phase": "brief-1280",
+        "overflow": false,
+        "mainWidth": 1005
+      },
+      {
+        "phase": "concept-1280",
+        "overflow": false,
+        "mainWidth": 1005
+      },
+      {
+        "phase": "spatial-1280",
+        "overflow": false,
+        "mainWidth": 1005
+      },
+      {
+        "phase": "critique-1280",
+        "overflow": false,
+        "mainWidth": 1005
+      },
+      {
+        "phase": "deliverables-1280",
+        "overflow": false,
+        "mainWidth": 1005
+      },
+      {
+        "phase": "project-1024",
+        "overflow": false,
+        "mainWidth": 953
+      },
+      {
+        "phase": "brief-1024",
+        "overflow": false,
+        "mainWidth": 953
+      },
+      {
+        "phase": "concept-1024",
+        "overflow": false,
+        "mainWidth": 953
+      },
+      {
+        "phase": "spatial-1024",
+        "overflow": false,
+        "mainWidth": 953
+      },
+      {
+        "phase": "critique-1024",
+        "overflow": false,
+        "mainWidth": 953
+      },
+      {
+        "phase": "deliverables-1024",
+        "overflow": false,
+        "mainWidth": 953
+      },
+      {
+        "phase": "project-960",
+        "overflow": false,
+        "mainWidth": 889
+      },
+      {
+        "phase": "brief-960",
+        "overflow": false,
+        "mainWidth": 889
+      },
+      {
+        "phase": "concept-960",
+        "overflow": false,
+        "mainWidth": 889
+      },
+      {
+        "phase": "spatial-960",
+        "overflow": false,
+        "mainWidth": 889
+      },
+      {
+        "phase": "critique-960",
+        "overflow": false,
+        "mainWidth": 889
+      },
+      {
+        "phase": "deliverables-960",
+        "overflow": false,
+        "mainWidth": 889
+      },
+      {
+        "phase": "editor-390",
+        "overflow": false,
+        "dialog": {
+          "x": 8,
+          "y": 8,
+          "width": 374,
+          "height": 828,
+          "top": 8,
+          "right": 382,
+          "bottom": 836,
+          "left": 8
+        },
+        "bodyScroll": "hidden",
+        "pending": false
+      }
+    ]
+  },
+  "offline_html": {
+    "ok": true,
+    "errors": [],
+    "checks": [
+      {
+        "phase": "offline-slide-first",
+        "slides": 9,
+        "visibleSlides": 1,
+        "index": "1 / 9",
+        "overflow": false
+      },
+      {
+        "phase": "offline-slide-next",
+        "index": "2 / 9",
+        "visibleSlides": 1
+      },
+      {
+        "phase": "presentation-print",
+        "slides": 9,
+        "visibleSlides": 9,
+        "clipped": 0
+      },
+      {
+        "phase": "offline-presentation-mobile",
+        "overflow": false,
+        "index": "1 / 9"
+      },
+      {
+        "phase": "offline-proposal",
+        "title": "움직임을 증명하다",
+        "overflow": false
+      },
+      {
+        "phase": "offline-plan"
+      },
+      {
+        "phase": "offline-proposal-mobile",
+        "overflow": false
+      },
+      {
+        "phase": "proposal-print",
+        "overflow": false,
+        "hiddenSections": 0
+      }
+    ]
+  }
+}

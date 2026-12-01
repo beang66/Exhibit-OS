@@ -1,0 +1,110 @@
+{
+  "name": "p2-08-offline-html",
+  "app": "http://127.0.0.1:8765/general",
+  "newTab": true,
+  "actions": [
+    {
+      "type": "exportFile",
+      "file": "presentation.html"
+    },
+    {
+      "type": "wait",
+      "expression": "document.body.classList.contains('deck-ready')"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'offline-slide-first',url:location.href,slides:document.querySelectorAll('.slide').length,visibleSlides:[...document.querySelectorAll('.slide')].filter(e=>getComputedStyle(e).display!=='none').length,index:document.querySelector('#idx').innerText,overflow:document.documentElement.scrollWidth>innerWidth})"
+    },
+    {
+      "type": "capture",
+      "name": "final-presentation-1440"
+    },
+    {
+      "type": "click",
+      "selector": "#next"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'offline-slide-next',index:document.querySelector('#idx').innerText,visibleSlides:[...document.querySelectorAll('.slide')].filter(e=>getComputedStyle(e).display!=='none').length,text:document.querySelector('.slide.active')?.innerText})"
+    },
+    {
+      "type": "media",
+      "media": "print"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'presentation-print',slides:document.querySelectorAll('.slide').length,visibleSlides:[...document.querySelectorAll('.slide')].filter(e=>getComputedStyle(e).display!=='none').length,clipped:[...document.querySelectorAll('.slide')].filter(e=>e.scrollHeight>e.clientHeight+2&&['hidden','clip'].includes(getComputedStyle(e).overflow)).length})"
+    },
+    {
+      "type": "media",
+      "media": ""
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "click",
+      "selector": "#previous"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'offline-presentation-mobile',overflow:document.documentElement.scrollWidth>innerWidth,index:document.querySelector('#idx').innerText})"
+    },
+    {
+      "type": "capture",
+      "name": "final-presentation-390"
+    },
+    {
+      "type": "viewport",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "type": "exportFile",
+      "file": "proposal.html"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'offline-proposal',title:document.querySelector('h1').innerText,overflow:document.documentElement.scrollWidth>innerWidth})"
+    },
+    {
+      "type": "capture",
+      "name": "final-proposal-1440"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{document.querySelector('svg').scrollIntoView({block:'start',behavior:'instant'});return {phase:'offline-plan',text:document.querySelector('svg').textContent}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-plan-1440"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:'offline-proposal-mobile',overflow:document.documentElement.scrollWidth>innerWidth}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-proposal-390"
+    },
+    {
+      "type": "media",
+      "media": "print"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'proposal-print',overflow:document.documentElement.scrollWidth>innerWidth,hiddenSections:[...document.querySelectorAll('main section')].filter(e=>getComputedStyle(e).display==='none').length})"
+    },
+    {
+      "type": "media",
+      "media": ""
+    }
+  ]
+}

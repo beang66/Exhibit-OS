@@ -1,0 +1,22 @@
+{
+  "project": {
+    "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+    "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+    "saved_at": "2026-12-01T21:16:33.882+00:00"
+  },
+  "status": "generated_and_saved",
+  "original_project_id": "f6562508-b0fa-4fdc-b9d6-990504828ac8",
+  "original_model_sha256": "15e236277ab72c0201820fbdc2ec346ebf9f210b5599beb94a14911eca3c9b81",
+  "original_record_sha256": "5b2ed44d4ea4c88972cf6651757806a9c6619cb0855e242e64a3600720742f69",
+  "program_sha256": "ce5a0ed190b570a0267383a22ab04dafd734f22e424cd932d93374043b427e11",
+  "source_revision": 2,
+  "candidate": "GEN-04",
+  "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+  "original_project_record_equal": true,
+  "zone_count": 7,
+  "asset_count": 10,
+  "selected_concept_id": "CON-FLOW",
+  "approved": false,
+  "valid_count": 3,
+  "requested_count": 3
+}

@@ -1,0 +1,94 @@
+{
+  "name": "p2-08-production-render",
+  "app": "http://127.0.0.1:8765/general",
+  "newTab": true,
+  "actions": [
+    {
+      "type": "wait",
+      "expression": "workspaceReady&&!projectHydrating&&activeProject?.title==='현대자동차 CES 2027 · 움직임을 증명하다'&&plan?.candidates?.length"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver"
+    },
+    {
+      "type": "click",
+      "selector": ".deliver-drawing > summary"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector('.deliver-drawing').open"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector('#drawingRenderPreset option[value=\"draft\"]')&&!document.querySelector('[data-drawing-set-run=\"full\"]').disabled"
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-ax",
+      "text": "0"
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-ay",
+      "text": "15"
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-bx",
+      "text": "40"
+    },
+    {
+      "type": "fill",
+      "selector": "#drawing-by",
+      "text": "15"
+    },
+    {
+      "type": "click",
+      "selector": "#drawingRenderToggle"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector('#drawingRenderToggle').checked"
+    },
+    {
+      "type": "select",
+      "selector": "#drawingRenderPreset",
+      "value": "draft"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{const cut=['ax','ay','bx','by'].map(n=>document.querySelector('#drawing-'+n).value);if(JSON.stringify(cut)!=='[\"0\",\"15\",\"40\",\"15\"]')throw Error('Drawing cut input mismatch');return {phase:'before-render',project:activeProject,candidate:selected,snapshot:outputSnapshot,revision:assetModel.revision,route:calculatedRoutePair(assetModel),cut,preset:document.querySelector('#drawingRenderPreset').value,render:document.querySelector('#drawingRenderToggle').checked}})()"
+    },
+    {
+      "type": "click",
+      "selector": "[data-drawing-set-run=\"full\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "!document.querySelector('[data-drawing-set-result]').hidden||!document.querySelector('[data-drawing-set-error]').hidden",
+      "timeout": 240000
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{const fail=document.querySelector('[data-drawing-set-error]');if(!fail.hidden)throw Error(fail.innerText);const r=document.querySelector('[data-drawing-set-result]');r.scrollIntoView({block:'start',behavior:'instant'});return {phase:'render-result',text:r.innerText,overflow:document.documentElement.scrollWidth>innerWidth,files:[...r.querySelectorAll('a[download]')].map(a=>({text:a.innerText,href:a.href,download:a.download}))}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-drawing-result-1440"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{const r=document.querySelector('[data-drawing-set-result]');r.scrollIntoView({block:'start',behavior:'instant'});return {phase:'render-mobile',overflow:document.documentElement.scrollWidth>innerWidth}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-drawing-result-390"
+    }
+  ]
+}

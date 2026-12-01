@@ -1,0 +1,533 @@
+{
+  "passed": true,
+  "project": {
+    "id": "ff1935fc-530a-4799-94de-a1b20fa9d22f",
+    "title": "현대자동차 CES 2027 · 움직임을 증명하다",
+    "saved_at": "2026-12-01T21:22:06.962+00:00"
+  },
+  "candidate": "GEN-04",
+  "source_revision": 2,
+  "candidate_revision": 2,
+  "snapshot": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+  "checks": [
+    {
+      "name": "actual_ui_completed_without_javascript_errors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual_ui_without_failed_http_responses",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "six_screens_at_five_widths_without_page_overflow",
+      "passed": true,
+      "detail": {
+        "inspections": 31,
+        "failures": []
+      }
+    },
+    {
+      "name": "editor_open_close_does_not_create_false_draft",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fresh_window_after_server_restart_restores_same_case",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "offline_html_navigation_mobile_and_print",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "thirteen_actual_ui_png_dimensions",
+      "passed": true,
+      "detail": [
+        {
+          "file": "final-project-1440.png",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-project-390.png",
+          "dimensions": [
+            390,
+            844
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-brief-1440.png",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-brief-390.png",
+          "dimensions": [
+            390,
+            844
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-concept-1440.png",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-concept-390.png",
+          "dimensions": [
+            390,
+            844
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-spatial-1440.png",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-spatial-390.png",
+          "dimensions": [
+            390,
+            844
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-critique-1440.png",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-critique-390.png",
+          "dimensions": [
+            390,
+            844
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-deliverables-1440.png",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-deliverables-390.png",
+          "dimensions": [
+            390,
+            844
+          ],
+          "passed": true
+        },
+        {
+          "file": "final-editor-390.png",
+          "dimensions": [
+            390,
+            844
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "proposal.html_title_and_unapproved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "presentation.html_title_and_unapproved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "four_primary_exports_bound_to_current_snapshot",
+      "passed": true,
+      "detail": [
+        {
+          "file": "proposal.html",
+          "bytes": 66471,
+          "sha256": "57723ad9430ba7e425663d557694711be2d308e95e306082a155aeb29d15fba4",
+          "snapshot_header": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+          "revision_header": "2"
+        },
+        {
+          "file": "presentation.html",
+          "bytes": 58458,
+          "sha256": "cfea02384ac29bcfb1e364f936aad74e32091193050d41524d0f12967126c35e",
+          "snapshot_header": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+          "revision_header": "2"
+        },
+        {
+          "file": "plan.svg",
+          "bytes": 37769,
+          "sha256": "370f3c5b79d47359eb01941fc168324cbcb64c93024182f1859a5dfee75b8392",
+          "snapshot_header": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+          "revision_header": "2"
+        },
+        {
+          "file": "data.json",
+          "bytes": 71375,
+          "sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+          "snapshot_header": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+          "revision_header": "2"
+        }
+      ]
+    },
+    {
+      "name": "primary_json_byte_sha_equals_current_snapshot",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plain_and_styled_blend_reopen_verified",
+      "passed": true,
+      "detail": {
+        "plain": {
+          "blender_version": "5.2.5 LTS",
+          "total": 155,
+          "failed": 0,
+          "blend_sha256_on_disk": "5cc076dc5abbd2a3e40d2d971fa700982e4030ef2f3f50b4e1ccca1137c32246",
+          "object_count": 22,
+          "object_ids": [
+            "AI-EXPLAINER",
+            "ENERGY-MODEL",
+            "ENTRY-MAIN",
+            "ENTRY-PARTNER",
+            "EVIDENCE-WALL",
+            "EXIT-PARTNER",
+            "EXIT-PUBLIC",
+            "MEETING-A",
+            "MEETING-B",
+            "MOBILITY-MOCKUP",
+            "OPS-STORE",
+            "ROBOT-MEDIA",
+            "SDV-CONSOLE",
+            "SITE-001",
+            "WELCOME",
+            "Z1",
+            "Z2",
+            "Z3",
+            "Z4",
+            "Z5",
+            "Z6",
+            "Z7"
+          ]
+        },
+        "styled": {
+          "total": 155,
+          "failed": 0,
+          "blender_version": "5.2.5 LTS"
+        }
+      }
+    },
+    {
+      "name": "source_objects_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unknown_height_and_unapproved_preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all_ten_set_downloads_match_manifest_and_headers",
+      "passed": true,
+      "detail": [
+        {
+          "kind": "plan",
+          "file": "DS-GEN-04-f8e8d44eb0d3_R2_plan_42a1443b3cd3.svg",
+          "bytes": 24244,
+          "sha256": "42a1443b3cd352311ea584ba9fa36ba465a4bd4400f0963c07fe620fec35ce02",
+          "manifest_match": true,
+          "same_source": true,
+          "header_match": true
+        },
+        {
+          "kind": "elevation",
+          "file": "DS-GEN-04-f8e8d44eb0d3_R2_elevation_5917e7a94b09.svg",
+          "bytes": 13129,
+          "sha256": "5917e7a94b091d50dfdeab4e08d3a72a01edbc1c6f1c4cf9da943e129f4c97e1",
+          "manifest_match": true,
+          "same_source": true,
+          "header_match": true
+        },
+        {
+          "kind": "section",
+          "file": "DS-GEN-04-f8e8d44eb0d3_R2_section_72348d70e3bb.svg",
+          "bytes": 5851,
+          "sha256": "72348d70e3bbd73dc15866885f030d18db5fe026f114a2a00f3014eb7042dacb",
+          "manifest_match": true,
+          "same_source": true,
+          "header_match": true
+        },
+        {
+          "kind": "blend",
+          "file": "DS-GEN-04-f8e8d44eb0d3_R2_blend_5cc076dc5abb.blend",
+          "bytes": 105012,
+          "sha256": "5cc076dc5abbd2a3e40d2d971fa700982e4030ef2f3f50b4e1ccca1137c32246",
+          "manifest_match": true,
+          "same_source": true,
+          "header_match": true
+        },
+        {
+          "kind": "render_iso",
+          "file": "DS-GEN-04-f8e8d44eb0d3_R2_render_iso_c13f22117236.png",
+          "bytes": 846916,
+          "sha256": "c13f22117236c969c071c0ff4148a0f20bd1ca43191b5168b86eb1db5ed54de4",
+          "manifest_match": true,
+          "same_source": true,
+          "header_match": true,
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "kind": "render_top",
+          "file": "DS-GEN-04-f8e8d44eb0d3_R2_render_top_3d62dfa15f6d.png",
+          "bytes": 812948,
+          "sha256": "3d62dfa15f6dd62cfe73eca9e9e027023d6bc111b76504f2994d4fcc132788da",
+          "manifest_match": true,
+          "same_source": true,
+          "header_match": true,
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "kind": "render_front",
+          "file": "DS-GEN-04-f8e8d44eb0d3_R2_render_front_dfd23887208d.png",
+          "bytes": 780707,
+          "sha256": "dfd23887208dc4231d13e54284cc35db781769d6c1c61a0c6c07db7456505664",
+          "manifest_match": true,
+          "same_source": true,
+          "header_match": true,
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "kind": "render_entrance",
+          "file": "DS-GEN-04-f8e8d44eb0d3_R2_render_entrance_44430f8d42cd.png",
+          "bytes": 799005,
+          "sha256": "44430f8d42cd9e32d3b49df9af4d06450bad859a61befcb11f94cac8a46f160f",
+          "manifest_match": true,
+          "same_source": true,
+          "header_match": true,
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "kind": "blend_styled",
+          "file": "DS-GEN-04-f8e8d44eb0d3_R2_blend_styled_8cd47e31e894.blend",
+          "bytes": 131598,
+          "sha256": "8cd47e31e8948e2c7e4be32ea5e5f817ee9515059a24e70c9f2a429924cefdcc",
+          "manifest_match": true,
+          "same_source": true,
+          "header_match": true
+        },
+        {
+          "kind": "spatial_json",
+          "file": "DS-GEN-04-f8e8d44eb0d3_R2_spatial_5131137ddec8.json",
+          "bytes": 71375,
+          "sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+          "manifest_match": true,
+          "same_source": true,
+          "header_match": true
+        }
+      ]
+    },
+    {
+      "name": "all_downloads_share_current_spatial_source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "four_real_renders_1280x720",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "entrance_camera_uses_exact_selected_main_entrance",
+      "passed": true,
+      "detail": {
+        "from_entrance": "ENTRY-MAIN",
+        "anchor_basis": "explicit"
+      }
+    },
+    {
+      "name": "selected_pair_and_unused_portals_preserved",
+      "passed": true,
+      "detail": {
+        "status": "computed_pair",
+        "route_selection": {
+          "entrance_id": "ENTRY-MAIN",
+          "exit_id": "EXIT-PUBLIC"
+        },
+        "source": "explicit",
+        "marker_status": {
+          "ENTRY-MAIN": "computed",
+          "ENTRY-PARTNER": "not_computed",
+          "EXIT-PUBLIC": "computed",
+          "EXIT-PARTNER": "not_computed"
+        },
+        "unused_ids": [
+          "ENTRY-PARTNER",
+          "EXIT-PARTNER"
+        ]
+      }
+    },
+    {
+      "name": "render_annotations_nonoverlap_readable_and_traceable",
+      "passed": true,
+      "detail": [
+        {
+          "view": "iso",
+          "label_overlaps": 0,
+          "labels_inside_frame": true,
+          "contrast_min": 7.7,
+          "label_text_px": 18.0,
+          "hidden": [],
+          "legend_matches": true,
+          "hidden_reasons": true
+        },
+        {
+          "view": "top",
+          "label_overlaps": 0,
+          "labels_inside_frame": true,
+          "contrast_min": 7.4,
+          "label_text_px": 18.0,
+          "hidden": [],
+          "legend_matches": true,
+          "hidden_reasons": true
+        },
+        {
+          "view": "front",
+          "label_overlaps": 0,
+          "labels_inside_frame": true,
+          "contrast_min": 7.5,
+          "label_text_px": 18.0,
+          "hidden": [],
+          "legend_matches": true,
+          "hidden_reasons": true
+        },
+        {
+          "view": "entrance",
+          "label_overlaps": 0,
+          "labels_inside_frame": true,
+          "contrast_min": 7.5,
+          "label_text_px": 18.0,
+          "hidden": [
+            "AI-EXPLAINER",
+            "ENTRY-MAIN",
+            "ENTRY-PARTNER",
+            "EVIDENCE-WALL",
+            "EXIT-PARTNER",
+            "EXIT-PUBLIC",
+            "MEETING-A",
+            "OPS-STORE",
+            "ROBOT-MEDIA",
+            "SDV-CONSOLE",
+            "Z5",
+            "Z7"
+          ],
+          "legend_matches": true,
+          "hidden_reasons": true
+        }
+      ]
+    },
+    {
+      "name": "render_occlusion_metadata_is_traceable",
+      "passed": true,
+      "detail": {
+        "EXIT-PARTNER": {
+          "hidden_reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        },
+        "EXIT-PUBLIC": {
+          "hidden_reason": "occluded_by_source",
+          "occluded_by": [
+            "WELCOME"
+          ]
+        },
+        "AI-EXPLAINER": {
+          "hidden_reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        },
+        "MEETING-A": {
+          "hidden_reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        },
+        "OPS-STORE": {
+          "hidden_reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        },
+        "ROBOT-MEDIA": {
+          "hidden_reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        },
+        "SDV-CONSOLE": {
+          "hidden_reason": "occluded_by_source",
+          "occluded_by": [
+            "MOBILITY-MOCKUP"
+          ]
+        },
+        "Z7": {
+          "hidden_reason": "occluded_by_source",
+          "occluded_by": [
+            "ENERGY-MODEL"
+          ]
+        }
+      }
+    },
+    {
+      "name": "original_project_record_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new_case_project_identity_and_content",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

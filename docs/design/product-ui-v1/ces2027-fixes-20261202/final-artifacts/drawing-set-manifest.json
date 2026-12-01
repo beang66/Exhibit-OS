@@ -1,0 +1,2346 @@
+{
+  "set_id": "dd31b6857d30367d",
+  "candidate_id": "GEN-04",
+  "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+  "revision": 2,
+  "source_project_id": "PJT-HYUNDAI-CES2027-PILOT",
+  "source_revision": 2,
+  "drawing_version": "498eafddf004b9408cd5f4b54b474a66675a2f2b1a1f4b949ee7cff27f420c11",
+  "cut": {
+    "ax": 0.0,
+    "ay": 15.0,
+    "bx": 40.0,
+    "by": 15.0
+  },
+  "spatial_json": {
+    "sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+    "bytes": 71375,
+    "url": "/api/general/drawing-sets/dd31b6857d30367d/files/spatial_json"
+  },
+  "same_spatial_json": true,
+  "program_sha256": "ce5a0ed190b570a0267383a22ab04dafd734f22e424cd932d93374043b427e11",
+  "source_model_sha256": "2cb5f9187f5bf7ee4146d2078c1c7f554c1c7da3edc436ac8ab76383a8d81f5c",
+  "unit_source": "geometry_unit=m",
+  "includes_blend": true,
+  "includes_render": true,
+  "render": {
+    "preset": "draft",
+    "preset_label": "초안 (Workbench · 1280×720)",
+    "engine": "BLENDER_WORKBENCH",
+    "resolution": [
+      1280,
+      720
+    ],
+    "views": [
+      {
+        "id": "iso",
+        "label": "아이소 / ISO",
+        "sha256": "c13f22117236c969c071c0ff4148a0f20bd1ca43191b5168b86eb1db5ed54de4",
+        "seconds": 0.93,
+        "camera": "ORTHO",
+        "stats": {
+          "saturated_fraction": 0.0,
+          "mean_luma": 0.711,
+          "distinct_colours": 2921
+        },
+        "from_entrance": null,
+        "anchor_basis": null,
+        "annotation_layout": {
+          "labels": {
+            "ENTRY-MAIN": {
+              "source_id": "ENTRY-MAIN",
+              "kind": "entrance",
+              "display_text": "IN01",
+              "name": "ENTRY-MAIN",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                0.0,
+                8.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                454,
+                500,
+                494,
+                521
+              ],
+              "contrast": 7.7
+            },
+            "ENTRY-PARTNER": {
+              "source_id": "ENTRY-PARTNER",
+              "kind": "entrance",
+              "display_text": "IN02",
+              "name": "ENTRY-PARTNER",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                0.0,
+                22.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                273,
+                397,
+                317,
+                418
+              ],
+              "contrast": 7.8
+            },
+            "EXIT-PARTNER": {
+              "source_id": "EXIT-PARTNER",
+              "kind": "exit",
+              "display_text": "OUT01",
+              "name": "EXIT-PARTNER",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                40.0,
+                22.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                776,
+                102,
+                836,
+                123
+              ],
+              "contrast": 7.7
+            },
+            "EXIT-PUBLIC": {
+              "source_id": "EXIT-PUBLIC",
+              "kind": "exit",
+              "display_text": "OUT02",
+              "name": "EXIT-PUBLIC",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                40.0,
+                3.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                1017,
+                242,
+                1081,
+                263
+              ],
+              "contrast": 7.8
+            },
+            "AI-EXPLAINER": {
+              "source_id": "AI-EXPLAINER",
+              "kind": "asset",
+              "display_text": "E01",
+              "name": "AI 작동 원리 테이블 · 제안",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                28.233566,
+                20.508728,
+                1.1
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                659,
+                189,
+                690,
+                210
+              ],
+              "contrast": 8.0
+            },
+            "ENERGY-MODEL": {
+              "source_id": "ENERGY-MODEL",
+              "kind": "asset",
+              "display_text": "E02",
+              "name": "에너지 가치사슬 모형 · 가스 사용 없음",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                5.198246,
+                11.420967,
+                1.8
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                480,
+                416,
+                513,
+                437
+              ],
+              "contrast": 7.8
+            },
+            "EVIDENCE-WALL": {
+              "source_id": "EVIDENCE-WALL",
+              "kind": "asset",
+              "display_text": "E03",
+              "name": "근거·개발 단계 보드 · 미승인",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                4.179735,
+                24.876591,
+                2.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                295,
+                315,
+                328,
+                336
+              ],
+              "contrast": 7.8
+            },
+            "MEETING-A": {
+              "source_id": "MEETING-A",
+              "kind": "asset",
+              "display_text": "E04",
+              "name": "파트너 상담 테이블 A",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                14.35651,
+                20.648539,
+                1.1
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                479,
+                290,
+                513,
+                312
+              ],
+              "contrast": 8.0
+            },
+            "MEETING-B": {
+              "source_id": "MEETING-B",
+              "kind": "asset",
+              "display_text": "E05",
+              "name": "파트너 상담 테이블 B",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                14.1665,
+                25.394993,
+                1.099995
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                416,
+                257,
+                449,
+                278
+              ],
+              "contrast": 7.8
+            },
+            "MOBILITY-MOCKUP": {
+              "source_id": "MOBILITY-MOCKUP",
+              "kind": "asset",
+              "display_text": "E06",
+              "name": "이동 경험 모형 · 실제 차종 미확정",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                30.033861,
+                7.703328,
+                1.8
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                845,
+                260,
+                878,
+                281
+              ],
+              "contrast": 7.8
+            },
+            "OPS-STORE": {
+              "source_id": "OPS-STORE",
+              "kind": "asset",
+              "display_text": "E07",
+              "name": "운영·보관 모듈 · 설비 검토 전",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                23.087326,
+                26.170538,
+                2.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                520,
+                166,
+                554,
+                187
+              ],
+              "contrast": 7.8
+            },
+            "ROBOT-MEDIA": {
+              "source_id": "ROBOT-MEDIA",
+              "kind": "asset",
+              "display_text": "E08",
+              "name": "로보틱스 영상 무대 · 실물 시연 아님",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                32.279427,
+                21.293921,
+                2.5
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                700,
+                133,
+                733,
+                154
+              ],
+              "contrast": 8.0
+            },
+            "SDV-CONSOLE": {
+              "source_id": "SDV-CONSOLE",
+              "kind": "asset",
+              "display_text": "E09",
+              "name": "SDV 체험 콘솔 · 콘텐츠 제안",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                34.330429,
+                7.347451,
+                1.5
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                904,
+                235,
+                938,
+                256
+              ],
+              "contrast": 7.7
+            },
+            "WELCOME": {
+              "source_id": "WELCOME",
+              "kind": "asset",
+              "display_text": "E10",
+              "name": "관심사 선택 키오스크 · 규격 가정",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                14.226515,
+                5.40868,
+                2.2
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                672,
+                388,
+                706,
+                409
+              ],
+              "contrast": 7.8
+            },
+            "Z1": {
+              "source_id": "Z1",
+              "kind": "zone",
+              "display_text": "Z01",
+              "name": "질문의 광장",
+              "hidden": false,
+              "displaced": true,
+              "leader": true,
+              "clashes": 0,
+              "anchor_world": [
+                18.965242,
+                8.18766,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                697,
+                337,
+                731,
+                358
+              ],
+              "contrast": 7.8
+            },
+            "Z2": {
+              "source_id": "Z2",
+              "kind": "zone",
+              "display_text": "Z02",
+              "name": "나의 이동",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                26.565151,
+                4.962219,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                833,
+                332,
+                871,
+                353
+              ],
+              "contrast": 8.0
+            },
+            "Z3": {
+              "source_id": "Z3",
+              "kind": "zone",
+              "display_text": "Z03",
+              "name": "보이지 않는 지능",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                30.295551,
+                24.962219,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                626,
+                157,
+                663,
+                178
+              ],
+              "contrast": 7.8
+            },
+            "Z4": {
+              "source_id": "Z4",
+              "kind": "zone",
+              "display_text": "Z04",
+              "name": "에너지의 순환",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                4.39883,
+                7.430317,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                519,
+                478,
+                556,
+                499
+              ],
+              "contrast": 7.9
+            },
+            "Z5": {
+              "source_id": "Z5",
+              "kind": "zone",
+              "display_text": "Z05",
+              "name": "근거와 다음 단계",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                8.157193,
+                24.742207,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                346,
+                322,
+                383,
+                343
+              ],
+              "contrast": 7.8
+            },
+            "Z6": {
+              "source_id": "Z6",
+              "kind": "zone",
+              "display_text": "Z06",
+              "name": "파트너 라운지",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                13.083616,
+                17.684786,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                499,
+                338,
+                536,
+                359
+              ],
+              "contrast": 7.8
+            },
+            "Z7": {
+              "source_id": "Z7",
+              "kind": "zone",
+              "display_text": "Z07",
+              "name": "운영·지원",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                20.272079,
+                23.63604,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                514,
+                241,
+                552,
+                262
+              ],
+              "contrast": 7.9
+            }
+          },
+          "label_overlaps": 0,
+          "labels_inside_frame": true,
+          "anchor_visibility_method": "source_mesh_raycast_visible_surface_samples",
+          "labels_hidden": [],
+          "labels_displaced": [
+            "Z1"
+          ],
+          "label_text_px": 18.0,
+          "label_coverage_fraction": 0.0222,
+          "caption": {
+            "lines": [
+              "GEN-04 · DS-GEN-04-f8e8d44eb0d3 · R2 · 아이소 / ISO",
+              "합성/예제 입력 · 미승인 개념 · 시공·법규·안전 승인 아님",
+              "높이 미확정 객체=평면(z=0) · 층고 unconfirmed · Spatial JSON 5131137ddec8"
+            ],
+            "text_size_px": 27.0,
+            "band_px": [
+              0,
+              598,
+              1280,
+              720
+            ],
+            "widest_line_px": 809,
+            "fits_width": true,
+            "contrast": 5.3,
+            "band_median_luminance": 0.0152
+          },
+          "label_contrast_min": 7.7
+        }
+      },
+      {
+        "id": "top",
+        "label": "탑 / TOP",
+        "sha256": "3d62dfa15f6dd62cfe73eca9e9e027023d6bc111b76504f2994d4fcc132788da",
+        "seconds": 0.21,
+        "camera": "ORTHO",
+        "stats": {
+          "saturated_fraction": 0.0,
+          "mean_luma": 0.642,
+          "distinct_colours": 1877
+        },
+        "from_entrance": null,
+        "anchor_basis": null,
+        "annotation_layout": {
+          "labels": {
+            "ENTRY-MAIN": {
+              "source_id": "ENTRY-MAIN",
+              "kind": "entrance",
+              "display_text": "IN01",
+              "name": "ENTRY-MAIN",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                0.0,
+                8.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                244,
+                420,
+                284,
+                441
+              ],
+              "contrast": 7.8
+            },
+            "ENTRY-PARTNER": {
+              "source_id": "ENTRY-PARTNER",
+              "kind": "entrance",
+              "display_text": "IN02",
+              "name": "ENTRY-PARTNER",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                0.0,
+                22.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                243,
+                157,
+                286,
+                178
+              ],
+              "contrast": 7.8
+            },
+            "EXIT-PARTNER": {
+              "source_id": "EXIT-PARTNER",
+              "kind": "exit",
+              "display_text": "OUT01",
+              "name": "EXIT-PARTNER",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                40.0,
+                22.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                986,
+                157,
+                1046,
+                178
+              ],
+              "contrast": 8.0
+            },
+            "EXIT-PUBLIC": {
+              "source_id": "EXIT-PUBLIC",
+              "kind": "exit",
+              "display_text": "OUT02",
+              "name": "EXIT-PUBLIC",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                40.0,
+                3.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                984,
+                514,
+                1048,
+                535
+              ],
+              "contrast": 7.9
+            },
+            "AI-EXPLAINER": {
+              "source_id": "AI-EXPLAINER",
+              "kind": "asset",
+              "display_text": "E01",
+              "name": "AI 작동 원리 테이블 · 제안",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                28.073566,
+                20.208729,
+                1.099995
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                776,
+                190,
+                807,
+                212
+              ],
+              "contrast": 7.9
+            },
+            "ENERGY-MODEL": {
+              "source_id": "ENERGY-MODEL",
+              "kind": "asset",
+              "display_text": "E02",
+              "name": "에너지 가치사슬 모형 · 가스 사용 없음",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                4.998246,
+                11.120968,
+                1.799999
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                341,
+                361,
+                375,
+                382
+              ],
+              "contrast": 7.7
+            },
+            "EVIDENCE-WALL": {
+              "source_id": "EVIDENCE-WALL",
+              "kind": "asset",
+              "display_text": "E03",
+              "name": "근거·개발 단계 보드 · 미승인",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                4.179735,
+                24.876591,
+                2.400005
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                326,
+                103,
+                359,
+                124
+              ],
+              "contrast": 7.9
+            },
+            "MEETING-A": {
+              "source_id": "MEETING-A",
+              "kind": "asset",
+              "display_text": "E04",
+              "name": "파트너 상담 테이블 A",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                14.356509,
+                20.648539,
+                1.099998
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                517,
+                182,
+                551,
+                203
+              ],
+              "contrast": 7.6
+            },
+            "MEETING-B": {
+              "source_id": "MEETING-B",
+              "kind": "asset",
+              "display_text": "E05",
+              "name": "파트너 상담 테이블 B",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                14.10651,
+                25.485004,
+                1.099998
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                513,
+                91,
+                546,
+                112
+              ],
+              "contrast": 7.7
+            },
+            "MOBILITY-MOCKUP": {
+              "source_id": "MOBILITY-MOCKUP",
+              "kind": "asset",
+              "display_text": "E06",
+              "name": "이동 경험 모형 · 실제 차종 미확정",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                30.033861,
+                7.703328,
+                1.8
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                812,
+                425,
+                845,
+                447
+              ],
+              "contrast": 8.0
+            },
+            "OPS-STORE": {
+              "source_id": "OPS-STORE",
+              "kind": "asset",
+              "display_text": "E07",
+              "name": "운영·보관 모듈 · 설비 검토 전",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                22.787327,
+                25.670538,
+                2.400002
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                675,
+                88,
+                709,
+                109
+              ],
+              "contrast": 7.8
+            },
+            "ROBOT-MEDIA": {
+              "source_id": "ROBOT-MEDIA",
+              "kind": "asset",
+              "display_text": "E08",
+              "name": "로보틱스 영상 무대 · 실물 시연 아님",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                32.279427,
+                21.293921,
+                2.5
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                854,
+                170,
+                888,
+                191
+              ],
+              "contrast": 7.9
+            },
+            "SDV-CONSOLE": {
+              "source_id": "SDV-CONSOLE",
+              "kind": "asset",
+              "display_text": "E09",
+              "name": "SDV 체험 콘솔 · 콘텐츠 제안",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                34.330429,
+                7.347451,
+                1.500004
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                893,
+                432,
+                926,
+                453
+              ],
+              "contrast": 7.9
+            },
+            "WELCOME": {
+              "source_id": "WELCOME",
+              "kind": "asset",
+              "display_text": "E10",
+              "name": "관심사 선택 키오스크 · 규격 가정",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                14.226514,
+                5.40868,
+                2.200001
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                515,
+                468,
+                548,
+                490
+              ],
+              "contrast": 8.0
+            },
+            "Z1": {
+              "source_id": "Z1",
+              "kind": "zone",
+              "display_text": "Z01",
+              "name": "질문의 광장",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                15.301538,
+                8.931993,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                535,
+                402,
+                569,
+                423
+              ],
+              "contrast": 7.4
+            },
+            "Z2": {
+              "source_id": "Z2",
+              "kind": "zone",
+              "display_text": "Z02",
+              "name": "나의 이동",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                26.565151,
+                4.962219,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                745,
+                477,
+                782,
+                498
+              ],
+              "contrast": 7.8
+            },
+            "Z3": {
+              "source_id": "Z3",
+              "kind": "zone",
+              "display_text": "Z03",
+              "name": "보이지 않는 지능",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                30.048994,
+                21.687658,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                811,
+                163,
+                847,
+                184
+              ],
+              "contrast": 7.7
+            },
+            "Z4": {
+              "source_id": "Z4",
+              "kind": "zone",
+              "display_text": "Z04",
+              "name": "에너지의 순환",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                4.39883,
+                7.430317,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                328,
+                430,
+                366,
+                452
+              ],
+              "contrast": 7.8
+            },
+            "Z5": {
+              "source_id": "Z5",
+              "kind": "zone",
+              "display_text": "Z05",
+              "name": "근거와 다음 단계",
+              "hidden": false,
+              "displaced": true,
+              "leader": true,
+              "clashes": 0,
+              "anchor_world": [
+                6.117895,
+                24.193462,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                361,
+                143,
+                398,
+                164
+              ],
+              "contrast": 7.9
+            },
+            "Z6": {
+              "source_id": "Z6",
+              "kind": "zone",
+              "display_text": "Z06",
+              "name": "파트너 라운지",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                17.125591,
+                21.514719,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                567,
+                166,
+                605,
+                187
+              ],
+              "contrast": 7.8
+            },
+            "Z7": {
+              "source_id": "Z7",
+              "kind": "zone",
+              "display_text": "Z07",
+              "name": "운영·지원",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                20.272079,
+                23.63604,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                626,
+                126,
+                664,
+                147
+              ],
+              "contrast": 7.9
+            }
+          },
+          "label_overlaps": 0,
+          "labels_inside_frame": true,
+          "anchor_visibility_method": "source_mesh_raycast_visible_surface_samples",
+          "labels_hidden": [],
+          "labels_displaced": [
+            "Z5"
+          ],
+          "label_text_px": 18.0,
+          "label_coverage_fraction": 0.0222,
+          "caption": {
+            "lines": [
+              "GEN-04 · DS-GEN-04-f8e8d44eb0d3 · R2 · 탑 / TOP",
+              "합성/예제 입력 · 미승인 개념 · 시공·법규·안전 승인 아님",
+              "높이 미확정 객체=평면(z=0) · 층고 unconfirmed · Spatial JSON 5131137ddec8"
+            ],
+            "text_size_px": 27.0,
+            "band_px": [
+              0,
+              598,
+              1280,
+              720
+            ],
+            "widest_line_px": 809,
+            "fits_width": true,
+            "contrast": 5.3,
+            "band_median_luminance": 0.0152
+          },
+          "label_contrast_min": 7.4
+        }
+      },
+      {
+        "id": "front",
+        "label": "정면 / FRONT",
+        "sha256": "dfd23887208dc4231d13e54284cc35db781769d6c1c61a0c6c07db7456505664",
+        "seconds": 0.21,
+        "camera": "ORTHO",
+        "stats": {
+          "saturated_fraction": 0.0,
+          "mean_luma": 0.696,
+          "distinct_colours": 2381
+        },
+        "from_entrance": null,
+        "anchor_basis": null,
+        "annotation_layout": {
+          "labels": {
+            "ENTRY-MAIN": {
+              "source_id": "ENTRY-MAIN",
+              "kind": "entrance",
+              "display_text": "IN01",
+              "name": "ENTRY-MAIN",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                0.0,
+                8.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                38,
+                355,
+                78,
+                376
+              ],
+              "contrast": 7.8
+            },
+            "ENTRY-PARTNER": {
+              "source_id": "ENTRY-PARTNER",
+              "kind": "entrance",
+              "display_text": "IN02",
+              "name": "ENTRY-PARTNER",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                0.0,
+                22.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                37,
+                270,
+                80,
+                291
+              ],
+              "contrast": 7.8
+            },
+            "EXIT-PARTNER": {
+              "source_id": "EXIT-PARTNER",
+              "kind": "exit",
+              "display_text": "OUT01",
+              "name": "EXIT-PARTNER",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                40.0,
+                22.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                1191,
+                270,
+                1252,
+                291
+              ],
+              "contrast": 8.0
+            },
+            "EXIT-PUBLIC": {
+              "source_id": "EXIT-PUBLIC",
+              "kind": "exit",
+              "display_text": "OUT02",
+              "name": "EXIT-PUBLIC",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                40.0,
+                3.0,
+                0.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                1190,
+                385,
+                1254,
+                406
+              ],
+              "contrast": 8.0
+            },
+            "AI-EXPLAINER": {
+              "source_id": "AI-EXPLAINER",
+              "kind": "asset",
+              "display_text": "E01",
+              "name": "AI 작동 원리 테이블 · 제안",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                28.233566,
+                20.508728,
+                1.1
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                864,
+                259,
+                895,
+                280
+              ],
+              "contrast": 8.0
+            },
+            "ENERGY-MODEL": {
+              "source_id": "ENERGY-MODEL",
+              "kind": "asset",
+              "display_text": "E02",
+              "name": "에너지 가치사슬 모형 · 가스 사용 없음",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                5.198246,
+                11.420967,
+                1.8
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                193,
+                294,
+                226,
+                315
+              ],
+              "contrast": 7.8
+            },
+            "EVIDENCE-WALL": {
+              "source_id": "EVIDENCE-WALL",
+              "kind": "asset",
+              "display_text": "E03",
+              "name": "근거·개발 단계 보드 · 미승인",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                4.179735,
+                24.876591,
+                2.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                163,
+                196,
+                196,
+                217
+              ],
+              "contrast": 7.9
+            },
+            "MEETING-A": {
+              "source_id": "MEETING-A",
+              "kind": "asset",
+              "display_text": "E04",
+              "name": "파트너 상담 테이블 A",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                14.35651,
+                20.648539,
+                1.1
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                459,
+                258,
+                493,
+                280
+              ],
+              "contrast": 8.0
+            },
+            "MEETING-B": {
+              "source_id": "MEETING-B",
+              "kind": "asset",
+              "display_text": "E05",
+              "name": "파트너 상담 테이블 B",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                14.106509,
+                25.485004,
+                1.1
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                452,
+                229,
+                485,
+                250
+              ],
+              "contrast": 7.8
+            },
+            "MOBILITY-MOCKUP": {
+              "source_id": "MOBILITY-MOCKUP",
+              "kind": "asset",
+              "display_text": "E06",
+              "name": "이동 경험 모형 · 실제 차종 미확정",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                30.033861,
+                7.703328,
+                1.8
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                915,
+                317,
+                949,
+                338
+              ],
+              "contrast": 8.0
+            },
+            "OPS-STORE": {
+              "source_id": "OPS-STORE",
+              "kind": "asset",
+              "display_text": "E07",
+              "name": "운영·보관 모듈 · 설비 검토 전",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                23.087326,
+                26.170538,
+                2.4
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                713,
+                188,
+                747,
+                209
+              ],
+              "contrast": 7.9
+            },
+            "ROBOT-MEDIA": {
+              "source_id": "ROBOT-MEDIA",
+              "kind": "asset",
+              "display_text": "E08",
+              "name": "로보틱스 영상 무대 · 실물 시연 아님",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                32.279427,
+                21.293921,
+                2.5
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                980,
+                215,
+                1014,
+                236
+              ],
+              "contrast": 7.7
+            },
+            "SDV-CONSOLE": {
+              "source_id": "SDV-CONSOLE",
+              "kind": "asset",
+              "display_text": "E09",
+              "name": "SDV 체험 콘솔 · 콘텐츠 제안",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                34.330429,
+                7.541756,
+                1.5
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                1040,
+                326,
+                1074,
+                347
+              ],
+              "contrast": 7.9
+            },
+            "WELCOME": {
+              "source_id": "WELCOME",
+              "kind": "asset",
+              "display_text": "E10",
+              "name": "관심사 선택 키오스크 · 규격 가정",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                14.226515,
+                5.453651,
+                2.200001
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                455,
+                319,
+                489,
+                340
+              ],
+              "contrast": 7.5
+            },
+            "Z1": {
+              "source_id": "Z1",
+              "kind": "zone",
+              "display_text": "Z01",
+              "name": "질문의 광장",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                16.085966,
+                2.977331,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                509,
+                396,
+                543,
+                418
+              ],
+              "contrast": 8.0
+            },
+            "Z2": {
+              "source_id": "Z2",
+              "kind": "zone",
+              "display_text": "Z02",
+              "name": "나의 이동",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                28.916248,
+                1.488666,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                881,
+                405,
+                918,
+                427
+              ],
+              "contrast": 7.8
+            },
+            "Z3": {
+              "source_id": "Z3",
+              "kind": "zone",
+              "display_text": "Z03",
+              "name": "보이지 않는 지능",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                34.17733,
+                26.977331,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                1034,
+                251,
+                1071,
+                273
+              ],
+              "contrast": 7.9
+            },
+            "Z4": {
+              "source_id": "Z4",
+              "kind": "zone",
+              "display_text": "Z04",
+              "name": "에너지의 순환",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                4.39883,
+                7.430317,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                167,
+                370,
+                205,
+                391
+              ],
+              "contrast": 7.8
+            },
+            "Z5": {
+              "source_id": "Z5",
+              "kind": "zone",
+              "display_text": "Z05",
+              "name": "근거와 다음 단계",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                5.60807,
+                27.880928,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                203,
+                246,
+                240,
+                267
+              ],
+              "contrast": 7.8
+            },
+            "Z6": {
+              "source_id": "Z6",
+              "kind": "zone",
+              "display_text": "Z06",
+              "name": "파트너 라운지",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                17.125591,
+                21.514719,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                538,
+                284,
+                575,
+                306
+              ],
+              "contrast": 7.8
+            },
+            "Z7": {
+              "source_id": "Z7",
+              "kind": "zone",
+              "display_text": "Z07",
+              "name": "운영·지원",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                25.221825,
+                23.63604,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                773,
+                272,
+                811,
+                293
+              ],
+              "contrast": 7.8
+            }
+          },
+          "label_overlaps": 0,
+          "labels_inside_frame": true,
+          "anchor_visibility_method": "source_mesh_raycast_visible_surface_samples",
+          "labels_hidden": [],
+          "labels_displaced": [],
+          "label_text_px": 18.0,
+          "label_coverage_fraction": 0.0222,
+          "caption": {
+            "lines": [
+              "GEN-04 · DS-GEN-04-f8e8d44eb0d3 · R2 · 정면 / FRONT",
+              "합성/예제 입력 · 미승인 개념 · 시공·법규·안전 승인 아님",
+              "높이 미확정 객체=평면(z=0) · 층고 unconfirmed · Spatial JSON 5131137ddec8"
+            ],
+            "text_size_px": 27.0,
+            "band_px": [
+              0,
+              598,
+              1280,
+              720
+            ],
+            "widest_line_px": 809,
+            "fits_width": true,
+            "contrast": 5.3,
+            "band_median_luminance": 0.0152
+          },
+          "label_contrast_min": 7.5
+        }
+      },
+      {
+        "id": "entrance",
+        "label": "입구 / ENTRANCE",
+        "sha256": "44430f8d42cd9e32d3b49df9af4d06450bad859a61befcb11f94cac8a46f160f",
+        "seconds": 0.2,
+        "camera": "PERSP",
+        "stats": {
+          "saturated_fraction": 0.0,
+          "mean_luma": 0.593,
+          "distinct_colours": 2527
+        },
+        "from_entrance": "ENTRY-MAIN",
+        "anchor_basis": "explicit",
+        "annotation_layout": {
+          "labels": {
+            "ENTRY-MAIN": {
+              "source_id": "ENTRY-MAIN",
+              "kind": "entrance",
+              "display_text": "IN01",
+              "name": "ENTRY-MAIN",
+              "hidden": true,
+              "hidden_reason": "behind_camera",
+              "occluded_by": []
+            },
+            "ENTRY-PARTNER": {
+              "source_id": "ENTRY-PARTNER",
+              "kind": "entrance",
+              "display_text": "IN02",
+              "name": "ENTRY-PARTNER",
+              "hidden": true,
+              "hidden_reason": "outside_frame",
+              "occluded_by": []
+            },
+            "EXIT-PARTNER": {
+              "source_id": "EXIT-PARTNER",
+              "kind": "exit",
+              "display_text": "OUT01",
+              "name": "EXIT-PARTNER",
+              "hidden": true,
+              "hidden_reason": "occluded_by_source",
+              "occluded_by": [
+                "ENERGY-MODEL"
+              ]
+            },
+            "EXIT-PUBLIC": {
+              "source_id": "EXIT-PUBLIC",
+              "kind": "exit",
+              "display_text": "OUT02",
+              "name": "EXIT-PUBLIC",
+              "hidden": true,
+              "hidden_reason": "occluded_by_source",
+              "occluded_by": [
+                "WELCOME"
+              ]
+            },
+            "AI-EXPLAINER": {
+              "source_id": "AI-EXPLAINER",
+              "kind": "asset",
+              "display_text": "E01",
+              "name": "AI 작동 원리 테이블 · 제안",
+              "hidden": true,
+              "hidden_reason": "occluded_by_source",
+              "occluded_by": [
+                "ENERGY-MODEL"
+              ]
+            },
+            "ENERGY-MODEL": {
+              "source_id": "ENERGY-MODEL",
+              "kind": "asset",
+              "display_text": "E02",
+              "name": "에너지 가치사슬 모형 · 가스 사용 없음",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                4.098246,
+                10.527439,
+                1.759386
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                424,
+                245,
+                458,
+                266
+              ],
+              "contrast": 7.5
+            },
+            "EVIDENCE-WALL": {
+              "source_id": "EVIDENCE-WALL",
+              "kind": "asset",
+              "display_text": "E03",
+              "name": "근거·개발 단계 보드 · 미승인",
+              "hidden": true,
+              "hidden_reason": "outside_frame",
+              "occluded_by": []
+            },
+            "MEETING-A": {
+              "source_id": "MEETING-A",
+              "kind": "asset",
+              "display_text": "E04",
+              "name": "파트너 상담 테이블 A",
+              "hidden": true,
+              "hidden_reason": "occluded_by_source",
+              "occluded_by": [
+                "ENERGY-MODEL"
+              ]
+            },
+            "MEETING-B": {
+              "source_id": "MEETING-B",
+              "kind": "asset",
+              "display_text": "E05",
+              "name": "파트너 상담 테이블 B",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                12.75651,
+                24.585003,
+                0.88
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                89,
+                310,
+                122,
+                331
+              ],
+              "contrast": 7.7
+            },
+            "MOBILITY-MOCKUP": {
+              "source_id": "MOBILITY-MOCKUP",
+              "kind": "asset",
+              "display_text": "E06",
+              "name": "이동 경험 모형 · 실제 차종 미확정",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                28.823864,
+                7.723649,
+                1.791788
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                915,
+                270,
+                949,
+                291
+              ],
+              "contrast": 7.9
+            },
+            "OPS-STORE": {
+              "source_id": "OPS-STORE",
+              "kind": "asset",
+              "display_text": "E07",
+              "name": "운영·보관 모듈 · 설비 검토 전",
+              "hidden": true,
+              "hidden_reason": "occluded_by_source",
+              "occluded_by": [
+                "ENERGY-MODEL"
+              ]
+            },
+            "ROBOT-MEDIA": {
+              "source_id": "ROBOT-MEDIA",
+              "kind": "asset",
+              "display_text": "E08",
+              "name": "로보틱스 영상 무대 · 실물 시연 아님",
+              "hidden": true,
+              "hidden_reason": "occluded_by_source",
+              "occluded_by": [
+                "ENERGY-MODEL"
+              ]
+            },
+            "SDV-CONSOLE": {
+              "source_id": "SDV-CONSOLE",
+              "kind": "asset",
+              "display_text": "E09",
+              "name": "SDV 체험 콘솔 · 콘텐츠 제안",
+              "hidden": true,
+              "hidden_reason": "occluded_by_source",
+              "occluded_by": [
+                "MOBILITY-MOCKUP"
+              ]
+            },
+            "WELCOME": {
+              "source_id": "WELCOME",
+              "kind": "asset",
+              "display_text": "E10",
+              "name": "관심사 선택 키오스크 · 규격 가정",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                13.566514,
+                5.289501,
+                2.176071
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                1116,
+                236,
+                1149,
+                257
+              ],
+              "contrast": 8.0
+            },
+            "Z1": {
+              "source_id": "Z1",
+              "kind": "zone",
+              "display_text": "Z01",
+              "name": "질문의 광장",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                17.280468,
+                6.698995,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                981,
+                359,
+                1015,
+                380
+              ],
+              "contrast": 8.0
+            },
+            "Z2": {
+              "source_id": "Z2",
+              "kind": "zone",
+              "display_text": "Z02",
+              "name": "나의 이동",
+              "hidden": false,
+              "displaced": true,
+              "leader": true,
+              "clashes": 0,
+              "anchor_world": [
+                21.862951,
+                6.698995,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                962,
+                313,
+                999,
+                334
+              ],
+              "contrast": 7.8
+            },
+            "Z3": {
+              "source_id": "Z3",
+              "kind": "zone",
+              "display_text": "Z03",
+              "name": "보이지 않는 지능",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                37.788666,
+                16.397989,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                717,
+                309,
+                753,
+                331
+              ],
+              "contrast": 8.0
+            },
+            "Z4": {
+              "source_id": "Z4",
+              "kind": "zone",
+              "display_text": "Z04",
+              "name": "에너지의 순환",
+              "hidden": false,
+              "displaced": false,
+              "leader": false,
+              "clashes": 0,
+              "anchor_world": [
+                9.176843,
+                9.795735,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                743,
+                422,
+                780,
+                443
+              ],
+              "contrast": 7.7
+            },
+            "Z5": {
+              "source_id": "Z5",
+              "kind": "zone",
+              "display_text": "Z05",
+              "name": "근거와 다음 단계",
+              "hidden": true,
+              "hidden_reason": "outside_frame",
+              "occluded_by": []
+            },
+            "Z6": {
+              "source_id": "Z6",
+              "kind": "zone",
+              "display_text": "Z06",
+              "name": "파트너 라운지",
+              "hidden": false,
+              "displaced": true,
+              "leader": true,
+              "clashes": 0,
+              "anchor_world": [
+                11.062629,
+                26.305435,
+                0.0
+              ],
+              "anchor_visibility": "raycast_visible_source",
+              "rect_px": [
+                5,
+                355,
+                43,
+                377
+              ],
+              "contrast": 7.8
+            },
+            "Z7": {
+              "source_id": "Z7",
+              "kind": "zone",
+              "display_text": "Z07",
+              "name": "운영·지원",
+              "hidden": true,
+              "hidden_reason": "occluded_by_source",
+              "occluded_by": [
+                "ENERGY-MODEL"
+              ]
+            }
+          },
+          "label_overlaps": 0,
+          "labels_inside_frame": true,
+          "anchor_visibility_method": "source_mesh_raycast_visible_surface_samples",
+          "labels_hidden": [
+            "AI-EXPLAINER",
+            "ENTRY-MAIN",
+            "ENTRY-PARTNER",
+            "EVIDENCE-WALL",
+            "EXIT-PARTNER",
+            "EXIT-PUBLIC",
+            "MEETING-A",
+            "OPS-STORE",
+            "ROBOT-MEDIA",
+            "SDV-CONSOLE",
+            "Z5",
+            "Z7"
+          ],
+          "labels_displaced": [
+            "Z2",
+            "Z6"
+          ],
+          "label_text_px": 18.0,
+          "label_coverage_fraction": 0.0088,
+          "caption": {
+            "lines": [
+              "GEN-04 · DS-GEN-04-f8e8d44eb0d3 · R2 · 입구 / ENTRANCE",
+              "합성/예제 입력 · 미승인 개념 · 시공·법규·안전 승인 아님",
+              "높이 미확정 객체=평면(z=0) · 층고 unconfirmed · Spatial JSON 5131137ddec8"
+            ],
+            "text_size_px": 27.0,
+            "band_px": [
+              0,
+              598,
+              1280,
+              720
+            ],
+            "widest_line_px": 809,
+            "fits_width": true,
+            "contrast": 5.4,
+            "band_median_luminance": 0.0152
+          },
+          "label_contrast_min": 7.5
+        }
+      }
+    ],
+    "label_legend": [
+      {
+        "source_id": "Z1",
+        "kind": "zone",
+        "display_text": "Z01",
+        "name": "질문의 광장"
+      },
+      {
+        "source_id": "Z2",
+        "kind": "zone",
+        "display_text": "Z02",
+        "name": "나의 이동"
+      },
+      {
+        "source_id": "Z3",
+        "kind": "zone",
+        "display_text": "Z03",
+        "name": "보이지 않는 지능"
+      },
+      {
+        "source_id": "Z4",
+        "kind": "zone",
+        "display_text": "Z04",
+        "name": "에너지의 순환"
+      },
+      {
+        "source_id": "Z5",
+        "kind": "zone",
+        "display_text": "Z05",
+        "name": "근거와 다음 단계"
+      },
+      {
+        "source_id": "Z6",
+        "kind": "zone",
+        "display_text": "Z06",
+        "name": "파트너 라운지"
+      },
+      {
+        "source_id": "Z7",
+        "kind": "zone",
+        "display_text": "Z07",
+        "name": "운영·지원"
+      },
+      {
+        "source_id": "AI-EXPLAINER",
+        "kind": "asset",
+        "display_text": "E01",
+        "name": "AI 작동 원리 테이블 · 제안"
+      },
+      {
+        "source_id": "ENERGY-MODEL",
+        "kind": "asset",
+        "display_text": "E02",
+        "name": "에너지 가치사슬 모형 · 가스 사용 없음"
+      },
+      {
+        "source_id": "EVIDENCE-WALL",
+        "kind": "asset",
+        "display_text": "E03",
+        "name": "근거·개발 단계 보드 · 미승인"
+      },
+      {
+        "source_id": "MEETING-A",
+        "kind": "asset",
+        "display_text": "E04",
+        "name": "파트너 상담 테이블 A"
+      },
+      {
+        "source_id": "MEETING-B",
+        "kind": "asset",
+        "display_text": "E05",
+        "name": "파트너 상담 테이블 B"
+      },
+      {
+        "source_id": "MOBILITY-MOCKUP",
+        "kind": "asset",
+        "display_text": "E06",
+        "name": "이동 경험 모형 · 실제 차종 미확정"
+      },
+      {
+        "source_id": "OPS-STORE",
+        "kind": "asset",
+        "display_text": "E07",
+        "name": "운영·보관 모듈 · 설비 검토 전"
+      },
+      {
+        "source_id": "ROBOT-MEDIA",
+        "kind": "asset",
+        "display_text": "E08",
+        "name": "로보틱스 영상 무대 · 실물 시연 아님"
+      },
+      {
+        "source_id": "SDV-CONSOLE",
+        "kind": "asset",
+        "display_text": "E09",
+        "name": "SDV 체험 콘솔 · 콘텐츠 제안"
+      },
+      {
+        "source_id": "WELCOME",
+        "kind": "asset",
+        "display_text": "E10",
+        "name": "관심사 선택 키오스크 · 규격 가정"
+      },
+      {
+        "source_id": "ENTRY-MAIN",
+        "kind": "entrance",
+        "display_text": "IN01",
+        "name": "ENTRY-MAIN"
+      },
+      {
+        "source_id": "ENTRY-PARTNER",
+        "kind": "entrance",
+        "display_text": "IN02",
+        "name": "ENTRY-PARTNER"
+      },
+      {
+        "source_id": "EXIT-PARTNER",
+        "kind": "exit",
+        "display_text": "OUT01",
+        "name": "EXIT-PARTNER"
+      },
+      {
+        "source_id": "EXIT-PUBLIC",
+        "kind": "exit",
+        "display_text": "OUT02",
+        "name": "EXIT-PUBLIC"
+      }
+    ],
+    "views_skipped": {},
+    "source_objects_checked": 22,
+    "source_unchanged": true,
+    "lights": [
+      "RIG_LIGHT_KEY",
+      "RIG_LIGHT_FILL",
+      "RIG_LIGHT_RIM"
+    ],
+    "materials_assigned": {
+      "AI-EXPLAINER": "exhibit_concept",
+      "ENERGY-MODEL": "exhibit_concept",
+      "EVIDENCE-WALL": "exhibit_concept",
+      "MEETING-A": "exhibit_concept",
+      "MEETING-B": "exhibit_concept",
+      "MOBILITY-MOCKUP": "exhibit_concept",
+      "OPS-STORE": "exhibit_concept",
+      "ROBOT-MEDIA": "exhibit_concept",
+      "SDV-CONSOLE": "exhibit_concept",
+      "WELCOME": "exhibit_concept",
+      "Z1": "zone_expand",
+      "Z2": "zone_expand",
+      "Z3": "zone_expand",
+      "Z4": "zone_expand",
+      "Z5": "zone_expand",
+      "Z6": "zone_expand",
+      "Z7": "zone_expand",
+      "RIG_MARK_ENTRY-MAIN": "marker_entrance",
+      "RIG_MARK_ENTRY-PARTNER": "marker_entrance",
+      "RIG_MARK_EXIT-PARTNER": "marker_exit",
+      "RIG_MARK_EXIT-PUBLIC": "marker_exit"
+    },
+    "styled_check": {
+      "total": 155,
+      "failed": 0,
+      "blender_version": "5.2.5 LTS"
+    },
+    "render_seconds_total": 1.76,
+    "presets_file_sha256": "ae60ed917489e3424143526668ed43db77f63f9b0b029f24756499907c0bc7a7",
+    "blender_version": "5.2.5 LTS",
+    "height_note": "unconfirmed"
+  },
+  "files": [
+    {
+      "kind": "plan",
+      "label": "평면도 P01",
+      "role": "drawing",
+      "filename": "DS-GEN-04-f8e8d44eb0d3_R2_plan_42a1443b3cd3.svg",
+      "media_type": "image/svg+xml",
+      "bytes": 24244,
+      "sha256": "42a1443b3cd352311ea584ba9fa36ba465a4bd4400f0963c07fe620fec35ce02",
+      "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+      "revision": 2,
+      "derived_from_spatial_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "url": "/api/general/drawing-sets/dd31b6857d30367d/files/plan"
+    },
+    {
+      "kind": "elevation",
+      "label": "입면도 E01",
+      "role": "drawing",
+      "filename": "DS-GEN-04-f8e8d44eb0d3_R2_elevation_5917e7a94b09.svg",
+      "media_type": "image/svg+xml",
+      "bytes": 13129,
+      "sha256": "5917e7a94b091d50dfdeab4e08d3a72a01edbc1c6f1c4cf9da943e129f4c97e1",
+      "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+      "revision": 2,
+      "derived_from_spatial_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "url": "/api/general/drawing-sets/dd31b6857d30367d/files/elevation"
+    },
+    {
+      "kind": "section",
+      "label": "단면도 S01 (A–A′)",
+      "role": "drawing",
+      "filename": "DS-GEN-04-f8e8d44eb0d3_R2_section_72348d70e3bb.svg",
+      "media_type": "image/svg+xml",
+      "bytes": 5851,
+      "sha256": "72348d70e3bbd73dc15866885f030d18db5fe026f114a2a00f3014eb7042dacb",
+      "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+      "revision": 2,
+      "derived_from_spatial_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "url": "/api/general/drawing-sets/dd31b6857d30367d/files/section"
+    },
+    {
+      "kind": "blend",
+      "label": "Blender 모델 (.blend)",
+      "role": "model",
+      "filename": "DS-GEN-04-f8e8d44eb0d3_R2_blend_5cc076dc5abb.blend",
+      "media_type": "application/octet-stream",
+      "bytes": 105012,
+      "sha256": "5cc076dc5abbd2a3e40d2d971fa700982e4030ef2f3f50b4e1ccca1137c32246",
+      "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+      "revision": 2,
+      "derived_from_spatial_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "url": "/api/general/drawing-sets/dd31b6857d30367d/files/blend"
+    },
+    {
+      "kind": "render_iso",
+      "label": "렌더 · 아이소",
+      "role": "render",
+      "filename": "DS-GEN-04-f8e8d44eb0d3_R2_render_iso_c13f22117236.png",
+      "media_type": "image/png",
+      "bytes": 846916,
+      "sha256": "c13f22117236c969c071c0ff4148a0f20bd1ca43191b5168b86eb1db5ed54de4",
+      "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+      "revision": 2,
+      "derived_from_spatial_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "url": "/api/general/drawing-sets/dd31b6857d30367d/files/render_iso"
+    },
+    {
+      "kind": "render_top",
+      "label": "렌더 · 탑",
+      "role": "render",
+      "filename": "DS-GEN-04-f8e8d44eb0d3_R2_render_top_3d62dfa15f6d.png",
+      "media_type": "image/png",
+      "bytes": 812948,
+      "sha256": "3d62dfa15f6dd62cfe73eca9e9e027023d6bc111b76504f2994d4fcc132788da",
+      "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+      "revision": 2,
+      "derived_from_spatial_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "url": "/api/general/drawing-sets/dd31b6857d30367d/files/render_top"
+    },
+    {
+      "kind": "render_front",
+      "label": "렌더 · 정면",
+      "role": "render",
+      "filename": "DS-GEN-04-f8e8d44eb0d3_R2_render_front_dfd23887208d.png",
+      "media_type": "image/png",
+      "bytes": 780707,
+      "sha256": "dfd23887208dc4231d13e54284cc35db781769d6c1c61a0c6c07db7456505664",
+      "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+      "revision": 2,
+      "derived_from_spatial_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "url": "/api/general/drawing-sets/dd31b6857d30367d/files/render_front"
+    },
+    {
+      "kind": "render_entrance",
+      "label": "렌더 · 입구 시점",
+      "role": "render",
+      "filename": "DS-GEN-04-f8e8d44eb0d3_R2_render_entrance_44430f8d42cd.png",
+      "media_type": "image/png",
+      "bytes": 799005,
+      "sha256": "44430f8d42cd9e32d3b49df9af4d06450bad859a61befcb11f94cac8a46f160f",
+      "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+      "revision": 2,
+      "derived_from_spatial_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "url": "/api/general/drawing-sets/dd31b6857d30367d/files/render_entrance"
+    },
+    {
+      "kind": "blend_styled",
+      "label": "Blender 모델 · 재질·조명·카메라 포함 (.blend)",
+      "role": "model",
+      "filename": "DS-GEN-04-f8e8d44eb0d3_R2_blend_styled_8cd47e31e894.blend",
+      "media_type": "application/octet-stream",
+      "bytes": 131598,
+      "sha256": "8cd47e31e8948e2c7e4be32ea5e5f817ee9515059a24e70c9f2a429924cefdcc",
+      "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+      "revision": 2,
+      "derived_from_spatial_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "url": "/api/general/drawing-sets/dd31b6857d30367d/files/blend_styled"
+    },
+    {
+      "kind": "spatial_json",
+      "label": "원본 Spatial JSON",
+      "role": "source",
+      "filename": "DS-GEN-04-f8e8d44eb0d3_R2_spatial_5131137ddec8.json",
+      "media_type": "application/json",
+      "bytes": 71375,
+      "sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "sheet_id": "DS-GEN-04-f8e8d44eb0d3",
+      "revision": 2,
+      "derived_from_spatial_json_sha256": "5131137ddec8773c073543d77b5b29ded647fb62e8beb2d15abdccf942d2aa75",
+      "url": "/api/general/drawing-sets/dd31b6857d30367d/files/spatial_json"
+    }
+  ],
+  "blend_check": {
+    "blender_version": "5.2.5 LTS",
+    "total": 155,
+    "failed": 0,
+    "blend_sha256_on_disk": "5cc076dc5abbd2a3e40d2d971fa700982e4030ef2f3f50b4e1ccca1137c32246",
+    "object_count": 22,
+    "object_ids": [
+      "AI-EXPLAINER",
+      "ENERGY-MODEL",
+      "ENTRY-MAIN",
+      "ENTRY-PARTNER",
+      "EVIDENCE-WALL",
+      "EXIT-PARTNER",
+      "EXIT-PUBLIC",
+      "MEETING-A",
+      "MEETING-B",
+      "MOBILITY-MOCKUP",
+      "OPS-STORE",
+      "ROBOT-MEDIA",
+      "SDV-CONSOLE",
+      "SITE-001",
+      "WELCOME",
+      "Z1",
+      "Z2",
+      "Z3",
+      "Z4",
+      "Z5",
+      "Z6",
+      "Z7"
+    ]
+  },
+  "approved": false,
+  "notice": "미승인 개념 설계 · 합성/예제 입력일 수 있음 · 시공용·법규·안전 승인 아님"
+}

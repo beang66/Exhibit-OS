@@ -1,0 +1,418 @@
+{
+  "name": "p2-08-production-screens",
+  "app": "http://127.0.0.1:8765/general",
+  "newTab": true,
+  "actions": [
+    {
+      "type": "wait",
+      "expression": "workspaceReady&&!projectHydrating&&plan?.candidates?.length&&activeProject?.title==='현대자동차 CES 2027 · 움직임을 증명하다'"
+    },
+    {
+      "type": "viewport",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"project-1440\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-dashboard')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-project-1440"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"brief-1440\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-brief')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-brief-1440"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"concept-1440\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-concept')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-concept-1440"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"spatial-1440\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-spatial')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-spatial-1440"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-critique"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"critique-1440\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-critique')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-critique-1440"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"deliverables-1440\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-deliver')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-deliverables-1440"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"project-390\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-dashboard')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-project-390"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"brief-390\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-brief')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-brief-390"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"concept-390\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-concept')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-concept-390"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"spatial-390\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-spatial')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-spatial-390"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-critique"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"critique-390\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-critique')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-critique-390"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "(()=>{window.scrollTo({top:0,behavior:'instant'});return {phase:\"deliverables-390\",viewport:{width:innerWidth,height:innerHeight},overflow:document.documentElement.scrollWidth>innerWidth,stage:document.querySelector('#tab-deliver')?.getAttribute('aria-selected'),project:activeProject,source:plan?.source_revision,candidate:selected,revision:assetModel?.revision,snapshot:outputSnapshot,stored:!projectDirty&&!projectSavePromise}})()"
+    },
+    {
+      "type": "capture",
+      "name": "final-deliverables-390"
+    },
+    {
+      "type": "viewport",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"project-1280\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"brief-1280\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"concept-1280\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"spatial-1280\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-critique"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"critique-1280\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"deliverables-1280\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "viewport",
+      "width": 1024,
+      "height": 900
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"project-1024\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"brief-1024\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"concept-1024\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"spatial-1024\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-critique"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"critique-1024\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"deliverables-1024\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "viewport",
+      "width": 960,
+      "height": 900
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"project-960\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-brief"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"brief-960\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"concept-960\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-spatial"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"spatial-960\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-critique"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"critique-960\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "click",
+      "selector": "#tab-deliver"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:\"deliverables-960\",overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:document.querySelector('main')?.getBoundingClientRect().width})"
+    },
+    {
+      "type": "viewport",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "type": "click",
+      "selector": "#tab-concept"
+    },
+    {
+      "type": "click",
+      "selector": ".concept-author-actions [data-authoring=\"concepts\"]"
+    },
+    {
+      "type": "wait",
+      "expression": "document.querySelector('#programEditor')?.open"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'editor-390',overflow:document.documentElement.scrollWidth>innerWidth,dialog:document.querySelector('#programEditor').getBoundingClientRect().toJSON(),bodyScroll:getComputedStyle(document.documentElement).overflow,pending:!!pendingAuthoring()})"
+    },
+    {
+      "type": "capture",
+      "name": "final-editor-390"
+    },
+    {
+      "type": "click",
+      "selector": ".authoring-header [data-authoring-action=\"close\"]"
+    },
+    {
+      "type": "viewport",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "type": "click",
+      "selector": "#tab-dashboard"
+    },
+    {
+      "type": "wait",
+      "expression": "!projectSavePromise&&!projectDirty&&!projectBusy&&!projectHydrating"
+    },
+    {
+      "type": "read",
+      "expression": "({phase:'final-project',project:activeProject,candidate:selected,snapshot:outputSnapshot,sourceRevision:plan.source_revision,modelRevision:assetModel.revision,title:document.querySelector('#coverTitle').innerText,links:[...document.querySelectorAll('#exportLinks a')].map(a=>({text:a.textContent,href:a.href})),pending:!!pendingAuthoring()})"
+    }
+  ]
+}

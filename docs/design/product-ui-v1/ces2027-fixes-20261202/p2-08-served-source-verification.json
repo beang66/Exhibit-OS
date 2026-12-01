@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "file": "general_studio.html",
+      "same": true,
+      "disk_sha256": "66c528a962b37790d39360ffdc347a0e40d73141c019acfc2e9ad6827529a0f3",
+      "served_sha256": "66c528a962b37790d39360ffdc347a0e40d73141c019acfc2e9ad6827529a0f3"
+    },
+    {
+      "file": "workbench_ui.js",
+      "same": true,
+      "disk_sha256": "81c4317755967b2a4056a8ec557647ccb06fecfb1cb56d6c66a44a5d3d97f64c",
+      "served_sha256": "81c4317755967b2a4056a8ec557647ccb06fecfb1cb56d6c66a44a5d3d97f64c"
+    },
+    {
+      "file": "workbench_refinement.js",
+      "same": true,
+      "disk_sha256": "d73f4b9824a987e19a0bfe1ce651b55a886fd68f4ab24054d83a100dc8126762",
+      "served_sha256": "d73f4b9824a987e19a0bfe1ce651b55a886fd68f4ab24054d83a100dc8126762"
+    },
+    {
+      "file": "workbench_refinement.css",
+      "same": true,
+      "disk_sha256": "38bf83cb57156e836a81add6ce75822988b9f724e1cab0431f7ea8bf0462aa41",
+      "served_sha256": "38bf83cb57156e836a81add6ce75822988b9f724e1cab0431f7ea8bf0462aa41"
+    },
+    {
+      "file": "workbench_ui.css",
+      "same": true,
+      "disk_sha256": "decb51982ce018500e1bf416b742d2f01bc9bfc3708ca0d1691365edfcbb6617",
+      "served_sha256": "decb51982ce018500e1bf416b742d2f01bc9bfc3708ca0d1691365edfcbb6617"
+    },
+    {
+      "file": "workbench_authoring.js",
+      "same": true,
+      "disk_sha256": "08573bb7957a4507d976ec8b214f8adc1cbb6b82c77f65cdfc21bb9d66ee34f6",
+      "served_sha256": "08573bb7957a4507d976ec8b214f8adc1cbb6b82c77f65cdfc21bb9d66ee34f6"
+    }
+  ],
+  "passed": true
+}
