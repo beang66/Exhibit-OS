@@ -1,199 +1,429 @@
-# Exhibit OS · Workbench v0.9.2 — 공간 배치·BX 기획·검증·UI/UX
+# Exhibit OS
 
-> **v0.9 P0 기준선·배치 대안 비교 UX 구현 완료, 최적화 솔버 미구현:** [설명 가능한 최적화 ADR-004](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [평가 계약 JSON](docs/contracts/optimization-evaluation-v1.json) · [벤치마크 프로토콜](docs/benchmarks/optimization-benchmark-v1.md). NetworkX·OR-Tools는 설치/실행하지 않았고 **v0.9.2가 현재 서버 버전**입니다. [72/120/216/420㎡ 3회 반복 결과·적대적 테스트](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md)를 별도 기록했습니다.
+> **브랜드의 메시지를, 검토 가능한 공간으로.**
 
-**기하 데이터가 원본인 AI 전시 기획안 생성 프로그램의 로컬 프로토타입**입니다. 이전 v0.4의 고정 300㎡/11존 시나리오에 의존하지 않고, 새로운 공간 외곽선과 출입구·장애물·존 목표 면적·전시품 크기를 입력하면 **존 다각형을 새로 생성하고, 객체를 배치하고, 동선을 탐색**합니다. 결과를 시각적으로 검토하고 승인 전 대안으로 저장합니다.
+전시·브랜드 경험(BX) 기획자의 브리프를 공간 조닝, 관람 동선, 전시품 배치, 기획 산출물로 연결하는 로컬 공간 기획 워크벤치입니다. 기획 의도와 기하학적 제약을 하나의 데이터 모델에서 비교하고, 사람이 근거를 검토하여 대안을 선택하도록 설계했습니다.
 
-> **CONCEPT ONLY · NOT FOR CONSTRUCTION.** 자동 통과한 기하 계산은 실측, 법규, 피난, 접근성, 하중, 소방, 실제 로봇 운용이나 시공 가능성을 뜻하지 않습니다. 실제 브랜드·기기·제작비·이미지 권리는 별도 확인이 필요합니다.
+[실행 방법](#quickstart) · [시스템 설계](DESIGN.md) · [개발 이력](CHANGELOG.md)
 
-## v0.9.2 · 캔버스 중심 UI/UX 리파인먼트
+[![Quick start](https://img.shields.io/badge/Quick_start-171717?style=for-the-badge)](#quickstart)
+[![Architecture](https://img.shields.io/badge/Architecture-555555?style=for-the-badge)](#architecture)
+[![Verification](https://img.shields.io/badge/Verification-555555?style=for-the-badge)](../../actions)
 
-- 기존 화면의 과밀한 JSON·작은 배치도·작은 글씨·동등한 시각 위계를 해결하기 위해 **밝은 중립 톤의 단일 디자인 토큰과 도면 중심 화면** 적용. 좌측 원본 데이터 패널은 기본 접힘, 우측 Inspector는 필요 시 숨김 가능.
-- 기존 보고서 SVG 이미지를 단순 확대하지 않고 **동일 JSON 모델의 존·동선·전시품·장애물·출입구를 SVG 벡터로 재구성한 작업용 캔버스** 사용. 마우스 휠/버튼 확대·축소·화면 맞춤·드래그 이동, 전시품 선택과 기존 Shapely 검증·Undo 연동을 유지.
-- 화면 상단의 항상 보이는 **배치안 생성** 버튼으로 데이터 패널을 펼치지 않고 배치 생성 가능. 생성 후 Spatial 탭으로 자동 이동. Inspector 탭 한글·가로 스크롤 제거.
-- 이전 FastAPI·HTML·기하 모델·CADCraft·승인 절차를 유지하며 새 UI 프레임워크/외부 폰트/의존성 추가 없음. 개발·시각 검증 기록: [v0.9.2 UI 리파인먼트 로그](docs/development/DEVLOG-2026-11-20-v092-ux-refinement.md).
-- **검증:** 전체 Python 회귀 123개 통과/비차단 경고 1건, 실제 Chrome headless에서 새 캔버스·줌·원본 데이터 펼치기·브리프·생성·컨셉 선택·객체 편집 및 Undo·산출물 정상, JS 예외 0건. 실제 전문 BX 사용자 평가/접근성 종합 검증은 별도.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square)
+![Shapely](https://img.shields.io/badge/Shapely-geometry-555555?style=flat-square)
+![ezdxf](https://img.shields.io/badge/ezdxf-CAD-555555?style=flat-square)
+![SVG](https://img.shields.io/badge/SVG-vector-555555?style=flat-square)
 
-## v0.9.1 · Notion 11 디자인 워크벤치와 검증 가능한 공간 수정
+<div align="center"><img src="docs/screenshots/spatial.png" width="95%" alt="Exhibit OS Spatial Studio — 공간 조닝, 관람 동선, 전시품 좌표 Inspector"></div>
 
-- **Notion 11 UX/IA** 기반 Overview + Brief/Concept/Spatial/Critique/Deliverables 5개 작업 영역과 공통 Inspector(속성·근거·BX 리뷰·Revision), 키보드 탭 접근·반응형 초기 구현. 기존 JSON·FastAPI·HTML을 유지하고 새 UI 프레임워크는 추가하지 않았습니다.
-- **경로 최적화 P0:** 원본에 visitor_sequence가 있을 때만 전체 유효 격자의 가중 최단 거리로 불필요한 연결을 보강. 동일 가상 420㎡ GEN-02 기준 109.08m→99.08m(10.00m 단축); 다른 개선 사례는 [BENCH-003](docs/benchmarks/route-shortcut-regression-v091.md). **법정 피난·실측 경로 증명 아님.**
-- **공간 편집 수직 흐름:** SVG 전시품 핀 선택→오른쪽 X/Y(m) 편집→미승인 후보에만 Shapely hard 검증 반영, invalid 이동은 422 거절, Undo 복구. 프로젝트 원본과 CAD 원본에는 자동 저장하지 않습니다. 변경 뒤 예전 BX 검토 기록을 현재 Revision 승인으로 재사용하지 않습니다.
-- **검증:** Windows 전체 **121 tests passed**, 비차단 Starlette 경고 1건. Chrome headless 실제 브라우저에서 6탭, 72㎡ 3안·컨셉 3안·파레토 비교, SVG 전시품 선택·수정·Undo, HTML/SVG/JSON 링크와 JS 예외 0건을 확인했습니다. 실사용 BX 기획자 UX 테스트는 아직 미실시.
-- **정확한 범위:** NetworkX/OR-Tools, 자유 드래그·3D, 실제 시공 승인, 고객 실도면/권리 증명, AI 창의적 품질·전문가 평가는 미구현 또는 미검증.
-- **개발 시간 계측:** 2026-11-19 23:29:32.694 ~ 23:50:26.667 KST 작업 구간 20분 53.97초. 연구·사후 문서 시간 제외, 원격 도구 대기시간은 포함될 수 있어 정확한 키보드 활동시간이 아닙니다. 원본: `workspace/devlogs/2026-11-19-P0-ui-session.json`.
-- 자세한 개발·UX 구조: [ADR-006](docs/architecture/ADR-006-notion11-workbench-ux.md) · [DEVLOG](docs/development/DEVLOG-2026-11-19-v091.md).
+**기획·제품 설계·검수:** 안정빈 · AI 에이전트 협업 개발(Codex / Claude)
 
-## v0.9 P0 · 동일 시나리오 기반 배치 대안 비교
+| 작업 화면 | 공간 검증 시나리오 | 배치 대안 | 규칙 기반 컨셉 | 산출물 형식 |
+| :---: | :---: | :---: | :---: | :---: |
+| 6개 | 4종 (72–420㎡) | 최대 4안 | 3안 | HTML · SVG · JSON |
 
-- 범용 Studio `http://127.0.0.1:8765/general`에서 배치 대안 생성 후 **동일 입력 기준 A/B/C 비교표** 제공: 관람 거리·반복 거리·동선 네트워크 전체 길이·존 타깃 면적 편차·최소 순면적 여유·기하 검사 상태·파레토 비지배 여부.
-- 새 읽기 전용 API `GET /api/general/compare`는 생성에 사용한 원본 JSON 스냅샷의 SHA-256과 원본 Revision을 고정하고, 같은 `visitor_sequence`로만 이동 지표를 재계산합니다. 개별 컨셉의 다른 관람 순서를 공통 비교 수치에 섞지 않습니다.
-- 명시적 방문 순서가 없다면 이동/반복 거리와 파레토 판정은 **미평가**, `null`로 보존. 단일 품질 총점이나 '가장 좋은 전시' 평가는 수행하지 않습니다.
-- 비교 근거로 `route_edge_ids`/실제 반복 간선 ID, 존/객체 ID를 제공하며 기하 제약 통과/저작권·안전·법규·BX 사람 검토를 혼동하지 않습니다. 입력 변경 시 과거 후보/적용 버튼을 제거합니다.
-- 실제 Windows 전체 테스트 **117개 통과**, localhost 72㎡ 3안 비교/컨셉 변경 후 공통 순서 불변/120㎡ 순서 누락 시 미평가/저장 파일 해시 불변 확인. 브라우저 JavaScript 구문 통과. **실제 사용자의 브라우저 클릭 테스트는 아직 미실시**.
-- 구현/결정 기록: [ADR-005](docs/architecture/ADR-005-explainable-candidate-comparison.md). NetworkX·OR-Tools 미설치/미실행. 외부 CAD·프로젝트 원본 데이터는 수정하지 않음.
+| 브랜드 경험 기획 | 공간 배치 | 비교·검토 | 산출물 |
+| --- | --- | --- | --- |
+| 목표와 경험의 구조화 | 기하 데이터 기반 설계 | 근거 기반 대안 선택 | 동일 Revision의 결과물 |
+| 브리프<br>컨셉·스토리<br>레퍼런스 | DXF 입력<br>조닝·전시품<br>동선 탐색 | A/B/C 비교<br>제약 검사<br>사람의 BX 평가 | HTML 기획서<br>HTML 슬라이드<br>SVG·JSON |
 
-## v0.8.2 · 사람이 검토하는 출처 신뢰성·BX 컨셉 품질
+<a id="contents"></a>
 
-- 범용 설계 화면 **`/general`** 오른쪽에 접이식 **레퍼런스 출처·권리 수동 검토** 및 **BX 기획자 평가** 입력 기능을 추가했습니다. 사용자가 입력한 기존 `reference_evidence`의 ID와 연결하며, 기획자 이름·판단 근거·검토 시각·후속 조치를 미승인 후보에 기록합니다.
-- 출처 상태 `insufficient_evidence` / `consistent_with_source` / `conflicting` 와 권리 상태 `unknown` / `permission_required` / `reviewer_reports_permission` / `restricted` 는 **사람의 진술**입니다. 권리 확인 보고만으로 허가 문서가 입증되거나 `user_supplied_unverified`가 자동 인증으로 바뀌지 않습니다.
-- BX 네 축: `message_clarity`(브랜드 메시지), `audience_fit`(관람객), `experience_sequence`(스토리), `spatial_feasibility`(공간·운영). 사람이 **각 1~5점과 해당 평가 근거 15자 이상**, 다음 수정 사항 15자 이상을 입력해야 저장합니다. 프로그램은 점수 평균·최적 컨셉 순위를 만들어내지 않습니다.
-- 동일 자료/컨셉을 재검토하면 **이전 기록은 지우지 않고 이력에 추가**합니다. 최신 판단으로 남은 위험을 점검하되 이전 논쟁과 평가도 JSON에 보존합니다. 프로젝트 승인/영속 변경은 기존 **선택안 새 Revision으로 반영** 절차가 따로 필요합니다.
-- HTML 기획서는 출처 대조/권리 상태·검토자·판단 근거·컨셉별 네 축 주관적 평가·수정 권고를 보고하며, HTML 발표자료에는 사람 검토 건수와 승인 전 경고를 표시합니다. **실제 전문가가 참여한 결과는 아닙니다.**
-- **실제 공개 자료 연습 예제**: `examples/compact_72_public_references.json`(가상의 72㎡ 공간+BMW 공식 웹사이트 2건) 및 `docs/reference_research_official_sources.json`(공식 자체 설명 확인 범위). [BMW Museum House of the Company](https://www.bmw-welt.com/en/ausstellungen/ausstellungen-im-bmw-museum/haus-des-unternehmens.html), [BMW Welt App](https://www.bmw-welt.com/en/specials/bmw-welt-app.html) 공식 발표 내용만 인용·요약하며 실제 성과·이미지 라이선스·브랜드 협업은 확인하지 않았습니다. **BMW의 현장 도면이 아니며 BMW가 Exhibit OS와 제휴한 것도 아닙니다.**
-- 표준라이브러리/Ponytail 방식으로 구현. 검증되지 않은 웹 페이지를 서버에서 자동 수집하지 않고, 외부 AI나 CAD 원본/브랜드 데이터를 변경하지 않습니다.
+## 📑 목차
 
-## v0.8.1 · 레퍼런스 근거 추적 · 스토리라인 정합성 · HTML 크리틱
+1. [개요](#overview)
+2. [기획 배경](#problem)
+3. [기술 스택과 배포 구조](#architecture)
+4. [주요 화면](#screens)
+5. [핵심 처리 흐름](#workflow)
+6. [해석 원칙](#interpretation)
+7. [기술적 의사결정](#decisions)
+8. [프로젝트 구조와 데이터 모델](#structure)
+9. [실행 방법](#quickstart)
+10. [검증 결과](#verification)
+11. [회고와 향후 계획](#retrospective)
+12. [라이선스](#license)
 
-- 범용 설계 입력 JSON에 **선택적** `references` 배열을 추가했습니다. `brief`가 있어야 레퍼런스를 입력할 수 있고, 개별 항목은 `id`, `title`, `source`, `observation`, 선택적 `zone_id`, `source_url`을 사용합니다. `source_url`은 유효한 `https://` 주소만 허용하며 URL 내용을 자동으로 열거나 외부에 업로드하지 않습니다.
-- 각 레퍼런스는 `user_supplied_unverified`로 저장합니다. 사용자가 작성한 관찰·출처는 **관련성 추적용 메타데이터**이지 사실/브랜드 권리·사용 허가·시장성에 대한 검증 결과가 아닙니다.
-- 규칙 기반 컨셉 3안은 관련 존의 레퍼런스 ID를 참조할 수 있습니다. **대표 존/관람객/브랜드 목표는 입력한 데이터에만 근거하며, 생성형 AI 기반의 창의적 기획이나 검증된 조사 결과라고 주장하지 않습니다.**
-- 컨셉 선택 시 후보의 `scenes.order`를 선택된 `sequence`에 맞추고, 방문 거리·반복 이동거리와 `planning_review`를 다시 계산합니다. 컨셉/장면 순서 불일치, 대표 존 근거 부족, 출처 미검증, 스토리 동선 미계산 등 **검증 가능한 항목만** 지적합니다. 자의적인 창의성·미학 점수는 계산하지 않습니다.
-- 미승인 후보의 HTML 기획서에는 사용자가 입력한 레퍼런스(기본 HTML escaping), 스토리 순서, 공간 경로·근거 검토 항목과 Revision을 명시하고, HTML 발표자료에도 스토리·근거·크리틱 요약을 추가했습니다.
-- 범용 Studio `/general`에서 `72㎡ 브랜드 브리프·레퍼런스 예제`를 선택 → 배치 대안 생성 → 컨셉 선택 → 우측 기획 근거 리뷰 → HTML 기획서/HTML 발표자료 → 명시적 새 Revision 반영.
-- 원본 공간 모델·기존 DXF·CADCraft 연결은 유지. 입력 레퍼런스는 외부 AI에 자동 전송되지 않으며 실제 전문가의 조사·확인·승인은 별도로 진행해야 합니다.
+<a id="overview"></a>
 
-## v0.8 · Ponytail 기반 개발 / CADCraft 연결 / 범용 브랜드 브리프
+## 📋 1. 개요
 
-- **현재 실행:** 사용자 Windows PC `C:\myproject\Exhibit-OS-Spatial-Studio`; `start_windows.bat` 후 `http://127.0.0.1:8765/general`.
-- **Ponytail:** 정식 GitHub 저장소 `DietrichGebert/ponytail`의 `SKILL.md`를 `.agents/skills/ponytail/SKILL.md`에 프로젝트 스코프로 설치. `AGENTS.md`가 읽기→기존 코드 재사용→최소 수정→테스트 원칙을 상시 참조합니다.
-- **CADCraft 연결:** 실제 설치 `C:\Program Files\ArtCraft\CADCraft\cadcraft.exe` 및 `cadcraft-cli.exe`(v0.20.1) 확인. 범용 설계 화면에서 대안을 생성 후 **CADCraft에서 검토용 DXF 열기** 버튼을 클릭하면 원본 프로젝트와 별개인 `workspace/cadcraft_exports/GEN-XX-<hash>.dxf`를 만듭니다. 먼저 CADCraft CLI `info`에서 도면·핵심 레이어를 검증한 뒤 GUI에 전달합니다.
-- DXF 미리보기에는 SITE_BOUNDARY, OBSTACLE, EXHIBIT_ZONE, EXHIBIT_ASSET, EXHIBIT_ROUTE, ENTRANCE, EXIT 레이어가 기록되며 단위는 m입니다. **CADCraft의 편집·저장 결과를 Exhibit OS에 자동 재반영하지 않습니다.** 가져오기 전에는 기존 v0.7 도면 검토 및 승인 절차를 사용하세요.
-- **중요 무결성 실험:** v0.20.1의 합성 DXF 왕복에서 DXF→DXF 197건 누락·17건 변경, DXF→DWG 104건 누락·10건 추가·65건 변경이 보고되었습니다(주로 DXF 헤더·핸들 등). 핵심 SITE/WALL/COLUMN/DOOR_OPENING의 합성 기하는 별도 비교에서 일치했지만, **실제 도면의 무손실 변환을 보장하지 않습니다.** 따라서 DWG/DXF 자동 덮어쓰기 비활성화.
-- **범용 기획 흐름:** `examples/compact_72_brief.json`(합성 72㎡/가상 브랜드·관람객·전시 목표)을 왼쪽에서 선택하여 대안을 생성하면 임의의 존 ID에서 *규칙 기반* 컨셉 3안을 만들고, 기획자가 한 컨셉을 선택해 관람 순서 대리 지표와 HTML 기획서·HTML 발표자료를 확인할 수 있습니다. 이것은 **생성형 AI·전문가 기획/감성 평가가 아닙니다**.
-- 브리프는 `brief.goal` 및 `brief.audience`가 필수이며 지원하지 않는 필드는 조용히 버리지 않고 오류로 돌려줍니다. 컨셉 선택은 미승인 후보에만 반영되며, 프로젝트 영속 저장은 기존의 **선택안 새 Revision으로 반영** 절차를 거쳐야 합니다.
-- **미검증:** 실제 고객 DWG 왕복, CADCraft GUI에서 편집한 도면의 재수입·의미 보존, 실제 관람객 경험/시야·현장·법규·시공성, 외부 AI 컨셉·크리틱 품질.
-- 자동 테스트: `.venv\Scripts\python.exe -m pytest -q`. 설치·배포·코드 버전 관리는 원본이 있는 로컬 Git에서 수행.
+| 구분 | 내용 |
+| --- | --- |
+| 목표 | 전시 기획 의도를 공간 조건 및 검증 가능한 대안과 연결 |
+| 대상 | 전시 기획자, BX 기획자, 공간 디자이너, 프로젝트 검토 담당자 |
+| 설계 원칙 | Geometry as source of truth · Evidence before approval · Human-in-the-loop |
+| 역할 | 안정빈: 제품 기획, 공간·BX 도메인 정의, UX 설계 및 검수 / AI 에이전트 협업 구현·QA |
+| 개발 기록 | 2026년 11월 개발 이력은 [CHANGELOG](CHANGELOG.md) 및 [개발 로그](docs/development/) 참고 |
+| 실행 환경 | Python 기반 단일 사용자 로컬 웹앱, Windows / macOS / Linux |
+| 제품 범위 | 전시 개념 기획 및 대안 검토. CAD 저작 도구, BIM, ERP 또는 시공 승인 시스템을 대체하지 않음 |
 
-## v0.7 · CAD 벽과 개구부를 검토한 뒤 배치에 반영
+<a id="problem"></a>
 
-- **기존 설치 폴더**: `C:\myproject\Exhibit-OS-Spatial-Studio`; `start_windows.bat` 실행 후 `http://127.0.0.1:8765/general`.
-- 벡터 DXF에 `SITE_BOUNDARY`(현장 외곽), `OBSTACLE`(기존 제약), `COLUMN`(기둥), `WALL`(벽 실제 점유 다각형), `DOOR_OPENING`(벽을 관통하는 개구 영역), `ENTRANCE`/`EXIT`(위치 마커)를 **도면 레이어로 명시**할 수 있습니다.
-- `WALL`과 `COLUMN`의 폴리곤은 기본적으로 통행/전시품 배치 **금지 영역**으로 처리합니다. `DOOR_OPENING`은 벽을 실제로 관통하는 2D 폴리곤인 경우 **확인 후보**로 표시할 뿐, 자동으로 문이 열렸다고 가정하지 않습니다.
-- DXF **도면 추출** → 도형 미리보기(벽/기둥/개구부 후보) → 채택 가능한 개구부를 체크 → **검토 결과를 공간 조건 JSON에 반영** → 존 목표 면적과 층고를 확인하고 **공간 배치 대안 생성**. 검토 버튼은 기존 프로젝트 원본을 절대 변경하지 않습니다.
-- 관통하지 않는 문 표현, 잘못된 개구부 폭, 지원하지 않는 `WALL` 엔티티는 **보류/거절**합니다. 원본 CAD에서 닫힌 폴리곤과 단위를 수정한 뒤 다시 검사하세요. 구형 Studio의 DXF 입력 경로도 벽·문 레이어를 조용히 건너뛰지 못하도록 차단했습니다.
-- 파일 예제: `examples/synthetic_wall_door_v07.dxf` (**인공 생성 120㎡ 훈련 도면**, 실측 아님). 벽을 통과하도록 확인한 경우에만 배치가 가능하며, 문 확인 없이 벽 전체가 연결 공간을 가로막으면 배치 실패 원인을 반환합니다.
-- 단위·레이어·원점/발주처 검증은 여전히 사용자 책임이며, **문 폭의 합법성·방화 등급·개폐 방식·장애인 접근/피난·구조벽 철거를 승인하지 않습니다**. 실제 허가된 현장 도면은 아직 테스트하지 않았습니다.
-- **CLI 안전 규칙:** `--dxf`에 벽·문 레이어가 있으면 `--review-cad`가 없을 때 실패합니다. 확인한 개구부만 `--accept-opening OPEN-001`로 지정합니다. 누락한 개구부는 닫힌 벽으로 남습니다.
+## 🎯 2. 기획 배경
 
-### v0.7 동작 확인용 명령
+전시 기획에서는 브랜드 전략이 문서에, 공간 조건이 CAD에, 시각 자료가 별도 파일에 흩어지기 쉽습니다. 컨셉이 바뀌면 조닝과 관람 순서, 전시품 위치, 제안서까지 함께 검토해야 하지만 그 관계를 추적하는 작업은 대부분 기획자의 몫입니다.
 
-```powershell
-cd C:\myproject\Exhibit-OS-Spatial-Studio
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe general_cli.py --program examples/rectangle_120.json --dxf examples/synthetic_wall_door_v07.dxf --review-cad --accept-opening OPEN-001 --count 2 --out output/cad_review_v07
+| 문제 | 왜 문제인가 | 해결 |
+| --- | --- | --- |
+| 브랜드 메시지와 공간 구성의 분리 | 공간 변경이 관람 경험에 어떤 영향을 주는지 설명하기 어려움 | 브리프·존 메시지·컨셉·관람 순서를 연결 |
+| 대안 비교 기준 불일치 | 다른 방문 순서나 입력을 비교하면 수치의 의미가 달라짐 | 동일 입력과 방문 순서 기준의 비교 계약 |
+| 제약 조건을 늦게 발견 | 배치가 그럴듯해도 장애물·이격·동선 충돌이 발생할 수 있음 | 서버 기하 검증과 오류 사유 반환 |
+| 수정 후 자료 불일치 | 오래된 기획서 또는 검토 기록이 최신 대안의 근거처럼 사용될 수 있음 | Revision에 묶인 검토·산출물과 명시적 반영 |
+| 자동 생성과 전문가 판단의 혼동 | 수치나 AI 응답만으로 브랜드 경험·권리·안전을 판단할 위험 | 규칙/AI/사람의 판단과 검토 상태 분리 |
+
+```mermaid
+flowchart LR
+    A["브리프 · 도면"] --> B["컨셉 · 경험 순서"]
+    B --> C["조닝 · 전시품 · 동선"]
+    C --> D["대안 비교 · 검증"]
+    D --> E{"기획자 선택"}
+    E -->|수정| B
+    E -->|반영| F["Revision · 기획서 · 슬라이드"]
 ```
 
-## 1. Windows에서 시작
+<a id="architecture"></a>
 
-1. Python **3.10 이상** 설치 (설치 시 `Add Python to PATH` 선택).
-2. 이 폴더를 원하는 곳에 압축 해제하고 **`start_windows.bat`** 실행. 최초 실행 시 `requirements.txt`의 패키지가 설치될 수 있습니다.
-3. 브라우저에서 `http://127.0.0.1:8765/general` 방문. **기존 v0.4 서버가 8765 포트를 사용한다면 먼저 종료**하세요.
-4. 왼쪽 예시(72/120/216/420㎡)를 불러오거나 프로그램 JSON을 편집하고 **공간 배치 대안 생성** 클릭.
-5. 각 후보의 존/전시품/동선 검증 결과 비교 → **HTML 제안서** 확인 → 마음에 드는 후보만 **새 Revision으로 반영**. 선택된 모델은 `workspace/current_model.json`에 저장됩니다.
-6. 다음 실행 시 저장된 모델이 로드됩니다. **기존 CASE-001 Studio**는 `http://127.0.0.1:8765/`에서 계속 사용할 수 있습니다.
+## 🏗️ 3. 기술 스택과 배포 구조
 
-macOS/Linux: `python -m pip install -r requirements.txt` 후 `python app.py` 또는 `./start_mac_linux.sh`.
+| 계층 | 기술 | 역할 |
+| --- | --- | --- |
+| Frontend | HTML · CSS · JavaScript | 6개 작업 영역, 벡터 캔버스, Inspector, 비교 UI |
+| Backend | Python · FastAPI · Uvicorn | 공간 생성, 편집, 검증, 산출물 API |
+| Geometry | Shapely | 폴리곤 연산, 충돌·이격·면적 검사 |
+| CAD | ezdxf · 선택적 CADCraft | 지정 레이어 DXF 추출, 별도 검토용 DXF 생성 |
+| Data | JSON · JSON Schema | 공간·제약·검토 기록과 Revision 관리 |
+| AI | OpenAI Responses API · 규칙 기반 템플릿 | 기존 CASE-001의 선택적 AI 컨셉/크리틱, 오프라인 기획 |
+| QA | pytest · Chrome CDP · GitHub Actions | 회귀·계약·브라우저 검증 |
+| 실행 | 로컬 Uvicorn | `127.0.0.1:8765/general` 워크벤치 |
 
-**중요:** 프로젝트 파일에는 API 키를 기록하지 마세요. OpenAI 호출은 기존 기능에서 사용자가 별도 실행하고 키가 설정됐을 때만 가능합니다. 새로운 범용 배치 계산은 OpenAI 키 없이 동작하며 머신러닝이 아닌 결정론적 공간 알고리즘입니다.
+```mermaid
+flowchart TB
+    subgraph UI["Client"]
+        W["Workbench /general"]
+        S["2D SVG Canvas · Inspector"]
+        W <--> S
+    end
+    subgraph Server["FastAPI"]
+        A["app.py"]
+        G["general_layout · engine"]
+        C["candidate_comparison · experience_review"]
+        R["planning_evidence · review_workflow"]
+        H["html_export"]
+        A --> G --> C
+        A --> R
+        A --> H
+    end
+    subgraph Storage["Local data"]
+        J["JSON model · schema · Revision"]
+        D["DXF input / separate preview"]
+        O["HTML · SVG · JSON"]
+    end
+    W <--> A
+    G <--> J
+    R <--> J
+    D --> G
+    H --> O
+    A -. "사용자 명시 호출" .-> X["OpenAI API · 기존 CASE-001"]
+    G -. "검토용 복사본" .-> Y["CADCraft"]
+```
 
-## 2. 공간 프로그램 입력 형식
+주요 진입점: `/general`(범용 설계), `/`(기존 CASE-001), `/api/docs`(API 명세), `/api/general/compare`(동일 입력 대안 비교).
 
-프로그램 JSON 예시: `examples/rectangle_120.json`, `examples/lshape_216.json`, `examples/compact_72.json`, `examples/irregular_420.json`.
+<a id="screens"></a>
+
+## 🖼️ 4. 주요 화면
+
+### 📁 Project — 프로젝트 개요
+
+<img src="docs/screenshots/project.png" width="95%" alt="프로젝트 개요와 Revision">
+
+입력된 프로젝트 ID와 면적, 존 수, 생성 대안 및 원본 Revision을 확인하고 작업 영역으로 진입합니다. 프로젝트 반영 여부와 전문가 승인 여부를 구분합니다.
+
+### 📝 Brief — 브랜드 브리프
+
+<img src="docs/screenshots/brief.png" width="95%" alt="브랜드 브리프 입력">
+
+브랜드, 목표, 관람객, 공간·운영 조건을 구조화합니다. 레퍼런스의 출처 및 관찰 내용을 관련 존과 연결해 이후 판단의 근거로 사용할 수 있습니다.
+
+### 💡 Concept — 컨셉 비교
+
+<img src="docs/screenshots/concept.png" width="95%" alt="컨셉 대안 비교">
+
+범용 브리프와 실제 존 ID를 바탕으로 규칙 기반 컨셉 3안을 검토합니다. 컨셉을 선택하면 경험 시퀀스와 장면 순서가 갱신됩니다.
+
+### 📐 Spatial — 공간 설계
+
+<img src="docs/screenshots/spatial.png" width="95%" alt="공간 조닝, 동선 및 전시품 편집">
+
+2D 벡터 캔버스에서 존, 장애물, 입출구, 전시품과 경로를 검토합니다. 전시품을 선택해 X/Y 좌표를 편집하고 기하 검증을 거쳐 수정하거나 Undo할 수 있습니다.
+
+<img src="docs/screenshots/comparison.png" width="95%" alt="배치 대안 A/B/C 비교">
+
+동일 입력으로 생성한 대안의 이동 거리, 반복 이동, 존 목표 면적 편차, 가용 면적 및 제약 검사 결과를 비교합니다.
+
+### 🔎 Critique — 근거 및 BX 검토
+
+<img src="docs/screenshots/critique.png" width="95%" alt="기하 검사와 사람의 BX 검토">
+
+기계가 검사할 수 있는 항목과 사람이 판단해야 할 항목을 나누어 보여 줍니다. 출처·권리와 브랜드 메시지·관람객 적합성·경험 순서·공간 실현 가능성에 대한 수동 평가 이력을 기록합니다.
+
+### 📄 Deliverables — 산출물
+
+<img src="docs/screenshots/deliverables.png" width="95%" alt="기획서, 슬라이드 및 기술 산출물">
+
+선택한 대안에서 HTML 기획서, 16:9 HTML 슬라이드, SVG 배치도와 JSON 모델을 검토합니다. 프로젝트 원본 반영은 별도의 사용자 동작으로 수행하며 반영 자체가 시공 승인을 의미하지 않습니다.
+
+<a id="workflow"></a>
+
+## ⚙️ 5. 핵심 처리 흐름
+
+```mermaid
+flowchart TB
+    A["현장 경계 · 존 프로그램 · 전시품"] --> B{"입력 유효성"}
+    B -->|실패| X["오류 원인 반환"]
+    B -->|통과| C["다각형 이분 분할"]
+    C --> D["가용 면적 · 인접성"]
+    D --> E["전시품 footprint · 이격"]
+    E --> F["격자 기반 경로 탐색"]
+    F --> G{"기하 제약 통과?"}
+    G -->|아니오| X
+    G -->|예| H["미승인 후보"]
+    H --> I["동일 입력 지표 비교 · 컨셉 선택"]
+    I --> J["사람의 검토 · 편집"]
+    J -->|수정| G
+    J -->|명시적 반영| K["새 Revision · 산출물"]
+```
+
+| 설계 규칙 | 처리 |
+| --- | --- |
+| 단위 및 경계 | 미터 기반 로컬 XY, 단일 단순 폴리곤; 장애물은 별도 폴리곤 |
+| 조닝 | 목표 면적은 상대 가중치, 최소 가용 면적은 장애물 차감 후 검사 |
+| 배치 | 전시품 footprint·설치 여유·층고·충돌 검증 |
+| 동선 | 장애물과 전시품을 회피하는 개념 경로; 방문 순서 미입력 시 관련 지표 미평가 |
+| CAD | 지정 DXF 레이어를 추출하고 벽 관통 개구부는 사람이 선택한 경우에만 반영 |
+| 원본 보호 | 후보 편집 및 CADCraft 검토는 원본 CAD를 덮어쓰지 않음 |
+| 검토 이력 | 원본 Revision과 연결; 변경 후 과거 검토 승인을 자동 승계하지 않음 |
+
+```mermaid
+sequenceDiagram
+    actor P as Planner
+    participant W as Workbench
+    participant A as FastAPI
+    participant G as Geometry engine
+    participant M as JSON model
+    P->>W: 공간 조건 입력 · 대안 생성
+    W->>A: 생성 요청
+    A->>G: 조닝 · 배치 · 경로 탐색
+    G-->>A: 후보와 검증 결과
+    A-->>W: 미승인 대안 · 비교 근거
+    P->>W: 전시품 좌표 수정
+    W->>A: 후보 편집 요청
+    A->>G: 제약 재검증
+    alt 유효한 수정
+        G-->>W: 후보 갱신
+    else 제약 위반
+        G-->>W: 수정 거부 · 오류
+    end
+    P->>W: 선택안 명시적 반영
+    W->>A: 적용 요청
+    A->>M: 새 Revision 저장
+```
+
+<a id="interpretation"></a>
+
+## ⚖️ 6. 해석 원칙
+
+| 할 수 있는 말 | 할 수 없는 말 |
+| --- | --- |
+| 지정한 공간과 기하 제약을 충족한 후보 | 실제 현장 시공·소방·피난·접근성 인증 |
+| 같은 방문 순서에서 계산된 거리 및 반복 통행 길이 | 실제 체류 시간, 혼잡도, 고객 만족도 |
+| 주어진 지표에서 파레토 비지배 후보 | 모든 브랜드 경험을 고려한 전역 최적해 |
+| 입력 브리프 기반 규칙 컨셉 또는 명시 호출한 AI 제안 | 독립적으로 검증된 브랜드 전략·창의성 |
+| 사용자가 기록한 출처·권리 및 BX 검토 | 제3자 권리 허가, 법률 적합성, 전문가 인증 |
+
+**CONCEPT ONLY · NOT FOR CONSTRUCTION.** 실측 도면·현장 여건·안전·권리·시공 조건은 별도 검토해야 합니다.
+
+<a id="decisions"></a>
+
+## 💡 7. 기술적 의사결정
+
+| 항목 | 채택안 | 비교 대상·대안 | 이유 |
+| --- | --- | --- | --- |
+| 공간 원본 | Revision 기반 JSON + Shapely | 이미지·생성 결과 자체를 원본으로 사용 | 기하 조건과 변경 이력을 재현 가능하게 유지 |
+| 조닝·경로 | 휴리스틱 분할·격자 탐색 | NetworkX / OR-Tools 최적화 도입 | 우선 검증 가능한 기준선과 비교 계약을 확보 |
+| 대안 평가 | 동일 순서의 지표 및 파레토 비교 | 단일 종합 점수 | 가중치에 따라 브랜드·공간 품질을 임의 단정하지 않음 |
+| 편집 UI | 기존 HTML/JS + SVG 작업 캔버스 | 신규 UI 프레임워크 전면 전환 | 기존 검증·편집·Undo 계약을 유지하면서 작업 공간 확대 |
+| CAD 연계 | 지정 레이어 DXF + 별도 검토 복사본 | DWG 자동 변환·원본 덮어쓰기 | CADCraft 왕복 실험의 메타데이터 손실 및 원본 훼손 위험 |
+| AI 활용 | 오프라인 규칙 기본 + 선택적 API | 모든 단계를 외부 LLM에 위임 | 비용·데이터 전송을 줄이고 공간 계산의 결정론적 검증 유지 |
+| 산출물 | HTML · SVG · JSON | PPTX 자동 생성 | 같은 공간 원본에서 기획서와 슬라이드의 정보 정합성 유지 |
+
+설계 기록: [최적화 ADR](docs/architecture/ADR-004-explainable-spatial-optimization.md) · [후보 비교 ADR](docs/architecture/ADR-005-explainable-candidate-comparison.md) · [Workbench UX ADR](docs/architecture/ADR-006-notion11-workbench-ux.md)
+
+<a id="structure"></a>
+
+## 📂 8. 프로젝트 구조와 데이터 모델
+
+```text
+Exhibit-OS/
+├── app.py                         # FastAPI · 로컬 워크벤치 API
+├── general_studio.html            # Project / Brief / Concept / Spatial / Critique / Deliverables
+├── workbench_ui.js                # 화면 전환 및 작업 흐름
+├── workbench_ui.css               # 작업 화면 스타일
+├── workbench_refinement.js        # 벡터 캔버스 및 상호작용
+├── workbench_refinement.css       # 캔버스 중심 UI
+├── general_layout.py              # 범용 공간 대안 생성
+├── engine.py                      # Shapely 검증 · 편집 · SVG
+├── candidate_comparison.py        # 동일 입력 대안 비교
+├── experience_review.py           # 방문 순서와 거리 지표
+├── planning_evidence.py           # 레퍼런스와 기획 근거
+├── review_workflow.py             # 사람의 검토 이력
+├── ai_engine.py                   # 규칙 기반·선택적 AI 연계
+├── dxf_io.py / cad_semantics.py   # DXF 추출 및 의미 검토
+├── cadcraft_bridge.py             # 검토용 CAD 복사본
+├── html_export.py                 # 기획서 · 슬라이드
+├── spatial.schema.json            # 공간 데이터 계약
+├── examples/                      # 공간 시나리오 및 합성 DXF
+├── scripts/                       # 벤치마크 · 브라우저 검사
+├── tests/                         # 회귀·계약 테스트
+└── docs/                          # ADR · 벤치마크 · 개발 기록 · 화면
+```
+
+| 데이터 | 역할 |
+| --- | --- |
+| project_id / revision | 프로젝트 및 변경 기준 |
+| site | 외곽·층고·장애물·입출구 |
+| zones | 목표·최소 면적, 메시지, 인접 조건 |
+| assets | 존 연결, 전시품 치수 및 설치 여유 |
+| visitor_sequence | 기획자가 명시한 관람 순서 |
+| brief / references | 브랜드 목표, 관람객, 기획 근거 |
+| experience_review / planning_review | 계산 지표 및 근거 관련 검토 |
+
+입력 예시(미터 단위):
 
 ```json
 {
-  "project_id":"PJT-DEMO", "case_id":"CASE-DEMO", "route_width_m":0.9,
+  "project_id": "PJT-DEMO",
+  "case_id": "CASE-DEMO",
+  "route_width_m": 0.9,
   "site": {
-    "boundary":[[0,0],[12,0],[12,10],[0,10]],
-    "height_m":4.2, "status":"assumed_not_surveyed",
-    "evidence":"Unverified source plan",
-    "obstacles":[{"id":"COL-1","polygon":[[3,3],[3.5,3],[3.5,3.5],[3,3.5]]}],
-    "entrances":[{"id":"ENTRY","point":[0,5]}],
-    "exits":[{"id":"EXIT","point":[12,5]}]
+    "boundary": [[0,0],[12,0],[12,10],[0,10]],
+    "height_m": 4.2,
+    "status": "assumed_not_surveyed",
+    "evidence": "Unverified source plan",
+    "obstacles": [],
+    "entrances": [{"id":"ENTRY","point":[0,5]}],
+    "exits": [{"id":"EXIT","point":[12,5]}]
   },
-  "zones":[
+  "zones": [
     {"id":"Z01","name":"Intro","target_area_m2":35,"min_area_m2":20,"message":"Brand story"},
     {"id":"Z02","name":"Demo","target_area_m2":85,"min_area_m2":45,"message":"Core experience"}
   ],
-  "assets":[
-    {"id":"PLC-01","name":"Concept exhibit","zone_id":"Z02",
-      "dimensions_m":[1.6,1.2,2.1],"service_clearance_m":0.2}
-  ]
+  "assets": [
+    {"id":"DISPLAY-01","name":"Concept exhibit","zone_id":"Z02","dimensions_m":[1.6,1.2,2.1],"service_clearance_m":0.2}
+  ],
+  "visitor_sequence": ["Z01","Z02"]
 }
 ```
 
-- 모든 좌표와 치수는 **미터(m)**, 평면 좌표계는 로컬 XY입니다. 입구·출구는 단순한 점 마커이며 실제 문 폭·문틀·피난 조건은 별도로 확인해야 합니다.
-- `site.boundary`는 **자기 교차와 홀(hole)이 없는 단일 닫힌 폴리곤**입니다. 오목한 L·계단형 공간을 지원합니다. 기둥 등 내부 장애물은 `site.obstacles`의 폴리곤으로 입력합니다.
-- `target_area_m2`는 **전체 면적을 나누는 상대적 목표 가중치**입니다(원본 목표 수치가 총면적과 달라도 비례 재분배). `min_area_m2`는 장애물 면적을 뺀 **존별 최소 이용가능 면적**입니다. 최종 리포트에 총 면적과 장애물 차감 가용 면적을 모두 기록합니다.
-- 존에는 선택적으로 `"adjacent_to":["Z02"]`와 `"min_shared_boundary_m":0.2`를 설정할 수 있습니다. 그러면 두 존의 경계가 최소 0.2m 이상 실제로 맞닿는 배치만 통과합니다. 이 검사는 **개구부/통행·방화·피난 가능성은 확인하지 않으며**, 지정된 조건을 만족하는 대안이 없을 때 원인을 반환합니다.
-- `assets[].dimensions_m`은 전시물의 가정 너비/깊이/높이. `service_clearance_m`는 개념 설계용 설치 여유이며 안전 법규 수치가 아닙니다.
-- `route_width_m`는 탐색 시 장애물·전시품에서 확보하려는 개념 동선 폭입니다. 실제 관람객 동선/피난·접근성 기준 충족을 보장하지 않습니다.
-- **v0.6 새 입력:** `visitor_sequence`는 기획자가 명시하는 관람 순서(예: `["Z01","Z02"]`)입니다. 2개 이상의 중복 없는 유효한 존 ID를 지정해야 합니다. 누락하면 경험 경로를 임의로 추정하지 않고 `not_configured`로 표시합니다.
-- **v0.6 새 지표:** 출입구→입력 순서의 존 접근점→출구를 연결한 경로 총 이동 거리, 직선거리 하한, 반복 통행 구간(되돌아간 길이)을 계산하고 요청 순서가 있는 후보만 **이동 거리순**으로 정렬합니다. 브랜드·창의성·감정·시야·체류·혼잡·피난·접근성 품질 점수가 **아닙니다**. 입력한 의도와 계산된 결과는 선택 시 동일 Revision에 `experience_review`로 보존됩니다.
+실행용 파일: [72㎡ 브랜드 브리프](examples/compact_72_brief.json) · [120㎡ 직사각형](examples/rectangle_120.json) · [216㎡ L형](examples/lshape_216.json) · [420㎡ 비정형](examples/irregular_420.json).
 
-## 3. DXF 도면 가져오기
+<a id="quickstart"></a>
 
-범용 공간 설계기에서 `.dxf` 파일을 선택하고 도면 단위를 확인한 뒤 **도면 추출**을 누르세요. 추출 결과는 아직 기존 공간에 자동 적용되지 않으며, 편집 가능한 JSON의 `site` 입력이 됩니다.
+## 🚀 9. 실행 방법
 
-| DXF 레이어 | 지원 형식 | 의미 |
-| --- | --- | --- |
-| `SITE_BOUNDARY` | 닫힌 LWPOLYLINE / 2D POLYLINE 1개 | 도면 외곽선 |
-| `OBSTACLE` | 닫힌 폴리라인 여러 개 | 기타 고정 장애물 |
-| `COLUMN` | 닫힌 2D 폴리라인 여러 개 | 기둥의 실제 점유 면적 |
-| `WALL` | 닫힌 2D 폴리라인 여러 개 | 벽 실제 점유 면적, 기본 통행 불가 |
-| `DOOR_OPENING` | 닫힌 2D 폴리라인 여러 개 | 벽 관통 개구부의 평면 영역. **사람의 선택 후에만** 벽에서 공제 |
-| `ENTRANCE` | POINT 1개 이상 | 출입 지점 |
-| `EXIT` | POINT 1개 이상 | 출구 지점 |
+Python 3.10 이상과 Git이 필요합니다. 저장소 접근 권한으로 clone합니다.
 
-- DXF `$INSUNITS`가 정확할 때 자동 변환. 없는/잘못된 도면은 `m/mm/cm/ft/in` 등 단위를 명시해 보정. CAD의 절대 원점은 로컬 (0,0) 기준으로 이동합니다.
-- **현재 한계:** 블록 참조·ARC/SPLINE·HATCH·치수 객체·벽 두께·문 폭·3D 솔리드·층별 복합 도면·내부 홀·PDF/이미지 도면은 자동으로 복원하지 않습니다. 지원하지 않는 CAD 형상은 전문가/사용자가 지정 레이어의 닫힌 폴리곤으로 정리해야 합니다.
-- **포함된 검증용 DXF:** `examples/lshape_216_sample.dxf` — 실제 도면이 아닌 합성 실습 데이터입니다.
-- 도면 추출 상태는 `drawing_imported_unverified`이며 측량/현장 확정으로 자동 승격하지 않습니다.
+### 💻 방법 1 — Windows
 
-## 4. 공간 설계 알고리즘
-
-1. **검증:** 단일 사이트 폴리곤과 장애물·출입점·존 ID/면적, 실제 이용 가능한 바닥 면적과 최소 요구 면적의 관계를 검토. 불가능하면 명확한 오류 반환.
-2. **존 생성:** 입력한 존 면적 가중치를 기준으로 전체 사이트를 재귀적으로 이분 분할. 0°/90°/45°/135° 방향으로 절단을 탐색하고 단일 연결 영역·정확한 면적·경계 유효성을 유지. *전역 최적화가 아니라 제한적 휴리스틱*.
-3. **가용 면적·필수 인접성:** 각 존에서 장애물과 교차하는 면적을 차감하고, 최소 이용 면적 또는 존 간 지정 공유 경계 길이 위반 후보는 폐기.
-4. **전시품 배치:** 존 안에서 객체 실제 footprint 및 요청 여유 공간이 들어가는 위치와 0°/90° 방향을 탐색. 충돌·층고 제약을 위반하면 폐기.
-5. **동선:** 제안 폭을 갖춘 통로를 위해 장애물/전시품/경계를 버퍼로 제외하고, 4방향 격자 그래프를 탐색. 입구→출구 연결에 존별 접근 지점을 연결. 경로 위치·모델 참조 무결성 검증.
-6. **대안:** 방향 우선순위를 바꾸어 서로 다른 1~4개 후보 생성, 검사 불통과 안은 거부하고 이유 반환. **미리보기는 원본 모델을 수정하지 않음**.
-7. **선택·기록:** 사용자가 최종 선택 버튼을 누른 경우에만 새로운 **미승인 Revision**으로 기록·저장. 파생 산출물 재검토 필요 표시.
-
-### 계산 범위의 중요 제한
-
-- 이 엔진이 생성한 존의 유효성은 **기하·면적·참조·제안 동선 간섭에 한정**됩니다. 실제 관람객이 모든 전시 장면을 방문하는 최적 동선/시야, 전시장의 마스터 컨셉·브랜드 경험 완성도, 관람객 수용 인원, 피난 인증을 해결하지 않습니다.
-- 커다란 복합 공간이나 극도로 가늘고 구부러진 현장, 좁은 현장 등은 격자 한계나 연속 절단 제약으로 **실제로 가능해도 자동 후보가 생성되지 않을 수 있습니다**. 실패 시 도면/요구사항을 수정하거나 전문 CAD 설계를 병행해야 합니다.
-- 경로 그래프 `route_length_m`는 **배치된 전체 경로 네트워크의 간선 총합**이며 단일 관람객의 실제 이동거리·체류시간이 아닙니다.
-- **v0.5는 CAD/BIM 엔진, 법규 검사기 또는 확정 시공도면 생성기가 아닙니다.** 2D 전시 기획·설치 개념의 후보를 제공하는 프로토타입입니다.
-
-## 5. 산출물은 HTML을 원본으로 사용
-
-- **HTML 제안서:** `/api/proposal.html` — 브리프·조닝·존 메시지·장비·검증 결과와 같은 Revision을 참조하며, 브라우저에서 인쇄/PDF 파생 가능.
-- **HTML 발표자료:** `/api/presentation.html` — 16:9 브라우저 장표, 방향키 전환, 인쇄 지원.
-- **HTML 대안 검토:** `python general_cli.py ...` 출력 `index.html` — 각 후보의 SVG/HTML/JSON을 오프라인 브라우저에서 열람.
-- 공간 분석 원본은 JSON이고 배치도는 SVG입니다. **PPT/PPTX 자동 생성을 제거**했습니다. 과거 v0.4 파일은 역사적 기록으로만 유지됩니다.
-
-## 6. 개발·자동 테스트
-
-```bash
-python -m pip install -r requirements.txt
-python -m pytest -q
-python general_cli.py --program examples/lshape_216.json --count 3 --out output/lshape_216
-python general_cli.py --program examples/lshape_216.json --dxf examples/lshape_216_sample.dxf --out output/from_dxf
+```powershell
+git clone https://github.com/beang66/Exhibit-OS.git
+cd Exhibit-OS
+.\start_windows.bat
 ```
 
-테스트는 이전 v0.2~v0.4 기하·변경·AI 모의 호출, 신규 일반 공간 72/120/216/420㎡, 과도한 최소 면적과 장비 배치 불가 거부, DXF 좌표/단위, API 생성·미리보기·저장, HTML 산출물 구조 등을 포함합니다. 테스트의 `0 errors`는 자동 구현된 검사 항목만 통과했음을 뜻합니다.
+### 🖥️ 방법 2 — macOS / Linux
 
-**실제 브라우저 접근 테스트 제한:** 실행환경 정책에 따라 자동화 브라우저가 로컬 서버 HTTP 주소로 직접 이동하지 못했습니다. `TestClient`로 실제 API 호출을 검증하고, 별도 headless Chromium에서 샘플 데이터를 연결한 UI 조작·SVG 표시를 시험했습니다. **사용자의 Windows 브라우저에서 실행하는 과정은 아직 확인하지 못했습니다.**
+```bash
+git clone https://github.com/beang66/Exhibit-OS.git
+cd Exhibit-OS
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
 
-## 7. 개발 로드맵
+브라우저에서 [Spatial Workbench](http://127.0.0.1:8765/general)를 열고 72㎡ 브랜드 브리프를 불러온 뒤 배치 생성 → 컨셉 선택 → 공간·근거 검토 → 산출물 순서로 진행합니다.
 
-- [ ] 현업에서 익명화·사용 허가를 받은 **실제 도면 1건**으로 CAD 레이어/문 너비/치수/기둥/출입구·기초 제약 검증
-- [ ] 홀/멀티폴리곤·다층·벽/문 라우팅 모델, 동선 시야·장애인 이동 접근성 보조 검사 확장
-- [x] **초기 지표:** 기획자가 명시한 관람 순서에 따른 동선 거리·되돌아가는 구간 비교(개념적 기하 지표, UX 점수 아님)
-- [ ] 시야·브랜드 경험/스토리·관람객 체류·존 전면 활성·설치비를 증거 기반 다목적 평가 함수로 정식화하여 실무 평가
-- [ ] 실제 현장/관람객의 흐름과 비교해 지표의 설명력을 검증
-- [ ] 브랜드 브리프/컨셉 생성 AI와 공간 제약을 연결하여 후보-크리틱-수정-HTML 기획서 E2E를 실제 전문가에게 검증
-- [ ] 제안 검증 실패·수정 입력·기획자 선택 이력을 합법적으로 수집하여 추천 성능 개선에 활용
+### 🧪 CLI와 테스트
+
+```bash
+python general_cli.py --program examples/lshape_216.json --count 3 --out output/lshape_216
+python -m pytest -q
+python scripts/check_ui_syntax.py
+```
+
+CLI는 배치 후보의 HTML/SVG/JSON 및 오프라인 비교용 `index.html`을 생성합니다. UI 구문 검사는 Node.js가 설치된 환경에서 실행합니다.
+
+| 환경 변수 | 필수 | 설명 | 없을 때 |
+| --- | --- | --- | --- |
+| `OPENAI_API_KEY` | 아니오 | 기존 CASE-001의 명시적 AI 요청에 사용 | 범용 조닝·규칙 기반 컨셉 실행 가능 |
+| `EXHIBIT_OS_AI_MODEL` | 아니오 | 선택적 AI 모델 지정 | 코드 기본값 `gpt-4.1-mini` |
+
+CADCraft는 Windows의 선택적 검토 도구입니다. 미설치 상태에서도 기본 공간 계산과 산출물 생성은 사용할 수 있습니다. 외부 AI 요청 시 프로젝트 요약과 선택한 이미지가 전송될 수 있으므로 사용 권한을 확인한 자료만 사용합니다.
+
+<a id="verification"></a>
+
+## ✅ 10. 검증 결과
+
+| 항목 | 방법 | 결과 |
+| --- | --- | --- |
+| 회귀·계약 검사 | Windows `python -m pytest -q` | 개발 로그: 123 passed, 1 warning |
+| 브라우저 E2E | Chrome CDP `scripts/workbench_e2e_cdp.mjs` | 6개 탭, 컨셉·배치 3안, 좌표 편집·Undo, 산출물 링크 4개, JS 예외 0건(개발 로그) |
+| 반응형 재검수 | `scripts/workbench_p1_reqa_cdp.mjs` | 1440·1280·960·390px 4개 뷰포트 PASS(개발 로그) |
+| 공간 기준선 | 72/120/216/420㎡ 합성 사례, 각 3회 | 12회 측정; [반복 벤치마크](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md) |
+| 경로 개선 | 가상 420㎡ GEN-02 동일 입력 비교 | 109.08m → 99.08m, 개념 경로 10m 단축; [근거](docs/benchmarks/route-shortcut-regression-v091.md) |
+| 독립 시각 QA | Claude 스크린샷 검수 및 P1 재검수 | P1 3건 수정 후 gate PASS; [QA 기록](docs/development/DEVLOG-2026-11-20-v094-p1-claude-reqa.md) |
+| 원격 CI | GitHub Actions Verify | [이전 실행 실패](../../actions/runs/45987629062); [최신 실행 기록](../../actions) |
+| 확인하지 않은 범위 | 실제 BX 기획자 과업 평가, 실제 허가 CAD, 실기기·스크린리더, 현장 안전·권리 | 별도의 전문가 검토와 실무 검증 필요 |
+
+위 자동 테스트와 벤치마크는 공간·소프트웨어 검증의 근거이며 실제 전시 성과 또는 시공 적합성을 측정한 값이 아닙니다.
+
+<a id="retrospective"></a>
+
+## 📈 11. 회고와 향후 계획
+
+### 🔧 해결한 문제
+
+| 문제 | 원인 | 해결 |
+| --- | --- | --- |
+| 대안별 거리 비교 불일치 | 컨셉 순서가 공통 비교 기준에 섞임 | 원본 SHA-256·Revision 및 공통 방문 순서 고정 |
+| 불필요한 동선 우회 | 트리 구조의 연결만 이용 | 유효 격자에서 더 짧은 연결 보강 |
+| 도면보다 JSON이 화면을 지배 | 원시 입력의 과도한 상시 노출 | 벡터 캔버스, 접이식 데이터/Inspector, 비교 모드 |
+| 프로젝트 면적·ID 불일치 | 예제 선택값과 실제 데이터의 분리 | 로딩 JSON과 경계 면적으로 헤더 계산 |
+| 모바일 탐색·버튼 가림 | 하단 고정 도크 및 탭 노출 부족 | 안전 여백, 보조 버튼 라벨, 활성 탭 자동 스크롤 |
+
+### 🗺️ 남은 중요한 문제
+
+| 문제 | 왜 중요한가 | 다음 행동·완료 기준 |
+| --- | --- | --- |
+| 실제 전시 기획 적용성 | 계산 가능한 배치가 좋은 BX 기획을 의미하지 않음 | BX 기획자 과업 테스트 및 실제 프로젝트 제안서 검토 |
+| 현장 도면 의미 보존 | 입력 해석 오류는 전체 공간 판단에 영향 | 권한 있는 실도면 1건 이상에서 형상·단위·문·장애물 대조 |
+| 공간 최적화와 경험 평가 | 현재 휴리스틱은 전역 최적화가 아님 | 기준선과 후보 솔버를 동일 계약으로 비교; 시야·체류·운영 지표 검증 |
+| 접근성 및 출시 품질 | 자동 CDP와 스크린샷은 실제 사용성을 보증하지 않음 | 실기기·키보드·스크린리더 검토와 원격 CI 정상화 |
+
+**Keep** — 원본과 후보의 분리, 제약 오류의 명시적 처리, 사람의 판단과 기계 계산의 구분.
+
+**Problem** — 기하학적 검증과 실제 브랜드 경험 품질 사이의 간극.
+
+**Try** — 실무 사례를 동일한 흐름으로 제작하고 관찰 가능한 과업 성공률과 결과물 품질을 기준으로 제품을 개선합니다.
+
+상세 이력: [CHANGELOG](CHANGELOG.md) · [개발 로그](docs/development/) · [기존 버전별 사용·기술 참고 문서](https://github.com/beang66/Exhibit-OS/blob/a5a660ea45df5476c864f4760f8f978b2286c0e1/README.md)
+
+<a id="license"></a>
+
+## 📄 12. 라이선스
+
+Copyright © 2026 안정빈. 별도의 LICENSE 파일이 제공되지 않으므로 오픈소스 라이선스를 부여한 것으로 간주하지 않습니다. 외부 라이브러리·레퍼런스의 권리는 각 권리자에게 있습니다.
