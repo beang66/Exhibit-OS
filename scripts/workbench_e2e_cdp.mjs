@@ -58,17 +58,20 @@ const review={},evidence={};
 function recordEvidence(name,value){evidence[name]=value;console.log(name+' '+JSON.stringify(value))}
 async function projectFidelity(){
  await go('dashboard');
+ await evaljs("new Promise(r=>setTimeout(()=>r(true),400))");// border-color transitions settle
  const m=await evaljs(`(()=>{
   const el=s=>document.querySelector(s),box=s=>{const r=el(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)};
-  return {header:box('.product-header'),rail:box('.project-rail'),title:box('#coverTitle'),
-   cta:box('#coverNextAction'),main:box('.project-plan'),flow:box('.cover-flow'),recent:box('#projectWork button'),
+  return {header:box('.product-header'),status:box('.status-bar'),title:box('#coverTitle'),next:box('.cover-next-card'),
+   cta:box('#coverNextAction'),plan:box('.project-plan'),lead:box('.project-lead'),tb:box('#coverTitleBlock'),work:box('#projectWork'),
    type:parseFloat(getComputedStyle(el('#coverTitle')).fontSize),paper:getComputedStyle(el('.workspace')).backgroundColor,
-   ctaInHeading:el('.project-heading').contains(el('#coverNextAction'))};
+   navInHeader:el('.product-header').contains(el('#workflowNav')),rail:!!el('.project-rail'),
+   ctaInLead:el('.project-lead').contains(el('#coverNextAction')),headerBg:getComputedStyle(el('.product-header')).backgroundColor,
+   activeTab:getComputedStyle(el('#workflowNav [aria-selected=true]')).borderBottomColor,cells:document.querySelectorAll('#coverTitleBlock>div').length};
  })()`);
- assert(m.header[3]===74&&m.rail[2]===260&&m.paper==='rgb(250, 250, 250)', 'Approved Project at 2×: 74px ink bar, 260px rail, neutral paper: '+JSON.stringify(m));
- assert(m.title[0]===302&&m.type===44&&m.ctaInHeading&&m.cta[3]>=48, 'Approved Project at 2×: title and working next action aligned in the header: '+JSON.stringify(m));
- assert(m.main[1]===m.flow[1]&&Math.abs(m.main[1]-252)<=8&&Math.abs(m.main[3]-294)<=6&&Math.abs(m.flow[3]-294)<=16, 'Approved Project at 2×: plan and progress share the 294px band: '+JSON.stringify(m));
- assert(Math.abs(m.recent[1]-620)<=16&&m.recent[1]+m.recent[3]<=900, 'Approved Project at 2×: all three recent-work cards fit the first viewport: '+JSON.stringify(m));
+ assert(m.header[3]===56&&m.navInHeader&&!m.rail&&m.paper==='rgb(250, 250, 250)'&&m.headerBg==='rgb(24, 24, 27)', 'D2 shell: 56px ink header carries the navigation, no left rail, neutral paper: '+JSON.stringify(m));
+ assert(m.status[3]===36&&m.status[1]+m.status[3]<=900&&m.activeTab==='rgb(195, 185, 165)', 'D2 shell: 36px status line inside the viewport, active tab marked with the beige rule: '+JSON.stringify(m));
+ assert(m.title[0]===48&&m.type===36&&m.ctaInLead&&m.cta[3]>=44&&m.cells===6, 'D2 Project: 48px page edge, 36px title, working next action in the lead column, six-cell title block: '+JSON.stringify(m));
+ assert(m.plan[0]>m.lead[0]+m.lead[2]&&m.plan[1]===m.lead[1]&&m.tb[1]>=m.plan[1]+m.plan[3]-2&&m.work[1]>m.tb[1]+m.tb[3]&&m.work[1]+m.work[3]<=1000, 'D2 Project: lead column beside the drawing sheet, title block under it, recent work after: '+JSON.stringify(m));
  recordEvidence('PROJECT_FIDELITY',m);
 }
 async function approvedLayout(){
@@ -78,24 +81,24 @@ async function approvedLayout(){
   if(!await evaljs(`(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();return (${assertion})})()`))failures.push(message);
  };
  await go('dashboard');
- await geometry(`box('.product-header').left===0&&box('.product-header').width===document.documentElement.clientWidth&&box('.project-rail').top>=box('.product-header').bottom`, 'Approved shell: the dark bar spans both rail and content');
- await geometry(`box('.project-plan').right<box('#coverFlow').left&&box('#coverFlow li:nth-child(2)').top>box('#coverFlow li').top&&box('#projectWork').top>box('#coverFlow').bottom`, 'Approved Project: drawing beside vertical progress and work below');
+ await geometry(`box('.product-header').left===0&&box('.product-header').width===document.documentElement.clientWidth&&box('#workflowNav').bottom<=box('.product-header').bottom&&box('.status-bar').height===36`, 'D2 shell: header spans the width and holds the navigation; status line is 36px');
+ await geometry(`box('.project-plan').left>box('.project-lead').right&&box('#coverTitleBlock').top>=box('.project-plan').bottom-2&&box('#projectWork').top>box('#coverTitleBlock').bottom`, 'D2 Project: drawing sheet beside the lead column, work below');
  await go('brief');
- await geometry(`box('#briefForm').left>box('#view-brief').left+40&&box('#briefRefs').top>=box('#saveBrief').bottom`, 'Approved Brief: one centered paper sheet with supporting content in reading order');
+ await geometry(`box('#briefForm').right<=box('#briefRefs').left&&box('#briefForm').width>=560&&box('#briefRefs').width>=300&&box('#briefRefs').top<=box('#briefForm').top+8`, 'D2 Brief: working form with the evidence column beside it');
  await go('concept');
- await geometry(`box('#conceptBrief').right<box('.concept-tile').left&&box('.concept-tile').width>box('.concept-tile:nth-child(2)').width*1.5&&box('.concept-tile:nth-child(2)').top>box('.concept-tile').top`, 'Approved Concept: asymmetric board with one wide and two paired concepts');
+ await geometry(`box('.concept-tile.is-selected').width>box('.concept-tile:not(.is-selected)').width*1.5&&box('.concept-tile:not(.is-selected)').top>=box('.concept-tile.is-selected').bottom-2`, 'D2 Concept: selected concept first and widest, alternatives below');
  await go('spatial');
- await geometry(`box('#preview').width>box('#view-spatial').width*.95&&!box('#inspectorPane').width&&box('#candidates').top>box('#preview').top`, 'Approved Spatial: drawing first and no unselected properties');
+ await geometry(`box('#layerRail').width>=200&&box('#layerRail').right<=box('#preview').left&&box('#inspectorPane').width>=280&&box('#inspectorPane').left>=box('#preview').right-2&&box('#preview').width>box('#view-spatial').width*.55&&box('#preview').height>=420&&box('.status-bar').top>=box('#spatialLayout').bottom-1&&box('#candidates').top>box('#preview').top`, 'D2 Spatial: layers | canvas | inspector in one viewport, canvas largest, inspector present without a selection');
  await go('critique');
  await click('[data-finding="0"]');
- await geometry(`box('#findingDetail').left>=box('#planningReview').left&&box('#findingDetail').right<=box('#planningReview').right&&box('#findingDetail').top>=box('[data-finding="0"]').bottom&&box('#findingDetail').bottom<=box('[data-finding="1"]').top`, 'Approved Critique: finding evidence expands inside its list row');
- await noToast();await capture('critique-inline-1440');
+ await geometry(`box('#findingDetail').left>=box('#issueList').right-2&&box('#findingDetail').width>=280&&box('#findingDetail').top<=box('#issueList').top+box('#issueList').height`, 'D2 Critique: evidence panel is a side column beside the list');
+ await noToast();await capture('critique-detail-1440');
  await key('Escape',27);
- assert(await evaljs("document.activeElement.matches('[data-finding=\"0\"][aria-expanded=false]')&&document.querySelector('#findingDetail').hidden"),'Closing inline evidence restores focus and expanded state');
+ assert(await evaljs("document.activeElement.matches('[data-finding=\"0\"][aria-expanded=false]')&&document.querySelector('#findingDetail').hidden"),'Closing the evidence panel restores focus and expanded state');
  await click('[data-finding="0"]');await click('[data-finding="0"]');
  assert(await evaljs("document.querySelector('#findingDetail').hidden"),'Activating the expanded review row again must collapse it');
  await go('deliver');
- await geometry(`box('[data-format="proposal.html"]').right<box('[data-format="presentation.html"]').left&&box('[data-format="presentation.html"]').right<box('[data-format="plan.svg"]').left&&box('#deliverPreview').top>box('#deliverFormats').bottom`, 'Approved Deliverables: three front covers above the selected preview');
+ await geometry(`box('[data-format="proposal.html"]').right<box('[data-format="presentation.html"]').left&&box('[data-format="presentation.html"]').right<box('[data-format="plan.svg"]').left&&box('#deliverPreview').top>box('#deliverFormats').bottom&&box('.deliver-version').left>=box('#deliverPreview').right-2`, 'D2 Deliverables: three covers above the preview, same-Revision file column beside it');
  await go('spatial');
  assert(!failures.length,failures.join('\n'));
  recordEvidence('APPROVED_LAYOUT',{desktop:true,workspaces:6});
@@ -700,14 +703,15 @@ try{
   nav.names=ax.map(n=>n.name.value);
   nav.resources=false;
   review.tablet.push({width,...nav});
-  const railVisible=await evaljs("document.querySelector('.rail-resources').getBoundingClientRect().width>0");
+  const railVisible=await evaljs("document.querySelector('#resourceMenu').getBoundingClientRect().width>0");
+  const openResources=async()=>{if(!await evaljs("document.querySelector('#resourceMenu').open"))await tap('#resourceMenu summary')};
   if(railVisible){
    await cmd('Emulation.setTouchEmulationEnabled',{enabled:true});
-   await tap('.rail-resources [data-go=concept]');
+   await openResources();await tap('#resourceMenu [data-go=concept]');
    const refs=await evaljs("!document.querySelector('#view-concept').hidden&&document.activeElement.id==='refs'");
-   await tap('.rail-resources [data-settings=dxf]');
+   await openResources();await tap('#resourceMenu [data-settings=dxf]');
    const dxf=await evaljs("!document.querySelector('#view-spatial').hidden&&document.querySelector('#inputPane').open&&document.querySelector('#dxfDetails').open");
-   await click('#inputPane [data-close-dialog]');await tap('.rail-resources [data-example]');
+   await click('#inputPane [data-close-dialog]');await openResources();await tap('#resourceMenu [data-example]');
    const example=await evaljs("document.querySelector('#exampleDialog').open&&document.activeElement.id==='example'");
    await click('#exampleDialog [data-close-dialog]');
    await go('critique');

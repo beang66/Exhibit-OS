@@ -1,0 +1,383 @@
+{
+ "results": [
+  {
+   "name": "shell: 6 tabs in a horizontal tablist inside a 56px header, no rail, 36px status line",
+   "ok": true,
+   "detail": {
+    "role": "tablist",
+    "orient": "horizontal",
+    "tabs": 6,
+    "names": [
+     "프로젝트",
+     "브리프",
+     "컨셉",
+     "공간",
+     "검토",
+     "산출물"
+    ],
+    "h": 56,
+    "rail": false,
+    "status": 36,
+    "doctype": "html",
+    "quirks": "CSS1Compat"
+   }
+  },
+  {
+   "name": "shell: standards mode with doctype",
+   "ok": true,
+   "detail": {
+    "role": "tablist",
+    "orient": "horizontal",
+    "tabs": 6,
+    "names": [
+     "프로젝트",
+     "브리프",
+     "컨셉",
+     "공간",
+     "검토",
+     "산출물"
+    ],
+    "h": 56,
+    "rail": false,
+    "status": 36,
+    "doctype": "html",
+    "quirks": "CSS1Compat"
+   }
+  },
+  {
+   "name": "keyboard: ArrowRight moves to the next tab and opens it",
+   "ok": true,
+   "detail": {
+    "active": "brief",
+    "sel": "true",
+    "brief": true
+   }
+  },
+  {
+   "name": "keyboard: End jumps to the last tab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "keyboard: Home jumps to the first tab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "menu: opens on click, 4 entries",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "menu: popover stays inside the viewport and below the header",
+   "ok": true,
+   "detail": {
+    "l": 1192,
+    "r": 1416,
+    "t": 57.5,
+    "b": 279.09375,
+    "w": 1440
+   }
+  },
+  {
+   "name": "menu: Escape closes and returns focus to the trigger",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "menu: outside click closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "menu: reference entry opens Concept and closes the menu",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "menu: example entry opens the example dialog",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "project: pilot title, 6 title-block cells, 7 zones, 3 recent-work cards",
+   "ok": true,
+   "detail": {
+    "title": "움직임을 증명하다",
+    "tb": [
+     "PJT-HYUNDAI-CES2027-PILOT",
+     "입력 4 · 후보 4",
+     "GEN-04 · A안",
+     "1200 ㎡",
+     "UNAPPROVED · CONCEPT ONLY",
+     "화면용 · 실측 아님"
+    ],
+    "zones": 7,
+    "work": 3,
+    "save": "변경 사항 저장 대기",
+    "cta": "BX 평가 기록"
+   }
+  },
+  {
+   "name": "project: title block carries the unverified-scale note and UNAPPROVED state",
+   "ok": true,
+   "detail": [
+    "PJT-HYUNDAI-CES2027-PILOT",
+    "입력 4 · 후보 4",
+    "GEN-04 · A안",
+    "1200 ㎡",
+    "UNAPPROVED · CONCEPT ONLY",
+    "화면용 · 실측 아님"
+   ]
+  },
+  {
+   "name": "project: open dialog lists saved projects",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "spatial: 7 zone rows, 10 asset rows, 10 pins on the canvas",
+   "ok": true,
+   "detail": {
+    "rail": [
+     0,
+     108,
+     224,
+     755
+    ],
+    "prev": [
+     236,
+     164,
+     888,
+     521
+    ],
+    "insp": [
+     1136,
+     108,
+     304,
+     755
+    ],
+    "zones": 7,
+    "assets": 10,
+    "pins": 10,
+    "empty": "true",
+    "cands": [
+     "A안:true",
+     "B안:false",
+     "C안:false"
+    ],
+    "emptyText": "수직 분절형\n\nGEN-04 · 후보 Rev 4\n\n기하 오류 0건\n미승인 개념\n존\n7개\n전시품\n10개\n동선\n70.55 m · 기하 대용치\n\n도면의",
+    "status": "배치 GEN-04 | 1200 ㎡ | ● 기하 오류 0건 | 미승인 · 개념용 · 화면용 도면(실측 축척 아님)"
+   }
+  },
+  {
+   "name": "spatial: three columns (rail | canvas | inspector) with the inspector present before selection",
+   "ok": true,
+   "detail": {
+    "rail": [
+     0,
+     108,
+     224,
+     755
+    ],
+    "prev": [
+     236,
+     164,
+     888,
+     521
+    ],
+    "insp": [
+     1136,
+     108,
+     304,
+     755
+    ],
+    "zones": 7,
+    "assets": 10,
+    "pins": 10,
+    "empty": "true",
+    "cands": [
+     "A안:true",
+     "B안:false",
+     "C안:false"
+    ],
+    "emptyText": "수직 분절형\n\nGEN-04 · 후보 Rev 4\n\n기하 오류 0건\n미승인 개념\n존\n7개\n전시품\n10개\n동선\n70.55 m · 기하 대용치\n\n도면의",
+    "status": "배치 GEN-04 | 1200 ㎡ | ● 기하 오류 0건 | 미승인 · 개념용 · 화면용 도면(실측 축척 아님)"
+   }
+  },
+  {
+   "name": "spatial: canvas is the largest object (area share of the viewport body)",
+   "ok": true,
+   "detail": [
+    236,
+    164,
+    888,
+    521
+   ]
+  },
+  {
+   "name": "spatial: A/B/C switch with one pressed",
+   "ok": true,
+   "detail": [
+    "A안:true",
+    "B안:false",
+    "C안:false"
+   ]
+  },
+  {
+   "name": "spatial: header shows Rev; status line shows candidate, area and geometry result",
+   "ok": true,
+   "detail": "배치 GEN-04 | 1200 ㎡ | ● 기하 오류 0건 | 미승인 · 개념용 · 화면용 도면(실측 축척 아님)"
+  },
+  {
+   "name": "spatial: switching to B updates the sheet variant and status line",
+   "ok": true,
+   "detail": {
+    "pressed": [
+     "false",
+     "true",
+     "false"
+    ],
+    "variant": "GEN-01",
+    "status": "배치 GEN-01 | 1200 ㎡ | ● 기하 오류 0건 | 미승인 · 개념용 · 화면용 도면(실측 축척 아님)"
+   }
+  },
+  {
+   "name": "inspector: selecting a layer row shows properties, facts and verification; one row pressed, one footprint highlighted",
+   "ok": true,
+   "detail": {
+    "empty": "false",
+    "hidden": false,
+    "title": "로보틱스 영상 무대 · 실물 시연 아님",
+    "facts": 4,
+    "pressed": 1,
+    "hl": 1,
+    "x": "11.00",
+    "w": 304,
+    "check": "기하 오류 0건\n\n공급사 규격·하중·안전은 확인되지 않았습니다."
+   }
+  },
+  {
+   "name": "inspector: a validated move is accepted (no error shown)",
+   "ok": true,
+   "detail": {
+    "x": "11.20",
+    "st": "기하 검사 통과 · 후보 Revision 2 · 새 출력은 현재 모델에서 다시 생성합니다.",
+    "err": true,
+    "state": "편집 가능X/Y 좌표를 수정하면 기하 검증을 거쳐 미승인 후보에만 반영됩니다."
+   }
+  },
+  {
+   "name": "inspector: undo restores the previous position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "inspector: close returns to the candidate summary (stays visible on wide screens)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "canvas: clicking a pin selects the same object",
+   "ok": true,
+   "detail": "{\"sel\":\"OPS-STORE\",\"empty\":\"false\",\"pressed\":1}"
+  },
+  {
+   "name": "spatial: compare mode hides the three-pane layout and shows the comparison",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "canvas: zoom control changes the view box",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "concept: 3 concepts, exactly one selected",
+   "ok": true,
+   "detail": {
+    "tiles": 3,
+    "sel": 1,
+    "legs": 5,
+    "pressed": 3
+   }
+  },
+  {
+   "name": "review: summary cells incl. route length and detour; per-leg bar; finding rows",
+   "ok": true,
+   "detail": {
+    "sum": [
+     "오류 0건",
+     "평가 대기",
+     "136.05 m",
+     "1.3"
+    ],
+    "legs": 7,
+    "rows": 7
+   }
+  },
+  {
+   "name": "review: evidence opens as a side panel and the row reports expanded",
+   "ok": true,
+   "detail": {
+    "hidden": false,
+    "left": 1012,
+    "listRight": 996,
+    "exp": "true"
+   }
+  },
+  {
+   "name": "review: Escape closes the panel and returns focus to the row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "deliverables: 3 covers, sandboxed preview, every export link answers 200",
+   "ok": true,
+   "detail": {
+    "links": 4,
+    "st": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "iframe": true,
+    "sandbox": "",
+    "formats": 3,
+    "tag": "HTML 기획서"
+   }
+  },
+  {
+   "name": "brief: form populated, evidence column present, no duplicate ids (incl. site map clip)",
+   "ok": true,
+   "detail": {
+    "goal": 190,
+    "aud": 102,
+    "side": 4,
+    "map": true,
+    "dupIds": []
+   }
+  },
+  {
+   "name": "persistence: project save reports saved",
+   "ok": true,
+   "detail": "저장됨"
+  },
+  {
+   "name": "persistence: reload reopens the same project with 3 candidates",
+   "ok": true,
+   "detail": {
+    "name": "PJT-HYUNDAI-CES2027-PILOT",
+    "cands": 3,
+    "sel": "spatial"
+   }
+  },
+  {
+   "name": "console: no uncaught JS errors in the whole run",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "errors": []
+}

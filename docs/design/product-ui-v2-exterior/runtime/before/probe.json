@@ -1,0 +1,993 @@
+{
+ "report": {
+  "1-project-1440": {
+   "stage": "dashboard",
+   "vw": 1440,
+   "vh": 900,
+   "docW": 1440,
+   "docH": 2310,
+   "header": [
+    0,
+    0,
+    1440,
+    74
+   ],
+   "nav": [
+    14,
+    143,
+    231,
+    318
+   ],
+   "status": null,
+   "workspace": [
+    260,
+    74,
+    1180,
+    2236
+   ],
+   "layout": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rail": null,
+   "preview": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toolbar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     302,
+     306,
+     702,
+     358
+    ],
+    "tb": [
+     327,
+     1895,
+     1052,
+     91
+    ],
+    "work": [
+     302,
+     737,
+     1102,
+     234
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": []
+  },
+  "2-brief-1440": {
+   "stage": "brief",
+   "vw": 1440,
+   "vh": 900,
+   "docW": 1440,
+   "docH": 2873,
+   "header": [
+    0,
+    0,
+    1440,
+    74
+   ],
+   "nav": [
+    14,
+    143,
+    231,
+    318
+   ],
+   "status": null,
+   "workspace": [
+    260,
+    74,
+    1180,
+    2799
+   ],
+   "layout": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rail": null,
+   "preview": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toolbar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tb": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": []
+  },
+  "3-concept-1440": {
+   "stage": "concept",
+   "vw": 1440,
+   "vh": 900,
+   "docW": 1440,
+   "docH": 2614,
+   "header": [
+    0,
+    0,
+    1440,
+    74
+   ],
+   "nav": [
+    14,
+    143,
+    231,
+    318
+   ],
+   "status": null,
+   "workspace": [
+    260,
+    74,
+    1180,
+    2540
+   ],
+   "layout": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rail": null,
+   "preview": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toolbar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tb": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": [
+    "conceptOptionsTitle:175>1 컨셉 초안 비교·선택"
+   ]
+  },
+  "4-spatial-1440": {
+   "stage": "spatial",
+   "vw": 1440,
+   "vh": 900,
+   "docW": 1440,
+   "docH": 1655,
+   "header": [
+    0,
+    0,
+    1440,
+    74
+   ],
+   "nav": [
+    14,
+    143,
+    231,
+    318
+   ],
+   "status": null,
+   "workspace": [
+    260,
+    74,
+    1180,
+    1581
+   ],
+   "layout": [
+    302,
+    255,
+    1102,
+    823
+   ],
+   "rail": null,
+   "preview": [
+    302,
+    304,
+    1102,
+    505
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    302,
+    809,
+    1102,
+    213
+   ],
+   "toolbar": [
+    302,
+    185,
+    1102,
+    58
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tb": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": []
+  },
+  "5-review-1440": {
+   "stage": "critique",
+   "vw": 1440,
+   "vh": 900,
+   "docW": 1440,
+   "docH": 971,
+   "header": [
+    0,
+    0,
+    1440,
+    74
+   ],
+   "nav": [
+    14,
+    143,
+    231,
+    318
+   ],
+   "status": null,
+   "workspace": [
+    260,
+    74,
+    1180,
+    897
+   ],
+   "layout": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rail": null,
+   "preview": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toolbar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tb": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": []
+  },
+  "6-deliverables-1440": {
+   "stage": "deliver",
+   "vw": 1440,
+   "vh": 900,
+   "docW": 1440,
+   "docH": 1569,
+   "header": [
+    0,
+    0,
+    1440,
+    74
+   ],
+   "nav": [
+    14,
+    143,
+    231,
+    318
+   ],
+   "status": null,
+   "workspace": [
+    260,
+    74,
+    1180,
+    1495
+   ],
+   "layout": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rail": null,
+   "preview": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toolbar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tb": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": []
+  },
+  "1-project-390": {
+   "stage": "dashboard",
+   "vw": 390,
+   "vh": 844,
+   "docW": 390,
+   "docH": 2998,
+   "header": [
+    0,
+    0,
+    390,
+    93
+   ],
+   "nav": [
+    0,
+    784,
+    390,
+    60
+   ],
+   "status": null,
+   "workspace": [
+    0,
+    93,
+    390,
+    2905
+   ],
+   "layout": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rail": null,
+   "preview": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toolbar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     12,
+     348,
+     366,
+     294
+    ],
+    "tb": [
+     29,
+     2337,
+     332,
+     230
+    ],
+    "work": [
+     12,
+     971,
+     366,
+     258
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": []
+  },
+  "2-brief-390": {
+   "stage": "brief",
+   "vw": 390,
+   "vh": 844,
+   "docW": 390,
+   "docH": 3768,
+   "header": [
+    0,
+    0,
+    390,
+    93
+   ],
+   "nav": [
+    0,
+    784,
+    390,
+    60
+   ],
+   "status": null,
+   "workspace": [
+    0,
+    93,
+    390,
+    3675
+   ],
+   "layout": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rail": null,
+   "preview": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toolbar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tb": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": []
+  },
+  "3-concept-390": {
+   "stage": "concept",
+   "vw": 390,
+   "vh": 844,
+   "docW": 390,
+   "docH": 4109,
+   "header": [
+    0,
+    0,
+    390,
+    93
+   ],
+   "nav": [
+    0,
+    784,
+    390,
+    60
+   ],
+   "status": null,
+   "workspace": [
+    0,
+    93,
+    390,
+    4016
+   ],
+   "layout": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rail": null,
+   "preview": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toolbar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tb": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": [
+    "conceptOptionsTitle:175>1 컨셉 초안 비교·선택"
+   ]
+  },
+  "4-spatial-390": {
+   "stage": "spatial",
+   "vw": 390,
+   "vh": 844,
+   "docW": 390,
+   "docH": 2053,
+   "header": [
+    0,
+    0,
+    390,
+    93
+   ],
+   "nav": [
+    0,
+    784,
+    390,
+    60
+   ],
+   "status": null,
+   "workspace": [
+    0,
+    93,
+    390,
+    1960
+   ],
+   "layout": [
+    12,
+    216,
+    366,
+    466
+   ],
+   "rail": null,
+   "preview": [
+    12,
+    277,
+    366,
+    280
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    12,
+    557,
+    366,
+    71
+   ],
+   "toolbar": [
+    12,
+    146,
+    366,
+    62
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tb": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": []
+  },
+  "5-review-390": {
+   "stage": "critique",
+   "vw": 390,
+   "vh": 844,
+   "docW": 390,
+   "docH": 1124,
+   "header": [
+    0,
+    0,
+    390,
+    93
+   ],
+   "nav": [
+    0,
+    784,
+    390,
+    60
+   ],
+   "status": null,
+   "workspace": [
+    0,
+    93,
+    390,
+    1031
+   ],
+   "layout": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rail": null,
+   "preview": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toolbar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tb": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": []
+  },
+  "6-deliverables-390": {
+   "stage": "deliver",
+   "vw": 390,
+   "vh": 844,
+   "docW": 390,
+   "docH": 1533,
+   "header": [
+    0,
+    0,
+    390,
+    93
+   ],
+   "nav": [
+    0,
+    784,
+    390,
+    60
+   ],
+   "status": null,
+   "workspace": [
+    0,
+    93,
+    390,
+    1440
+   ],
+   "layout": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rail": null,
+   "preview": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "inspector": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sheet": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "toolbar": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cover": {
+    "lead": null,
+    "sheet": null,
+    "plan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tb": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "work": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "next": null
+   },
+   "overflowRight": [],
+   "clipped": []
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,624 @@
+{
+ "dashboard-1440": {
+  "tokens": 33,
+  "distinct": 21,
+  "stray": [
+   [
+    "color(srgb 0.910902 0.910902 0.916549)",
+    5,
+    "bg i. ; bg i. ; bg i."
+   ],
+   [
+    "color(srgb 0.905882 0.864314 0.824314)",
+    2,
+    "bg i. ; bg i."
+   ],
+   [
+    "rgb(0, 0, 0)",
+    6,
+    "fill g.cover-grid ; fill g.cover-in ; fill g.cover-in"
+   ]
+  ],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    117,
+    "bg header.product-header ; color button. ; color button."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    76,
+    "color span. ; color span. ; color span."
+   ],
+   [
+    "rgb(82, 82, 91)",
+    62,
+    "color small. ; color #projectSaveState ; color #coverSubtitle"
+   ],
+   [
+    "rgb(228, 228, 231)",
+    42,
+    "border small. ; border div.project-filebar ; border button.cover-flow-row"
+   ],
+   [
+    "rgb(113, 113, 122)",
+    24,
+    "border span.cover-flow-mark ; border span.cover-flow-mark ; border span.cover-flow-mark"
+   ],
+   [
+    "rgb(244, 244, 245)",
+    7,
+    "bg section.project-plan ; bg figcaption. ; bg span.work-visual"
+   ],
+   [
+    "color(srgb 0.910902 0.910902 0.916549)",
+    5,
+    "bg i. ; bg i. ; bg i."
+   ]
+  ]
+ },
+ "brief-1440": {
+  "tokens": 33,
+  "distinct": 15,
+  "stray": [
+   [
+    "rgb(0, 0, 0)",
+    6,
+    "fill g.cover-grid ; fill g.cover-in ; fill g.cover-in"
+   ]
+  ],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    71,
+    "bg header.product-header ; color button. ; color button."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    78,
+    "color span. ; color span. ; color span."
+   ],
+   [
+    "rgb(82, 82, 91)",
+    24,
+    "color small. ; color p. ; color button."
+   ],
+   [
+    "rgb(228, 228, 231)",
+    53,
+    "border small. ; border nav.brief-program-nav ; border div.brief-field-pair"
+   ],
+   [
+    "rgb(244, 244, 245)",
+    4,
+    "bg #briefSaved ; bg div.brief-site-map ; stroke text."
+   ]
+  ]
+ },
+ "concept-1440": {
+  "tokens": 33,
+  "distinct": 17,
+  "stray": [
+   [
+    "color(srgb 0.910902 0.910902 0.916549)",
+    12,
+    "bg span.story-step ; bg span.story-step ; bg span.story-step"
+   ],
+   [
+    "color(srgb 0.905882 0.864314 0.824314)",
+    6,
+    "bg span.story-step ; bg span.story-step ; bg span.story-step"
+   ]
+  ],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    63,
+    "bg header.product-header ; color button. ; color button."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    77,
+    "color span. ; color span. ; color span."
+   ],
+   [
+    "rgb(82, 82, 91)",
+    51,
+    "color small. ; color #conceptSelection ; color span.minor"
+   ],
+   [
+    "rgb(228, 228, 231)",
+    26,
+    "border small. ; border article.concept-tile ; border article.concept-tile"
+   ],
+   [
+    "rgb(244, 244, 245)",
+    1,
+    "bg #conceptSourceBadge"
+   ],
+   [
+    "color(srgb 0.910902 0.910902 0.916549)",
+    12,
+    "bg span.story-step ; bg span.story-step ; bg span.story-step"
+   ],
+   [
+    "rgb(113, 113, 122)",
+    48,
+    "border span.story-step ; border span.story-step ; border span.story-step"
+   ]
+  ]
+ },
+ "spatial-1440": {
+  "tokens": 33,
+  "distinct": 21,
+  "stray": [
+   [
+    "color(srgb 0.910902 0.910902 0.916549)",
+    11,
+    "bg i.sheet-swatch ; bg i.sheet-swatch ; bg i.sheet-swatch"
+   ],
+   [
+    "color(srgb 0.905882 0.864314 0.824314)",
+    5,
+    "bg i.sheet-swatch ; bg i.sheet-swatch ; fill polygon.sheet-zone"
+   ],
+   [
+    "url(\"#workbench-grid\")",
+    1,
+    "fill rect."
+   ],
+   [
+    "rgb(0, 0, 0)",
+    23,
+    "fill line. ; fill line. ; fill g.asset-pin"
+   ]
+  ],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    138,
+    "bg header.product-header ; color button. ; color button."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    93,
+    "color span. ; color span. ; color span."
+   ],
+   [
+    "rgb(82, 82, 91)",
+    61,
+    "color small. ; color p. ; color #toolbarUndo"
+   ],
+   [
+    "rgb(228, 228, 231)",
+    35,
+    "border small. ; border div.canvas-toolbar ; border #spatialLayout"
+   ],
+   [
+    "rgb(244, 244, 245)",
+    33,
+    "bg #toolbarUndo ; bg #preview ; bg div.canvas-frame"
+   ],
+   [
+    "color(srgb 0.910902 0.910902 0.916549)",
+    11,
+    "bg i.sheet-swatch ; bg i.sheet-swatch ; bg i.sheet-swatch"
+   ],
+   [
+    "rgb(113, 113, 122)",
+    29,
+    "border i.sheet-swatch ; border i.sheet-swatch ; border i.sheet-swatch"
+   ]
+  ]
+ },
+ "critique-1440": {
+  "tokens": 33,
+  "distinct": 13,
+  "stray": [],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    35,
+    "bg header.product-header ; color button. ; color button."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    34,
+    "color span. ; color span. ; color span."
+   ],
+   [
+    "rgb(82, 82, 91)",
+    29,
+    "color small. ; color p. ; color h2."
+   ],
+   [
+    "rgb(228, 228, 231)",
+    10,
+    "border small. ; border div.subtabs ; border div.finding-item"
+   ],
+   [
+    "rgb(244, 244, 245)",
+    1,
+    "bg span.tag"
+   ]
+  ]
+ },
+ "deliver-1440": {
+  "tokens": 33,
+  "distinct": 14,
+  "stray": [],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    58,
+    "bg header.product-header ; color button. ; color button."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    75,
+    "color span. ; color span. ; color span."
+   ],
+   [
+    "rgb(82, 82, 91)",
+    24,
+    "color small. ; color p. ; color small.document-kind"
+   ],
+   [
+    "rgb(228, 228, 231)",
+    21,
+    "border small. ; border span.document-cover ; border span.document-cover"
+   ],
+   [
+    "rgb(244, 244, 245)",
+    5,
+    "bg span.deliver-art ; bg span.deliver-art ; bg span.deliver-art"
+   ],
+   [
+    "rgb(113, 113, 122)",
+    20,
+    "border #drawing-ax ; border #drawing-ax ; border #drawing-ax"
+   ]
+  ]
+ },
+ "dashboard-390": {
+  "tokens": 33,
+  "distinct": 20,
+  "stray": [
+   [
+    "rgb(254, 254, 255)",
+    1,
+    "bg #saveProject"
+   ],
+   [
+    "rgb(0, 0, 0)",
+    6,
+    "fill g.cover-grid ; fill g.cover-in ; fill g.cover-in"
+   ]
+  ],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    101,
+    "bg header.product-header ; border #tab-dashboard ; stroke rect."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    68,
+    "border #workflowNav ; color #workspaceState ; border #newProject"
+   ],
+   [
+    "rgb(244, 244, 245)",
+    8,
+    "bg #tab-dashboard ; bg section.project-plan ; bg figcaption."
+   ],
+   [
+    "rgb(82, 82, 91)",
+    56,
+    "stroke path. ; color span. ; stroke rect."
+   ],
+   [
+    "rgb(228, 228, 231)",
+    40,
+    "border div.project-filebar ; border button.cover-flow-row ; border button.cover-flow-row"
+   ],
+   [
+    "rgb(254, 254, 255)",
+    1,
+    "bg #saveProject"
+   ],
+   [
+    "rgb(113, 113, 122)",
+    4,
+    "border span.cover-flow-mark ; border span.cover-flow-mark ; border span.cover-flow-mark"
+   ]
+  ]
+ },
+ "brief-390": {
+  "tokens": 33,
+  "distinct": 15,
+  "stray": [
+   [
+    "rgb(0, 0, 0)",
+    6,
+    "fill g.cover-grid ; fill g.cover-in ; fill g.cover-in"
+   ]
+  ],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    68,
+    "bg header.product-header ; border #tab-brief ; stroke path."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    34,
+    "border #workflowNav ; color #workspaceState ; border #quickGenerate"
+   ],
+   [
+    "rgb(82, 82, 91)",
+    37,
+    "stroke rect. ; stroke rect. ; stroke rect."
+   ],
+   [
+    "rgb(244, 244, 245)",
+    5,
+    "bg #tab-brief ; bg #briefSaved ; bg div.brief-site-map"
+   ],
+   [
+    "rgb(228, 228, 231)",
+    49,
+    "border nav.brief-program-nav ; border #briefSaved ; border #briefSaved"
+   ],
+   [
+    "rgb(113, 113, 122)",
+    36,
+    "border #briefTitle ; border #briefTitle ; border #briefTitle"
+   ]
+  ]
+ },
+ "concept-390": {
+  "tokens": 33,
+  "distinct": 17,
+  "stray": [
+   [
+    "color(srgb 0.910902 0.910902 0.916549)",
+    12,
+    "bg span.story-step ; bg span.story-step ; bg span.story-step"
+   ],
+   [
+    "color(srgb 0.905882 0.864314 0.824314)",
+    6,
+    "bg span.story-step ; bg span.story-step ; bg span.story-step"
+   ]
+  ],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    62,
+    "bg header.product-header ; border #tab-concept ; stroke rect."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    47,
+    "border #workflowNav ; color #workspaceState ; border #quickGenerate"
+   ],
+   [
+    "rgb(82, 82, 91)",
+    62,
+    "stroke rect. ; stroke rect. ; stroke rect."
+   ],
+   [
+    "rgb(244, 244, 245)",
+    2,
+    "bg #tab-concept ; bg #conceptSourceBadge"
+   ],
+   [
+    "color(srgb 0.910902 0.910902 0.916549)",
+    12,
+    "bg span.story-step ; bg span.story-step ; bg span.story-step"
+   ],
+   [
+    "rgb(113, 113, 122)",
+    48,
+    "border span.story-step ; border span.story-step ; border span.story-step"
+   ],
+   [
+    "rgb(228, 228, 231)",
+    24,
+    "border article.concept-tile ; border article.concept-tile ; border article.concept-tile"
+   ]
+  ]
+ },
+ "spatial-390": {
+  "tokens": 33,
+  "distinct": 16,
+  "stray": [
+   [
+    "url(\"#workbench-grid\")",
+    1,
+    "fill rect."
+   ],
+   [
+    "color(srgb 0.910902 0.910902 0.916549)",
+    6,
+    "fill polygon.sheet-zone ; fill polygon.sheet-zone ; fill polygon.sheet-zone"
+   ],
+   [
+    "color(srgb 0.905882 0.864314 0.824314)",
+    3,
+    "fill polygon.sheet-zone ; fill polygon.sheet-zone ; bg span.sheet-swatch"
+   ],
+   [
+    "rgb(0, 0, 0)",
+    23,
+    "fill line. ; fill line. ; fill g.asset-pin"
+   ]
+  ],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    128,
+    "bg header.product-header ; border #tab-spatial ; stroke path."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    93,
+    "border #workflowNav ; color #workspaceState ; border #quickGenerate"
+   ],
+   [
+    "rgb(82, 82, 91)",
+    55,
+    "stroke rect. ; stroke rect. ; stroke rect."
+   ],
+   [
+    "rgb(244, 244, 245)",
+    31,
+    "bg #tab-spatial ; bg #toolbarUndo ; bg #preview"
+   ],
+   [
+    "rgb(228, 228, 231)",
+    39,
+    "border div.canvas-toolbar ; border div.canvas-toolbar ; border div.spatial-secondary"
+   ],
+   [
+    "color(srgb 0.910902 0.910902 0.916549)",
+    6,
+    "fill polygon.sheet-zone ; fill polygon.sheet-zone ; fill polygon.sheet-zone"
+   ],
+   [
+    "rgb(113, 113, 122)",
+    9,
+    "stroke polygon.sheet-zone ; stroke polygon.sheet-zone ; stroke polygon.sheet-zone"
+   ]
+  ]
+ },
+ "critique-390": {
+  "tokens": 33,
+  "distinct": 13,
+  "stray": [],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    33,
+    "bg header.product-header ; border #tab-critique ; stroke circle."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    51,
+    "border #workflowNav ; color #workspaceState ; border #quickGenerate"
+   ],
+   [
+    "rgb(82, 82, 91)",
+    34,
+    "stroke rect. ; stroke rect. ; stroke rect."
+   ],
+   [
+    "rgb(244, 244, 245)",
+    2,
+    "bg #tab-critique ; bg span.tag"
+   ],
+   [
+    "rgb(228, 228, 231)",
+    1,
+    "border div.subtabs"
+   ]
+  ]
+ },
+ "deliver-390": {
+  "tokens": 33,
+  "distinct": 12,
+  "stray": [],
+  "blueish": [
+   [
+    "rgb(24, 24, 27)",
+    52,
+    "bg header.product-header ; border #tab-deliver ; stroke path."
+   ],
+   [
+    "rgb(63, 63, 70)",
+    5,
+    "border header.product-header ; border #workspaceState ; border #workspaceState"
+   ],
+   [
+    "rgb(212, 212, 216)",
+    61,
+    "border #workflowNav ; color #workspaceState ; border #quickGenerate"
+   ],
+   [
+    "rgb(82, 82, 91)",
+    36,
+    "stroke rect. ; stroke rect. ; stroke rect."
+   ],
+   [
+    "rgb(244, 244, 245)",
+    6,
+    "bg #tab-deliver ; bg span.deliver-art ; bg span.deliver-art"
+   ],
+   [
+    "rgb(228, 228, 231)",
+    18,
+    "border span.document-cover ; border span.document-cover ; border span.document-cover"
+   ],
+   [
+    "rgb(113, 113, 122)",
+    20,
+    "border #drawing-ax ; border #drawing-ax ; border #drawing-ax"
+   ]
+  ]
+ }
+}

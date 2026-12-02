@@ -1,0 +1,1703 @@
+{
+ "rows": [
+  {
+   "w": 320,
+   "h": 568,
+   "stage": "dashboard",
+   "vw": 320,
+   "docW": 320,
+   "header": 52,
+   "nav": [
+    0,
+    504,
+    320,
+    64
+   ],
+   "tabs": [
+    53,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [
+    "span.:0px",
+    "span.:0px",
+    "span.:0px",
+    "span.:0px",
+    "span.:0px"
+   ],
+   "cut": [],
+   "docH": 3484,
+   "lastBottom": 3396,
+   "navTop": 504,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "stage": "brief",
+   "vw": 320,
+   "docW": 320,
+   "header": 52,
+   "nav": [
+    0,
+    504,
+    320,
+    64
+   ],
+   "tabs": [
+    53,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 4148,
+   "lastBottom": 4060,
+   "navTop": 504,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "stage": "concept",
+   "vw": 320,
+   "docW": 320,
+   "header": 52,
+   "nav": [
+    0,
+    504,
+    320,
+    64
+   ],
+   "tabs": [
+    53,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 3960,
+   "lastBottom": 3872,
+   "navTop": 504,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "stage": "spatial",
+   "vw": 320,
+   "docW": 320,
+   "header": 52,
+   "nav": [
+    0,
+    504,
+    320,
+    64
+   ],
+   "tabs": [
+    53,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1985,
+   "lastBottom": 1873,
+   "navTop": 504,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "stage": "critique",
+   "vw": 320,
+   "docW": 320,
+   "header": 52,
+   "nav": [
+    0,
+    504,
+    320,
+    64
+   ],
+   "tabs": [
+    53,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1277,
+   "lastBottom": 1183,
+   "navTop": 504,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "stage": "deliver",
+   "vw": 320,
+   "docW": 320,
+   "header": 52,
+   "nav": [
+    0,
+    504,
+    320,
+    64
+   ],
+   "tabs": [
+    53,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1810,
+   "lastBottom": 1710,
+   "navTop": 504,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "stage": "dashboard",
+   "vw": 390,
+   "docW": 390,
+   "header": 52,
+   "nav": [
+    0,
+    780,
+    390,
+    64
+   ],
+   "tabs": [
+    65,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [
+    "span.:0px",
+    "span.:0px",
+    "span.:0px",
+    "span.:0px",
+    "span.:0px"
+   ],
+   "cut": [],
+   "docH": 3333,
+   "lastBottom": 3245,
+   "navTop": 780,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "stage": "brief",
+   "vw": 390,
+   "docW": 390,
+   "header": 52,
+   "nav": [
+    0,
+    780,
+    390,
+    64
+   ],
+   "tabs": [
+    65,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 3864,
+   "lastBottom": 3776,
+   "navTop": 780,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "stage": "concept",
+   "vw": 390,
+   "docW": 390,
+   "header": 52,
+   "nav": [
+    0,
+    780,
+    390,
+    64
+   ],
+   "tabs": [
+    65,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 3434,
+   "lastBottom": 3346,
+   "navTop": 780,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "stage": "spatial",
+   "vw": 390,
+   "docW": 390,
+   "header": 52,
+   "nav": [
+    0,
+    780,
+    390,
+    64
+   ],
+   "tabs": [
+    65,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1985,
+   "lastBottom": 1873,
+   "navTop": 780,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "stage": "critique",
+   "vw": 390,
+   "docW": 390,
+   "header": 52,
+   "nav": [
+    0,
+    780,
+    390,
+    64
+   ],
+   "tabs": [
+    65,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1201,
+   "lastBottom": 1107,
+   "navTop": 780,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "stage": "deliver",
+   "vw": 390,
+   "docW": 390,
+   "header": 52,
+   "nav": [
+    0,
+    780,
+    390,
+    64
+   ],
+   "tabs": [
+    65,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1736,
+   "lastBottom": 1636,
+   "navTop": 780,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "stage": "dashboard",
+   "vw": 768,
+   "docW": 768,
+   "header": 52,
+   "nav": [
+    0,
+    960,
+    768,
+    64
+   ],
+   "tabs": [
+    128,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2798,
+   "lastBottom": 2710,
+   "navTop": 960,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "stage": "brief",
+   "vw": 768,
+   "docW": 768,
+   "header": 52,
+   "nav": [
+    0,
+    960,
+    768,
+    64
+   ],
+   "tabs": [
+    128,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2878,
+   "lastBottom": 2790,
+   "navTop": 960,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "stage": "concept",
+   "vw": 768,
+   "docW": 768,
+   "header": 52,
+   "nav": [
+    0,
+    960,
+    768,
+    64
+   ],
+   "tabs": [
+    128,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2151,
+   "lastBottom": 2063,
+   "navTop": 960,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "stage": "spatial",
+   "vw": 768,
+   "docW": 768,
+   "header": 52,
+   "nav": [
+    0,
+    960,
+    768,
+    64
+   ],
+   "tabs": [
+    128,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2267,
+   "lastBottom": 2155,
+   "navTop": 960,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "stage": "critique",
+   "vw": 768,
+   "docW": 768,
+   "header": 52,
+   "nav": [
+    0,
+    960,
+    768,
+    64
+   ],
+   "tabs": [
+    128,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1024,
+   "lastBottom": 882,
+   "navTop": 960,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "stage": "deliver",
+   "vw": 768,
+   "docW": 768,
+   "header": 52,
+   "nav": [
+    0,
+    960,
+    768,
+    64
+   ],
+   "tabs": [
+    128,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1561,
+   "lastBottom": 1461,
+   "navTop": 960,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 960,
+   "h": 768,
+   "stage": "dashboard",
+   "vw": 960,
+   "docW": 960,
+   "header": 52,
+   "nav": [
+    0,
+    704,
+    960,
+    64
+   ],
+   "tabs": [
+    160,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2852,
+   "lastBottom": 2764,
+   "navTop": 704,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 960,
+   "h": 768,
+   "stage": "brief",
+   "vw": 960,
+   "docW": 960,
+   "header": 52,
+   "nav": [
+    0,
+    704,
+    960,
+    64
+   ],
+   "tabs": [
+    160,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2878,
+   "lastBottom": 2790,
+   "navTop": 704,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 960,
+   "h": 768,
+   "stage": "concept",
+   "vw": 960,
+   "docW": 960,
+   "header": 52,
+   "nav": [
+    0,
+    704,
+    960,
+    64
+   ],
+   "tabs": [
+    160,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2233,
+   "lastBottom": 2145,
+   "navTop": 704,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 960,
+   "h": 768,
+   "stage": "spatial",
+   "vw": 960,
+   "docW": 960,
+   "header": 52,
+   "nav": [
+    0,
+    704,
+    960,
+    64
+   ],
+   "tabs": [
+    160,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1446,
+   "lastBottom": 1334,
+   "navTop": 704,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 960,
+   "h": 768,
+   "stage": "critique",
+   "vw": 960,
+   "docW": 960,
+   "header": 52,
+   "nav": [
+    0,
+    704,
+    960,
+    64
+   ],
+   "tabs": [
+    160,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 976,
+   "lastBottom": 882,
+   "navTop": 704,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 960,
+   "h": 768,
+   "stage": "deliver",
+   "vw": 960,
+   "docW": 960,
+   "header": 52,
+   "nav": [
+    0,
+    704,
+    960,
+    64
+   ],
+   "tabs": [
+    160,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1406,
+   "lastBottom": 1306,
+   "navTop": 704,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 1100,
+   "h": 800,
+   "stage": "dashboard",
+   "vw": 1100,
+   "docW": 1100,
+   "header": 52,
+   "nav": [
+    0,
+    736,
+    1100,
+    64
+   ],
+   "tabs": [
+    183,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2852,
+   "lastBottom": 2764,
+   "navTop": 736,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 1100,
+   "h": 800,
+   "stage": "brief",
+   "vw": 1100,
+   "docW": 1100,
+   "header": 52,
+   "nav": [
+    0,
+    736,
+    1100,
+    64
+   ],
+   "tabs": [
+    183,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2856,
+   "lastBottom": 2768,
+   "navTop": 736,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 1100,
+   "h": 800,
+   "stage": "concept",
+   "vw": 1100,
+   "docW": 1100,
+   "header": 52,
+   "nav": [
+    0,
+    736,
+    1100,
+    64
+   ],
+   "tabs": [
+    183,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1715,
+   "lastBottom": 1627,
+   "navTop": 736,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 1100,
+   "h": 800,
+   "stage": "spatial",
+   "vw": 1100,
+   "docW": 1100,
+   "header": 52,
+   "nav": [
+    0,
+    736,
+    1100,
+    64
+   ],
+   "tabs": [
+    183,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1446,
+   "lastBottom": 1334,
+   "navTop": 736,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 1100,
+   "h": 800,
+   "stage": "critique",
+   "vw": 1100,
+   "docW": 1100,
+   "header": 52,
+   "nav": [
+    0,
+    736,
+    1100,
+    64
+   ],
+   "tabs": [
+    183,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 976,
+   "lastBottom": 882,
+   "navTop": 736,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 1100,
+   "h": 800,
+   "stage": "deliver",
+   "vw": 1100,
+   "docW": 1100,
+   "header": 52,
+   "nav": [
+    0,
+    736,
+    1100,
+    64
+   ],
+   "tabs": [
+    183,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1428,
+   "lastBottom": 1328,
+   "navTop": 736,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 1101,
+   "h": 800,
+   "stage": "dashboard",
+   "vw": 1101,
+   "docW": 1101,
+   "header": 56,
+   "nav": [
+    355,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1945,
+   "lastBottom": 1877,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1101,
+   "h": 800,
+   "stage": "brief",
+   "vw": 1101,
+   "docW": 1101,
+   "header": 56,
+   "nav": [
+    355,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2035,
+   "lastBottom": 1967,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1101,
+   "h": 800,
+   "stage": "concept",
+   "vw": 1101,
+   "docW": 1101,
+   "header": 56,
+   "nav": [
+    311,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1308,
+   "lastBottom": 1240,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1101,
+   "h": 800,
+   "stage": "spatial",
+   "vw": 1101,
+   "docW": 1101,
+   "header": 56,
+   "nav": [
+    355,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1270,
+   "lastBottom": 1178,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1101,
+   "h": 800,
+   "stage": "critique",
+   "vw": 1101,
+   "docW": 1101,
+   "header": 56,
+   "nav": [
+    311,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 920,
+   "lastBottom": 852,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1101,
+   "h": 800,
+   "stage": "deliver",
+   "vw": 1101,
+   "docW": 1101,
+   "header": 56,
+   "nav": [
+    311,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1132,
+   "lastBottom": 1052,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1280,
+   "h": 800,
+   "stage": "dashboard",
+   "vw": 1280,
+   "docW": 1280,
+   "header": 56,
+   "nav": [
+    355,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1952,
+   "lastBottom": 1884,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1280,
+   "h": 800,
+   "stage": "brief",
+   "vw": 1280,
+   "docW": 1280,
+   "header": 56,
+   "nav": [
+    355,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2035,
+   "lastBottom": 1967,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1280,
+   "h": 800,
+   "stage": "concept",
+   "vw": 1280,
+   "docW": 1280,
+   "header": 56,
+   "nav": [
+    355,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1308,
+   "lastBottom": 1240,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1280,
+   "h": 800,
+   "stage": "spatial",
+   "vw": 1280,
+   "docW": 1280,
+   "header": 56,
+   "nav": [
+    355,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1252,
+   "lastBottom": 1160,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1280,
+   "h": 800,
+   "stage": "critique",
+   "vw": 1280,
+   "docW": 1280,
+   "header": 56,
+   "nav": [
+    355,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 920,
+   "lastBottom": 852,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1280,
+   "h": 800,
+   "stage": "deliver",
+   "vw": 1280,
+   "docW": 1280,
+   "header": 56,
+   "nav": [
+    355,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1132,
+   "lastBottom": 1052,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "stage": "dashboard",
+   "vw": 1440,
+   "docW": 1440,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1961,
+   "lastBottom": 1893,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "stage": "brief",
+   "vw": 1440,
+   "docW": 1440,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1903,
+   "lastBottom": 1835,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "stage": "concept",
+   "vw": 1440,
+   "docW": 1440,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1308,
+   "lastBottom": 1240,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "stage": "spatial",
+   "vw": 1440,
+   "docW": 1440,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1352,
+   "lastBottom": 1260,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "stage": "critique",
+   "vw": 1440,
+   "docW": 1440,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 920,
+   "lastBottom": 852,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "stage": "deliver",
+   "vw": 1440,
+   "docW": 1440,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1192,
+   "lastBottom": 1112,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "stage": "dashboard",
+   "vw": 1920,
+   "docW": 1920,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1966,
+   "lastBottom": 1898,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "stage": "brief",
+   "vw": 1920,
+   "docW": 1920,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1903,
+   "lastBottom": 1835,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "stage": "concept",
+   "vw": 1920,
+   "docW": 1920,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1308,
+   "lastBottom": 1240,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "stage": "spatial",
+   "vw": 1920,
+   "docW": 1920,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1532,
+   "lastBottom": 1440,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "stage": "critique",
+   "vw": 1920,
+   "docW": 1920,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1080,
+   "lastBottom": 852,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "stage": "deliver",
+   "vw": 1920,
+   "docW": 1920,
+   "header": 56,
+   "nav": [
+    371,
+    0,
+    392,
+    55
+   ],
+   "tabs": [
+    84,
+    55
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1372,
+   "lastBottom": 1292,
+   "navTop": 0,
+   "status": 36,
+   "statusShown": true
+  },
+  {
+   "w": 720,
+   "h": 450,
+   "stage": "dashboard",
+   "vw": 720,
+   "docW": 720,
+   "header": 52,
+   "nav": [
+    0,
+    386,
+    720,
+    64
+   ],
+   "tabs": [
+    120,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [
+    "span.:0px",
+    "span.:0px",
+    "span.:0px",
+    "span.:0px",
+    "span.:0px"
+   ],
+   "cut": [],
+   "docH": 3080,
+   "lastBottom": 2992,
+   "navTop": 386,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 720,
+   "h": 450,
+   "stage": "brief",
+   "vw": 720,
+   "docW": 720,
+   "header": 52,
+   "nav": [
+    0,
+    386,
+    720,
+    64
+   ],
+   "tabs": [
+    120,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2934,
+   "lastBottom": 2846,
+   "navTop": 386,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 720,
+   "h": 450,
+   "stage": "concept",
+   "vw": 720,
+   "docW": 720,
+   "header": 52,
+   "nav": [
+    0,
+    386,
+    720,
+    64
+   ],
+   "tabs": [
+    120,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 2487,
+   "lastBottom": 2399,
+   "navTop": 386,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 720,
+   "h": 450,
+   "stage": "spatial",
+   "vw": 720,
+   "docW": 720,
+   "header": 52,
+   "nav": [
+    0,
+    386,
+    720,
+    64
+   ],
+   "tabs": [
+    120,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1908,
+   "lastBottom": 1796,
+   "navTop": 386,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 720,
+   "h": 450,
+   "stage": "critique",
+   "vw": 720,
+   "docW": 720,
+   "header": 52,
+   "nav": [
+    0,
+    386,
+    720,
+    64
+   ],
+   "tabs": [
+    120,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1055,
+   "lastBottom": 961,
+   "navTop": 386,
+   "status": 0,
+   "statusShown": false
+  },
+  {
+   "w": 720,
+   "h": 450,
+   "stage": "deliver",
+   "vw": 720,
+   "docW": 720,
+   "header": 52,
+   "nav": [
+    0,
+    386,
+    720,
+    64
+   ],
+   "tabs": [
+    120,
+    63
+   ],
+   "navClipped": false,
+   "over": [],
+   "small": [],
+   "tiny": [],
+   "cut": [],
+   "docH": 1473,
+   "lastBottom": 1373,
+   "navTop": 386,
+   "status": 0,
+   "statusShown": false
+  }
+ ],
+ "errors": []
+}

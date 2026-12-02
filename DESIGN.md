@@ -9,6 +9,13 @@
 - State labels describe actual input, selection, generated alternatives and review records. Neither a completed worker nor a prior test run counts as user approval.
 - Evidence and remaining scope: `docs/design/product-ui-v1/fidelity/manual-v1-20261202/README.md`. Actual BX planner usability research, assistive-device testing and field Web Vitals are separate from this implementation review.
 
+## Neutral exterior v2 · EXO-EXT-D3 (2026-12-02)
+- Source contract: `docs/design/product-ui-v2-exterior/README.md` (D0–D2, hybrid "C" shell). The palette stays locked to the existing BLACK/GRAY/BEIGE tokens; semantic and zone-role colours keep their meaning. This is an implementation of that design **proposal**; the user's visual approval is still open.
+- Shell: 56px ink header (identity · six task tabs with a 2px beige active rule · state · `자료` menu · primary action), page, 36px status line (`화면용 · 실측 축척 아님`). ≤1100px: 52px header + 64px bottom navigation, side details become sheets.
+- Tokens are declared once, in `workbench_refinement.css` (`:root`, the only place with hex literals). `workbench_ui.css` owns shell and screens; do not re-add a second token layer or a body-level override.
+- Spatial = layers rail | canvas | context inspector (candidate summary without a selection, object properties with one). The route is a black dashed line; obstacles are gray. Deliverable HTML/render palettes are **not** part of this pass.
+- Regression: `scripts/workbench_e2e_cdp.mjs` PROJECT_FIDELITY asserts this contract (`EXO_QA_FIDELITY_ONLY=1`); the full flow could not be completed in the isolated setup even on HEAD. Interaction/responsive checks: `docs/design/product-ui-v2-exterior/runtime/tools/`. Always run against an isolated store copy.
+
 ## Product boundary
 Exhibit OS is an evidence-backed exhibition / brand-experience *concept planning* tool, not CAD authoring, construction engineering, ERP or event CMS.
 The authoritative artifact is revision-bound site/zones/assets/paths/constraints JSON validated server-side. Human judgement and approval remain separate from machine checks.

@@ -10,8 +10,8 @@
     // Relabel in place: preserve selection/focus and never resurrect a cleared/stale drawing.
     if(currentSvg?.isConnected){resetFit?.();refreshLabels?.();}
   });
-  const drawingInk={route:'#377f75',obstacleFill:'#af7869',obstacleStroke:'#805a4c',
-    asset:'#273f46',boundary:'#294f51',entry:'#307f67',exit:'#de9060'};
+  // Resolved from CSS tokens in drawingTheme(); no colour literal lives in the drawing code.
+  const drawingInk={route:'',obstacleFill:'',obstacleStroke:'',asset:'',boundary:'',entry:'',exit:'',grid:'',sheet:''};
   const textMeasure=document.createElement('canvas').getContext('2d');
   const toNum=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
   const fmt=n=>Math.round(n*100)/100;
@@ -62,6 +62,8 @@
   function drawingTheme(){
     const bodyStyle=getComputedStyle(document.body),token=name=>bodyStyle.getPropertyValue('--'+name).trim();
     const theme={ink:token('color-ink'),muted:token('color-muted'),surface:token('color-surface'),sheet:token('color-sheet'),font:token('font-ui'),zones:{}};
+    Object.assign(drawingInk,{route:theme.ink,obstacleFill:token('color-line-strong'),obstacleStroke:token('color-subtle'),asset:theme.ink,boundary:theme.ink,
+      entry:token('color-success'),exit:token('color-focus'),grid:token('color-grid'),sheet:theme.sheet});
     // Resolve the existing CSS role palette before serializing an SVG image: document CSS
     // does not cross the image boundary. No second color system is introduced here.
     const probe=svgEl('svg',{class:'spatial-drawing',style:'display:none','aria-hidden':'true'});
@@ -166,9 +168,9 @@
     currentSvg=svg;
     const defs=svgEl('defs');
     const pattern=svgEl('pattern',{id:'workbench-grid',width:28,height:28,patternUnits:'userSpaceOnUse'});
-    pattern.append(svgEl('path',{d:'M 28 0 L 0 0 0 28',fill:'none',stroke:'#e3e9e7','stroke-width':'.8'}));
+    pattern.append(svgEl('path',{d:'M 28 0 L 0 0 0 28',fill:'none',stroke:drawingInk.grid,'stroke-width':'.6'}));
     defs.append(pattern);svg.append(defs);
-    svg.append(svgEl('rect',{x:0,y:0,width:WORLD_W,height:WORLD_H,fill:'#edf2f1'}));
+    svg.append(svgEl('rect',{x:0,y:0,width:WORLD_W,height:WORLD_H,fill:drawingInk.sheet}));
     svg.append(svgEl('rect',{x:0,y:0,width:WORLD_W,height:WORLD_H,fill:'url(#workbench-grid)'}));
 
     // Paint all zone polygons first: later polygons must never cover an earlier label.
@@ -182,7 +184,7 @@
     for(const edge of model.circulation.edges){
       const a=positions.get(edge.from),b=positions.get(edge.to);if(!a||!b)continue;
       svg.append(svgEl('line',{x1:fmt(X(a[0])),y1:fmt(Y(a[1])),x2:fmt(X(b[0])),y2:fmt(Y(b[1])),
-        stroke:drawingInk.route,'stroke-width':3.2,'stroke-linecap':'round',opacity:.7}));
+        stroke:drawingInk.route,'stroke-width':2.6,'stroke-linecap':'round','stroke-dasharray':'9 6',opacity:.85}));
     }
     for(const obstacle of model.site.obstacles||[]){
       svg.append(svgEl('polygon',{points:path(obstacle.polygon),fill:drawingInk.obstacleFill,stroke:drawingInk.obstacleStroke,'stroke-width':1.5}));
@@ -191,16 +193,16 @@
     for(const [index,asset] of model.assets.entries()){
       const w=toNum(asset.dimensions_m[0]),h=toNum(asset.dimensions_m[1]);
       const ax=X(asset.position[0]),ay=Y(asset.position[1]);
-      const rect=svgEl('rect',{x:fmt(ax-w*scale/2),y:fmt(ay-h*scale/2),
-        width:fmt(w*scale),height:fmt(h*scale),rx:3,fill:drawingInk.asset,stroke:'#fff','stroke-width':2,
+      const rect=svgEl('rect',{class:'asset-footprint','data-asset-id':asset.id,x:fmt(ax-w*scale/2),y:fmt(ay-h*scale/2),
+        width:fmt(w*scale),height:fmt(h*scale),rx:3,fill:drawingInk.asset,stroke:theme.surface,'stroke-width':2,
         transform:'rotate('+(-toNum(asset.rotation_deg))+' '+fmt(ax)+' '+fmt(ay)+')'});
       svg.append(rect);
       const pin=svgEl('g',{class:'asset-pin',role:'button',tabindex:0,'aria-label':'전시품 '+asset.id+' 선택',
         'aria-pressed':String(asset.id===assetSelected),'data-asset':asset.id,'data-pin-x':ax,'data-pin-y':ay,style:'cursor:pointer'});
       pin.append(svgEl('title',{},'전시품 '+asset.id+' · '+(asset.name||asset.title||asset.zone_id)+' · X '+fmt(asset.position[0])+'m / Y '+fmt(asset.position[1])+'m'));
       pin.append(svgEl('circle',{class:'asset-hit',cx:fmt(ax),cy:fmt(ay),r:22,fill:'transparent',opacity:0,'pointer-events':'all'}));
-      pin.append(svgEl('circle',{class:'asset-dot',cx:fmt(ax),cy:fmt(ay),r:14,fill:'#185f58',stroke:'#fff','stroke-width':2}));
-      pin.append(svgEl('text',{x:fmt(ax),y:fmt(ay+4.3),fill:'#fff','font-size':11,
+      pin.append(svgEl('circle',{class:'asset-dot',cx:fmt(ax),cy:fmt(ay),r:14,fill:drawingInk.asset,stroke:theme.surface,'stroke-width':2}));
+      pin.append(svgEl('text',{x:fmt(ax),y:fmt(ay+4.3),fill:theme.surface,'font-size':11,
         'font-weight':750,'text-anchor':'middle','pointer-events':'none'},String(index+1)));
       pin.addEventListener('click',()=>selectWorkbenchAsset(asset.id,pin));
       pin.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pin.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
@@ -282,7 +284,7 @@
       if(!a||!b)continue;
       segments.push([a,b]);
       svg.append(svgEl('line',{x1:fmt(X(a[0])),y1:fmt(Y(a[1])),x2:fmt(X(b[0])),y2:fmt(Y(b[1])),
-        stroke:drawingInk.route,'stroke-width':detail?2.2:1.8,'stroke-linecap':'round',opacity:.7}));
+        stroke:drawingInk.route,'stroke-width':detail?2:1.6,'stroke-linecap':'round','stroke-dasharray':detail?'6 4':'4 3',opacity:.85}));
     }
     for(const obstacle of model.site.obstacles||[]){
       svg.append(svgEl('polygon',{points:points(obstacle.polygon),fill:drawingInk.obstacleFill,stroke:drawingInk.obstacleStroke,'stroke-width':1}));
