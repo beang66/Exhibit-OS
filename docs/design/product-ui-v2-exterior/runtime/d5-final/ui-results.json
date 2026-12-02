@@ -1,0 +1,149 @@
+[
+ {
+  "n": "1440 1-project: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "1440 2-brief: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "1440 3-concept: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "1440 4-spatial: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "1440 5-review: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "1440 6-deliverables: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "390 1-project: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "390 2-brief: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "390 3-concept: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "390 4-spatial: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "390 5-review: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "390 6-deliverables: view shown, no horizontal scroll",
+  "ok": true,
+  "d": {
+   "shown": true,
+   "hscroll": false
+  }
+ },
+ {
+  "n": "captures: no JS errors",
+  "ok": true,
+  "d": []
+ },
+ {
+  "n": "tab A: selecting another concept changes the selection",
+  "ok": true,
+  "d": {
+   "before": [
+    true,
+    false,
+    false
+   ],
+   "afterA": [
+    false,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "n": "tab B: stale write surfaces a conflict/refresh message",
+  "ok": true,
+  "d": "다시 열어 주세요."
+ },
+ {
+  "n": "keyboard: Tab moves through >=8 distinct focus stops, each with a visible focus indicator",
+  "ok": false,
+  "d": [
+   "tab-concept|outline:solid 3px|shadow:false",
+   "SUMMARY|outline:solid 3px|shadow:false",
+   "quickGenerate|outline:solid 3px|shadow:false",
+   "view-concept|outline:auto 1px|shadow:false",
+   "BUTTON|outline:solid 3px|shadow:false",
+   "BUTTON|outline:solid 3px|shadow:false",
+   "BUTTON|outline:solid 3px|shadow:false",
+   "BUTTON|outline:solid 3px|shadow:false",
+   "BUTTON|outline:solid 3px|shadow:false",
+   "BUTTON|outline:solid 3px|shadow:false",
+   "BUTTON|outline:solid 3px|shadow:false",
+   "BUTTON|outline:solid 3px|shadow:false",
+   "BUTTON|outline:solid 3px|shadow:false",
+   "concept|outline:none 3px|shadow:false"
+  ]
+ },
+ {
+  "n": "final: no JS errors in A",
+  "ok": true,
+  "d": []
+ }
+]

@@ -1,0 +1,158 @@
+[
+ {
+  "n": "concept: >=2 options",
+  "ok": true
+ },
+ {
+  "n": "concept: select CON-HERO -> selected, unapproved, project untouched",
+  "ok": true
+ },
+ {
+  "n": "concept: data.json selected_concept_id==CON-HERO",
+  "ok": true
+ },
+ {
+  "n": "concept: select CON-RECALL -> selected, unapproved, project untouched",
+  "ok": true
+ },
+ {
+  "n": "concept: data.json selected_concept_id==CON-RECALL",
+  "ok": true
+ },
+ {
+  "n": "concept: select CON-FLOW -> selected, unapproved, project untouched",
+  "ok": true
+ },
+ {
+  "n": "concept: data.json selected_concept_id==CON-FLOW",
+  "ok": true
+ },
+ {
+  "n": "concept: unknown option 404",
+  "ok": true
+ },
+ {
+  "n": "concept: stale revision 409",
+  "ok": true
+ },
+ {
+  "n": "placement: out-of-site rejected 422",
+  "ok": true
+ },
+ {
+  "n": "placement: out-of-site left position unchanged",
+  "ok": true
+ },
+ {
+  "n": "placement: zero move 422",
+  "ok": true
+ },
+ {
+  "n": "placement: unknown asset 404",
+  "ok": true
+ },
+ {
+  "n": "placement: valid move accepted (unapproved, project unmodified, valid)",
+  "ok": true
+ },
+ {
+  "n": "placement: position changed",
+  "ok": true
+ },
+ {
+  "n": "exports: workspace snapshot == move response snapshot",
+  "ok": true
+ },
+ {
+  "n": "exports: proposal.html 200 with same revision/snapshot headers",
+  "ok": true
+ },
+ {
+  "n": "exports: presentation.html 200 with same revision/snapshot headers",
+  "ok": true
+ },
+ {
+  "n": "exports: plan.svg 200 with same revision/snapshot headers",
+  "ok": true
+ },
+ {
+  "n": "exports: data.json 200 with same revision/snapshot headers",
+  "ok": true
+ },
+ {
+  "n": "exports: data.json contains moved position",
+  "ok": true
+ },
+ {
+  "n": "exports: svg is svg, html is html",
+  "ok": true
+ },
+ {
+  "n": "exports: HTML not PPT (no pptx content-type)",
+  "ok": true
+ },
+ {
+  "n": "exports: wrong snapshot -> 409",
+  "ok": true
+ },
+ {
+  "n": "exports: wrong sha -> 409",
+  "ok": true
+ },
+ {
+  "n": "undo: 200",
+  "ok": true
+ },
+ {
+  "n": "undo: position restored",
+  "ok": true
+ },
+ {
+  "n": "undo: empty stack 409",
+  "ok": true
+ },
+ {
+  "n": "stale export after undo: old snapshot 409",
+  "ok": true
+ },
+ {
+  "n": "stale: move on old revision 409",
+  "ok": true
+ },
+ {
+  "n": "draft save with current version 200",
+  "ok": true
+ },
+ {
+  "n": "cross-tab: second save w/ old version 409",
+  "ok": true
+ },
+ {
+  "n": "cross-tab: wrong token 409",
+  "ok": true
+ },
+ {
+  "n": "cross-tab: tokenless write 409",
+  "ok": true
+ },
+ {
+  "n": "new project: 200, active, blank (no plan)",
+  "ok": true
+ },
+ {
+  "n": "new project: draft saved",
+  "ok": true
+ },
+ {
+  "n": "reopen original project: title/plan/3 candidates preserved",
+  "ok": true
+ },
+ {
+  "n": "project list has both projects",
+  "ok": true
+ },
+ {
+  "n": "reopen new project: saved draft persists",
+  "ok": true
+ }
+]
