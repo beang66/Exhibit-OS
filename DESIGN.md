@@ -2,7 +2,7 @@
 
 ## Current manual application · 2026-12-02
 - Apply **웹앱 UI/UX 제품 매뉴얼 v1.0.0** (2026-12-01), source: `C:/Users/JB/Documents/Obsidian Vault/wiki/concepts/웹앱 UI-UX 제품 매뉴얼.md`.
-- This iteration uses sections **0, 4–8, 10–12**. The existing JB-approved SVG structure remains the visual baseline; this is an implementation refinement, with no new mockups or approval cycle.
+- This iteration uses sections **0, 4–8, 10–12**. For the directed desktop finish, use the populated revision-bound application and phase 1 captures as the design source. The earlier master remains a reference.
 - Continue existing card **t_c57e13b5**, branch `feat/product-ui-v1`, and the canonical repository specified by the current user request. The current task-specific layouts take precedence over the earlier generic three-zone/worktree guidance below.
 - Keep input drafts after rejected edits. Clear required/minimum-length/JSON errors only after the corresponding condition is valid; keep geometric rejection until server validation succeeds. The displayed drawing remains the validated model.
 - On narrow screens, preserve candidate actions, readable exhibit selection and single-tap pan controls. Collapse drawing metadata while retaining the visible candidate, Revision, area and unapproved status. Details retain the full identifiers, source hash, measured scale and legend.
@@ -11,9 +11,10 @@
 
 ## Neutral exterior v2 · EXO-EXT-D3 (2026-12-02)
 - Source contract: `docs/design/product-ui-v2-exterior/README.md` (D0–D2, hybrid "C" shell). The palette stays locked to the existing BLACK/GRAY/BEIGE tokens; semantic and zone-role colours keep their meaning. This is an implementation of that design **proposal**; the user's visual approval is still open.
-- Desktop finish: 50px ink header (project title · six task tabs with a 2px beige active rule · state · `자료` menu · primary action), page, 32px status line (`화면용 · 실측 축척 아님`). The full technical ID remains on the drawing sheet. ≤1100px: 52px header + 64px bottom navigation, side details become sheets.
+- Desktop finish: 62px ink header (project title · six task tabs with a 2px beige active rule · state · `자료` menu · primary action), page, 34px status line (`화면용 · 실측 축척 아님`). The full technical ID remains on the drawing sheet. ≤1100px: 52px header + 64px bottom navigation, side details become sheets.
 - Tokens are declared once, in `workbench_refinement.css` (`:root`, the only place with hex literals). `workbench_ui.css` owns shell and screens; do not re-add a second token layer or a body-level override.
-- Spatial = layers rail | canvas | context inspector (candidate summary without a selection, object properties with one). The route is a black dashed line; obstacles are gray. Deliverable HTML/render palettes are **not** part of this pass.
+- Project uses a compact title above the selected drawing and a 312px action/progress column. The desktop shell is shared across all six screens. Serve the bundled Pretendard Variable v1.3.9 for Korean UI and inline plan labels. Each standalone HTML or SVG embeds the font and its OFL license once.
+- Spatial = 212px layers rail | canvas | 288px context inspector (candidate summary without a selection, object properties with one). The route is a black dashed line; obstacles are gray. Exported proposal/presentation HTML and SVG share the neutral palette and bundled typography.
 - Regression: `scripts/workbench_e2e_cdp.mjs` PROJECT_FIDELITY asserts this contract (`EXO_QA_FIDELITY_ONLY=1`); the full flow could not be completed in the isolated setup even on HEAD. Interaction/responsive checks: `docs/design/product-ui-v2-exterior/runtime/tools/`. Always run against an isolated store copy.
 
 ## Product boundary

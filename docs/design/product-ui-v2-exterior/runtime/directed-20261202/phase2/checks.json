@@ -1,0 +1,171 @@
+{
+  "shell": [
+    {
+      "stage": "dashboard",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    },
+    {
+      "stage": "brief",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    },
+    {
+      "stage": "concept",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    },
+    {
+      "stage": "critique",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    },
+    {
+      "stage": "deliver",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    },
+    {
+      "stage": "spatial",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    }
+  ],
+  "font": [
+    {
+      "familyName": "Pretendard Variable",
+      "postScriptName": "PretendardVariable-Bold",
+      "isCustomFont": true,
+      "glyphCount": 9
+    }
+  ],
+  "project": {
+    "title": "움직임을 증명하다",
+    "next": "BX 평가 기록",
+    "candidate": "배치안 A · 수직 분절형",
+    "heading": 109,
+    "actionColumn": 312,
+    "sheet": 1017
+  },
+  "concepts": [
+    [
+      "질문에서 경험과 근거로",
+      6
+    ],
+    [
+      "대표 체험 중심",
+      6
+    ],
+    [
+      "기억에 남는 결말 중심",
+      6
+    ]
+  ],
+  "thumbFont": [
+    {
+      "familyName": "Pretendard Variable",
+      "postScriptName": "PretendardVariable-Bold",
+      "isCustomFont": true,
+      "glyphCount": 3
+    }
+  ],
+  "labels": [
+    [
+      "Z1 질문의 광장",
+      [
+        "질문의 광장"
+      ]
+    ],
+    [
+      "Z2 나의 이동",
+      [
+        "나의 이동"
+      ]
+    ],
+    [
+      "Z3 보이지 않는 지능",
+      [
+        "보이지 않는 지능"
+      ]
+    ],
+    [
+      "Z4 에너지의 순환",
+      [
+        "에너지의 순환"
+      ]
+    ],
+    [
+      "Z5 근거와 다음 단계",
+      [
+        "근거와",
+        "다음 단계"
+      ]
+    ],
+    [
+      "Z6 파트너 라운지",
+      [
+        "파트너",
+        "라운지"
+      ]
+    ],
+    [
+      "Z7 운영·지원",
+      [
+        "운영·지원"
+      ]
+    ]
+  ],
+  "svgFont": [
+    {
+      "familyName": "Pretendard Variable",
+      "postScriptName": "PretendardVariable-Bold",
+      "isCustomFont": true,
+      "glyphCount": 6
+    }
+  ],
+  "layerFont": [
+    {
+      "familyName": "Pretendard Variable",
+      "postScriptName": "PretendardVariable",
+      "isCustomFont": true,
+      "glyphCount": 6
+    }
+  ],
+  "selected": [
+    "1\n운영·보관 모듈 · 설비 검토 전\n\nOPS-STORE\n\nZ7 · 운영·지원\n미승인 개념",
+    "22.94",
+    "25.92"
+  ],
+  "comparison": [
+    [
+      "A안 · GEN-04 선택됨",
+      "true"
+    ],
+    [
+      "B안 · GEN-01 ",
+      "false"
+    ],
+    [
+      "C안 · GEN-02 ",
+      "false"
+    ]
+  ],
+  "mobile": {
+    "selected": "1\n운영·보관 모듈 · 설비 검토 전\n\nOPS-STORE\n\nZ7 · 운영·지원\n미승인 개념",
+    "x": "22.94",
+    "overflow": false
+  },
+  "errors": [],
+  "outputs": [
+    "/general/output/GEN-04/proposal.html",
+    "/general/output/GEN-04/presentation.html",
+    "/general/output/GEN-04/plan.svg",
+    "/general/output/GEN-04/data.json"
+  ]
+}

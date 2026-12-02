@@ -129,7 +129,7 @@ def test_all_zones_and_findings_remain_in_output(model, monkeypatch):
     findings = [{'severity': 'error', 'entity': f'OBJECT-{n}', 'code': f'CHECK-{n:02d}',
                  'message': f'원문 검사 결과 {n}'} for n in range(1, 33)]
     monkeypatch.setattr(html_export, 'validate', lambda _: {'errors': 32, 'review_items': 0, 'issues': findings})
-    monkeypatch.setattr(html_export, 'render_svg', lambda *_: '<svg xmlns="http://www.w3.org/2000/svg"></svg>')
+    monkeypatch.setattr(html_export, 'render_svg', lambda *_, standalone: '<svg xmlns="http://www.w3.org/2000/svg"></svg>')
     report = html_export.report_html(model)
     presentation = html_export.presentation_html(model)
     for zone in model['zones']:

@@ -1,0 +1,163 @@
+{
+  "actions": [
+    {
+      "format": "proposal.html",
+      "label": "HTML 기획서 열기 ↗",
+      "dxf": false,
+      "source": "3",
+      "candidate": "1",
+      "snapshot": "2915b9758f6f82f8e52b1fa44f97bfa6bdc62895d4f06fa9dc1971c96a31ad69"
+    },
+    {
+      "format": "presentation.html",
+      "label": "HTML 발표자료 열기 ↗",
+      "dxf": false,
+      "source": "3",
+      "candidate": "1",
+      "snapshot": "2915b9758f6f82f8e52b1fa44f97bfa6bdc62895d4f06fa9dc1971c96a31ad69"
+    },
+    {
+      "format": "plan.svg",
+      "label": "SVG 배치도 열기 ↗",
+      "dxf": false,
+      "source": "3",
+      "candidate": "1",
+      "snapshot": "2915b9758f6f82f8e52b1fa44f97bfa6bdc62895d4f06fa9dc1971c96a31ad69"
+    },
+    {
+      "format": "data.json",
+      "label": "공간 모델 JSON 받기",
+      "dxf": false,
+      "source": "3",
+      "candidate": "1",
+      "snapshot": "2915b9758f6f82f8e52b1fa44f97bfa6bdc62895d4f06fa9dc1971c96a31ad69",
+      "disposition": "attachment; filename=\"exhibit-os-general-concept.json\""
+    },
+    {
+      "format": "dxf",
+      "label": "CADCraft에서 검토용 DXF 열기",
+      "dxf": true
+    }
+  ],
+  "documents": [
+    {
+      "name": "proposal.html",
+      "path": "..\\proposal.html",
+      "sameAsPhase2": true,
+      "bytes": 2814755,
+      "sha256": "1c38faccbf2a7146af69d642054f74b31c4870d156c7fb2ef449b090c85adc9a",
+      "heading": {
+        "selector": "h1",
+        "node": "H1",
+        "text": "움직임을 증명하다",
+        "fonts": [
+          {
+            "familyName": "Pretendard Variable",
+            "postScriptName": "PretendardVariable-ExtraBold",
+            "isCustomFont": true,
+            "glyphCount": 9
+          }
+        ]
+      },
+      "content": "프로젝트 목적과 검증 범위"
+    },
+    {
+      "name": "presentation.html",
+      "path": "..\\presentation.html",
+      "sameAsPhase2": true,
+      "bytes": 2807114,
+      "sha256": "fc66df1c67ed940b1f03a3b24a8299d71226f544a3b67607eb71bf1e53346e00",
+      "heading": {
+        "selector": "h1",
+        "node": "H1",
+        "text": "움직임을 증명하다",
+        "fonts": [
+          {
+            "familyName": "Pretendard Variable",
+            "postScriptName": "PretendardVariable-ExtraBold",
+            "isCustomFont": true,
+            "glyphCount": 9
+          }
+        ]
+      },
+      "content": "어떤 경험을 제안하는가"
+    }
+  ],
+  "pending": {
+    "calls": 0,
+    "hydrated": false
+  },
+  "font": {
+    "measurements": {
+      "zone": {
+        "calls": 88,
+        "premature": 0,
+        "firstMs": 2560.199999988079,
+        "text": "Z1",
+        "font": "bold 12px ExhibitPretendard, Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Segoe UI\", sans-serif"
+      },
+      "portal": {
+        "calls": 8,
+        "premature": 0,
+        "firstMs": 2680.300000011921,
+        "text": "입구",
+        "font": "16px ExhibitPretendard, Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Segoe UI\", sans-serif"
+      }
+    },
+    "resource": [
+      {
+        "start": 51.30000001192093,
+        "end": 1886,
+        "duration": 1834.699999988079,
+        "transfer": 2057988
+      }
+    ],
+    "faces": [
+      [
+        "ExhibitPretendard",
+        "loaded"
+      ]
+    ]
+  },
+  "zone": {
+    "selector": "#preview svg .zone-label-name tspan",
+    "node": "tspan",
+    "text": "질문의 광장",
+    "fonts": [
+      {
+        "familyName": "Pretendard Variable",
+        "postScriptName": "PretendardVariable-Bold",
+        "isCustomFont": true,
+        "glyphCount": 6
+      }
+    ]
+  },
+  "portal": {
+    "selector": "#preview svg .portal-label tspan",
+    "node": "tspan",
+    "text": "입구",
+    "fonts": [
+      {
+        "familyName": "Pretendard Variable",
+        "postScriptName": "PretendardVariable",
+        "isCustomFont": true,
+        "glyphCount": 2
+      }
+    ]
+  },
+  "editBefore": {
+    "selection": "OPS-STORE",
+    "draft": "22.951",
+    "viewBox": "115.38 73.85 769.23 492.31",
+    "source": 3,
+    "candidate": 1
+  },
+  "editAfter": {
+    "selection": "OPS-STORE",
+    "draft": "22.951",
+    "viewBox": "115.38 73.85 769.23 492.31",
+    "source": 3,
+    "candidate": 1
+  },
+  "errors": []
+}

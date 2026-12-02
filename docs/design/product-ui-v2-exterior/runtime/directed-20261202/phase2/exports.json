@@ -1,0 +1,44 @@
+[
+  {
+    "name": "proposal.html",
+    "bytes": 2814755,
+    "revision": "1",
+    "source": "3",
+    "fonts": [
+      {
+        "familyName": "Pretendard Variable",
+        "postScriptName": "PretendardVariable-ExtraBold",
+        "isCustomFont": true,
+        "glyphCount": 9
+      }
+    ]
+  },
+  {
+    "name": "presentation.html",
+    "bytes": 2807114,
+    "revision": "1",
+    "source": "3",
+    "fonts": [
+      {
+        "familyName": "Pretendard Variable",
+        "postScriptName": "PretendardVariable-ExtraBold",
+        "isCustomFont": true,
+        "glyphCount": 9
+      }
+    ]
+  },
+  {
+    "name": "plan.svg",
+    "bytes": 2786004,
+    "revision": "1",
+    "source": "3",
+    "fonts": [
+      {
+        "familyName": "Pretendard Variable",
+        "postScriptName": "PretendardVariable-Bold",
+        "isCustomFont": true,
+        "glyphCount": 20
+      }
+    ]
+  }
+]

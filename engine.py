@@ -15,6 +15,7 @@ from html import escape as html_escape
 from jsonschema import Draft202012Validator
 from shapely.affinity import rotate, translate
 from shapely.geometry import LineString, Point, Polygon, box
+from exhibit_font import portable_font_css
 from route_selection import resolve_route_selection, RouteSelectionError, route_usage, route_notes
 from svg_annotations import (Labels, display_number, entity_numbers, fit_text, legend_only,
     plan_candidates, text as svg_text, wrap_text, zone_candidates, zone_display_ids)
@@ -277,9 +278,11 @@ def change_asset(model:dict, asset_id:str, dx:float, dy:float, reason:str) -> tu
     return new,{"asset":asset_id,"from":before,"to":asset["position"],
                 "revision":new["revision"],"stale_outputs":impacted}
 
-COLORS = ["#286589","#427b8f","#536d85","#537b9c","#d7a15e","#41857b","#7b7099","#817c8e","#907168","#25485c","#4a5162"]
+def zone_fill(zone):
+    return {'partner': '#cbbda6', 'operational': '#c7c7c3'}.get(zone.get('role'), '#e8e3d8')
 
-def render_svg(model:dict, report:dict) -> str:
+
+def render_svg(model:dict, report:dict, *, standalone=True) -> str:
     """A readable display of the same model; labels never become geometry inputs."""
     site = Polygon(model["site"]["boundary"])
     left,bottom,right,top = site.bounds
@@ -303,31 +306,31 @@ def render_svg(model:dict, report:dict) -> str:
     aliases=zone_display_ids(model['zones'])
     labels=Labels((18,66,895,668),size=16,text_class='annotation')
     geometry=[]
-    for i,zone in enumerate(model["zones"]):
+    for zone in model["zones"]:
         geometry.append(entity_polygon(zone['polygon'],zone,'zone',
-            f'fill="{COLORS[i%len(COLORS)]}" fill-opacity="0.68" stroke="#c2d0dd" stroke-width="1.5"'))
+            f'fill="{zone_fill(zone)}" fill-opacity="0.68" stroke="#918b7e" stroke-width="1.5"'))
     coords={node['id']:node['point'] for node in model['circulation']['nodes']}
     for edge in model['circulation']['edges']:
         x1,y1=xy(coords[edge['from']]);x2,y2=xy(coords[edge['to']])
         geometry.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
-                        'stroke="#e1dd9e" stroke-opacity="0.82" stroke-width="2.5" stroke-dasharray="8 6"/>')
+                        'stroke="#5b564a" stroke-opacity="0.82" stroke-width="2.5" stroke-dasharray="8 6"/>')
     rects={}
     for number,(row,shape,kind) in numbered:
-        attrs=(f'fill="#ee755a" fill-opacity=".72" stroke="#ffcfb6" stroke-width="2"' if kind=='obstacle'
-               else 'fill="#edf0ef" fill-opacity=".9" stroke="#172f40" stroke-width="2"')
+        attrs=(f'fill="#a89b82" fill-opacity=".72" stroke="#746650" stroke-width="2"' if kind=='obstacle'
+               else 'fill="#292925" fill-opacity=".9" stroke="#393831" stroke-width="2"')
         geometry.append(entity_polygon(shape.exterior.coords[:-1],row,kind,
                                        attrs+f' data-entity-number="{number:02d}"'))
         rects[number]=screen_shape(shape).bounds
     geometry.append(f'<polygon points="{shape_points(model["site"]["boundary"])}" '
-                    'fill="none" stroke="#79cde5" stroke-width="4"/>')
+                    'fill="none" data-kind="boundary" stroke="#393831" stroke-width="3"/>')
     usage=route_usage(model)
-    for kind,color in [("entrances","#81dfb4"),("exits","#ffd07f")]:
+    for kind,color in [("entrances","#24634f"),("exits","#965c38")]:
         for index,portal in enumerate(model["site"].get(kind,[])):
             xx,yy=xy(portal["point"])
             portal_id=portal.get('id',f'{kind.upper()}-{index+1}')
             state=usage['marker_status'].get(portal_id,'unknown')
             label={'computed':'경로망 반영','not_computed':'미계산','unknown':'계산 범위 미확인'}[state]
-            fill=color if state=='computed' else '#0c1420'
+            fill=color if state=='computed' else '#f5f2eb'
             dash='' if state=='computed' else ' stroke-dasharray="3 2"'
             name=html_escape(portal_id+' · '+label,quote=True)
             geometry.append(f'<g data-portal-id="{html_escape(portal_id,quote=True)}" data-route-calculation="{state}" '
@@ -367,12 +370,12 @@ def render_svg(model:dict, report:dict) -> str:
 
     # Full source IDs remain visible in the legend and in accessible entity titles.
     zone_rows=[];cursor=136
-    for i,zone in enumerate(model['zones']):
+    for zone in model['zones']:
         key=zone['id'];alias=aliases[key]
         raw_name=zone.get('name',key)
         heading=alias+' · '+raw_name if alias!=raw_name else alias
         zone_rows.append(f'<g data-legend-for="{html_escape(key,quote=True)}"><title>{html_escape(accessible(zone))}</title>'
-                         f'<rect x="949" y="{cursor-12}" width="12" height="12" rx="2" fill="{COLORS[i%len(COLORS)]}"/>'
+                         f'<rect x="949" y="{cursor-12}" width="12" height="12" rx="2" fill="{zone_fill(zone)}"/>'
                          +svg_text(973,cursor,fit_text(heading,274,size=14),cls='legend'))
         cursor+=18
         if alias!=key:
@@ -383,7 +386,7 @@ def render_svg(model:dict, report:dict) -> str:
         zone_rows.append(svg_text(973,cursor,display_number(zone['intended_area_m2'])+'㎡'+suffix,cls='sub')+'</g>')
         cursor+=28
     panel_bottom=max(196,cursor+28)
-    zone_legend=(f'<rect x="925" y="70" width="340" height="{panel_bottom-70}" rx="10" fill="#162435" stroke="#344459"/>'
+    zone_legend=(f'<rect x="925" y="70" width="340" height="{panel_bottom-70}" rx="10" fill="#ece8de" stroke="#c8c2b4"/>'
         +svg_text(949,106,f'존 구성 · {len(model["zones"])}개',cls='heading')+''.join(zone_rows)
         +svg_text(949,panel_bottom-17,f'기하 오류 {report["errors"]} · 추가 검토 {report.get("review_items",0)}',cls='sub'))
     cursor=max(704,panel_bottom+30)
@@ -424,15 +427,15 @@ def render_svg(model:dict, report:dict) -> str:
     height=max(770,cursor+28)
     title='전시 공간 배치 · '+str((model.get('brief') or {}).get('title') or model['case_id'])
     caption=html_escape(title+' · Revision '+str(model['revision']),quote=True)
-    style=('text{font-family:NanumSquare,NotoSansCJK,AppleSDGothicNeo,MalgunGothic,sans-serif;font-variant-numeric:tabular-nums}'
-        '.title{fill:#e6edf4;font-size:23px;font-weight:700}.heading{fill:#dbe9f3;font-size:18px;font-weight:700}'
-        '.legend{fill:#d7eaf6;font-size:14px;font-weight:600}.sub{fill:#a9bbc8;font-size:12px}'
-        '.annotation{fill:#fff;font-size:16px;font-weight:600;paint-order:stroke;stroke:#172535;stroke-width:3;stroke-linejoin:round}'
-        '.leader{stroke:#c2d0dd;stroke-width:1;fill:none}.anchor{fill:#c2d0dd}.notice{fill:#d2a97c;font-size:13px}')
+    style=('text{font-family:ExhibitPretendard,NanumSquare,NotoSansCJK,AppleSDGothicNeo,MalgunGothic,sans-serif;font-variant-numeric:tabular-nums}'
+        '.title{fill:#22221f;font-size:23px;font-weight:700}.heading{fill:#2b2a25;font-size:18px;font-weight:700}'
+        '.legend{fill:#302f29;font-size:14px;font-weight:600}.sub{fill:#58574f;font-size:12px}'
+        '.annotation{fill:#24231f;font-size:16px;font-weight:600;paint-order:stroke;stroke:#f5f2eb;stroke-width:3;stroke-linejoin:round}'
+        '.leader{stroke:#918b7e;stroke-width:1;fill:none}.anchor{fill:#918b7e}.notice{fill:#695c41;font-size:13px}')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="1320" height="{height}" viewBox="0 0 1320 {height}" '
         f'role="img" aria-label="{caption}"><title>{caption}</title>'
         '<desc>번호와 짧은 표시는 전체 ID 범례에 연결됩니다. 표시 숫자는 소수 둘째 자리까지 반올림하며 원본 JSON은 유지됩니다.</desc>'
-        f'<rect width="1320" height="{height}" fill="#0c1420"/><style>{style}</style>'
+        f'<rect width="1320" height="{height}" fill="#f5f2eb"/><style>{html_escape(portable_font_css()) if standalone else ""}{style}</style>'
         +svg_text(55,38,fit_text(title,850,size=23),cls='title')
         +svg_text(1260,37,f'미승인 · Revision {model["revision"]}',cls='notice',anchor='end')
         +'<g data-layer="geometry">'+''.join(geometry)+'</g>'

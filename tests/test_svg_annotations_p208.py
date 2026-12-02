@@ -36,7 +36,7 @@ def test_export_keeps_model_and_known_geometry_exact(candidate):
     root = ET.fromstring(render_svg(model, candidate['report']))
     # The 9 x 8 m fixture keeps its original origin, scale and axis direction.
     boundary = next(node for node in root.iter(SVG + 'polygon')
-                    if node.get('stroke') == '#79cde5')
+                    if node.get('data-kind') == 'boundary')
     assert boundary.get('points') == '60.0,402.0 433.5,402.0 433.5,70.0 60.0,70.0'
     assert root.get('role') == 'img' and root.find(SVG + 'title') is not None
     sheet = make_sheet(model, 'GEN-01', ('original', 7, 'a' * 64), 'b' * 64,

@@ -5,6 +5,7 @@ from math import cos, dist, hypot, isfinite, radians, sin
 
 from shapely.geometry import LineString, Point, Polygon
 
+from exhibit_font import portable_font_css
 from engine import EPS, asset_shape
 from route_selection import route_usage, route_notes
 from scripts.benchmark_baseline_v09 import canonical_sha
@@ -14,7 +15,7 @@ from svg_annotations import (LABEL_EM, Labels, clamp, display_number, entity_num
 
 WIDTH = 680
 STYLE = """
-text{font:14px 'Malgun Gothic',system-ui,sans-serif;fill:#243641;font-variant-numeric:tabular-nums}
+text{font:14px ExhibitPretendard,'Malgun Gothic',system-ui,sans-serif;fill:#243641;font-variant-numeric:tabular-nums}
 svg .ink{stroke:#253b49;stroke-width:1.6;fill:none} svg .dim{stroke:#536875;fill:none}
 svg .label{paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}
 svg .cut{stroke:#99501f;stroke-width:2;stroke-dasharray:9 4;fill:none}
@@ -334,7 +335,7 @@ class Sheet:
         return replace(self, views=(view,), spatial_json_sha256=spatial_json_sha256, view_id=suffix).svg()
 
     def svg(self):
-        rows = ['<title>Exhibit OS 기본설계 시트</title>', f'<style>{STYLE}</style>']
+        rows = ['<title>Exhibit OS 기본설계 시트</title>', f'<style>{escape(portable_font_css())}{STYLE}</style>']
         y = 39
         rows.append(text(16, y, 'Exhibit OS · 기본설계 시트', cls='hero'))
 
@@ -371,8 +372,8 @@ class Sheet:
                 f'<p>{escape(view.caption)}</p><figure>{view.svg()}</figure><ul>{notes}</ul></section>')
         return f'''<!doctype html><html lang="ko"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>기본설계 시트 | {self.sheet_id}</title>
-<style>{STYLE}
-*{{box-sizing:border-box}}body{{margin:0;background:#e9eef1;color:#243641;font:16px/1.55 'Malgun Gothic',system-ui,sans-serif}}
+<style>{portable_font_css()}{STYLE}
+*{{box-sizing:border-box}}body{{margin:0;background:#e9eef1;color:#243641;font:16px/1.55 ExhibitPretendard,'Malgun Gothic',system-ui,sans-serif}}
 main{{max-width:1050px;margin:auto;padding:clamp(12px,3vw,32px)}}
 header,section{{background:#fff;border:1px solid #c7d2d9;padding:clamp(12px,2vw,24px);overflow-wrap:anywhere}}
 header{{border-top:5px solid #294c65;margin-bottom:12px}}section{{margin-bottom:12px;break-inside:avoid}}

@@ -1,0 +1,97 @@
+{
+  "shell": [
+    {
+      "stage": "dashboard",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    },
+    {
+      "stage": "brief",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    },
+    {
+      "stage": "concept",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    },
+    {
+      "stage": "critique",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    },
+    {
+      "stage": "deliver",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    },
+    {
+      "stage": "spatial",
+      "header": 62,
+      "footer": 34,
+      "overflow": false
+    }
+  ],
+  "font": [
+    {
+      "familyName": "Pretendard",
+      "postScriptName": "Pretendard-Bold",
+      "isCustomFont": false,
+      "glyphCount": 9
+    }
+  ],
+  "project": {
+    "title": "움직임을 증명하다",
+    "next": "BX 평가 기록",
+    "candidate": "배치안 A · 수직 분절형",
+    "heading": 109,
+    "actionColumn": 312,
+    "sheet": 1017
+  },
+  "svgFont": [
+    {
+      "familyName": "Pretendard",
+      "postScriptName": "Pretendard-Bold",
+      "isCustomFont": false,
+      "glyphCount": 6
+    }
+  ],
+  "layerFont": [
+    {
+      "familyName": "Pretendard",
+      "postScriptName": "Pretendard-Regular",
+      "isCustomFont": false,
+      "glyphCount": 6
+    }
+  ],
+  "selected": [
+    "1\n운영·보관 모듈 · 설비 검토 전\n\nOPS-STORE\n\nZ7 · 운영·지원\n미승인 개념",
+    "22.94",
+    "25.92"
+  ],
+  "comparison": [
+    [
+      "A안 · GEN-04",
+      "true"
+    ],
+    [
+      "B안 · GEN-01",
+      "false"
+    ],
+    [
+      "C안 · GEN-02",
+      "false"
+    ]
+  ],
+  "mobile": {
+    "selected": "1\n운영·보관 모듈 · 설비 검토 전\n\nOPS-STORE\n\nZ7 · 운영·지원\n미승인 개념",
+    "x": "36.54",
+    "overflow": false
+  },
+  "errors": []
+}

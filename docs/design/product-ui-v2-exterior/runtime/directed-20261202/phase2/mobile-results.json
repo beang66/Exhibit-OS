@@ -1,0 +1,140 @@
+[
+ {
+  "n": "mobile: 52px header, 64px bottom nav pinned to the bottom, 6 cells",
+  "ok": true,
+  "d": {
+   "nav": [
+    0,
+    780,
+    390,
+    64
+   ],
+   "h": 52,
+   "iw": 390,
+   "ih": 844,
+   "labels": [
+    [
+     "프로젝트",
+     12
+    ],
+    [
+     "브리프",
+     12
+    ],
+    [
+     "컨셉",
+     12
+    ],
+    [
+     "공간",
+     12
+    ],
+    [
+     "검토",
+     12
+    ],
+    [
+     "산출물",
+     12
+    ]
+   ],
+   "icons": 6
+  }
+ },
+ {
+  "n": "mobile: nav labels are 12px and each cell has an icon",
+  "ok": true,
+  "d": [
+   [
+    "프로젝트",
+    12
+   ],
+   [
+    "브리프",
+    12
+   ],
+   [
+    "컨셉",
+    12
+   ],
+   [
+    "공간",
+    12
+   ],
+   [
+    "검토",
+    12
+   ],
+   [
+    "산출물",
+    12
+   ]
+  ]
+ },
+ {
+  "n": "mobile tap: nav switches to Spatial",
+  "ok": true,
+  "d": ""
+ },
+ {
+  "n": "mobile: asset layer is a disclosure that opens",
+  "ok": true,
+  "d": ""
+ },
+ {
+  "n": "mobile: selecting an object opens the inspector as a sheet above the bottom nav, fully inside the viewport",
+  "ok": true,
+  "d": {
+   "hidden": false,
+   "r": [
+    8,
+    215,
+    374,
+    565
+   ],
+   "navTop": 780,
+   "empty": "false",
+   "pos": "fixed"
+  }
+ },
+ {
+  "n": "mobile: sheet closes",
+  "ok": true,
+  "d": ""
+ },
+ {
+  "n": "mobile: tools popover opens inside the viewport",
+  "ok": true,
+  "d": {
+   "open": true,
+   "l": 16,
+   "r": 374,
+   "t": 185,
+   "b": 359
+  }
+ },
+ {
+  "n": "mobile: Project order = files → lead (title, next action, flow) → drawing; CTA ≥44px; no horizontal scroll",
+  "ok": true,
+  "d": {
+   "cta": [
+    324,
+    44
+   ],
+   "docW": 390,
+   "order": [
+    "project-filebar",
+    "error",
+    "stale-warning",
+    "project-main-grid",
+    "cover-flow",
+    "project-evidence"
+   ]
+  }
+ },
+ {
+  "n": "mobile: no JS errors",
+  "ok": true,
+  "d": []
+ }
+]

@@ -59,14 +59,14 @@
     if(text!==undefined)e.textContent=String(text);
     return e;
   };
-  function drawingTheme(){
+  function drawingTheme(planSheet=false){
     const bodyStyle=getComputedStyle(document.body),token=name=>bodyStyle.getPropertyValue('--'+name).trim();
-    const theme={ink:token('color-ink'),muted:token('color-muted'),surface:token('color-surface'),sheet:token('color-sheet'),font:token('font-ui'),zones:{}};
+    const theme={ink:token('color-ink'),muted:token('color-muted'),surface:token('color-surface'),sheet:token('color-sheet'),planPaper:token('plan-paper'),font:token('font-ui'),zones:{}};
     Object.assign(drawingInk,{route:theme.ink,obstacleFill:token('color-line-strong'),obstacleStroke:token('color-subtle'),asset:theme.ink,boundary:theme.ink,
       entry:token('color-success'),exit:token('color-focus'),grid:token('color-grid'),sheet:theme.sheet});
     // Resolve the existing CSS role palette before serializing an SVG image: document CSS
     // does not cross the image boundary. No second color system is introduced here.
-    const probe=svgEl('svg',{class:'spatial-drawing',style:'display:none','aria-hidden':'true'});
+    const probe=svgEl('svg',{class:planSheet?'spatial-drawing plan-palette':'spatial-drawing',style:'display:none','aria-hidden':'true'});
     for(const role of ['entry','core','closing','other'])probe.append(svgEl('polygon',{class:'sheet-zone','data-zone-role':role}));
     document.body.append(probe);
     for(const polygon of probe.children){
@@ -76,6 +76,32 @@
     probe.remove();
     return theme;
   }
+  let patternNumber=0;
+  function markAccess(svg,zone,points,theme){
+    if(!['partner','operational'].includes(zone.role))return;
+    let hatch=svg.querySelector('pattern.plan-access');
+    if(!hatch){
+      hatch=svgEl('pattern',{class:'plan-access',id:'plan-access-'+(++patternNumber),width:7,height:7,patternUnits:'userSpaceOnUse'});
+      hatch.append(svgEl('path',{d:'M-1 1L1 -1 M0 7L7 0 M6 8L8 6',stroke:theme.muted,opacity:.28,'stroke-width':1}));
+      const defs=svgEl('defs');defs.append(hatch);svg.append(defs);
+    }
+    const overlay=svgEl('g',{'data-access-role':zone.role,'pointer-events':'none'});
+    overlay.append(svgEl('title',{},zoneAccessLabel(zone)),svgEl('polygon',{points,fill:'url(#'+hatch.id+')'}));
+    svg.append(overlay);
+  }
+  function dimensionLines(svg,model,X,Y,theme){
+    if(model.site.status!=='assumed_not_surveyed'||model.geometry_unit!=='m')return;
+    const xs=model.site.boundary.map(p=>p[0]),ys=model.site.boundary.map(p=>p[1]);
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.max(...ys),bottom=Math.min(...ys);
+    const l=X(left),r=X(right),t=Y(top),b=Y(bottom),x=Math.max(18,l-94),y=t-28;
+    const g=svgEl('g',{class:'plan-dimensions','aria-label':'가정 외곽 치수 · 실측 아님','pointer-events':'none'});
+    g.append(svgEl('path',{d:`M${l} ${y-5}v10m0 -5H${r}m0 -5v10 M${x-5} ${t}h10m-5 0V${b}m-5 0h10`,
+      fill:'none',stroke:theme.muted,'stroke-width':1}));
+    const text={'text-anchor':'middle','font-family':'Consolas, monospace','font-size':13,fill:theme.muted};
+    g.append(svgEl('text',{...text,x:(l+r)/2,y:y-5},fmt((right-left)*1000)+' mm'),
+      svgEl('text',{...text,transform:`translate(${x-5} ${t+(b-t)*.25}) rotate(-90)`},fmt((top-bottom)*1000)+' mm'));
+    svg.append(g);
+  }
   function addZoneLabel(svg,zone,model,segments,project,theme,{fontSize=18,showMeta=true,pinRadius=0,labelText}={}){
     const {X,Y,scale}=project,{p:[px,py],clearance}=zoneLabelPoint(zone,model.assets||[],segments,model.site.obstacles||[],pinRadius/scale);
     const room=Math.max(0,clearance*scale-5),name=String(labelText??(zone.name||zone.id)),fullName=String(zone.name||zone.id),lineHeight=fontSize*1.2;
@@ -83,20 +109,12 @@
     const width=text=>textMeasure.measureText(text).width;
     const lineWidth=halfHeight=>Math.max(fontSize,2*Math.sqrt(Math.max(0,room*room-halfHeight*halfHeight)));
     let lines=[name];
-    if(width(name)>lineWidth(fontSize*.6)){
-      const limit=lineWidth(lineHeight),characters=Array.from(name),first=[];
-      while(characters.length&&width(first.join('')+characters[0])<=limit)first.push(characters.shift());
-      if(!first.length)first.push(characters.shift()||'');
-      // Prefer a word boundary when it preserves at least half the available first line.
-      const boundary=first.join('').lastIndexOf(' ');
-      if(boundary>first.length/2)characters.unshift(...first.splice(boundary));
-      const second=characters.join('').trim();
-      lines=[first.join('').trim(),second].filter(Boolean);
-      if(lines[1]&&width(lines[1])>limit){
-        const short=Array.from(lines[1]);
-        while(short.length>1&&width(short.join('')+'…')>limit)short.pop();
-        lines[1]=short.join('')+'…';
-      }
+    if(lineWidth(lineHeight)<fontSize*2.5){
+      lines=[zone.id];
+    }else if(width(name)>lineWidth(fontSize*.6)){
+      const limit=lineWidth(lineHeight),words=name.trim().split(/\s+/);
+      const splits=words.slice(1).map((_,i)=>[words.slice(0,i+1).join(' '),words.slice(i+1).join(' ')]);
+      lines=splits.find(pair=>pair.every(line=>width(line)<=limit))||[zone.id];
     }
     const area=Number(zone.intended_area_m2),hasArea=Number.isFinite(area)&&zone.intended_area_m2!=null;
     const meta=[zone.name?zone.id:'',hasArea?fmt(area)+' m²':''].filter(Boolean).join(' · '),metaSize=fontSize*.68;
@@ -109,11 +127,11 @@
     const label=svgEl('g',{class:'zone-label','data-zone-id':zone.id,'aria-label':zone.id+' '+fullName});
     label.append(svgEl('title',{},zone.id+' · '+fullName+(hasArea?' · '+fmt(area)+' m²':'')));
     const nameText=svgEl('text',{class:'zone-label-id zone-label-name',x,'text-anchor':'middle',fill:theme.ink,
-      'font-family':theme.font,'font-size':fontSize,'font-weight':700,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3,'stroke-linejoin':'round'});
+      'font-family':theme.font,'font-size':fontSize,'font-weight':700});
     lines.forEach((line,i)=>nameText.append(svgEl('tspan',{x,y:fmt(cy-totalHeight/2+fontSize+i*lineHeight)},line)));
     label.append(nameText);
     if(withMeta)label.append(svgEl('text',{class:'zone-label-detail',x,y:fmt(cy+totalHeight/2-2),'text-anchor':'middle',
-      fill:theme.muted,'font-family':theme.font,'font-size':metaSize,'paint-order':'stroke',stroke:theme.surface,'stroke-width':2},meta));
+      fill:theme.muted,'font-family':theme.font,'font-size':metaSize},meta));
     svg.append(label);
   }
   function setVB(box){
@@ -167,10 +185,10 @@
   function render(model){
     const bounds=model.site.boundary;
     if(!bounds?.length)return;
-    const theme=drawingTheme();
+    const theme=drawingTheme(true);
     const xs=bounds.map(p=>toNum(p[0])),ys=bounds.map(p=>toNum(p[1]));
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    const WORLD_W=1000,WORLD_H=640,fitW=850,fitH=480;
+    const WORLD_W=1000,WORLD_H=640,fitW=850,fitH=520;
     const scale=Math.min(fitW/Math.max(.01,x1-x0),fitH/Math.max(.01,y1-y0));
     const cx=(x0+x1)/2,cy=(y0+y1)/2;
     const X=x=>WORLD_W/2+(toNum(x)-cx)*scale;
@@ -184,15 +202,17 @@
     const pattern=svgEl('pattern',{id:'workbench-grid',width:28,height:28,patternUnits:'userSpaceOnUse'});
     pattern.append(svgEl('path',{d:'M 28 0 L 0 0 0 28',fill:'none',stroke:drawingInk.grid,'stroke-width':'.6'}));
     defs.append(pattern);svg.append(defs);
-    svg.append(svgEl('rect',{x:0,y:0,width:WORLD_W,height:WORLD_H,fill:drawingInk.sheet}));
+    svg.append(svgEl('rect',{x:0,y:0,width:WORLD_W,height:WORLD_H,fill:theme.planPaper}));
     svg.append(svgEl('rect',{x:0,y:0,width:WORLD_W,height:WORLD_H,fill:'url(#workbench-grid)'}));
 
+    dimensionLines(svg,model,X,Y,theme);
     // Paint all zone polygons first: later polygons must never cover an earlier label.
     for(let i=0;i<model.zones.length;i++){
       const zone=model.zones[i],role=zoneRole(zone),colors=theme.zones[role];
       svg.append(svgEl('polygon',{class:'sheet-zone','data-zone-role':role,'data-zone-id':zone.id,points:path(zone.polygon),
         fill:colors.fill,stroke:colors.stroke,'stroke-dasharray':colors.dash,'stroke-width':2,'stroke-linejoin':'round'}));
     }
+    for(const zone of model.zones)markAccess(svg,zone,path(zone.polygon),theme);
     // Routes stay geometrically faithful to the existing graph.
     const positions=new Map(model.circulation.nodes.map(n=>[n.id,n.point]));
     for(const edge of model.circulation.edges){
@@ -204,7 +224,8 @@
       svg.append(svgEl('polygon',{points:path(obstacle.polygon),fill:drawingInk.obstacleFill,stroke:drawingInk.obstacleStroke,'stroke-width':1.5}));
     }
     // Exhibit footprints are selectable; editing still goes through the server geometry validator.
-    for(const [index,asset] of model.assets.entries()){
+    const numbers=entityDisplayNumbers(model);
+    for(const asset of model.assets){
       const w=toNum(asset.dimensions_m[0]),h=toNum(asset.dimensions_m[1]);
       const ax=X(asset.position[0]),ay=Y(asset.position[1]);
       const rect=svgEl('rect',{class:'asset-footprint','data-asset-id':asset.id,x:fmt(ax-w*scale/2),y:fmt(ay-h*scale/2),
@@ -217,7 +238,7 @@
       pin.append(svgEl('circle',{class:'asset-hit',cx:fmt(ax),cy:fmt(ay),r:22,fill:'transparent',opacity:0,'pointer-events':'all'}));
       pin.append(svgEl('circle',{class:'asset-dot',cx:fmt(ax),cy:fmt(ay),r:14,fill:drawingInk.asset,stroke:theme.surface,'stroke-width':2}));
       pin.append(svgEl('text',{x:fmt(ax),y:fmt(ay+4.3),fill:theme.surface,'font-size':11,
-        'font-weight':750,'text-anchor':'middle','pointer-events':'none'},String(index+1)));
+        'font-weight':750,'text-anchor':'middle','pointer-events':'none'},numbers.get(asset)));
       pin.addEventListener('click',()=>selectWorkbenchAsset(asset.id,pin));
       pin.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pin.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
       svg.append(pin);
@@ -313,21 +334,26 @@
   refreshAssetOverlay=render;
   // Thumbnails interpret the same validated candidate JSON as the large spatial canvas.
   function candidateThumbnail(model,options={}){
-    const boundary=model.site.boundary,detail=Boolean(options.detail),theme=drawingTheme();
-    const width=Math.max(120,toNum(options.width)||320),height=Math.max(96,toNum(options.height)||190);
+    const boundary=model.site.boundary,detail=Boolean(options.detail);
+    const cover=detail&&options.zoneLabels==='id'&&!options.compact;
+    const comparison=options.comparison===true;
+    const theme=drawingTheme(cover||comparison);
+    const width=comparison?400:cover?680:Math.max(120,toNum(options.width)||320),height=comparison?240:cover?476:Math.max(96,toNum(options.height)||190);
     const xs=boundary.map(p=>toNum(p[0])),ys=boundary.map(p=>toNum(p[1]));
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    const padding=options.compact?4:detail?14:18;
+    const padding=comparison?14:cover?52:options.compact?4:detail?14:18;
     const scale=Math.min((width-padding*2)/Math.max(.01,x1-x0),(height-padding*2)/Math.max(.01,y1-y0));
     const X=x=>width/2+(toNum(x)-(x0+x1)/2)*scale,Y=y=>height/2-(toNum(y)-(y0+y1)/2)*scale;
     const points=vertices=>vertices.map(p=>fmt(X(p[0]))+','+fmt(Y(p[1]))).join(' ');
     const svg=svgEl('svg',{xmlns:NS,width,height,viewBox:'0 0 '+width+' '+height,preserveAspectRatio:'xMidYMid meet',role:'img','aria-label':'실제 후보 데이터의 전시 구역·동선·전시품 배치'});
+    if(cover&&!comparison)dimensionLines(svg,model,X,Y,theme);
     // Transparent paper: the hosting preview owns the neutral background.
     for(const zone of model.zones){
       const role=zoneRole(zone),colors=theme.zones[role];
       svg.append(svgEl('polygon',{'data-zone-id':zone.id,'data-zone-role':role,points:points(zone.polygon),
         fill:colors.fill,stroke:colors.stroke,'stroke-dasharray':colors.dash,'stroke-width':detail?1.2:1,'stroke-linejoin':'round'}));
     }
+    if(cover)for(const zone of model.zones)markAccess(svg,zone,points(zone.polygon),theme);
     const nodes=new Map((model.circulation?.nodes||[]).map(n=>[n.id,n.point])),segments=[];
     for(const edge of model.circulation?.edges||[]){
       const a=nodes.get(edge.from),b=nodes.get(edge.to);
@@ -339,10 +365,15 @@
     for(const obstacle of model.site.obstacles||[]){
       svg.append(svgEl('polygon',{points:points(obstacle.polygon),fill:drawingInk.obstacleFill,stroke:drawingInk.obstacleStroke,'stroke-width':1}));
     }
+    const numbers=cover||comparison?entityDisplayNumbers(model):null;
     for(const asset of model.assets||[]){
       const w=toNum(asset.dimensions_m[0])*scale,h=toNum(asset.dimensions_m[1])*scale,ax=X(asset.position[0]),ay=Y(asset.position[1]);
       svg.append(svgEl('rect',{'data-asset-id':asset.id,x:fmt(ax-w/2),y:fmt(ay-h/2),width:fmt(w),height:fmt(h),
         transform:'rotate('+(-toNum(asset.rotation_deg))+' '+fmt(ax)+' '+fmt(ay)+')',fill:drawingInk.asset,stroke:theme.surface,'stroke-width':.6}));
+      if(numbers){
+        if(Math.min(w,h)<22)svg.append(svgEl('circle',{cx:ax,cy:ay,r:cover?11:9,fill:theme.ink,stroke:theme.surface,'stroke-width':1}));
+        svg.append(svgEl('text',{x:ax,y:ay,'dominant-baseline':'central','text-anchor':'middle',fill:theme.surface,'font-size':cover?15:12,'font-weight':650,'font-family':theme.font},numbers.get(asset)));
+      }
     }
     svg.append(svgEl('polygon',{points:points(boundary),fill:'none',stroke:drawingInk.boundary,'stroke-width':detail?2:1.6,'stroke-linejoin':'round'}));
     for(const [key,label,color] of [['entrances','입구',drawingInk.entry],['exits','출구',drawingInk.exit]]){
@@ -352,14 +383,15 @@
         const marker=svgEl('g',{'data-portal':key,'data-route-state':state});
         marker.append(svgEl('title',{},label+' · '+portalId(portal,key,index)+' · '+status));
         marker.append(svgEl('circle',{cx:fmt(x),cy:fmt(y),r:detail?4.5:3.2,fill:used?color:theme.surface,stroke:used?theme.surface:theme.muted,'stroke-width':1.6,'stroke-dasharray':used?'none':'2 1'}));
-        if(detail&&!options.compact)marker.append(svgEl('text',{x:fmt(x+(x<width/2?8:-8)),y:fmt(y+(y<height/2?16:-8)),
+        if(detail&&!options.compact&&!comparison)marker.append(svgEl('text',{x:fmt(x+(x<width/2?8:-8)),y:fmt(y+(y<height/2?16:-8)),
           'text-anchor':x<width/2?'start':'end','font-family':theme.font,'font-size':11,'font-weight':600,
           fill:used?color:theme.muted,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},label+' · '+status));
         svg.append(marker);
       }
     }
-    if(detail)for(const zone of model.zones)addZoneLabel(svg,zone,model,segments,{X,Y,scale},theme,{fontSize:13,showMeta:false,labelText:options.zoneLabels==='id'?zone.id:undefined});
-    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    if(detail)for(const zone of model.zones)addZoneLabel(svg,zone,model,segments,{X,Y,scale},theme,{fontSize:comparison?12:cover?16:13,showMeta:cover&&!comparison,labelText:comparison?zone.id:!cover&&options.zoneLabels==='id'?zone.id:undefined});
+    const markup=new XMLSerializer().serializeToString(svg);
+    return options.inline?markup:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup);
   }
   window.candidateThumbnail=candidateThumbnail;
 })();
@@ -406,4 +438,29 @@
   new MutationObserver(list=>{for(const m of list)if(m.target.getAttribute('aria-invalid')==='true')shake(m.target)})
     .observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-invalid']});
   window.exhibitRejectInput=el=>{if(!el)return;if(el.getAttribute('aria-invalid')==='true')shake(el);else el.setAttribute('aria-invalid','true')};
+})();
+/* Move the existing controls together with their keyboard and disclosure behavior. */
+(() => {
+  const desktop=matchMedia('(min-width:1101px)');
+  const work=document.querySelector('.project-work'), flow=document.querySelector('.cover-flow');
+  const layout=document.querySelector('.project-main-grid'), lead=layout.querySelector('.project-lead');
+  const heading=lead.querySelector('.project-heading'),sheet=layout.querySelector('.project-sheet');
+  const details=sheetBlock().querySelector('details'), cells=details.querySelector('.sheet-titleblock');
+  function arrange(){
+    flow.open=desktop.matches;
+    if(desktop.matches){
+      layout.before(heading);
+      layout.prepend(sheet);
+      lead.append(flow,work);
+      details.before(cells);
+    }else{
+      layout.prepend(lead);
+      lead.prepend(heading);
+      lead.append(work);
+      layout.after(flow);
+      details.querySelector('summary').after(cells);
+    }
+  }
+  desktop.addEventListener('change',arrange);
+  arrange();
 })();

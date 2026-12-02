@@ -1,0 +1,23 @@
+{
+  "proposal": [
+    {
+      "familyName": "Pretendard ExtraBold",
+      "postScriptName": "Pretendard-ExtraBold",
+      "isCustomFont": false,
+      "glyphCount": 9
+    }
+  ],
+  "presentation": [
+    {
+      "familyName": "Pretendard ExtraBold",
+      "postScriptName": "Pretendard-ExtraBold",
+      "isCustomFont": false,
+      "glyphCount": 9
+    }
+  ],
+  "small": [
+    "현대자동차 CES 2027 · 움직임을 증명하다",
+    "120㎡ · 가정 외곽 · 실측 전",
+    "브리프 작성"
+  ]
+}

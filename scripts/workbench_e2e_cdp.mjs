@@ -68,11 +68,29 @@ async function projectFidelity(){
    ctaInLead:el('.project-lead').contains(el('#coverNextAction')),headerBg:getComputedStyle(el('.product-header')).backgroundColor,
    activeTab:getComputedStyle(el('#workflowNav [aria-selected=true]')).borderBottomColor,cells:document.querySelectorAll('#coverTitleBlock>div').length};
  })()`);
- assert(m.header[3]===50&&m.navInHeader&&!m.rail&&m.paper==='rgb(250, 250, 250)'&&m.headerBg==='rgb(24, 24, 27)', 'Desktop: 50px ink header carries the navigation, no left rail, neutral paper: '+JSON.stringify(m));
- assert(m.status[3]===32&&m.status[1]+m.status[3]<=900&&m.activeTab==='rgb(195, 185, 165)', 'Desktop: 32px status line inside the viewport, active tab marked with the beige rule: '+JSON.stringify(m));
- assert(m.title[0]===48&&m.type===36&&m.ctaInLead&&m.cta[3]>=44&&m.cells===6, 'D2 Project: 48px page edge, 36px title, working next action in the lead column, six-cell title block: '+JSON.stringify(m));
- assert(m.plan[0]>m.lead[0]+m.lead[2]&&m.plan[1]===m.lead[1]&&m.tb[1]>=m.plan[1]+m.plan[3]-2&&m.work[1]>m.tb[1]+m.tb[3]&&m.work[1]+m.work[3]<=1000, 'D2 Project: lead column beside the drawing sheet, title block under it, recent work after: '+JSON.stringify(m));
- recordEvidence('PROJECT_FIDELITY',m);
+ assert(m.header[3]===62&&m.navInHeader&&!m.rail&&m.paper==='rgb(250, 250, 250)'&&m.headerBg==='rgb(16, 16, 18)', 'Desktop: 62px ink header carries the navigation, no left rail, neutral paper: '+JSON.stringify(m));
+ assert(m.status[3]===34&&m.status[1]+m.status[3]<=900&&m.activeTab==='rgb(195, 185, 165)', 'Desktop: 34px status line inside the viewport, active tab marked with the beige rule: '+JSON.stringify(m));
+ assert(m.plan[0]===36&&m.type===36&&m.ctaInLead&&m.cta[3]>=44&&m.cells===6, 'D2 Project: 36px page inset, 36px title, working next action in the lead column, six-cell title block: '+JSON.stringify(m));
+ assert(m.lead[0]===m.plan[0]+m.plan[2]+24&&m.plan[1]===m.lead[1]&&m.tb[1]>=m.plan[1]+m.plan[3]-2&&m.work[0]>=m.lead[0]&&m.work[1]>m.cta[1]+m.cta[3], 'D2 Project: lead column beside the drawing sheet, title block under it, recent work after: '+JSON.stringify(m));
+ const numbering=await evaljs(`(()=>{
+   const fixture={site:{obstacles:[{id:'같음'},{id:String.fromCodePoint(0xe000)}]},assets:[{id:String.fromCodePoint(0x10000)},{id:'같음'}]};
+   const before=JSON.stringify(fixture),numbers=entityDisplayNumbers(fixture);
+   return {labels:[...fixture.site.obstacles,...fixture.assets].map(row=>numbers.get(row)),unchanged:before===JSON.stringify(fixture)};
+ })()`);
+ assert(numbering.unchanged&&numbering.labels.join(',')==='01,03,04,02','Exhibit numbers must preserve cross-kind ties, Unicode code-point order and source arrays');
+ assert(await evaljs("document.querySelector('#projectWork [data-overview-go=spatial] img').src.startsWith('data:image/svg+xml')"),'Spatial work task must use a candidate preview');
+ const sheet=await evaljs(`(()=>{
+   const model=structuredClone(assetModel),read=()=>new DOMParser().parseFromString(
+     decodeURIComponent(candidateThumbnail(model,{detail:true,zoneLabels:'id'}).split(',')[1]),'image/svg+xml');
+   model.site.status='assumed_not_surveyed';
+   const dimensions=read().querySelectorAll('.plan-dimensions text').length;
+   model.site.status='drawing_imported_unverified';model.zones[0].role='partner';
+   const imported=read();
+   return {dimensions,importedDimensions:imported.querySelectorAll('.plan-dimensions').length,
+     partner:!!imported.querySelector('[data-access-role=partner]')};
+ })()`);
+ assert(sheet.dimensions===2&&sheet.importedDimensions===0&&sheet.partner,'Candidate sheet must derive dimensions only for an assumed site and mark explicit access roles');
+ recordEvidence('PROJECT_FIDELITY',{...m,sheet});
 }
 async function approvedLayout(){
  await projectFidelity();
@@ -81,14 +99,14 @@ async function approvedLayout(){
   if(!await evaljs(`(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();return (${assertion})})()`))failures.push(message);
  };
  await go('dashboard');
- await geometry(`box('.product-header').left===0&&box('.product-header').width===document.documentElement.clientWidth&&box('#workflowNav').bottom<=box('.product-header').bottom&&box('.status-bar').height===32`, 'Desktop: header spans the width and holds the navigation; status line is 32px');
- await geometry(`box('.project-plan').left>box('.project-lead').right&&box('#coverTitleBlock').top>=box('.project-plan').bottom-2&&box('#projectWork').top>box('#coverTitleBlock').bottom`, 'D2 Project: drawing sheet beside the lead column, work below');
+ await geometry(`box('.product-header').left===0&&box('.product-header').width===document.documentElement.clientWidth&&box('#workflowNav').bottom<=box('.product-header').bottom&&box('.status-bar').height===34`, 'Desktop: header spans the width and holds the navigation; status line is 34px');
+ await geometry(`box('.project-lead').left===box('.project-plan').right+24&&box('#coverTitleBlock').top>=box('.project-plan').bottom-2&&box('#projectWork').top>box('#coverNextAction').bottom`, 'D2 Project: drawing sheet beside the lead column, work below');
  await go('brief');
  await geometry(`box('#briefForm').right<=box('#briefRefs').left&&box('#briefForm').width>=560&&box('#briefRefs').width>=300&&box('#briefRefs').top<=box('#briefForm').top+8`, 'D2 Brief: working form with the evidence column beside it');
  await go('concept');
  await geometry(`box('.concept-tile.is-selected').width>box('.concept-tile:not(.is-selected)').width*1.5&&box('.concept-tile:not(.is-selected)').top>=box('.concept-tile.is-selected').bottom-2`, 'D2 Concept: selected concept first and widest, alternatives below');
  await go('spatial');
- await geometry(`box('#layerRail').width>=200&&box('#layerRail').right<=box('#preview').left&&box('#inspectorPane').width>=280&&box('#inspectorPane').left>=box('#preview').right-2&&box('#preview').width>box('#view-spatial').width*.55&&box('#preview').height>=420&&box('.status-bar').top>=box('#spatialLayout').bottom-1&&box('#candidates').top>box('#preview').top`, 'D2 Spatial: layers | canvas | inspector in one viewport, canvas largest, inspector present without a selection');
+ await geometry(`box('#layerRail').width===212&&box('#layerRail').right<=box('#preview').left&&box('#inspectorPane').width===288&&box('#inspectorPane').left>=box('#preview').right-2&&box('#preview').width>box('#view-spatial').width*.55&&box('#preview').height>=420&&box('.status-bar').top>=box('#spatialLayout').bottom-1&&box('#candidates').top>box('#preview').top`, 'D2 Spatial: layers | canvas | inspector in one viewport, canvas largest, inspector present without a selection');
  await go('critique');
  await click('[data-finding="0"]');
  await geometry(`box('#findingDetail').left>=box('#issueList').right-2&&box('#findingDetail').width>=280&&box('#findingDetail').top<=box('#issueList').top+box('#issueList').height`, 'D2 Critique: evidence panel is a side column beside the list');
@@ -98,7 +116,7 @@ async function approvedLayout(){
  await click('[data-finding="0"]');await click('[data-finding="0"]');
  assert(await evaljs("document.querySelector('#findingDetail').hidden"),'Activating the expanded review row again must collapse it');
  await go('deliver');
- await geometry(`box('[data-format="proposal.html"]').right<box('[data-format="presentation.html"]').left&&box('[data-format="presentation.html"]').right<box('[data-format="plan.svg"]').left&&box('#deliverPreview').top>box('#deliverFormats').bottom&&box('.deliver-version').left>=box('#deliverPreview').right-2`, 'D2 Deliverables: three covers above the preview, same-Revision file column beside it');
+ await geometry(`box('[data-format="proposal.html"]').right<=box('[data-format="presentation.html"]').left&&box('[data-format="presentation.html"]').right<=box('[data-format="plan.svg"]').left&&box('#deliverPreview').top>box('#deliverFormats').bottom&&box('.deliver-version').bottom<=box('#deliverPreview').top+2`, 'D2 Deliverables: format selectors and current revision/action above the preview');
  await go('spatial');
  assert(!failures.length,failures.join('\n'));
  recordEvidence('APPROVED_LAYOUT',{desktop:true,workspaces:6});
@@ -324,7 +342,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  await regenerate();await go('dashboard');await noToast();
  assert(await evaljs(current),'Current project must show CON-FLOW and BX as the next step');
  const input=await evaljs(candidateSummary);
- assert(await evaljs("!document.querySelector('#coverCandidateArt').hidden&&document.querySelector('#coverCandidateArt img').src===candidateThumbnail(assetModel,{detail:true,width:360,height:244})&&!document.querySelector('#coverInputOutline').open"),'Current Project artwork must use the checked candidate; the separate input outline must remain available');
+ assert(await evaljs("!document.querySelector('#coverCandidateArt').hidden&&JSON.stringify([...document.querySelectorAll('#coverCandidateArt svg rect[data-asset-id]')].map(n=>n.dataset.assetId))===JSON.stringify(assetModel.assets.map(a=>a.id))&&!document.querySelector('#coverInputOutline').open"),'Current Project artwork must use the checked candidate; the separate input outline must remain available');
  await capture('project-current-cover-1440');
  await click('#coverNextAction');
  await wait(`(${status}).stage==='critique'&&!document.querySelector('#critiquePeople').hidden`,'Current cover next action opens BX review');
@@ -333,7 +351,7 @@ async function projectSnapshots({targetId,selectFlow,replaceWithHero}){
  await go('brief');const entry=await replaceWithHero();await go('dashboard');
  await observe('dashboard','project-cross-tab-stale-entry');
  assert(JSON.stringify(await evaljs(candidateSummary))===JSON.stringify(input),'Candidate invalidation must preserve the Brief, program and assumed outline');
- assert(await evaljs("document.querySelector('#coverCandidateArt').hidden&&!document.querySelector('#coverCandidateArt img,#projectWork img')&&document.querySelector('#coverInputOutline').open"),'Stale Project must discard candidate artwork and reveal only the input outline');
+ assert(await evaljs("document.querySelector('#coverCandidateArt').hidden&&!document.querySelector('#coverCandidateArt svg,#projectWork img')&&document.querySelector('#coverInputOutline').open"),'Stale Project must discard candidate artwork and reveal only the input outline');
  await selectFlow('#coverNextAction');await click('#conceptDetail [data-close-detail]');await go('dashboard');
  assert(await evaljs(current),'Project regeneration must restore the current cover');
 
@@ -545,7 +563,7 @@ try{
  assert(compare,'comparison table missing');
  const summaryContrast=await evaljs("(()=>{const el=document.querySelector('#comparisonPanel details summary'),a=getComputedStyle(el).color,b=getComputedStyle(document.querySelector('#comparisonPanel')).backgroundColor;const lum=s=>{const rgb=s.match(/[\\d.]+/g).slice(0,3).map(v=>Number(v)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)})()");
  assert(summaryContrast>=4.5,'Metrics evidence summary contrast must meet 4.5:1: '+summaryContrast);
- assert(await evaljs("document.querySelectorAll('#spatialComparison article').length===3&&[...document.querySelectorAll('#spatialComparison article')].every(x=>x.querySelector('img')&&x.querySelectorAll('dl dd').length===5&&/지배|미평가/.test(x.textContent))"),'Spatial must show all three plans with five metrics and Pareto status');
+ assert(await evaljs("document.querySelectorAll('#spatialComparison article').length===3&&[...document.querySelectorAll('#spatialComparison article')].every(x=>x.querySelector('svg[role=img]')&&x.querySelectorAll('dl dd').length===5&&/지배|미평가/.test(x.textContent))"),'Spatial must show all three plans with five metrics and Pareto status');
  assert(await evaljs("document.querySelectorAll('#comparisonPanel thead th').length===4&&[...document.querySelectorAll('#spatialComparison dd')].every(td=>!/\\d+\\.\\d{3,}/.test(td.textContent))"),'Critique table must retain four columns; comparison metrics display two decimals');
  await wait("[...document.querySelectorAll('#candidates img[data-select]')].length===3 && [...document.querySelectorAll('#candidates img[data-select]')].every(x=>x.src.startsWith('data:image/svg+xml'))",'light vector thumbnails');
  const thumbnailRegression=await evaljs(`(()=>{
@@ -651,13 +669,21 @@ try{
  await evaljs("document.querySelector('#bxReviewer').value='합성 QA 평가자';document.querySelector('#bxNextAction').value='현장에서 동선의 이해와 관람객 반응을 별도로 검토해야 합니다.';for(const e of document.querySelectorAll('[id^=reason_]'))e.value='이 입력은 브라우저 회귀용 합성 근거로 실제 평가는 아닙니다.';true");
  await click('#recordBXReview');await wait("!candidateBusy&&assetModel?.expert_reviews?.length===1",'BX review record');
  await go('deliver');
- const links=await evaljs("document.querySelectorAll('#exportLinks a[href]').length");
- assert(links===4,'deliverable links missing');
- const output=await evaljs(`(async()=>{const links=[...document.querySelectorAll('#exportLinks a')];const responses=await Promise.all(links.map(a=>fetch(a.href)));const texts=await Promise.all(responses.map(r=>r.text()));const m=JSON.parse(texts[3]);const frame=document.querySelector('#deliverPreview iframe'),p=new URL(frame.src),u=new URL(links[0].href);return {statuses:responses.map(r=>r.status),revision:m.revision,source:m.human_source_reviews[0].source_revision,bx:m.expert_reviews[0].source_revision,case:m.case_id,proposal:texts[0].includes(m.case_id)&&texts[0].includes('Revision '+m.revision),presentation:texts[1].includes(m.case_id)&&texts[1].includes('Revision '+m.revision),svg:texts[2].includes('<svg'),preview:frame.sandbox.length===0&&p.pathname===u.pathname&&[...u.searchParams].every(([k,v])=>p.searchParams.get(k)===v),bound:responses.every(r=>r.headers.get('X-Exhibit-Source-Revision')===String(plan.source_revision)&&r.headers.get('X-Exhibit-Candidate-Revision')===String(m.revision)&&r.headers.get('X-Exhibit-Snapshot')===outputSnapshot)}})()`);
+ const linkedFormats=['proposal.html','presentation.html','plan.svg','data.json'],urls=[];
+ for(const format of linkedFormats){
+  await click(`#deliverFormats [data-format="${format}"]`);
+  const action=await evaljs("[...document.querySelectorAll('#exportLinks a[href]')].map(a=>a.href)");
+  assert(action.length===1&&new URL(action[0]).pathname.endsWith('/'+format),'Single current-format action: '+format);
+  urls.push(action[0]);
+ }
+ await click('#deliverFormats [data-format="dxf"]');
+ assert(await evaljs("exportLinks.childElementCount===1&&exportLinks.firstElementChild===cadcraftOpen&&!cadcraftOpen.disabled"),'DXF uses its candidate action');
+ await click('#deliverFormats [data-format="proposal.html"]');
+ const output=await evaljs(`(async()=>{const links=${JSON.stringify(urls)};const responses=await Promise.all(links.map(url=>fetch(url)));const texts=await Promise.all(responses.map(r=>r.text()));const m=JSON.parse(texts[3]);const frame=document.querySelector('#deliverPreview iframe'),p=new URL(frame.src),u=new URL(links[0]);return {statuses:responses.map(r=>r.status),revision:m.revision,source:m.human_source_reviews[0].source_revision,bx:m.expert_reviews[0].source_revision,case:m.case_id,proposal:texts[0].includes(m.case_id)&&texts[0].includes('Revision '+m.revision),presentation:texts[1].includes(m.case_id)&&texts[1].includes('Revision '+m.revision),svg:texts[2].includes('<svg'),preview:frame.sandbox.length===0&&p.pathname===u.pathname&&[...u.searchParams].every(([k,v])=>p.searchParams.get(k)===v),bound:responses.every(r=>r.headers.get('X-Exhibit-Source-Revision')===String(plan.source_revision)&&r.headers.get('X-Exhibit-Candidate-Revision')===String(m.revision)&&r.headers.get('X-Exhibit-Snapshot')===outputSnapshot)}})()`);
  assert(output.statuses.every(x=>x===200)&&output.revision===output.source&&output.revision===output.bx&&output.proposal&&output.presentation&&output.svg&&output.preview&&output.bound,'Outputs do not match the reviewed candidate Revision '+JSON.stringify(output));
  const oldHref=await evaljs("document.querySelector('#exportLinks a').href");
  const oldPreview=await evaljs("document.querySelector('#deliverPreview iframe').src");
- const reviewedJson=await evaljs("document.querySelector('#exportLinks a[href*=\"data.json\"]').href");
+ const reviewedJson=urls[3];
  const readReview=`(async()=>{const r=await fetch(${JSON.stringify(reviewedJson)});const m=await r.json();return {status:r.status,source:r.headers.get('X-Exhibit-Source-Revision'),input:plan?.source_sha256,snapshot:r.headers.get('X-Exhibit-Snapshot'),revision:m.revision,concept:m.selected_concept_id,bx:m.expert_reviews?.length,references:m.human_source_reviews?.length,stage:document.body.dataset.stage,next:document.querySelector('#quickGenerate').textContent};})()`;
  await noToast();await go('brief');
  const beforeRecovery=await evaljs(readReview),unexpectedRecovery=await evaljs(briefRecoveryVisible);
@@ -847,7 +873,7 @@ try{
  const results={browser:'Chrome headless',tabs:tabCount,brief_inputs:true,generated_candidates:count,
   brief_recovery:{first:true,current_preserved:afterRecovery,stale:true,different_input_reset:true},
   concept_cards:concepts,spatial_compare:true,vector_thumbnails:true,asset_pin:true,asset_move_revision:moved,
-  asset_undo:true,mobile_next_action_visible:mobileCTA,deliverable_links:links,output,lshape,dxf,sheet,mobile_edit_above_dock:true,late_result_discarded:true,reduced_motion:true,expired_dxf_rejected:true,original_unchanged:true,uncaught_js_errors:errors.length};
+  asset_undo:true,mobile_next_action_visible:mobileCTA,deliverable_links:urls.length,output,lshape,dxf,sheet,mobile_edit_above_dock:true,late_result_discarded:true,reduced_motion:true,expired_dxf_rejected:true,original_unchanged:true,uncaught_js_errors:errors.length};
  recordEvidence('BROWSER_WORKBENCH_E2E',results);
  const sourceHashes=Object.fromEntries(['general_studio.html','workbench_ui.js','workbench_ui.css','workbench_refinement.js','workbench_refinement.css'].map(file=>[file,createHash('sha256').update(fs.readFileSync(new URL('../'+file,import.meta.url))).digest('hex')]));
  fs.writeFileSync(path.join(after,'browser-regression.json'),JSON.stringify({testedAt:new Date().toISOString(),browser:await cmd('Browser.getVersion'),sourceHashes,evidence},null,2));

@@ -1,3 +1,4 @@
+@font-face{font-family:ExhibitPretendard;src:url('/general/fonts/pretendard-v1.3.9.woff2') format('woff2');font-weight:100 900;font-display:swap}
 /* Exhibit OS — canvas-first design system and product shell (EXO-EXT-D3, exterior v2 / hybrid shell).
    Palette lock: BLACK / GRAY / BEIGE. Hex literals exist ONLY in this token block; everything else uses var(--token).
    Success / warning / danger / focus and the zone-role mixes keep their existing meaning.
@@ -5,6 +6,25 @@
    Each token is declared once (no body-level override layer). Contract: docs/design/product-ui-v2-exterior/README.md. */
 :root{
   color-scheme:light;
+  --plan-page:#f7f6f3;
+  --plan-rule:#d4cec4;
+  --plan-black:#101012;
+  --plan-light:#f6f2ea;
+  --plan-caption:#d8cbb5;
+  --plan-success:#afdbc3;
+  --plan-danger:#ffb3ac;
+  --plan-dark-rule:#6b665e;
+  --plan-sand:#e9e1d3;
+  --plan-legend:#f2eee6;
+  --plan-grid:#a0968525;
+  --plan-titleblock:#faf8f3;
+  --plan-rail:#28282b;
+  --plan-rail-rule:#454545;
+  --plan-rail-active:#484540;
+  --plan-inspector:#f9f7f2;
+  --plan-board:#e7dfd1;
+  --plan-mark:#938b7e;
+  --plan-paper:#f5efe3; --plan-entry:#e5d6be; --plan-core:#ccc7be; --plan-closing:#d5c9b3; --plan-other:#eee9df;
   /* text */
   --color-ink:#18181b;--color-muted:#52525b;--color-subtle:#71717a;--color-on-action:#ffffff;
   /* surface */
@@ -34,14 +54,14 @@
   --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:48px;
   --space-half:4px;--space-1-5:12px;
   /* type families: speaking (UI) and recording (IDs, coordinates, revisions, code) */
-  --font-ui:"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+  --font-ui:ExhibitPretendard,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
   --font-mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
   /* motion: hover 140ms, base 240ms; zeroed under prefers-reduced-motion */
   --dur-fast:140ms;--dur-base:240ms;--ease-out:cubic-bezier(.16,1,.3,1);--ease-shake:cubic-bezier(.36,.07,.19,.97);
   /* layers */
   --z-sticky:35;--z-toast:60;
   /* shell geometry (desktop; the compact shell overrides in workbench_ui.css) */
-  --product-bar:50px;--status-h:32px;--inspector-w:252px;--rail-w:256px;--control-h:36px;
+  --product-bar:62px;--status-h:34px;--inspector-w:288px;--rail-w:212px;--control-h:36px;
   /* legacy alias kept only for workbench_ui.css (loaded earlier, owns --work-* names) */
   --work-accent:var(--color-action);--work-border:var(--color-line);
 }
@@ -356,3 +376,8 @@ html:has(dialog.authoring-dialog[open]){overflow:hidden}
  #conceptDetail>.tag{display:inline-flex;margin:0 0 var(--space-1)}
  #conceptDetail>h3:first-of-type{margin-top:0}
 }
+
+:is(.plan-palette,#view-spatial,.cover-plan-meta) [data-zone-role=entry] {--zone-fill:var(--plan-entry)}
+:is(.plan-palette,#view-spatial,.cover-plan-meta) [data-zone-role=core] {--zone-fill:var(--plan-core)}
+:is(.plan-palette,#view-spatial,.cover-plan-meta) [data-zone-role=closing] {--zone-fill:var(--plan-closing)}
+:is(.plan-palette,#view-spatial,.cover-plan-meta) [data-zone-role=other] {--zone-fill:var(--plan-other)}

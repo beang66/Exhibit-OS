@@ -14,6 +14,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
+from exhibit_font import FONT_FILE
 from engine import change_asset, impacted_outputs, load, render_svg, validate
 from dxf_io import DXFImportError, apply_site_candidate, parse_dxf_bytes
 from cad_semantics import inspect_cad_semantics, finalize_cad_semantics
@@ -835,6 +836,10 @@ def general_project_open(project_id:str,req:WorkspaceOpen):
         _write_workspace(state)
         _restore_workspace_runtime(_workspace_record())
         return _workspace_payload()
+
+@app.get('/general/fonts/pretendard-v1.3.9.woff2')
+def workbench_font():
+    return FileResponse(FONT_FILE, media_type='font/woff2', headers={'Cache-Control': 'public, max-age=31536000, immutable'})
 
 @app.get('/general/workbench.css')
 def workbench_stylesheet():

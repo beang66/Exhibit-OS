@@ -1,0 +1,203 @@
+{
+  "candidates": {
+    "GEN-04": {
+      "server": {
+        "OPS-STORE": "07",
+        "MOBILITY-MOCKUP": "06",
+        "ROBOT-MEDIA": "08",
+        "ENERGY-MODEL": "02",
+        "MEETING-A": "04",
+        "MEETING-B": "05",
+        "AI-EXPLAINER": "01",
+        "WELCOME": "10",
+        "SDV-CONSOLE": "09",
+        "EVIDENCE-WALL": "03"
+      },
+      "project": {
+        "OPS-STORE": "07",
+        "MOBILITY-MOCKUP": "06",
+        "ROBOT-MEDIA": "08",
+        "ENERGY-MODEL": "02",
+        "MEETING-A": "04",
+        "MEETING-B": "05",
+        "AI-EXPLAINER": "01",
+        "WELCOME": "10",
+        "SDV-CONSOLE": "09",
+        "EVIDENCE-WALL": "03"
+      },
+      "canvas": {
+        "OPS-STORE": "07",
+        "MOBILITY-MOCKUP": "06",
+        "ROBOT-MEDIA": "08",
+        "ENERGY-MODEL": "02",
+        "MEETING-A": "04",
+        "MEETING-B": "05",
+        "AI-EXPLAINER": "01",
+        "WELCOME": "10",
+        "SDV-CONSOLE": "09",
+        "EVIDENCE-WALL": "03"
+      },
+      "layers": {
+        "OPS-STORE": "07",
+        "MOBILITY-MOCKUP": "06",
+        "ROBOT-MEDIA": "08",
+        "ENERGY-MODEL": "02",
+        "MEETING-A": "04",
+        "MEETING-B": "05",
+        "AI-EXPLAINER": "01",
+        "WELCOME": "10",
+        "SDV-CONSOLE": "09",
+        "EVIDENCE-WALL": "03"
+      },
+      "inspector": {
+        "EVIDENCE-WALL": "03",
+        "OPS-STORE": "07"
+      },
+      "workThumbnail": {
+        "isSvg": true,
+        "size": 320
+      },
+      "modelShaBefore": "7de0260d0929b4448b0960a25f480f0eb53381c1012d6c62bbcc1cb04a2e2c7e",
+      "modelShaAfter": "7de0260d0929b4448b0960a25f480f0eb53381c1012d6c62bbcc1cb04a2e2c7e"
+    },
+    "GEN-01": {
+      "server": {
+        "OPS-STORE": "07",
+        "MOBILITY-MOCKUP": "06",
+        "ROBOT-MEDIA": "08",
+        "ENERGY-MODEL": "02",
+        "MEETING-A": "04",
+        "MEETING-B": "05",
+        "AI-EXPLAINER": "01",
+        "WELCOME": "10",
+        "SDV-CONSOLE": "09",
+        "EVIDENCE-WALL": "03"
+      },
+      "project": {
+        "OPS-STORE": "07",
+        "MOBILITY-MOCKUP": "06",
+        "ROBOT-MEDIA": "08",
+        "ENERGY-MODEL": "02",
+        "MEETING-A": "04",
+        "MEETING-B": "05",
+        "AI-EXPLAINER": "01",
+        "WELCOME": "10",
+        "SDV-CONSOLE": "09",
+        "EVIDENCE-WALL": "03"
+      },
+      "canvas": {
+        "OPS-STORE": "07",
+        "MOBILITY-MOCKUP": "06",
+        "ROBOT-MEDIA": "08",
+        "ENERGY-MODEL": "02",
+        "MEETING-A": "04",
+        "MEETING-B": "05",
+        "AI-EXPLAINER": "01",
+        "WELCOME": "10",
+        "SDV-CONSOLE": "09",
+        "EVIDENCE-WALL": "03"
+      },
+      "layers": {
+        "OPS-STORE": "07",
+        "MOBILITY-MOCKUP": "06",
+        "ROBOT-MEDIA": "08",
+        "ENERGY-MODEL": "02",
+        "MEETING-A": "04",
+        "MEETING-B": "05",
+        "AI-EXPLAINER": "01",
+        "WELCOME": "10",
+        "SDV-CONSOLE": "09",
+        "EVIDENCE-WALL": "03"
+      },
+      "inspector": {
+        "EVIDENCE-WALL": "03",
+        "OPS-STORE": "07"
+      },
+      "workThumbnail": {
+        "isSvg": true,
+        "size": 320
+      },
+      "modelShaBefore": "60f08acfde9a03cd0cfb35b0f41eefcc62b42b538ae4b1d8a204e74a0815d632",
+      "modelShaAfter": "60f08acfde9a03cd0cfb35b0f41eefcc62b42b538ae4b1d8a204e74a0815d632"
+    }
+  },
+  "comparison": {
+    "GEN-04": {
+      "OPS-STORE": "07",
+      "MOBILITY-MOCKUP": "06",
+      "ROBOT-MEDIA": "08",
+      "ENERGY-MODEL": "02",
+      "MEETING-A": "04",
+      "MEETING-B": "05",
+      "AI-EXPLAINER": "01",
+      "WELCOME": "10",
+      "SDV-CONSOLE": "09",
+      "EVIDENCE-WALL": "03"
+    },
+    "GEN-01": {
+      "OPS-STORE": "07",
+      "MOBILITY-MOCKUP": "06",
+      "ROBOT-MEDIA": "08",
+      "ENERGY-MODEL": "02",
+      "MEETING-A": "04",
+      "MEETING-B": "05",
+      "AI-EXPLAINER": "01",
+      "WELCOME": "10",
+      "SDV-CONSOLE": "09",
+      "EVIDENCE-WALL": "03"
+    },
+    "GEN-02": {
+      "OPS-STORE": "07",
+      "MOBILITY-MOCKUP": "06",
+      "ROBOT-MEDIA": "08",
+      "ENERGY-MODEL": "02",
+      "MEETING-A": "04",
+      "MEETING-B": "05",
+      "AI-EXPLAINER": "01",
+      "WELCOME": "10",
+      "SDV-CONSOLE": "09",
+      "EVIDENCE-WALL": "03"
+    }
+  },
+  "pythonParity": {
+    "input": [
+      "같음",
+      "",
+      "𐀀",
+      "같음",
+      "A2",
+      "A10",
+      "A",
+      "a",
+      "é",
+      "é"
+    ],
+    "expected": [
+      "07",
+      "09",
+      "10",
+      "08",
+      "03",
+      "02",
+      "01",
+      "04",
+      "05",
+      "06"
+    ],
+    "numbers": [
+      "07",
+      "09",
+      "10",
+      "08",
+      "03",
+      "02",
+      "01",
+      "04",
+      "05",
+      "06"
+    ],
+    "unchanged": true
+  },
+  "badImageResources": [],
+  "errors": []
+}

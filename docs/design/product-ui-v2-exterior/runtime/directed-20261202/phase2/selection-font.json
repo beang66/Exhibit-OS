@@ -1,0 +1,23 @@
+{
+  "selectionB": [
+    {
+      "title": "A안 · GEN-04",
+      "button": "false",
+      "marked": false
+    },
+    {
+      "title": "B안 · GEN-01 선택됨",
+      "button": "true",
+      "marked": true
+    },
+    {
+      "title": "C안 · GEN-02",
+      "button": "false",
+      "marked": false
+    }
+  ],
+  "fontRequests": [
+    "/general/fonts/pretendard-v1.3.9.woff2"
+  ],
+  "errors": []
+}
