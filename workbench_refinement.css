@@ -41,7 +41,7 @@
   /* layers */
   --z-sticky:35;--z-toast:60;
   /* shell geometry (desktop; the compact shell overrides in workbench_ui.css) */
-  --product-bar:56px;--status-h:36px;--inspector-w:304px;--rail-w:224px;--control-h:36px;
+  --product-bar:50px;--status-h:32px;--inspector-w:252px;--rail-w:256px;--control-h:36px;
   /* legacy alias kept only for workbench_ui.css (loaded earlier, owns --work-* names) */
   --work-accent:var(--color-action);--work-border:var(--color-line);
 }
@@ -350,9 +350,7 @@ html:has(dialog.authoring-dialog[open]){overflow:hidden}
 .subtabs{display:flex;gap:var(--space-3,24px)}
 .subtabs>button{padding:0 2px}
 @media(min-width:1101px){
- .concept-tile.is-selected .story-sequence li{padding-bottom:28px}
- .concept-tile.is-selected .story-sequence li .story-leg{right:var(--space-1-5);bottom:var(--space-1)}
- #deliverFormats .deliver-art img{max-height:116px}
+
  #planningReview .finding-row{grid-template-columns:96px minmax(0,1fr) auto}
  .cover-titleblock{border-color:var(--color-line-strong)}
  #conceptDetail>.tag{display:inline-flex;margin:0 0 var(--space-1)}

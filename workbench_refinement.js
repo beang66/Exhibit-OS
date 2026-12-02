@@ -208,7 +208,7 @@
       pin.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pin.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
       svg.append(pin);
     }
-    svg.append(svgEl('polygon',{points:path(bounds),fill:'none',stroke:drawingInk.boundary,'stroke-width':3.2,'stroke-linejoin':'round'}));
+    svg.append(svgEl('polygon',{points:path(bounds),fill:'none',stroke:drawingInk.boundary,'stroke-width':1.8,'stroke-linejoin':'round'}));
     for(const [key,label,color] of [['entrances','입구',drawingInk.entry],['exits','출구',drawingInk.exit]]){
       for(const [index,portal] of (model.site[key]||[]).entries()){
         const state=routeMarkerState(model,key,portal,index),used=state==='used';
@@ -217,8 +217,10 @@
         marker.append(svgEl('title',{},portalId(portal,key,index)+' · '+status));
         marker.append(svgEl('circle',{cx:fmt(X(portal.point[0])),cy:fmt(Y(portal.point[1])),r:7,fill:used?color:theme.surface,stroke:used?theme.surface:theme.muted,'stroke-width':2.5,'stroke-dasharray':used?'none':'3 2'}));
         const left=portal.point[0]<cx;
-        marker.append(svgEl('text',{class:'portal-label',x:fmt(X(portal.point[0])+(left?12:-12)),y:fmt(Y(portal.point[1])-12),
-          'text-anchor':left?'start':'end','font-family':theme.font,fill:used?color:theme.muted,'font-size':16,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},label+' · '+status));
+        const px=X(portal.point[0]),py=Y(portal.point[1]),tx=left?X(x0)-12:X(x1)+12;
+        marker.append(svgEl('line',{x1:px+(left?-7:7),y1:py,x2:tx,y2:py,stroke:used?color:theme.muted,'stroke-width':1}));
+        const text=svgEl('text',{class:'portal-label',x:tx,y:py-4,'text-anchor':left?'end':'start','font-family':theme.font,fill:used?color:theme.muted,'font-size':16,'pointer-events':'none'});
+        text.append(svgEl('tspan',{x:tx},label),svgEl('tspan',{x:tx,dy:17,'font-size':13},status));marker.append(text);
         svg.append(marker);
       }
     }
@@ -267,7 +269,7 @@
     const width=Math.max(120,toNum(options.width)||320),height=Math.max(96,toNum(options.height)||190);
     const xs=boundary.map(p=>toNum(p[0])),ys=boundary.map(p=>toNum(p[1]));
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    const padding=detail?14:18;
+    const padding=options.compact?4:detail?14:18;
     const scale=Math.min((width-padding*2)/Math.max(.01,x1-x0),(height-padding*2)/Math.max(.01,y1-y0));
     const X=x=>width/2+(toNum(x)-(x0+x1)/2)*scale,Y=y=>height/2-(toNum(y)-(y0+y1)/2)*scale;
     const points=vertices=>vertices.map(p=>fmt(X(p[0]))+','+fmt(Y(p[1]))).join(' ');
@@ -302,7 +304,7 @@
         const marker=svgEl('g',{'data-portal':key,'data-route-state':state});
         marker.append(svgEl('title',{},label+' · '+portalId(portal,key,index)+' · '+status));
         marker.append(svgEl('circle',{cx:fmt(x),cy:fmt(y),r:detail?4.5:3.2,fill:used?color:theme.surface,stroke:used?theme.surface:theme.muted,'stroke-width':1.6,'stroke-dasharray':used?'none':'2 1'}));
-        if(detail)marker.append(svgEl('text',{x:fmt(x+(x<width/2?8:-8)),y:fmt(y+(y<height/2?16:-8)),
+        if(detail&&!options.compact)marker.append(svgEl('text',{x:fmt(x+(x<width/2?8:-8)),y:fmt(y+(y<height/2?16:-8)),
           'text-anchor':x<width/2?'start':'end','font-family':theme.font,'font-size':11,'font-weight':600,
           fill:used?color:theme.muted,'paint-order':'stroke',stroke:theme.surface,'stroke-width':3},label+' · '+status));
         svg.append(marker);

@@ -17,7 +17,7 @@ try {
   await p.sleep(1500);
   // --- shell
   const shell = await p.ev(`(()=>{const nav=document.querySelector('#workflowNav'),tabs=[...nav.querySelectorAll('[role=tab]')];return {role:nav.getAttribute('role'),orient:nav.getAttribute('aria-orientation'),tabs:tabs.length,names:tabs.map(t=>t.textContent.trim()),h:document.querySelector('.product-header').getBoundingClientRect().height,rail:!!document.querySelector('.project-rail'),status:document.querySelector('.status-bar').getBoundingClientRect().height,doctype:document.doctype&&document.doctype.name,quirks:document.compatMode}})()`);
-  check('shell: 6 tabs in a horizontal tablist inside a 56px header, no rail, 36px status line', shell.role === 'tablist' && shell.orient === 'horizontal' && shell.tabs === 6 && shell.h === 56 && !shell.rail && shell.status === 36, shell);
+  check('shell: six desktop tabs, 50px header and 32px status line', shell.role === 'tablist' && shell.orient === 'horizontal' && shell.tabs === 6 && shell.h === 50 && !shell.rail && shell.status === 32, shell);
   check('shell: standards mode with doctype', shell.doctype === 'html' && shell.quirks === 'CSS1Compat', shell);
   // --- keyboard navigation of tabs
   await p.ev(`document.querySelector('#workflowNav [data-stage=dashboard]').focus();true`);
@@ -32,7 +32,7 @@ try {
   await click('#resourceMenu summary');
   check('menu: opens on click, 4 entries', await p.ev(`document.querySelector('#resourceMenu').open&&document.querySelectorAll('#resourceMenu .resource-pop :is(button,a)').length===4`));
   const pop = await p.ev(`(()=>{const r=document.querySelector('.resource-pop').getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,w:innerWidth}})()`);
-  check('menu: popover stays inside the viewport and below the header', pop.r <= pop.w && pop.l >= 0 && pop.t >= 56, pop);
+  check('menu: popover stays inside the viewport and below the header', pop.r <= pop.w && pop.l >= 0 && pop.t >= shell.h, pop);
   await key('Escape', 27); await p.sleep(250);
   check('menu: Escape closes and returns focus to the trigger', await p.ev(`!document.querySelector('#resourceMenu').open&&document.activeElement.matches('#resourceMenu summary')`));
   await click('#resourceMenu summary'); await click('#view-dashboard h1');
@@ -108,8 +108,8 @@ try {
   await p.ev(`document.querySelector('#saveProject')?.click();true`); await p.sleep(1200);
   check('persistence: project save reports saved', await p.ev(`/저장됨/.test(document.querySelector('#projectSaveState').textContent)`), await p.ev(`document.querySelector('#projectSaveState').textContent`));
   await p.goto(BASE + '/general'); await p.sleep(3500);
-  const re = await p.ev(`({name:document.querySelector('#projectName').textContent,cands:document.querySelectorAll('#candidateSwitch button').length,sel:document.body.dataset.stage})`);
-  check('persistence: reload reopens the same project with 3 candidates', /CES2027/.test(re.name) && re.cands === 3, re);
+  const re = await p.ev(`({name:document.querySelector('#projectName').textContent,id:document.querySelector('#projectName').dataset.projectId,cands:document.querySelectorAll('#candidateSwitch button').length,sel:document.body.dataset.stage})`);
+  check('persistence: reload reopens the named project and its ID with 3 candidates', re.name===pj.title && re.id===pj.tb[0] && re.cands === 3, re);
   check('console: no uncaught JS errors in the whole run', p.errors.length === 0, p.errors.slice(0, 4));
 } catch (e) { check('run completed without a harness exception', false, String(e.message || e)); }
 finally {

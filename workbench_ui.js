@@ -497,7 +497,7 @@ function updateStatusBar(){
 }
 function refreshProject(program,hasInput){
  const name=$('projectName'),p=programForDisplay(),projectId=p?.project_id||'',area=program.site.boundary.length>=3?trimNumber(polygonArea(program.site.boundary)):null;
- name.textContent=p?String(activeProject?.title||p.brief?.title||p.brief?.brand||projectId||'프로젝트 ID 미정'):hasInput?'입력 오류 · 확인 필요':'프로젝트 불러오는 중…';
+ name.textContent=p?String(p.brief?.title||activeProject?.title||p.brief?.brand||projectId||'프로젝트 ID 미정'):hasInput?'입력 오류 · 확인 필요':'프로젝트 불러오는 중…';
  name.title=[name.textContent,projectId].filter(Boolean).join(' · ');name.dataset.projectId=projectId;name.dataset.siteArea=area??'';
  $('projectContext').querySelector('small').textContent=(area!=null?area+'㎡ · ':'')+'현장 미검증';
  renderCover(program);
@@ -674,7 +674,9 @@ function renderEvidence(p,c){
  $('conceptSelection').textContent=chosenConcept?'선택한 컨셉 · '+chosenConcept.title:opts.length?opts.length+'개 초안 · 아직 선택하지 않았습니다.':'';
  $('conceptSelection').hidden=!opts.length;
  $('conceptFeedback').hidden=!conceptPreviewError;$('conceptFeedback').textContent=conceptPreviewError;$('conceptFeedback').tabIndex=-1;
- $('conceptGallery').innerHTML=conceptPreviewBusy?coverSkeleton([80,60,90],'컨셉 입력과 관람 순서를 확인하는 중…',true):opts.map((opt,i)=>{
+ const galleryOptions=chosenConcept?[chosenConcept,...opts.filter(opt=>opt!==chosenConcept)]:opts;
+ $('conceptGallery').innerHTML=conceptPreviewBusy?coverSkeleton([80,60,90],'컨셉 입력과 관람 순서를 확인하는 중…',true):galleryOptions.map(opt=>{
+  const i=opts.indexOf(opt);
   const active=opt.id===context.selectedId;
   return `<article class="concept-tile ${active?'is-selected':''}"><div class="concept-eyebrow"><small>컨셉 ${String(i+1).padStart(2,'0')}</small>${active?'<span class="concept-selected"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>선택됨</span>':''}</div><h3>${esc(opt.title)}</h3><p>${esc(opt.spatial_thesis)}</p>${conceptStory(opt,p.zones,conceptLegs(opt,c))}<div class="concept-foot"><small>연결 근거 ${opt.reference_ids.length}건</small><button type="button" data-workbench-concept="${esc(opt.id)}" aria-pressed="${active}"${active?' aria-controls="conceptDetail"':''}>${active?'선택한 컨셉 · 상세 보기':'이 컨셉 선택'}</button></div></article>`;
  }).join('')||`<div class="workbench-panel task-empty"><h2>관람 경험부터 구성하세요</h2><p>${canPreview?p.zones.length?'브리프와 존을 바탕으로 내러티브·대표 경험·관람 순서를 비교합니다. 현장 도면이나 배치 계산은 아직 필요하지 않습니다.':'경험을 담을 존을 먼저 작성하세요. 면적과 동선 검증은 공간 단계에서 진행합니다.':'경험 목표와 관람객을 적으면 배치 생성 전에도 컨셉 초안을 작성할 수 있습니다.'}</p><button type="button" class="primary" ${canPreview?p.zones.length?'data-preview-concepts':'data-authoring="zones"':'data-go="brief"'}>${canPreview?p.zones.length?'컨셉 초안 만들기':'존 작성하기':'브리프 작성하기'}</button></div>`;
@@ -970,7 +972,7 @@ function renderDeliverables(){
  if(stalePlan)panel.textContent=`원본과 다름 · 이전 후보 ${stalePlan.candidate} / 입력 Revision ${stalePlan.revision}. ${stalePlan.detail} 현재 입력으로 다시 생성하세요.`;
  $('deliverFormats').innerHTML=Object.entries(formats).map(([key,label],i)=>{
   const status=ready?`${c.id} · Rev ${revision}`:stalePlan?'원본과 다름':'생성 전';
-  const art=ready?(key==='plan.svg'?`<img src="${candidateThumbnail(assetModel,{detail:true,zoneLabels:"id",width:320,height:240})}" alt="" width="320" height="240">`:documentCover(key,assetModel)):
+  const art=ready?(key==='plan.svg'?`<img src="${candidateThumbnail(assetModel,{detail:true,compact:true,zoneLabels:"id",width:288,height:216})}" alt="" width="288" height="216">`:documentCover(key,assetModel)):
    `<span class="document-cover document-cover--empty"><b>생성 전</b><small>배치안을 먼저 만들어 주세요.</small></span>`;
   return `<button type="button" class="${i<3?'deliver-cover':'deliver-technical'}" data-format="${key}" aria-pressed="${deliverFormat===key}" aria-controls="deliverPreview" ${ready?'':'disabled'}><span>${label}</span>${i<3?`<span class="deliver-art" aria-hidden="true">${art}</span>`:''}<small>${esc(status)}</small></button>`;
  }).join('');
@@ -1406,7 +1408,7 @@ async function hydrateProjectWorkspace(out){
   briefSavedInput=null;projectDirty=false;projectConflict=false;projectSaveError='';workspaceReady=true;
   message('');
   showWorkbench(views[draft.stage]?draft.stage:'dashboard');
-  $('projectName').textContent=activeProject.title;
+  $('projectName').textContent=out.program.brief?.title||activeProject.title;
   if(!out.program.brief?.title&&!out.program.brief?.brand)$('coverTitle').textContent=activeProject.title;
   if(out.restoration_notice)message(out.restoration_notice);
  }catch(err){projectSaveError='프로젝트를 온전히 복원하지 못했습니다. '+err.message;throw err}

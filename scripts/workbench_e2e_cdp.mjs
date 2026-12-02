@@ -68,8 +68,8 @@ async function projectFidelity(){
    ctaInLead:el('.project-lead').contains(el('#coverNextAction')),headerBg:getComputedStyle(el('.product-header')).backgroundColor,
    activeTab:getComputedStyle(el('#workflowNav [aria-selected=true]')).borderBottomColor,cells:document.querySelectorAll('#coverTitleBlock>div').length};
  })()`);
- assert(m.header[3]===56&&m.navInHeader&&!m.rail&&m.paper==='rgb(250, 250, 250)'&&m.headerBg==='rgb(24, 24, 27)', 'D2 shell: 56px ink header carries the navigation, no left rail, neutral paper: '+JSON.stringify(m));
- assert(m.status[3]===36&&m.status[1]+m.status[3]<=900&&m.activeTab==='rgb(195, 185, 165)', 'D2 shell: 36px status line inside the viewport, active tab marked with the beige rule: '+JSON.stringify(m));
+ assert(m.header[3]===50&&m.navInHeader&&!m.rail&&m.paper==='rgb(250, 250, 250)'&&m.headerBg==='rgb(24, 24, 27)', 'Desktop: 50px ink header carries the navigation, no left rail, neutral paper: '+JSON.stringify(m));
+ assert(m.status[3]===32&&m.status[1]+m.status[3]<=900&&m.activeTab==='rgb(195, 185, 165)', 'Desktop: 32px status line inside the viewport, active tab marked with the beige rule: '+JSON.stringify(m));
  assert(m.title[0]===48&&m.type===36&&m.ctaInLead&&m.cta[3]>=44&&m.cells===6, 'D2 Project: 48px page edge, 36px title, working next action in the lead column, six-cell title block: '+JSON.stringify(m));
  assert(m.plan[0]>m.lead[0]+m.lead[2]&&m.plan[1]===m.lead[1]&&m.tb[1]>=m.plan[1]+m.plan[3]-2&&m.work[1]>m.tb[1]+m.tb[3]&&m.work[1]+m.work[3]<=1000, 'D2 Project: lead column beside the drawing sheet, title block under it, recent work after: '+JSON.stringify(m));
  recordEvidence('PROJECT_FIDELITY',m);
@@ -81,7 +81,7 @@ async function approvedLayout(){
   if(!await evaljs(`(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();return (${assertion})})()`))failures.push(message);
  };
  await go('dashboard');
- await geometry(`box('.product-header').left===0&&box('.product-header').width===document.documentElement.clientWidth&&box('#workflowNav').bottom<=box('.product-header').bottom&&box('.status-bar').height===36`, 'D2 shell: header spans the width and holds the navigation; status line is 36px');
+ await geometry(`box('.product-header').left===0&&box('.product-header').width===document.documentElement.clientWidth&&box('#workflowNav').bottom<=box('.product-header').bottom&&box('.status-bar').height===32`, 'Desktop: header spans the width and holds the navigation; status line is 32px');
  await geometry(`box('.project-plan').left>box('.project-lead').right&&box('#coverTitleBlock').top>=box('.project-plan').bottom-2&&box('#projectWork').top>box('#coverTitleBlock').bottom`, 'D2 Project: drawing sheet beside the lead column, work below');
  await go('brief');
  await geometry(`box('#briefForm').right<=box('#briefRefs').left&&box('#briefForm').width>=560&&box('#briefRefs').width>=300&&box('#briefRefs').top<=box('#briefForm').top+8`, 'D2 Brief: working form with the evidence column beside it');
