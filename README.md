@@ -18,20 +18,45 @@
 
 <div align="center"><img src="docs/screenshots/spatial.png" width="95%" alt="Exhibit OS Spatial Studio — 공간 조닝, 관람 동선, 전시품 좌표 Inspector"></div>
 
-**기획·제품 설계·검수:** 안정빈 · AI 에이전트 협업 개발(Codex / Claude)
+**🗓️ 작업 기간:** 2026.11.19–11.20 (저장소 개발 이력 기준) · **👤 담당 역할:** 안정빈 — 제품 기획, 전시·BX 공간 요구사항 정의, UX 설계, 구현 방향 결정 및 품질 검수 / Codex·Claude 협업 구현 및 QA
 
-| 작업 화면 | 공간 검증 시나리오 | 배치 대안 | 규칙 기반 컨셉 | 산출물 형식 |
-| :---: | :---: | :---: | :---: | :---: |
-| 6개 | 4종 (72–420㎡) | 최대 4안 | 3안 | HTML · SVG · JSON |
+<a id="highlights"></a>
+
+### 🏆 핵심 성과
+
+| 123개 | 12회 | 10m | 4종 |
+| :---: | :---: | :---: | :---: |
+| 자동 회귀·계약 테스트 통과 | 72·120·216·420㎡ 공간 반복 검증 | 가상 420㎡ 사례의 개념 관람 경로 단축 | 데스크톱부터 모바일까지 화면 해상도 검증 |
+
+[테스트·벤치마크 근거](#verification) · [GitHub Actions 검증 통과](../../actions/runs/46830906911)
+
+<a id="fullstack"></a>
+
+### 🧱 풀스택 구성
+
+| 계층 | 기술 | 구현 범위 |
+| --- | --- | --- |
+| Frontend | HTML · CSS · JavaScript · SVG | 6개 기획 화면, 벡터 캔버스, 속성 편집·비교 |
+| Backend | Python · FastAPI · Uvicorn | 공간 생성·검증·수정, 산출물 API |
+| 공간·CAD | Shapely · ezdxf · CADCraft(선택) | 기하 연산, 제약 검사, DXF 추출·검토 |
+| 데이터 | JSON · JSON Schema | 공간 모델, 후보, Revision 및 검토 이력 |
+| AI | 규칙 기반 엔진 · OpenAI Responses API(선택) | 범용 컨셉 생성, 기존 CASE-001 AI 제안·크리틱 |
+| 실행·검증 | 로컬 웹 서버 · pytest · Chrome CDP · GitHub Actions | 로컬 실행, 회귀 및 브라우저 검증 |
+
+<a id="features"></a>
+
+### ✨ 핵심 기능
 
 | 브랜드 경험 기획 | 공간 배치 | 비교·검토 | 산출물 |
 | --- | --- | --- | --- |
 | 목표와 경험의 구조화 | 기하 데이터 기반 설계 | 근거 기반 대안 선택 | 동일 Revision의 결과물 |
-| 브리프<br>컨셉·스토리<br>레퍼런스 | DXF 입력<br>조닝·전시품<br>동선 탐색 | A/B/C 비교<br>제약 검사<br>사람의 BX 평가 | HTML 기획서<br>HTML 슬라이드<br>SVG·JSON |
+| 브리프·레퍼런스<br>규칙 기반 컨셉 3안<br>스토리·관람 순서 | DXF 입력<br>조닝·전시품 배치<br>최대 4개 배치 대안 | A/B/C 비교<br>공간 제약 검사<br>사람의 BX 평가 | HTML 기획서<br>HTML 슬라이드<br>SVG·JSON |
 
 <a id="contents"></a>
 
 ## 📑 목차
+
+[핵심 성과](#highlights) · [풀스택 구성](#fullstack) · [핵심 기능](#features)
 
 1. [개요](#overview)
 2. [기획 배경](#problem)
@@ -56,7 +81,7 @@
 | 대상 | 전시 기획자, BX 기획자, 공간 디자이너, 프로젝트 검토 담당자 |
 | 설계 원칙 | Geometry as source of truth · Evidence before approval · Human-in-the-loop |
 | 역할 | 안정빈: 제품 기획, 공간·BX 도메인 정의, UX 설계 및 검수 / AI 에이전트 협업 구현·QA |
-| 개발 기록 | 2026년 11월 개발 이력은 [CHANGELOG](CHANGELOG.md) 및 [개발 로그](docs/development/) 참고 |
+| 작업 기간 | 2026.11.19–11.20 (저장소 개발 이력 기준) · [CHANGELOG](CHANGELOG.md) · [개발 로그](docs/development/) |
 | 실행 환경 | Python 기반 단일 사용자 로컬 웹앱, Windows / macOS / Linux |
 | 제품 범위 | 전시 개념 기획 및 대안 검토. CAD 저작 도구, BIM, ERP 또는 시공 승인 시스템을 대체하지 않음 |
 
@@ -386,7 +411,7 @@ CADCraft는 Windows의 선택적 검토 도구입니다. 미설치 상태에서�
 | 공간 기준선 | 72/120/216/420㎡ 합성 사례, 각 3회 | 12회 측정; [반복 벤치마크](docs/benchmarks/optimization-baseline-repeated-2026-11-19.md) |
 | 경로 개선 | 가상 420㎡ GEN-02 동일 입력 비교 | 109.08m → 99.08m, 개념 경로 10m 단축; [근거](docs/benchmarks/route-shortcut-regression-v091.md) |
 | 독립 시각 QA | Claude 스크린샷 검수 및 P1 재검수 | P1 3건 수정 후 gate PASS; [QA 기록](docs/development/DEVLOG-2026-11-20-v094-p1-claude-reqa.md) |
-| 원격 CI | GitHub Actions Verify | [이전 실행 실패](../../actions/runs/45987629062); [최신 실행 기록](../../actions) |
+| 원격 CI | GitHub Actions Verify | [검증 통과](../../actions/runs/46830906911) · [전체 실행 기록](../../actions) |
 | 확인하지 않은 범위 | 실제 BX 기획자 과업 평가, 실제 허가 CAD, 실기기·스크린리더, 현장 안전·권리 | 별도의 전문가 검토와 실무 검증 필요 |
 
 위 자동 테스트와 벤치마크는 공간·소프트웨어 검증의 근거이며 실제 전시 성과 또는 시공 적합성을 측정한 값이 아닙니다.
