@@ -86,7 +86,7 @@ textarea.input{font-size:var(--text-xs);line-height:1.65;min-height:240px;font-f
 .workbench-panel p,.workspace .workbench-panel p{font-size:var(--text-sm);line-height:1.7;color:var(--color-muted)}
 .workbench-field{margin:16px 0}
 /* Pressed / selected controls: 2px black edge drawn inside the box, so selection never shifts layout. */
-[aria-pressed="true"]:is(.segments>button,.seg>button,.subtabs>button,#toggleCompare,.deliver-list button),#toggleCompare[aria-pressed="true"]{background:var(--color-surface)!important;color:var(--color-ink)!important;border-color:var(--color-action)!important;box-shadow:inset 0 0 0 1px var(--color-action)!important;font-weight:var(--weight-strong)}
+[aria-pressed="true"]:is(.segments>button,.seg>button,#toggleCompare,.deliver-list button),#toggleCompare[aria-pressed="true"]{background:var(--color-surface)!important;color:var(--color-ink)!important;border-color:var(--color-action)!important;box-shadow:inset 0 0 0 1px var(--color-action)!important;font-weight:var(--weight-strong)}
 
 /* ---------- metrics, canvas, drawing sheet ---------- */
 .workspace .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 24px}
@@ -344,4 +344,17 @@ html:has(dialog.authoring-dialog[open]){overflow:hidden}
 @media(max-width:760px){
  .spatial-compare-cards>.workbench-panel:only-child{display:block}
  .spatial-compare-cards>.workbench-panel:only-child>img{height:180px;max-height:none;margin-block:var(--space-1)}
+}
+
+/* EXO-EXT-D4 visual corrections (desktop) */
+.subtabs{display:flex;gap:var(--space-3,24px)}
+.subtabs>button{padding:0 2px}
+@media(min-width:1101px){
+ .concept-tile.is-selected .story-sequence li{padding-bottom:28px}
+ .concept-tile.is-selected .story-sequence li .story-leg{right:var(--space-1-5);bottom:var(--space-1)}
+ #deliverFormats .deliver-art img{max-height:116px}
+ #planningReview .finding-row{grid-template-columns:96px minmax(0,1fr) auto}
+ .cover-titleblock{border-color:var(--color-line-strong)}
+ #conceptDetail>.tag{display:inline-flex;margin:0 0 var(--space-1)}
+ #conceptDetail>h3:first-of-type{margin-top:0}
 }
