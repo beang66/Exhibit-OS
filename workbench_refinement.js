@@ -135,6 +135,20 @@
       pin.querySelector('.asset-dot').setAttribute('stroke-width',2/scale);
       const text=pin.querySelector('text');text.setAttribute('font-size',Math.min(12,radius)/scale);text.setAttribute('y',y+Math.min(4.3,radius/3)/scale);
     }
+    // The read-only canvas badges must not cover a portal callout.
+    const overlay=currentSvg.parentElement?.querySelector('.canvas-overlay');
+    if(overlay){
+      const labels=[...currentSvg.querySelectorAll('.portal-label,.zone-label,.asset-dot')].map(e=>e.getBoundingClientRect());
+      let free=false;
+      const corners=[['12px','auto','auto','12px'],['auto','12px','auto','12px'],['12px','auto','12px','auto'],['auto','12px','12px','auto']];
+      for(const [left,right,top,bottom] of corners){
+        Object.assign(overlay.style,{left,right,top,bottom});
+        const r=overlay.getBoundingClientRect();
+        if(!labels.some(b=>r.left<b.right+4&&r.right>b.left-4&&r.top<b.bottom+4&&r.bottom>b.top-4)){free=true;break;}
+      }
+      // Counts and approval state remain available in the adjacent sheet/inspector.
+      overlay.style.visibility=free?'visible':'hidden';
+    }
   }
   function zoom(factor){
     if(!currentSvg)return;
@@ -209,18 +223,52 @@
       svg.append(pin);
     }
     svg.append(svgEl('polygon',{points:path(bounds),fill:'none',stroke:drawingInk.boundary,'stroke-width':1.8,'stroke-linejoin':'round'}));
+    // Portal markers retain their model coordinates. Pack their two-line callouts
+    // outside the nearest drawing edge, not into a shared left/right position.
+    const portalBoxes=[],sheet={l:X(x0),r:X(x1),t:Y(y1),b:Y(y0)};
+    const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+    const overlaps=(a,b)=>a.l<b.r+5&&a.r>b.l-5&&a.t<b.b+5&&a.b>b.t-5;
+    function portalCallout(px,py,label,status){
+      textMeasure.font='16px '+theme.font;
+      const labelWidth=textMeasure.measureText(label).width;
+      textMeasure.font='13px '+theme.font;
+      const w=Math.ceil(Math.max(labelWidth,textMeasure.measureText(status).width))+8,h=39;
+      const sides=[['left',Math.abs(px-sheet.l)],['right',Math.abs(px-sheet.r)],['top',Math.abs(py-sheet.t)],['bottom',Math.abs(py-sheet.b)]].sort((a,b)=>a[1]-b[1]);
+      for(const [side] of sides){
+        const horizontal=side==='top'||side==='bottom';
+        for(let step=0;step<=90;step++){
+          const shift=step===0?0:Math.ceil(step/2)*12*(step%2?1:-1);
+          const x=horizontal?clamp(px-w/2+shift,4,WORLD_W-w-4):side==='left'?sheet.l-12-w:sheet.r+12;
+          const y=horizontal?(side==='top'?sheet.t-12-h:sheet.b+12):clamp(py-h/2+shift,4,WORLD_H-h-4);
+          const box={l:x,r:x+w,t:y,b:y+h};
+          if(box.l<4||box.r>WORLD_W-4||box.t<4||box.b>WORLD_H-4)continue;
+          const tx=horizontal?x+w/2:side==='left'?x+w-4:x+4;
+          const ty=y+16,anchor=horizontal?'middle':side==='left'?'end':'start';
+          const leadX=side==='left'?box.r:side==='right'?box.l:tx;
+          const leadY=side==='top'?box.b:side==='bottom'?box.t:y+h/2;
+          const result={box,tx,ty,anchor,leadX,leadY};
+          if(!portalBoxes.some(other=>overlaps(box,other)))return result;
+        }
+      }
+      // Unusually dense inputs still retain the marker title and route state.
+      return null;
+    }
     for(const [key,label,color] of [['entrances','입구',drawingInk.entry],['exits','출구',drawingInk.exit]]){
       for(const [index,portal] of (model.site[key]||[]).entries()){
         const state=routeMarkerState(model,key,portal,index),used=state==='used';
         const marker=svgEl('g',{'data-portal-id':portalId(portal,key,index),'data-route-state':state});
         const status=used?'경로망 반영':state==='unused'?'미계산':'연결 미확인';
-        marker.append(svgEl('title',{},portalId(portal,key,index)+' · '+status));
-        marker.append(svgEl('circle',{cx:fmt(X(portal.point[0])),cy:fmt(Y(portal.point[1])),r:7,fill:used?color:theme.surface,stroke:used?theme.surface:theme.muted,'stroke-width':2.5,'stroke-dasharray':used?'none':'3 2'}));
-        const left=portal.point[0]<cx;
-        const px=X(portal.point[0]),py=Y(portal.point[1]),tx=left?X(x0)-12:X(x1)+12;
-        marker.append(svgEl('line',{x1:px+(left?-7:7),y1:py,x2:tx,y2:py,stroke:used?color:theme.muted,'stroke-width':1}));
-        const text=svgEl('text',{class:'portal-label',x:tx,y:py-4,'text-anchor':left?'end':'start','font-family':theme.font,fill:used?color:theme.muted,'font-size':16,'pointer-events':'none'});
-        text.append(svgEl('tspan',{x:tx},label),svgEl('tspan',{x:tx,dy:17,'font-size':13},status));marker.append(text);
+        const px=X(portal.point[0]),py=Y(portal.point[1]),ink=used?color:theme.muted;
+        marker.append(svgEl('title',{},label+' · '+portalId(portal,key,index)+' · '+status));
+        const placement=portalCallout(px,py,label,status);
+        if(placement){
+          const {box,tx,ty,anchor,leadX,leadY}=placement;
+          portalBoxes.push(box);
+          marker.append(svgEl('line',{x1:px,y1:py,x2:leadX,y2:leadY,stroke:ink,'stroke-width':1}));
+          const text=svgEl('text',{class:'portal-label',x:tx,y:ty,'text-anchor':anchor,'font-family':theme.font,fill:ink,'font-size':16,'pointer-events':'none'});
+          text.append(svgEl('tspan',{x:tx},label),svgEl('tspan',{x:tx,dy:17,'font-size':13},status));marker.append(text);
+        }
+        marker.append(svgEl('circle',{cx:fmt(px),cy:fmt(py),r:7,fill:used?color:theme.surface,stroke:used?theme.surface:theme.muted,'stroke-width':2.5,'stroke-dasharray':used?'none':'3 2'}));
         svg.append(marker);
       }
     }
@@ -244,7 +292,7 @@
     selector.replaceChildren(...model.assets.map(asset=>{
       const option=document.createElement('option');option.value=asset.id;option.textContent=asset.id+' · '+asset.zone_id;return option;
     }));
-    resetFit=()=>{fitBox=mobile.matches?{x:X(x0)-48,y:Y(y1)-48,w:scale*(x1-x0)+96,h:scale*(y1-y0)+96}:{x:0,y:0,w:WORLD_W,h:WORLD_H};setVB(fitBox)};
+    resetFit=()=>{const l=Math.min(X(x0)-48,...portalBoxes.map(b=>b.l-8)),r=Math.max(X(x1)+48,...portalBoxes.map(b=>b.r+8)),t=Math.min(Y(y1)-48,...portalBoxes.map(b=>b.t-8)),b=Math.max(Y(y0)+48,...portalBoxes.map(b=>b.b+8));fitBox=mobile.matches?{x:l,y:t,w:r-l,h:b-t}:{x:0,y:0,w:WORLD_W,h:WORLD_H};setVB(fitBox)};
     resetFit();
     svg.addEventListener('wheel',ev=>{if(!ev.ctrlKey&&!ev.metaKey)return;ev.preventDefault();zoom(ev.deltaY<0?1.12:1/1.12)},{passive:false});
     svg.addEventListener('pointerdown',ev=>{
