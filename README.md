@@ -18,6 +18,8 @@
 
 <div align="center"><img src="docs/screenshots/spatial.png" width="95%" alt="Exhibit OS Spatial Studio — 공간 조닝, 관람 동선, 전시품 좌표 Inspector"></div>
 
+**최신 개발 화면:** [제품 UI 개발 브랜치](https://github.com/beang66/Exhibit-OS/tree/9e9c1339d786ff7881142aee0cd2d5b86c2ccbc1) · 가상 CES 2027 기획 사례(1,200㎡ · 7개 존 · 10개 전시품). 현대자동차의 공식 전시 또는 승인된 실측·시공안이 아닙니다. 아래 화면은 개발 브랜치의 실행 화면이며 기본 브랜치의 실행 코드와 구분됩니다.
+
 **🗓️ 작업 기간:** 2026.11.19–11.20 (저장소 개발 이력 기준) · **👤 담당 역할:** 안정빈 — 제품 기획, 전시·BX 공간 요구사항 정의, UX 설계, 구현 방향 결정 및 품질 검수 / Codex·Claude 협업 구현 및 QA
 
 <a id="highlights"></a>
@@ -177,13 +179,15 @@ flowchart TB
 
 <img src="docs/screenshots/concept.png" width="95%" alt="컨셉 대안 비교">
 
-범용 브리프와 실제 존 ID를 바탕으로 규칙 기반 컨셉 3안을 검토합니다. 컨셉을 선택하면 경험 시퀀스와 장면 순서가 갱신됩니다.
+범용 브리프와 존 ID를 바탕으로 컨셉을 검토합니다. 컨셉 선택에 따라 경험 시퀀스와 장면 순서가 갱신되며, 개발 UI에서는 현재 후보 도면과 존별 관람 흐름을 함께 확인합니다.
 
 ### 📐 Spatial — 공간 설계
 
 <img src="docs/screenshots/spatial.png" width="95%" alt="공간 조닝, 동선 및 전시품 편집">
 
 2D 벡터 캔버스에서 존, 장애물, 입출구, 전시품과 경로를 검토합니다. 전시품을 선택해 X/Y 좌표를 편집하고 기하 검증을 거쳐 수정하거나 Undo할 수 있습니다.
+
+<img src="docs/screenshots/spatial-selected.png" width="95%" alt="전시품 선택 및 객체 속성 Inspector">
 
 <img src="docs/screenshots/comparison.png" width="95%" alt="배치 대안 A/B/C 비교">
 
@@ -199,7 +203,7 @@ flowchart TB
 
 <img src="docs/screenshots/deliverables.png" width="95%" alt="기획서, 슬라이드 및 기술 산출물">
 
-선택한 대안에서 HTML 기획서, 16:9 HTML 슬라이드, SVG 배치도와 JSON 모델을 검토합니다. 프로젝트 원본 반영은 별도의 사용자 동작으로 수행하며 반영 자체가 시공 승인을 의미하지 않습니다.
+선택한 대안에서 HTML 기획서, 16:9 HTML 슬라이드, SVG 배치도와 JSON 모델을 검토합니다. 개발 UI에서는 검토용 DXF와 선택 후보의 문서 미리보기도 제공합니다. 프로젝트 원본 반영은 별도의 사용자 동작이며 시공 승인을 의미하지 않습니다.
 
 <a id="workflow"></a>
 
