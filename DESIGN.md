@@ -16,6 +16,7 @@
 - Project uses a compact title above the selected drawing and a 312px action/progress column. The desktop shell is shared across all six screens. Serve the bundled Pretendard Variable v1.3.9 for Korean UI and inline plan labels. Each standalone HTML or SVG embeds the font and its OFL license once.
 - Spatial = 212px layers rail | canvas | 288px context inspector (candidate summary without a selection, object properties with one). The route is a black dashed line; obstacles are gray. Exported proposal/presentation HTML and SVG share the neutral palette and bundled typography.
 - Regression: `scripts/workbench_e2e_cdp.mjs` PROJECT_FIDELITY asserts this contract (`EXO_QA_FIDELITY_ONLY=1`); the full flow could not be completed in the isolated setup even on HEAD. Interaction/responsive checks: `docs/design/product-ui-v2-exterior/runtime/tools/`. Always run against an isolated store copy.
+- **PC 디자인 최종 인수(2026-12-03):** 실제 6개 화면·3개 PC 폭, 선택·대안 비교·산출물 렌더·인쇄 및 회귀 검수 결과는 [`runtime/directed-20261203/final-qa/ACCEPTANCE.md`](docs/design/product-ui-v2-exterior/runtime/directed-20261203/final-qa/ACCEPTANCE.md)를 따른다. 모바일 디자인 인수는 별도다.
 
 ## Product boundary
 Exhibit OS is an evidence-backed exhibition / brand-experience *concept planning* tool, not CAD authoring, construction engineering, ERP or event CMS.

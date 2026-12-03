@@ -61,7 +61,7 @@
   };
   function drawingTheme(planSheet=false){
     const bodyStyle=getComputedStyle(document.body),token=name=>bodyStyle.getPropertyValue('--'+name).trim();
-    const theme={ink:token('color-ink'),muted:token('color-muted'),surface:token('color-surface'),sheet:token('color-sheet'),planPaper:token('plan-paper'),font:token('font-ui'),zones:{}};
+    const theme={ink:token('color-ink'),muted:token('color-muted'),surface:token('color-surface'),sheet:token('color-sheet'),planPaper:token('plan-paper'),heroFill:token('color-experience-hero'),font:token('font-ui'),zones:{}};
     Object.assign(drawingInk,{route:theme.ink,obstacleFill:token('color-line-strong'),obstacleStroke:token('color-subtle'),asset:theme.ink,boundary:theme.ink,
       entry:token('color-success'),exit:token('color-focus'),grid:token('color-grid'),sheet:theme.sheet});
     // Resolve the existing CSS role palette before serializing an SVG image: document CSS
@@ -351,16 +351,18 @@
     for(const zone of model.zones){
       const role=zoneRole(zone),colors=theme.zones[role];
       svg.append(svgEl('polygon',{'data-zone-id':zone.id,'data-zone-role':role,points:points(zone.polygon),
-        fill:colors.fill,stroke:colors.stroke,'stroke-dasharray':colors.dash,'stroke-width':detail?1.2:1,'stroke-linejoin':'round'}));
+        fill:zone.id===options.heroId?theme.heroFill:colors.fill,stroke:colors.stroke,'stroke-dasharray':colors.dash,'stroke-width':detail?1.2:1,'stroke-linejoin':'round'}));
     }
     if(cover)for(const zone of model.zones)markAccess(svg,zone,points(zone.polygon),theme);
     const nodes=new Map((model.circulation?.nodes||[]).map(n=>[n.id,n.point])),segments=[];
+    const itinerary=options.routeIds?new Set(options.routeIds):null;
     for(const edge of model.circulation?.edges||[]){
       const a=nodes.get(edge.from),b=nodes.get(edge.to);
       if(!a||!b)continue;
       segments.push([a,b]);
+      if(itinerary&&!itinerary.has(edge.id))continue;
       svg.append(svgEl('line',{x1:fmt(X(a[0])),y1:fmt(Y(a[1])),x2:fmt(X(b[0])),y2:fmt(Y(b[1])),
-        stroke:drawingInk.route,'stroke-width':detail?2:1.6,'stroke-linecap':'round','stroke-dasharray':detail?'6 4':'4 3',opacity:.85}));
+        stroke:itinerary?'#494037':drawingInk.route,'stroke-width':itinerary?2.6:detail?2:1.6,'stroke-linecap':'round','stroke-dasharray':detail?'6 4':'4 3',opacity:.85}));
     }
     for(const obstacle of model.site.obstacles||[]){
       svg.append(svgEl('polygon',{points:points(obstacle.polygon),fill:drawingInk.obstacleFill,stroke:drawingInk.obstacleStroke,'stroke-width':1}));

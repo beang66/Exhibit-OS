@@ -163,3 +163,36 @@ def test_reference_urls_and_human_claim_labels_do_not_grant_approval(model, rend
         assert '독립적인 출처 사실 검증이나 저작권 허가증을 대체하지 않습니다.' in html
     else:
         assert '사람의 검토 기록' in html
+
+
+def test_proposal_opens_with_selected_journey_and_escaped_hero(model):
+    chosen = model['concept_options'][0]
+    zones = {zone['id']: zone for zone in model['zones']}
+    hero = zones[chosen['hero_zone_id']]
+    hero['name'] = '실험 <&> 공간'
+    cover = html_export.report_html(model).split('<section class="doc"', 1)[0]
+    ledger = cover.split('<div class="visit-flow">', 1)[1]
+    assert '<h2>' + escape(hero['name']) + '</h2>' in cover
+    assert ledger.count('class="main-stop"') == 1
+    names = [escape(zones[zid]['name']) for zid in chosen['sequence']]
+    positions = [ledger.index('<strong>' + name + '</strong>') for name in names]
+    assert positions == sorted(positions)
+    model['selected_concept_id'] = None
+    assert '<div class="visit-feature">' not in html_export.report_html(model)
+
+def test_presentation_storyboard_maps_actual_sequence_without_inventing_scenes(model):
+    chosen = model['concept_options'][0]
+    zones = {zone['id']: zone for zone in model['zones']}
+    hero = zones[chosen['hero_zone_id']]
+    hero['name'] = '체험 <&> 존'
+    html = html_export.presentation_html(model)
+    story = html.split('<section class="slide" data-slide-kind="story">', 1)[1].split('</section>', 1)[0]
+    assert story.count('<li') == len(chosen['sequence'])
+    assert story.count('class="is-hero"') == 1
+    assert escape(hero['name']) in story
+    assert '<&>' not in story
+    positions = [story.index('<h3>' + escape(zones[zid]['name']) + '</h3>') for zid in chosen['sequence']]
+    assert positions == sorted(positions)
+    assert '실제 관람객 행동이나 성과를 검증한 결과가 아닙니다.' in story
+    model['selected_concept_id'] = None
+    assert '<ol class="experience-storyboard"' not in html_export.presentation_html(model)

@@ -821,3 +821,63 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  #view-critique .critique-grid{margin-top:24px}
 }
 @media(max-width:1100px){#deliverFormats{display:flex;flex-wrap:wrap;gap:6px}#deliverFormats button{width:auto;min-height:44px}}
+
+/* The Project cover pairs the selected experience with its actual itinerary. */
+.project-heading:has(#coverExperience:not([hidden])){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:32px}
+.cover-name{min-width:0}
+#coverExperience{border-left:2px solid var(--color-board-muted);padding-left:24px;min-width:0}
+#coverExperience small,.visit-heading small,.visit-ledger li small{font-size:12px;line-height:1.45}
+#coverExperience small{color:var(--color-header-text)}
+#coverExperience h2{margin:3px 0 5px;font-size:clamp(22px,2vw,30px);line-height:1.25;color:inherit;letter-spacing:-.03em}
+#coverExperience p{margin:0;color:inherit;font-size:14px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.project-plan #coverCandidateArt .cover-hero-layout:has(.visit-ledger){grid-template-columns:minmax(0,1fr) minmax(185px,26%)}
+.visit-ledger{padding:18px 14px 12px;border-left:1px solid var(--color-line-strong);background:var(--color-board-sand);color:var(--color-ink)}
+.visit-heading h3{margin:0 0 2px;font-size:20px;letter-spacing:-.04em;color:inherit}
+.visit-heading small,.visit-ledger li small{color:var(--color-muted)}
+.visit-ledger ol{list-style:none;margin:12px 0 0;padding:0}
+.visit-ledger li{display:grid;grid-template-columns:28px 1fr;align-items:center;gap:7px;position:relative;padding:5px 4px;min-height:46px}
+.visit-ledger li::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:1px;background:var(--color-board-muted)}
+.visit-ledger li:first-child::before{top:50%}.visit-ledger li:last-child::before{bottom:50%}
+.visit-ledger li>span{position:relative;display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--color-board-muted);border-radius:50%;background:var(--color-board-sand);font:600 11px var(--font-mono)}
+.visit-ledger strong,.visit-ledger li small{display:block;word-break:keep-all;overflow-wrap:anywhere}
+.visit-ledger strong{font-size:14px;line-height:1.35}
+.visit-ledger li.main-stop{background:var(--color-board-warm)}.visit-ledger li.main-stop>span{background:var(--color-ink);color:white;border-color:var(--color-ink)}
+#coverProposal{margin-top:10px;min-height:34px;padding:4px 12px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:2px;font-size:13px}
+#coverProposal span{margin-left:10px}
+.project-plan .cover-hero-layout:has(.visit-ledger)::after{display:none}
+@media(max-width:1100px){
+ .project-main-grid:has(.visit-ledger) .project-lead{display:contents}
+ .project-main-grid:has(.visit-ledger) .project-heading{order:-2}
+ .project-main-grid:has(.visit-ledger) .project-sheet{order:-1}
+}
+@media(max-width:700px){
+ .project-heading:has(#coverExperience:not([hidden])){grid-template-columns:1fr;gap:14px}
+ #coverExperience{padding-left:12px}#coverExperience small{color:var(--color-muted)}
+ .project-plan #coverCandidateArt .cover-hero-layout:has(.visit-ledger){grid-template-columns:1fr}
+ .project-plan:has(.visit-ledger) #coverPlanTitle{position:static;inset:auto;margin:0;padding:10px 12px;border:0;border-bottom:1px solid var(--color-line-strong);border-radius:0}
+ .visit-ledger{order:-1;border-left:0;border-bottom:1px solid var(--color-line-strong);padding:12px}
+ .visit-ledger ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;margin-top:6px}
+ .visit-ledger li::before{display:none}.visit-ledger li{min-height:42px}
+ .visit-heading{display:flex;align-items:baseline;gap:10px}
+}
+
+
+/* Desktop concept evidence: actual spatial context beside the authored visitor sequence. */
+@media(min-width:1101px){
+ .concept-tile.is-selected .concept-spatial-pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:18px;align-items:start;margin:10px 0 16px}
+ .concept-spatial-figure{min-width:0;margin:0;border:1px solid var(--color-line-strong);background:var(--color-paper)}
+ .concept-spatial-image{display:flex;justify-content:center;align-items:center;min-width:0;padding:12px;background:var(--color-board-sand)}
+ .concept-spatial-image svg{display:block;width:100%;height:auto;max-height:388px}
+ .concept-spatial-figure figcaption{padding:10px 12px;color:var(--color-muted);font-size:12px;line-height:1.5;word-break:keep-all}
+ .concept-spatial-figure button{margin:0 12px 12px;min-height:34px;padding:4px 12px}
+ .concept-spatial-journey{min-width:0}
+ .concept-spatial-journey h4{margin:0 0 9px;font-size:14px;line-height:1.4}
+ .concept-spatial-journey .story-zone-id{display:inline-block;margin-left:6px;color:var(--color-muted);font:500 11px var(--font-mono)}
+ .concept-tile.is-selected .concept-spatial-journey .story-sequence{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+ .concept-tile.is-selected .concept-spatial-journey .story-sequence li{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:10px;min-height:0;padding:9px 0;border:0;border-bottom:1px solid var(--color-line-strong);background:transparent}
+ .concept-tile.is-selected .concept-spatial-journey .story-sequence li.hero-zone{background:var(--color-board-warm)}
+ .concept-tile.is-selected .concept-spatial-journey .story-step{grid-row:1}
+ .concept-tile.is-selected .concept-spatial-journey .story-scene small{-webkit-line-clamp:2}
+ .concept-tile.is-selected .concept-spatial-journey .story-leg{position:static;grid-column:2;margin:0}
+}
+@media(max-width:1100px){.concept-spatial-figure{display:none}}

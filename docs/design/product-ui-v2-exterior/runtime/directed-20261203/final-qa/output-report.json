@@ -1,0 +1,73 @@
+{
+  "formats": [
+    {
+      "format": "proposal.html",
+      "selected": 1,
+      "source": "프로젝트 원본\nRev 3\n선택 후보\nGEN-04 · Rev 1\n승인\n전문 승인 전",
+      "actionText": "HTML 기획서 열기 ↗",
+      "actionLinkMatches": true,
+      "hasIframe": true,
+      "hasImg": false,
+      "hasPre": false,
+      "iframeSrcMatches": true,
+      "imgSrcMatches": false
+    },
+    {
+      "format": "presentation.html",
+      "selected": 1,
+      "source": "프로젝트 원본\nRev 3\n선택 후보\nGEN-04 · Rev 1\n승인\n전문 승인 전",
+      "actionText": "HTML 발표자료 열기 ↗",
+      "actionLinkMatches": true,
+      "hasIframe": true,
+      "hasImg": false,
+      "hasPre": false,
+      "iframeSrcMatches": true,
+      "imgSrcMatches": false
+    },
+    {
+      "format": "plan.svg",
+      "selected": 1,
+      "source": "프로젝트 원본\nRev 3\n선택 후보\nGEN-04 · Rev 1\n승인\n전문 승인 전",
+      "actionText": "SVG 배치도 열기 ↗",
+      "actionLinkMatches": true,
+      "hasIframe": false,
+      "hasImg": true,
+      "hasPre": false,
+      "iframeSrcMatches": false,
+      "imgSrcMatches": true
+    },
+    {
+      "format": "data.json",
+      "selected": 1,
+      "source": "프로젝트 원본\nRev 3\n선택 후보\nGEN-04 · Rev 1\n승인\n전문 승인 전",
+      "actionText": "공간 모델 JSON 받기",
+      "actionLinkMatches": true,
+      "hasIframe": false,
+      "hasImg": false,
+      "hasPre": true,
+      "iframeSrcMatches": false,
+      "imgSrcMatches": false
+    },
+    {
+      "format": "dxf",
+      "selected": 1,
+      "source": "프로젝트 원본\nRev 3\n선택 후보\nGEN-04 · Rev 1\n승인\n전문 승인 전",
+      "actionText": "CADCraft에서 검토용 DXF 열기",
+      "actionLinkMatches": false,
+      "hasIframe": false,
+      "hasImg": false,
+      "hasPre": false,
+      "iframeSrcMatches": false,
+      "imgSrcMatches": false
+    }
+  ],
+  "proposal": {
+    "hero": "전시 공간 기획안 · HYUNDAI-CES2027-CONCEPT-01 · 리비전 1\n움직임을 증명하다\n\n선택한 컨셉\n질문에서 경험과 근거로\n\n관람객의 질문을 출발점으로 이동 경험, 보이지 않는 지능, 에너지의 연결을 순서대로 체험한다. 각 체험 뒤에 실제로 공개된 근거와 아직 확인하지 못한 가정을 구분한다. 마지막에는 산업 관계자의 질문을 파트너 상담과 후속 대화로 연결한다.\n\n미승인 컨셉 · 시공용 아님 · 기획자·전문가 확인 필요\n대표 경험 · Z4\n에너지의 순환\n\n이동의 에너지 가치사슬을 모형과 디지털 콘텐츠로 연결한다. 실제 수소 사용 없음.\n\n관람 동선 · 131.05 m 계산값\n01 · Z1\n질문의 광장\n02 · Z2\n나의 이동\n03 · Z3\n보이지 않는 지능\n04 · Z4\n에너지의 순환\n05 · Z5\n근거와 다음 단계\n06 · Z6\n파트너 라운지",
+    "steps": 6,
+    "feature": true,
+    "sections": 6,
+    "bodyWidth": 1425,
+    "viewport": 1440
+  },
+  "exceptions": []
+}

@@ -1,0 +1,26 @@
+{
+  "selected": {
+    "assetId": "OPS-STORE",
+    "heading": "객체 속성",
+    "x": "22.94",
+    "y": "25.92"
+  },
+  "compared": {
+    "count": 3,
+    "selected": "선택됨",
+    "metric": "관람 순서 이동거리 (m)131.05반복 이동거리 (m)69.50존 목표 면적 편차 (㎡)0.00동선망 전체 길이 (m)70.55최소 존 여유면적 (㎡)20.00"
+  },
+  "candidateB": {
+    "candidate": "GEN-01",
+    "revision": 1,
+    "modelFingerprint": "[[[7,20],[7,0],[0,0],[0,20]],[[22,20],[22,0],[7,0],[7,20]],[[0,30],[22,30],[22,2"
+  },
+  "conceptAfterB": {
+    "paired": true,
+    "map": true,
+    "candidateLabel": "현재 후보 균형형 · Rev 1 / 진하게 표시된 존은 대표 경험 장소입니다. 관람 순서는 계획 정보이며 체류·시야는 검증 전입니다.",
+    "chosen": "CON-FLOW",
+    "candidateConcept": "CON-FLOW"
+  },
+  "errors": []
+}

@@ -137,7 +137,8 @@ table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}th{t
 button{background:var(--accent);border:0;border-radius:2px;padding:10px 14px;color:white;font-family:inherit;font-size:14px;font-weight:650;line-height:1.4;cursor:pointer}button:disabled{opacity:.45;cursor:default}
 @media screen and (max-width:760px){.container{padding:20px 17px 40px}.cards,.grid2,.assumption-list{grid-template-columns:1fr}header{position:static;padding:14px 17px;flex-wrap:wrap}header .logo{flex:1}nav{display:none}.hero{padding:12px 0 24px}.panel{padding:16px}.hero h1{font-size:30px}.concept-subtitle{font-size:18px}.cards{gap:8px}.cards .panel{padding:12px 16px}.big{font-size:24px}section.doc{padding:28px 0}
 table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{padding:10px 0;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}td,tbody tr:last-child td{border:0;padding:5px 0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px}td:before{content:attr(data-label);display:block;font-size:12px;font-weight:500;color:var(--muted)}td[colspan]{display:block}td[colspan]:before{display:none}.plan{padding:2px}}
-@media print{@page{margin:14mm}html{scroll-behavior:auto}body{background:#fff;font-size:10pt}header{position:static;background:#fff;color:var(--ink);padding:0 0 6mm;border-bottom:1px solid var(--line)}nav,button{display:none}.container{max-width:none;padding:0}.hero{padding:8mm 0}.hero h1{font-size:28pt}h2{font-size:20pt}section.doc{padding:8mm 0;break-inside:auto}.panel{padding:4mm;background:#fff}h2,h3,dt{break-after:avoid}.plan{break-inside:avoid}table{font-size:9pt}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:3mm 2mm}.assumption-list{display:block}.assumption-list>div{padding:4mm 0}.warning{break-inside:avoid}footer{padding:6mm 0}.tag{white-space:normal}}
+.visit-feature{border-left:4px solid #a38b69;padding:0 18px;margin:24px 0 18px}.visit-feature small{font-weight:650;color:#564936}.visit-feature h2{margin:4px 0;font-size:clamp(24px,3vw,36px)}.visit-feature p{margin:0}.visit-flow h3{font-size:16px;margin:12px 0 8px}.visit-flow ol{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0;margin:0;border-block:1px solid var(--line)}.visit-flow li{padding:10px 8px;border-inline-end:1px solid var(--line);overflow-wrap:anywhere}.visit-flow li small,.visit-flow li strong{display:block}.visit-flow li small{font-size:11px;color:#564936}.visit-flow .main-stop{background:#ded0bc;border-bottom:3px solid #665540}.visit-flow,.visit-feature{break-inside:avoid}@media screen and (max-width:760px){.visit-flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{@page{size:A4;margin:14mm}html{scroll-behavior:auto}body{background:#fff;font-size:10pt}header{position:static;background:#fff;color:var(--ink);padding:0 0 6mm;border-bottom:1px solid var(--line)}nav,button{display:none}.container{max-width:none;padding:0}.hero{padding:8mm 0}.hero h1{font-size:28pt}h2{font-size:20pt}section.doc{padding:8mm 0;break-inside:auto}.panel{padding:4mm;background:#fff}h2,h3,dt{break-after:avoid}.plan{break-inside:avoid}table{font-size:9pt}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:3mm 2mm}.assumption-list{display:block}.assumption-list>div{padding:4mm 0}.warning{break-inside:avoid}.hero .lede{font-size:11pt}.hero p,.panel p{margin:2mm 0}.hero .visit-feature{margin:4mm 0}.hero .visit-feature h2{font-size:17pt}.hero .visit-flow ol{margin-bottom:1mm}.hero h1{margin:3mm 0}.cards .panel{padding:3mm}.assumption-list>div{padding:2mm 0}.plan svg{max-height:154mm}section.doc{padding:4mm 0}.doc td,.doc th{padding:2mm}.warning{margin:3mm 0;padding:3mm}.panel{padding:3mm}footer{padding:2mm 0}.tag{white-space:normal}}
 '''
 
 
@@ -225,6 +226,18 @@ def report_html(model):
                         f'({_number(journey["repeated_travel_pct"])}%)</p>'
                         '<p class="small">존 접근 지점 간 최단 경로를 기준으로 계산한 개념 지표입니다. '
                         '실제 방문 순서·시야·체류·혼잡·피난·접근성은 검증되지 않았습니다.</p></div>')
+    by_id = {z['id']: z for z in zones}
+    sequence = (chosen or {}).get('sequence') or journey.get('sequence') or model.get('visitor_sequence') or []
+    hero_id = (chosen or {}).get('hero_zone_id')
+    hero_zone = by_id.get(hero_id)
+    stops = ''.join('<li' + (' class="main-stop"' if zid == hero_id else '') + '><small>' +
+                    f'{i:02d} · ' + _h(zid) + '</small><strong>' + _h(by_id[zid].get('name') or zid) +
+                    '</strong></li>' for i, zid in enumerate(sequence, 1) if zid in by_id)
+    feature = ('<div class="visit-feature"><small>대표 경험 · ' + _h(hero_id) + '</small><h2>' +
+               _h(hero_zone['name']) + '</h2><p>' + _h(hero_zone.get('message') or '') + '</p></div>') if hero_zone else ''
+    distance = (' · ' + _number(journey['itinerary_length_m']) + ' m 계산값') if journey.get('status') == 'computed_proxy' else ''
+    visit = (feature + '<div class="visit-flow"><h3>관람 동선' + distance + '</h3><ol>' +
+             stops + '</ol></div>') if stops else feature
     overview = (f'<div class="cards"><div class="panel"><div class="kicker">입력 현장 면적</div>'
                 f'<div class="big">{_number(site["nominal_area_m2"], 1)} ㎡</div>'
                 f'<div class="small">{_label(site["status"])}</div></div><div class="panel">'
@@ -234,7 +247,7 @@ def report_html(model):
                 f'<div class="small">추가 검토 {_h(r.get("review_items", 0))}건 · 구현된 규칙에 한함</div></div></div>')
     return f'''<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{_h(title)} · Exhibit OS</title><style>{portable_font_css()}{CSS}</style></head><body>
 <header><div class="logo">EXHIBIT OS · 전시 기획 제안서</div><nav aria-label="문서 목차"><a href="#brief">브리프</a><a href="#assumptions">설계 전제</a><a href="#plan">공간</a><a href="#evidence">근거</a><a href="#review">검토</a></nav><button onclick="window.print()">인쇄 / PDF</button></header><main class="container">
-<div class="hero"><div class="kicker">전시 공간 기획안 · {_h(model['case_id'])} · 리비전 {_h(model['revision'])}</div><h1>{_h(title)}</h1>{_concept_subtitle(chosen, title)}<p class="lede">{_text((chosen or {}).get('spatial_thesis'), '구조화된 공간 조건과 경험 메시지에서 생성된 미승인 기획 초안')}</p><span class="tag">미승인 컨셉 · 시공용 아님 · 기획자·전문가 확인 필요</span></div>
+<div class="hero"><div class="kicker">전시 공간 기획안 · {_h(model['case_id'])} · 리비전 {_h(model['revision'])}</div><h1>{_h(title)}</h1>{_concept_subtitle(chosen, title)}<p class="lede">{_text((chosen or {}).get('spatial_thesis'), '구조화된 공간 조건과 경험 메시지에서 생성된 미승인 기획 초안')}</p><span class="tag">미승인 컨셉 · 시공용 아님 · 기획자·전문가 확인 필요</span>{visit}</div>
 <section class="doc" id="brief"><h2>프로젝트 목적과 검증 범위</h2><div class="grid2"><div class="panel"><h3>브랜드 / 의뢰인</h3>{_prose(brief.get('brand'))}<h3>목표</h3>{_prose(brief.get('goal'))}<h3>관람 경험</h3>{_prose(brief.get('experience'))}</div><div class="panel"><h3>관람객</h3>{_prose(brief.get('audience'))}<h3>표현 방향</h3>{_prose(brief.get('tone'))}<h3>예산</h3>{_prose(brief.get('budget'), '미확정')}<h3>일정</h3>{_prose(brief.get('schedule'), '미확정')}</div></div><p class="warning">배치 자동 생성은 기하 개념을 검토하는 도구입니다. 도면 실측, 규정 적용, 피난·접근성, 구조·전기 및 로봇 안전의 적합 판정을 제공하지 않습니다.</p>{overview}</section>
 <section class="doc" id="assumptions"><h2>설계 전제와 확인할 조건</h2>{_assumptions(site, brief, chosen)}</section>
 <section class="doc" id="plan"><h2>공간 구성과 관람 동선</h2><div class="plan">{plan}</div>{scope_html}<p class="small">존의 외곽·장비·제안 동선은 같은 구조화된 리비전 {_h(model['revision'])} 데이터에서 생성됩니다. 방향·인접·시야는 현장 적용 전 검증이 필요합니다.</p><div class="panel">{_table(zheaders, zrows, '배치 존 없음')}</div>{journey_html}{cad_html}</section>
@@ -254,6 +267,19 @@ def presentation_html(model):
     refs = model.get('reference_evidence') or []
     checks = (model.get('planning_review') or {}).get('findings', [])
     story = _h(' → '.join(chosen['sequence']) if chosen else '컨셉 선택 전')
+    zone_by_id = {zone['id']: zone for zone in zones}
+    hero_id = (chosen or {}).get('hero_zone_id')
+    scenes = ''.join(
+        '<li' + (' class="is-hero"' if zid == hero_id else '') + '>'
+        + f'<span class="storyboard-index">{index:02d} · ' + _h(zid) + '</span>'
+        + '<h3>' + _h(zone_by_id[zid].get('name') or zid) + '</h3>'
+        + '<p>' + _h(zone_by_id[zid].get('message') or '경험 설명 미입력') + '</p>'
+        + ('<small>대표 경험 장소 · 실제 관람 검증 전</small>' if zid == hero_id else '')
+        + '</li>'
+        for index, zid in enumerate((chosen or {}).get('sequence') or [], 1) if zid in zone_by_id
+    )
+    story_visual = ('<ol class="experience-storyboard" aria-label="계획된 관람 장면과 해당 존">' + scenes + '</ol>'
+                    if scenes else '<p class="bigp">' + story + '</p>')
     review_summary = _h(' / '.join(x['code'] for x in checks) or '검토 미실행')
     reviewer_summary = _h(f'출처 수동 대조 {len(model.get("human_source_reviews") or [])}건 · '
                          f'기획자 평가 {len(model.get("expert_reviews") or [])}건')
@@ -286,7 +312,7 @@ def presentation_html(model):
         suffix = f' · {start + 1}–{min(start + 8, len(zones))} / {len(zones)}' if len(zones) > 8 else ''
         slides.append(slide('zones', '경험 존 구성' + suffix, '<div class="tilegrid">' + tiles + '</div>'))
     slides.extend([
-        slide('story', '스토리 순서와 기획 가설', '<p class="bigp">' + story + '</p><h3>기대 효과에 대한 가설</h3>' +
+        slide('story', '스토리 순서와 기획 가설', story_visual + '<h3>기대 효과에 대한 가설</h3>' +
               _prose((chosen or {}).get('impact_hypothesis')) + '<small>실제 관람객 행동이나 성과를 검증한 결과가 아닙니다.</small>'),
         slide('evidence', '레퍼런스와 근거 상태', '<p>' + _h(f'사용자 제공 레퍼런스 {len(refs)}건') +
               ' · 독립 검증되지 않음</p>' + reference_list + '<p>' + reviewer_summary +
@@ -300,9 +326,24 @@ def presentation_html(model):
     ])
     return '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>''' + _h(title) + ''' · Exhibit OS</title><style>''' + portable_font_css() + CSS + '''
 body{background:#d7d4ca;color:#272622}.slide{display:flex;width:min(1280px,100%);min-height:calc(100svh - 76px);margin:auto;padding:clamp(24px,4.5vw,64px);flex-direction:column;justify-content:center;background:#f5f3ec}body.deck-ready{padding-bottom:76px}body.deck-ready .slide{display:none}body.deck-ready .slide.active{display:flex}.slide h1{font-size:clamp(32px,4.6vw,64px);font-weight:750;line-height:1.2;letter-spacing:-.04em;margin:20px 0}.slide h2{font-size:clamp(26px,3.2vw,44px)}.slide h3{margin-top:16px}.slide p{font-size:clamp(15px,1.5vw,20px);color:#3e3c35}.slide .small,.slide small,.slide .muted,.slide .concept-subtitle span{font-size:13px;color:#625e53}.slide a{color:#47443a}.slide .kicker{color:#605c4e}.slide .concept-subtitle{font-size:clamp(20px,2.2vw,28px);font-weight:650}.slide .bigp,.brief-lead p{font-size:clamp(22px,2.5vw,36px)}.slide .assumption-list>div{border-color:#bcb7a9}.slide .assumption-list p,.slide .input-list{font-size:16px}.slideplan{width:100%;margin:8px 0 16px}.slideplan svg{height:auto;width:100%;max-height:62vh;display:block}.tilegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tilegrid article{padding:16px;border:1px solid #bcb7a9;border-radius:2px;display:flex;flex-direction:column;min-width:0}.tilegrid article small{margin-top:5px}.tilegrid article p{font-size:14px;margin:12px 0 0}.reference-list{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.reference-list li{min-width:0;padding-top:16px;border-top:1px solid #bcb7a9}.reference-list p{font-size:16px}.reference-list b{font-size:16px}#controls{position:fixed;right:16px;bottom:12px;max-width:calc(100% - 32px);background:#f5f3ec;border:1px solid #bcb7a9;border-radius:2px;padding:6px;display:none;gap:6px;align-items:center;color:var(--ink);z-index:10}body.deck-ready #controls{display:flex}#controls button{background:#302f2c;min-width:40px;min-height:40px}#controls span{font-size:13px;min-width:44px;text-align:center}.navigation-hint{margin-right:8px;font-size:12px;color:#625e53}
+.experience-storyboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:18px 0 12px;padding:0;border-top:2px solid #413b33;border-left:1px solid #bcb7a9}
+.experience-storyboard li{display:flex;min-width:0;min-height:155px;flex-direction:column;gap:8px;padding:15px 18px;border-right:1px solid #bcb7a9;border-bottom:1px solid #bcb7a9}
+.experience-storyboard .is-hero{background:#ddd4c5}
+.experience-storyboard .storyboard-index{font:650 13px var(--font-mono);color:#61594c}
+.experience-storyboard h3{margin:0;font-size:19px;line-height:1.35}
+.experience-storyboard li p{margin:0;font-size:13px;line-height:1.48;overflow-wrap:anywhere}
+.experience-storyboard li small{margin-top:auto;font-size:11px;color:#564936}
+@media print{.experience-storyboard li{min-height:0;padding:2.5mm 3mm;gap:1mm}.experience-storyboard li p{font-size:10pt}.experience-storyboard h3{font-size:13pt}.experience-storyboard{margin:3mm 0}}
 @media screen{.slide[data-slide-kind=cover]{background:#242321;color:#faf8f2;border-left:12px solid #bcb298}.slide[data-slide-kind=cover] :is(p,small,.kicker,.concept-subtitle span){color:#ddd8c9}.slide[data-slide-kind=cover] h1{max-width:18ch;font-size:clamp(38px,6vw,88px)}.slide:not([data-slide-kind=cover]) h2{border-top:2px solid currentColor;padding-top:18px}}
 @media screen and (max-width:760px){.slide{min-height:calc(100svh - 76px);padding:24px 20px;justify-content:flex-start}.slide h1{font-size:34px}.slide h2{font-size:28px}.tilegrid,.reference-list{grid-template-columns:1fr}.slideplan svg{max-height:none}.slide .assumption-list p,.slide .input-list{font-size:15px}.navigation-hint{display:none}#controls{left:50%;right:auto;transform:translateX(-50%);width:max-content}.slide .bigp{font-size:24px}}
 @media print{@page{size:landscape;margin:12mm}body,body.deck-ready{background:#fff;color:var(--ink);padding:0}.slide,.slide.active,body.deck-ready .slide,body.deck-ready .slide.active{display:block;width:100%;min-height:0;height:auto;padding:0;overflow:visible;background:#fff;break-after:page}.slide:last-child{break-after:auto}.slide h1{font-size:32pt}.slide h2{font-size:24pt}.slide p,.slide .small,.slide small,.slide .muted,.slide .concept-subtitle span{color:var(--ink)}.slide p{font-size:12pt}.slide .bigp,.brief-lead p{font-size:22pt}.slide a{color:#49463d}.slide .kicker{color:var(--accent)}.slide .assumption-list{display:block}.slide .assumption-list>div,.tilegrid article,.reference-list li{border-color:var(--line)}.slide .assumption-list p,.slide .input-list{font-size:11pt}.slideplan{break-inside:avoid}.slideplan svg{max-height:145mm}.tilegrid{grid-template-columns:repeat(4,minmax(0,1fr))}.tilegrid article,.reference-list li{break-inside:avoid}.reference-list{display:block}.reference-list li{margin-bottom:5mm}.reference-list p{font-size:11pt}#controls,body.deck-ready #controls{display:none}}
+@media print{
+ .slide[data-slide-kind=brief] .assumption-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 5mm}
+ .slide[data-slide-kind=brief] .assumption-list>div{padding:1mm 0;break-inside:avoid}
+ .slide[data-slide-kind=brief] .assumption-list p{font-size:10pt;line-height:1.25}
+ .slide[data-slide-kind=brief] .brief-lead p{font-size:15pt;line-height:1.3}
+ .slide[data-slide-kind=plan] .slideplan svg{max-height:118mm}
+}
 </style></head><body><main id="deck">''' + ''.join(slides) + '''</main><nav id="controls" aria-label="발표 장표 이동"><span class="navigation-hint">← → 장표 이동 · 긴 내용은 아래로 스크롤</span><button id="previous" onclick="go(-1)" aria-label="이전 장표">←</button><span id="idx" aria-live="polite">1</span><button id="next" onclick="go(1)" aria-label="다음 장표">→</button><button onclick="window.print()">인쇄</button></nav><script>
 const slides=[...document.querySelectorAll('.slide')];let idx=0;function go(d){idx=Math.min(slides.length-1,Math.max(0,idx+d));slides.forEach((s,i)=>s.classList.toggle('active',i===idx));document.querySelector('#idx').textContent=(idx+1)+' / '+slides.length;document.querySelector('#previous').disabled=idx===0;document.querySelector('#next').disabled=idx===slides.length-1;location.hash='slide-'+(idx+1);window.scrollTo(0,0)}document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});document.body.classList.add('deck-ready');go(0);
 </script></body></html>'''

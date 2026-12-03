@@ -1,0 +1,851 @@
+{
+  "reports": [
+    {
+      "width": 1440,
+      "stage": "dashboard",
+      "measure": {
+        "stage": "dashboard",
+        "title": "움직임을 증명하다",
+        "viewport": 1440,
+        "scrollWidth": 1425,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1425,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1425,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1425,
+          1758
+        ],
+        "projectPlan": [
+          36,
+          307,
+          1017,
+          467
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 27
+      },
+      "filename": "1440-dashboard.png"
+    },
+    {
+      "width": 1440,
+      "stage": "brief",
+      "measure": {
+        "stage": "brief",
+        "title": "움직임을 증명하다",
+        "viewport": 1440,
+        "scrollWidth": 1425,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1425,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1425,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1425,
+          1659
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 16
+      },
+      "filename": "1440-brief.png"
+    },
+    {
+      "width": 1440,
+      "stage": "concept",
+      "measure": {
+        "stage": "concept",
+        "title": "움직임을 증명하다",
+        "viewport": 1440,
+        "scrollWidth": 1425,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1425,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1425,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1425,
+          1345
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          53,
+          358,
+          570,
+          464
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 20
+      },
+      "filename": "1440-concept.png"
+    },
+    {
+      "width": 1440,
+      "stage": "spatial",
+      "measure": {
+        "stage": "spatial",
+        "title": "움직임을 증명하다",
+        "viewport": 1440,
+        "scrollWidth": 1425,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1425,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1425,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1425,
+          1256
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 40
+      },
+      "filename": "1440-spatial.png"
+    },
+    {
+      "width": 1440,
+      "stage": "critique",
+      "measure": {
+        "stage": "critique",
+        "title": "움직임을 증명하다",
+        "viewport": 1440,
+        "scrollWidth": 1425,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1425,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1425,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1425,
+          819
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 21
+      },
+      "filename": "1440-critique.png"
+    },
+    {
+      "width": 1440,
+      "stage": "deliver",
+      "measure": {
+        "stage": "deliver",
+        "title": "움직임을 증명하다",
+        "viewport": 1440,
+        "scrollWidth": 1425,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1425,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1425,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1425,
+          1125
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 20
+      },
+      "filename": "1440-deliver.png"
+    },
+    {
+      "width": 1280,
+      "stage": "dashboard",
+      "measure": {
+        "stage": "dashboard",
+        "title": "움직임을 증명하다",
+        "viewport": 1280,
+        "scrollWidth": 1265,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1265,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1265,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1265,
+          1758
+        ],
+        "projectPlan": [
+          36,
+          307,
+          857,
+          467
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 27
+      },
+      "filename": "1280-dashboard.png"
+    },
+    {
+      "width": 1280,
+      "stage": "brief",
+      "measure": {
+        "stage": "brief",
+        "title": "움직임을 증명하다",
+        "viewport": 1280,
+        "scrollWidth": 1265,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1265,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1265,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1265,
+          1812
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 16
+      },
+      "filename": "1280-brief.png"
+    },
+    {
+      "width": 1280,
+      "stage": "concept",
+      "measure": {
+        "stage": "concept",
+        "title": "움직임을 증명하다",
+        "viewport": 1280,
+        "scrollWidth": 1265,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1265,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1265,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1265,
+          1399
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          53,
+          358,
+          474,
+          405
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 20
+      },
+      "filename": "1280-concept.png"
+    },
+    {
+      "width": 1280,
+      "stage": "spatial",
+      "measure": {
+        "stage": "spatial",
+        "title": "움직임을 증명하다",
+        "viewport": 1280,
+        "scrollWidth": 1265,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1265,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1265,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1265,
+          1256
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 40
+      },
+      "filename": "1280-spatial.png"
+    },
+    {
+      "width": 1280,
+      "stage": "critique",
+      "measure": {
+        "stage": "critique",
+        "title": "움직임을 증명하다",
+        "viewport": 1280,
+        "scrollWidth": 1265,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1265,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1265,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1265,
+          819
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 21
+      },
+      "filename": "1280-critique.png"
+    },
+    {
+      "width": 1280,
+      "stage": "deliver",
+      "measure": {
+        "stage": "deliver",
+        "title": "움직임을 증명하다",
+        "viewport": 1280,
+        "scrollWidth": 1265,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          1265,
+          62
+        ],
+        "status": [
+          0,
+          866,
+          1265,
+          34
+        ],
+        "main": [
+          0,
+          62,
+          1265,
+          1125
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 20
+      },
+      "filename": "1280-deliver.png"
+    },
+    {
+      "width": 960,
+      "stage": "dashboard",
+      "measure": {
+        "stage": "dashboard",
+        "title": "움직임을 증명하다",
+        "viewport": 960,
+        "scrollWidth": 945,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          945,
+          52
+        ],
+        "status": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "main": [
+          0,
+          52,
+          945,
+          2668
+        ],
+        "projectPlan": [
+          16,
+          278,
+          913,
+          518
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 27
+      },
+      "filename": "960-dashboard.png"
+    },
+    {
+      "width": 960,
+      "stage": "brief",
+      "measure": {
+        "stage": "brief",
+        "title": "움직임을 증명하다",
+        "viewport": 960,
+        "scrollWidth": 945,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          945,
+          52
+        ],
+        "status": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "main": [
+          0,
+          52,
+          945,
+          2773
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 17
+      },
+      "filename": "960-brief.png"
+    },
+    {
+      "width": 960,
+      "stage": "concept",
+      "measure": {
+        "stage": "concept",
+        "title": "움직임을 증명하다",
+        "viewport": 960,
+        "scrollWidth": 945,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          945,
+          52
+        ],
+        "status": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "main": [
+          0,
+          52,
+          945,
+          2209
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 19
+      },
+      "filename": "960-concept.png"
+    },
+    {
+      "width": 960,
+      "stage": "spatial",
+      "measure": {
+        "stage": "spatial",
+        "title": "움직임을 증명하다",
+        "viewport": 960,
+        "scrollWidth": 945,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          945,
+          52
+        ],
+        "status": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "main": [
+          0,
+          52,
+          945,
+          1463
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 41
+      },
+      "filename": "960-spatial.png"
+    },
+    {
+      "width": 960,
+      "stage": "critique",
+      "measure": {
+        "stage": "critique",
+        "title": "움직임을 증명하다",
+        "viewport": 960,
+        "scrollWidth": 945,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          945,
+          52
+        ],
+        "status": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "main": [
+          0,
+          52,
+          945,
+          945
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 21
+      },
+      "filename": "960-critique.png"
+    },
+    {
+      "width": 960,
+      "stage": "deliver",
+      "measure": {
+        "stage": "deliver",
+        "title": "움직임을 증명하다",
+        "viewport": 960,
+        "scrollWidth": 945,
+        "horizontalOverflow": false,
+        "over": [],
+        "right": [],
+        "header": [
+          0,
+          0,
+          945,
+          52
+        ],
+        "status": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "main": [
+          0,
+          52,
+          945,
+          1200
+        ],
+        "projectPlan": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptMap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conceptSteps": 6,
+        "selectedCandidate": "A안",
+        "visibleButtons": 20
+      },
+      "filename": "960-deliver.png"
+    }
+  ],
+  "exceptions": []
+}

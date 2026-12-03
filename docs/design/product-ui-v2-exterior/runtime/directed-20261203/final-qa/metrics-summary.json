@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "desktopScreenCount": 18,
+  "widths": [
+    960,
+    1280,
+    1440
+  ],
+  "stages": 6,
+  "horizontalOverflowCases": 0,
+  "clippedTextCases": 0,
+  "offscreenPanelCases": 0,
+  "browserExceptions": 0,
+  "outputFormats": 5,
+  "outputRevision": "source Rev 3, candidate GEN-04 Rev 1",
+  "selectedExhibit": "OPS-STORE",
+  "alternativeCount": 3,
+  "comparedCandidate": "GEN-01",
+  "storyboardSceneCount": 6,
+  "pdf": {
+    "proposal": {
+      "pages": 7,
+      "minimumExtractedChars": 851,
+      "blank": 0
+    },
+    "presentation": {
+      "pages": 9,
+      "minimumExtractedChars": 83,
+      "blank": 0
+    }
+  },
+  "mobileScope": "deferred",
+  "externalCAD": "not tested",
+  "physicalDevice": "not tested"
+}

@@ -44,7 +44,7 @@
   --color-header:#18181b;--color-header-line:#3f3f46;--color-header-text:#d4d4d8;
   --color-nav-surface:#f4f4f5;--color-nav-active:#e4e4e7;
   /* beige family */
-  --color-board-sand:#e9e7e3;--color-board-warm:#ddd4c5;--color-board-muted:#c3b9a5;--color-hero-surface:#e9e7e1;
+  --color-board-sand:#e9e7e3;--color-board-warm:#ddd4c5;--color-board-muted:#c3b9a5;--color-hero-surface:#e9e7e1;--color-experience-hero:#c1ab8c;
   --shadow-pop:0 6px 24px #00000033;
   /* type scale 12/14/16/20/28 (+36 display, project title only), three weights, tabular numerals */
   --text-xs:12px;--text-sm:14px;--text-md:16px;--text-lg:20px;--text-xl:28px;--text-display:36px;
